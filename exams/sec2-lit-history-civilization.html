@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>التاريخ والحضارة الإسلامية (موسع للقسم الأدبي) — الثاني الثانوي 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — أدبي</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>التاريخ والحضارة الإسلامية (موسع للقسم الأدبي) — الثاني الثانوي 2026</h1>
+
   <p>الدولة الأموية والعباسية، نظام الخلافة والوزارة والدواوين والقضاء، والازدهار العلمي والترجمة في الحضارة الإسلامية.</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
-      
+
+
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"topic":"نظم الحكم — الخلافة","q":"نظام الخلافة الإسلامية قام بعد وفاة الرسول ﷺ على أساس:","options":["الشورى والبيعة والالتزام بكتاب الله وسنة رسوله ﷺ","الحكم الوراثي المطلق","الحكم العسكري","تفويض الملوك الإلهي"],"answer":0,"explanation":"اختير الخلفاء الراشدون بالشورى والبيعة لتحقيق العدل وإقامة الدين."},{"topic":"الوزارة","q":"ظهرت الوزارة كمنصب رسمي معرب التسمية في عهد الدولة:","options":["الأموية في الأندلس","العباسية (مع احتفاظها بجوهرها الإسلامي في المعاونة والنصح)","الطولونية","المملوكية"],"answer":1,"explanation":"عُرفت الوزارة لفظاً ومعنى في العصر العباسي وتنقسم إلى وزارة تفويض ووزارة تنفيذ."},{"topic":"الدواوين","q":"أول من أنشأ الدواوين في الدولة الإسلامية (مثل ديوان الجند وديوان الخراج) هو الخليفة:","options":["أبو بكر الصديق","معاوية بن أبي سفيان","عمر بن الخطاب رضي الله عنه","هارون الرشيد"],"answer":2,"explanation":"أنشأ عمر بن الخطاب الدواوين لتنظيم شؤون الدولة المتسعة وضبط الأموال."},{"topic":"تعريب الدواوين","q":"تم تعريب الدواوين وضرب العملة الإسلامية الخالصة في عهد الخليفة الأموي:","options":["عمر بن عبد العزيز","الوليد بن عبد الملك","هشام بن عبد الملك","عبد الملك بن مروان"],"answer":3,"explanation":"عرب عبد الملك بن مروان الدواوين وسك الدينار الإسلامي لتوحيد لغة الإدارة."},{"topic":"بيت الحكمة","q":"بلغت حركة الترجمة والبحث العلمي ذروتها في العصر العباسي في (بيت الحكمة) ببغداد في عهد:","options":["هارون الرشيد وابنه المأمون","أبي العباس السفاح","المستعصم بالله","المتوكل"],"answer":0,"explanation":"أصبح بيت الحكمة أكبر مركز علمي عالمي للترجمة والتأليف والرصد الفلكي."},{"topic":"العلوم التجريبية","q":"العالم المسلم الذي يُلقب بـ (أبي الكيمياء) وأسس المنهج التجريبي في الكيمياء هو:","options":["ابن خلدون","جابر بن حيان","سيبويه","الإدريسي"],"answer":1,"explanation":"ابتكر جابر بن حيان عمليات التقطير والتبلور والترشيح."},{"topic":"علم البصريات","q":"العالم المسلم الذي صحح نظرية الإبصار وأثبت أن الضوء ينعكس من الأجسام إلى العين هو:","options":["الخوارزمي","ابن سينا","الحسن بن الهيثم (صاحب كتاب المناظر)","البيروني"],"answer":2,"explanation":"وضع الحسن بن الهيثم أسس علم البصريات الحديث."},{"topic":"علم الجبر","q":"مؤسس علم الجبر كعلم مستقل ومؤلف كتاب (الجبر والمقابلة) هو:","options":["عمر الخيام","نصير الدين الطوسي","ثابت بن قرة","محمد بن موسى الخوارزمي"],"answer":3,"explanation":"اشتُق مصطلح الخوارزميات (Algorithms) من اسم العالم الخوارزمي."},{"topic":"القضاء في الإسلام","q":"من أهم خصائص القضاء في الحضارة الإسلامية:","options":["استقلال القضاء وخضوع الحاكم والمحكوم للشرع على قدم المساواة","تبعية القاضي للوالي","التمييز بين الأغنياء والفقراء","غياب الاستئناف"],"answer":0,"explanation":"ضرب القضاء الإسلامي أروع الأمثلة في النزاهة والعدل."},{"topic":"معابر الحضارة","q":"انتقلت الحضارة الإسلامية إلى أوروبا عبر ثلاثة معابر رئيسة هي:","options":["الصين والهند","الأندلس، وصقلية، وبلاد الشام (أثناء الحروب الصليبية)","أستراليا وأمريكا","جنوب إفريقيا"],"answer":1,"explanation":"تأثرت النهضة الأوروبية بعلوم المسلمين في جامعات قرطبة وطليطلة وباليرمو."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>

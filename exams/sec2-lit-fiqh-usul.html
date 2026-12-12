@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>الفقه وأصول الفقه (المعاملات المالية والأدلة الشرعية) — الثاني الثانوي 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — أدبي</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>الفقه وأصول الفقه (المعاملات المالية والأدلة الشرعية) — الثاني الثانوي 2026</h1>
+
   <p>أحكام البيوع والربا والصرف والسلم والرهن والإجارة، ومباحث الأدلة الشرعية (الكتاب والسنة والإجماع والقياس).</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
-      
+
+
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"topic":"أركان البيع","q":"أركان عقد البيع عند جمهور الفقهاء ثلاثة إجمالاً وستة تفصيلاً وهي:","options":["البائع والشهود فقط","الكتابة والتوثيق فقط","العاقدان (البائع والمشتري)، والمعقود عليه (الثمن والمثمن)، والصيغة (الإيجاب والقبول)","الثمن والضمان"],"answer":2,"explanation":"ينعقد البيع بالتراضي المعبر عنه بالإيجاب والقبول أو المعاطاة عند من يجيزها."},{"topic":"الربا","q":"بيع الذهب بالذهب أو الفضة بالفضة يشترط لصحته شرعاً:","options":["التفاضل مع التأجيل","التأجيل فقط","التماثل مع التأجيل","التماثل في الوزن والتقابض في المجلس (يداً بيد)"],"answer":3,"explanation":"قال ﷺ: (الذهب بالذهب والفضة بالفضة... مثلاً بمثل سواء بسواء يداً بيد)."},{"topic":"عقد السَّلَم","q":"عقد السَّلَم هو بيع موصوف في الذمة ببدل يُعطى عاجلاً في المجلس، ومن شروط صحته:","options":["تسليم رأس المال كاملاً في مجلس العقد وتحديد أجل التسليم ومكانه","تأجيل الثمن والمثمن معاً","جهالة مقدار المبيع","أن يكون في الذهب والفضة"],"answer":0,"explanation":"شرع السلم تيسيراً على المزارعين والتجار مع انضباط الأوصاف."},{"topic":"الرهن","q":"الرهن شرعاً هو جعل عين مالية وثيقة بدين يُستوفى منها عند تعذر الوفاء، وحكم يد المرتهن على العين المرهونة:","options":["يد ضمان مطلقاً","يد أمانة فلا يضمنها إلا بالتعدي أو التقصير","يتملكها بمجرد الرهن","ينتفع بها مجاناً"],"answer":1,"explanation":"العين المرهونة أمانة في يد المرتهن ولا ينتفع بها إلا بإذن الراهن في غير القرض."},{"topic":"أصول الفقه — الكتاب","q":"الأصل الأول للتشريع الإسلامي الذي نُقل إلينا بالتواتر القطعي المتعبد بتلاوته هو:","options":["القياس","الاستحسان","القرآن الكريم","العرف"],"answer":2,"explanation":"القرآن الكريم قطعي الثبوت كله، ودلالته قد تكون قطعية أو ظنية."},{"topic":"السنة النبوية","q":"تنقسم السنة النبوية من حيث ماهيتها إلى:","options":["سنة متواترة فقط","اجتهاد الصحابة","أقوال التابعين","سنة قولية، وسنة فعلية، وسنة تقريرية"],"answer":3,"explanation":"السنة هي ما صدر عن النبي ﷺ غير القرآن من قول أو فعل أو تقرير."},{"topic":"الإجماع","q":"الإجماع في اصطلاح الأصوليين هو:","options":["اتفاق جميع المجتهدين من أمة محمد ﷺ في عصر من العصور بعد وفاته على حكم شرعي","اتفاق عامة الناس","اتفاق أهل مدينة واحدة","رأي عالم واحد"],"answer":0,"explanation":"الإجماع حجة شرعية قاطعة لقوله ﷺ: (لا تجتمع أمتي على ضلالة)."},{"topic":"القياس","q":"أركان القياس في أصول الفقه أربعة هي:","options":["الكتاب والسنة والإجماع والعقل","الأصل، والفرع، وحكم الأصل، والعلة الجامعة","الواجب والمندوب والمباح والمكروه","السبب والشرط والمانع والصحة"],"answer":1,"explanation":"مثال: قياس النبيذ (فرع) على الخمر (أصل) في التحريم (حكم الأصل) لوجود الإسكار (العلة)."},{"topic":"الإجارة","q":"عقد الإجارة يقع على:","options":["تمليك عين دائمة","تبرع بلا عوض","تمليك منفعة مباحة معلومة بعوض معلوم","بيع النقود"],"answer":2,"explanation":"الإجارة عقد لازم من الطرفين لوروده على المنفعة."},{"topic":"الشفعة","q":"تثبت الشفعة للشريك في العقار المشترك قبل القسمة لدفع:","options":["الزكاة","الدين","الضرائب","ضرر سوء المشاركة عن الشريك القديم"],"answer":3,"explanation":"الشفعة حق تملك قهري يثبت للشريك القديم على الشريك الحادث فيما بيع."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>
