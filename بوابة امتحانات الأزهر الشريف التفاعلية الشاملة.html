@@ -1,0 +1,1692 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة امتحانات الأزهر الشريف التفاعلية الشاملة — جميع الصفوف والمواد</title>
+
+  <!-- الخطوط العربية والإنجليزية الرسمية -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@400;700&family=Cairo:wght@400;600;700;800;900&family=Plus+Jakarta+Sans:wght@600;700;800&display=swap" rel="stylesheet" />
+
+  <!-- مكتبة Tailwind CSS -->
+  <script src="https://cdn.tailwindcss.com"></script>
+  <script>
+    tailwind.config = {
+      theme: {
+        extend: {
+          fontFamily: {
+            sans: ['Cairo', 'Plus Jakarta Sans', 'sans-serif'],
+            serif: ['Amiri', 'serif'],
+            en: ['Plus Jakarta Sans', 'sans-serif'],
+          },
+          colors: {
+            azhar: {
+              dark: '#064e3b',
+              emerald: '#047857',
+              light: '#ecfdf5',
+              gold: '#d97706',
+              amber: '#f59e0b',
+              ivory: '#fafaf5',
+            }
+          }
+        }
+      }
+    };
+  </script>
+
+  <style>
+    :root {
+      --azhar-dark: #064e3b;
+      --azhar-emerald: #047857;
+      --azhar-gold: #d97706;
+      --azhar-amber: #f59e0b;
+      --azhar-ivory: #fafaf5;
+    }
+
+    body {
+      background-color: var(--azhar-ivory);
+      font-family: 'Cairo', sans-serif;
+      color: #1f2937;
+      overflow-x: hidden;
+    }
+
+    .islamic-pattern {
+      background-color: #064e3b;
+      background-image:
+        radial-gradient(circle at 20% 20%, rgba(245, 158, 11, 0.16) 2px, transparent 2px),
+        radial-gradient(circle at 80% 80%, rgba(245, 158, 11, 0.16) 2px, transparent 2px),
+        linear-gradient(45deg, rgba(4, 120, 87, 0.45) 25%, transparent 25%),
+        linear-gradient(-45deg, rgba(4, 120, 87, 0.45) 25%, transparent 25%);
+      background-size: 36px 36px;
+    }
+
+    .certificate-frame {
+      border: 6px double #d97706;
+      background: linear-gradient(135deg, #ffffff 0%, #fffbeb 52%, #f0fdf4 100%);
+      box-shadow: 0 24px 48px -12px rgba(6, 78, 59, 0.25);
+    }
+
+    /* تنسيق الطباعة النظيف A4 */
+    @media print {
+      body {
+        background: #ffffff !important;
+        color: #000000 !important;
+      }
+      .no-print {
+        display: none !important;
+      }
+      .print-break-avoid {
+        break-inside: avoid;
+      }
+      .certificate-frame {
+        box-shadow: none !important;
+        border: 4px double #b45309 !important;
+      }
+    }
+  </style>
+</head>
+<body class="min-h-screen flex flex-col">
+
+  <!-- إشعار عائم Toast -->
+  <div id="toastNotification" class="no-print fixed bottom-5 left-5 right-5 sm:left-auto sm:right-6 sm:w-96 z-50 transform translate-y-28 opacity-0 transition-all duration-300 pointer-events-none">
+    <div class="bg-azhar-dark text-white border-2 border-azhar-amber rounded-2xl shadow-2xl p-4 flex items-center gap-3">
+      <span id="toastEmoji" class="text-2xl">✅</span>
+      <p id="toastText" class="text-xs sm:text-sm font-bold leading-relaxed flex-1">تم تنفيذ الإجراء بنجاح</p>
+    </div>
+  </div>
+
+  <!-- شريط التنقل العلوي المثبت -->
+  <nav class="no-print sticky top-0 z-40 bg-white/95 backdrop-blur-md border-b border-emerald-900/10 shadow-sm">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-3 flex flex-wrap items-center justify-between gap-3">
+      <div class="flex items-center gap-3">
+        <div class="w-11 h-11 rounded-2xl bg-azhar-dark text-azhar-amber flex items-center justify-center shadow-md border border-azhar-amber/40">
+          <svg class="w-6 h-6" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2">
+            <polygon points="12 2 15 8 22 9 17 14 18 21 12 18 6 21 7 14 2 9 9 8 12 2" />
+            <circle cx="12" cy="12" r="3" />
+          </svg>
+        </div>
+        <div>
+          <span class="font-black text-azhar-dark text-sm sm:text-base block leading-tight">بوابة امتحانات الأزهر الشريف التفاعلية</span>
+          <span class="text-[11px] sm:text-xs text-emerald-700 font-bold">منصة سحابية موحدة • جاهزة للاستضافة المجانية ومفتوحة لكل الطلاب</span>
+        </div>
+      </div>
+
+      <div class="flex flex-wrap items-center gap-2">
+        <a href="#interactiveLibrary" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-azhar-dark text-white hover:bg-emerald-900 transition">
+          🎯 الامتحانات التفاعلية (10)
+        </a>
+        <a href="#gradesLinksSection" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-bold bg-emerald-50 text-azhar-dark hover:bg-emerald-100 transition">
+          📚 روابط كل الصفوف (3ب–2ث)
+        </a>
+        <button onclick="openHostingGuideModal()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-amber-50 text-amber-900 border border-amber-300 hover:bg-amber-100 transition">
+          🚀 انشرها مجاناً للطلاب
+        </button>
+        <button onclick="copyPortalShareText()" class="px-3 py-2 rounded-xl text-xs sm:text-sm font-extrabold bg-azhar-gold text-white hover:bg-amber-700 transition shadow-sm">
+          🔗 مشاركة
+        </button>
+      </div>
+    </div>
+  </nav>
+
+  <!-- ترويسة البوابة الرئيسية -->
+  <header class="islamic-pattern text-white border-b-4 border-azhar-amber relative overflow-hidden">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-10 sm:py-14 relative z-10 text-center">
+      <div class="inline-flex items-center gap-2 px-4 py-1.5 rounded-full bg-white/10 border border-azhar-amber/50 text-amber-200 text-xs sm:text-sm font-extrabold mb-4 backdrop-blur-sm">
+        <span>🕌</span>
+        <span>قطاع المعاهد الأزهرية — المكتبة الرقمية الموحدة للاختبارات التفاعلية</span>
+      </div>
+
+      <h1 class="font-serif text-3xl sm:text-5xl font-bold text-white leading-tight mb-3">
+        بوابة امتحانات الأزهر الشريف التفاعلية الشاملة
+      </h1>
+      <p class="text-azhar-amber font-extrabold text-base sm:text-2xl mb-4">
+        جميع الامتحانات التفاعلية المطورة + دليل روابط النماذج الرسمية لجميع الصفوف (3 ابتدائي – 2 ثانوي)
+      </p>
+      <p class="text-emerald-100 text-xs sm:text-base max-w-3xl mx-auto leading-relaxed mb-8">
+        اختر أي امتحان تفاعلي من المكتبة بالأسفل لخوض التجربة فوراً بمؤقت زمني، رسومات هندسية وخرائط تفاعلية، قراءة صوتية، ترجمة عربية فورية لمدارس اللغات، وشهادة اجتياز إلكترونية معتمدة للطباعة A4.
+      </p>
+
+      <!-- إحصائيات البوابة -->
+      <div class="grid grid-cols-2 sm:grid-cols-4 gap-3 sm:gap-4 max-w-4xl mx-auto">
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-azhar-amber">10</div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">امتحانات تفاعلية كاملة</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-azhar-amber">9</div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">صفوف دراسية مغطاة</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+          <div id="completedExamsStat" class="text-2xl sm:text-3xl font-black text-emerald-300">0</div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">اختبارات أنجزتها الآن</div>
+        </div>
+        <div class="bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-4">
+          <div class="text-2xl sm:text-3xl font-black text-azhar-amber">100%</div>
+          <div class="text-xs sm:text-sm font-bold text-white mt-1">مجاني ومفتوح لكل الطلاب</div>
+        </div>
+      </div>
+    </div>
+  </header>
+
+  <main class="flex-1 max-w-7xl w-full mx-auto px-4 sm:px-6 py-8 space-y-12">
+
+    <!-- ===================================================================== -->
+    <!-- القسم الأول: مكتبة الامتحانات التفاعلية الـ 10                         -->
+    <!-- ===================================================================== -->
+    <section id="interactiveLibrary" class="no-print space-y-6">
+      <div class="flex flex-col md:flex-row md:items-center justify-between gap-4 bg-white p-5 sm:p-6 rounded-3xl shadow-sm border border-emerald-900/10">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-azhar-dark flex items-center gap-2">
+            <span>🎯</span>
+            <span>مكتبة الامتحانات التفاعلية الشاملة (اختر امتحانك وابدأ فوراً)</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">
+            تضم جميع الامتحانات التفاعلية التي تم إنشاؤها في الدفتر (عربي ولغات، خرائط، رسومات هندسية، صوتيات، وأخطاء شائعة).
+          </p>
+        </div>
+
+        <!-- أزرار تصفية المكتبة -->
+        <div class="flex flex-wrap gap-2" id="libraryFilterBar">
+          <button onclick="filterLibrary('all')" data-cat="all" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-extrabold bg-azhar-dark text-white transition">الكل (10)</button>
+          <button onclick="filterLibrary('sharia')" data-cat="sharia" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-azhar-dark hover:bg-emerald-100 transition">🕌 شرعي وعربي (3)</button>
+          <button onclick="filterLibrary('science')" data-cat="science" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-azhar-dark hover:bg-emerald-100 transition">🔬 علوم وفيزياء (3)</button>
+          <button onclick="filterLibrary('math_social')" data-cat="math_social" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-azhar-dark hover:bg-emerald-100 transition">📐 رياضيات ودراسات (3)</button>
+          <button onclick="filterLibrary('challenge')" data-cat="challenge" class="lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition">⚡ الأخطاء الشائعة (1)</button>
+        </div>
+      </div>
+
+      <!-- شبكة بطاقات الامتحانات التفاعلية الـ 10 -->
+      <div id="examsCardsGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- يتم توليد البطاقات العشر ديناميكياً -->
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الثاني: منصة أداء الامتحان التفاعلي المباشر                      -->
+    <!-- ===================================================================== -->
+    <section id="activeExamWorkspace" class="bg-white rounded-3xl shadow-xl border-2 border-azhar-gold/40 overflow-hidden">
+      <!-- شريط التحكم العلوي للامتحان النشط (Sticky Exam HUD) -->
+      <div class="bg-gradient-to-l from-azhar-dark to-azhar-emerald text-white p-5 sm:p-7 border-b-4 border-azhar-amber">
+        <div class="flex flex-col lg:flex-row lg:items-center justify-between gap-4">
+          <div class="space-y-1.5">
+            <div class="flex flex-wrap items-center gap-2">
+              <span id="activeExamBadge" class="px-3 py-1 rounded-full bg-azhar-amber text-azhar-dark text-xs font-black">
+                امتحان تفاعلي نشط
+              </span>
+              <span id="activeExamMeta" class="text-xs font-bold text-emerald-100">
+                الصف الأول الإعدادي الأزهري
+              </span>
+            </div>
+            <h2 id="activeExamTitle" class="text-xl sm:text-3xl font-black font-serif leading-snug">
+              الامتحان الشامل في الفقه الشافعي
+            </h2>
+            <p id="activeExamDesc" class="text-xs sm:text-sm text-emerald-100">
+              أجب عن جميع الأسئلة ثم اضغط «اعتماد وتصحيح الامتحان» للحصول على شهادة الاجتياز ونموذج الإجابة المرجعية.
+            </p>
+          </div>
+
+          <!-- لوحة المؤقت الزمني وأدوات اللغة -->
+          <div class="no-print flex flex-wrap items-center gap-3 bg-white/10 backdrop-blur-md border border-white/20 rounded-2xl p-3.5 self-start lg:self-center">
+            <!-- زر الترجمة العربية لمدارس اللغات -->
+            <button
+              id="arabicTranslationToggleBtn"
+              onclick="toggleArabicClarification()"
+              class="hidden px-3.5 py-2 rounded-xl bg-amber-400 text-azhar-dark font-black text-xs hover:bg-amber-300 transition shadow-sm"
+            >
+              🌐 الترجمة العربية للتوضيح: مفعّلة
+            </button>
+
+            <div class="text-center px-3 border-l border-white/20">
+              <span class="block text-[11px] text-emerald-200 font-bold">الوقت المتبقي</span>
+              <span id="timerClock" class="text-2xl font-black text-azhar-amber tracking-wider">20:00</span>
+            </div>
+
+            <div class="flex flex-col gap-1.5">
+              <button id="pauseResumeBtn" onclick="toggleTimerPause()" class="px-3 py-1 rounded-lg bg-white text-azhar-dark font-extrabold text-xs hover:bg-emerald-50 transition">
+                ⏸️ إيقاف مؤقت
+              </button>
+              <button onclick="resetActiveExam()" class="px-3 py-1 rounded-lg bg-white/15 text-white font-bold text-xs hover:bg-white/25 transition">
+                🔄 إعادة الامتحان
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+
+      <!-- بيانات الطالب وشريط التقدم -->
+      <div class="p-5 sm:p-7 bg-azhar-ivory/70 space-y-6">
+        <div class="no-print grid grid-cols-1 md:grid-cols-3 gap-4 bg-white p-4 rounded-2xl border border-emerald-900/10 shadow-sm">
+          <div>
+            <label class="block text-xs font-extrabold text-azhar-dark mb-1">👤 اسم الطالب / الطالبة (يُطبع في الشهادة)</label>
+            <input id="studentNameField" type="text" placeholder="أدخل اسمك الثلاثي هنا..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-azhar-emerald focus:outline-none text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-azhar-dark mb-1">🕌 المعهد الأزهري / المنطقة الأزهرية</label>
+            <input id="studentInstituteField" type="text" placeholder="مثال: معهد بنين/فتيات ..." class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-azhar-emerald focus:outline-none text-sm font-bold" />
+          </div>
+          <div>
+            <label class="block text-xs font-extrabold text-azhar-dark mb-1">🎓 الصف الدراسي / الفصل</label>
+            <input id="studentClassField" type="text" value="الصف الأول الإعدادي الأزهري" class="w-full px-3.5 py-2.5 rounded-xl border border-gray-300 focus:border-azhar-emerald focus:outline-none text-sm font-bold" />
+          </div>
+        </div>
+
+        <!-- شريط التقدم الحي -->
+        <div class="no-print bg-white rounded-2xl p-4 border border-emerald-900/10 flex flex-col sm:flex-row sm:items-center justify-between gap-3">
+          <div class="flex items-center gap-3">
+            <span class="px-3 py-1 rounded-xl bg-emerald-100 text-azhar-dark text-xs sm:text-sm font-black" id="progressCounterBadge">
+              تمت الإجابة: 0 / 6
+            </span>
+            <span class="text-xs font-bold text-gray-500" id="totalMarksBadge">الدرجة الكلية: 12 درجة</span>
+          </div>
+          <div class="w-full sm:w-72 h-3 bg-gray-200 rounded-full overflow-hidden">
+            <div id="examProgressFill" class="h-full bg-gradient-to-l from-azhar-gold to-azhar-emerald transition-all duration-300" style="width: 0%"></div>
+          </div>
+        </div>
+
+        <!-- حاوية الأداة التفاعلية الخاصة بالامتحان (مثل خريطة إفريقيا أو النص الشفوي الصوتي أو الرسم الهندسي) -->
+        <div id="specialInteractiveWidget" class="hidden">
+          <!-- يُملأ ديناميكياً حسب الامتحان المختار -->
+        </div>
+
+        <!-- حاوية الأسئلة التفاعلية -->
+        <div id="questionsListContainer" class="space-y-5">
+          <!-- يتم توليد الأسئلة هنا -->
+        </div>
+
+        <!-- أزرار اعتماد التصحيح وإظهار نموذج الإجابة -->
+        <div class="no-print flex flex-wrap items-center justify-center gap-4 pt-3">
+          <button onclick="submitAndGradeExam()" class="px-7 py-4 rounded-2xl bg-gradient-to-l from-azhar-dark to-azhar-emerald text-white font-black text-sm sm:text-base shadow-lg hover:shadow-xl hover:scale-[1.01] transition flex items-center gap-2">
+            <span>✅</span>
+            <span>اعتماد الإجابات والتصحيح الفوري وإصدار الشهادة</span>
+          </button>
+
+          <button onclick="toggleModelAnswersVisibility()" id="toggleAnswersBtn" class="px-5 py-4 rounded-2xl bg-white hover:bg-amber-50 text-azhar-dark border-2 border-azhar-gold/40 font-extrabold text-sm transition flex items-center gap-2">
+            <span>📖</span>
+            <span>إظهار / إخفاء الإجابة المرجعية</span>
+          </button>
+        </div>
+
+        <!-- شهادة النتيجة الإلكترونية -->
+        <div id="certificateWrapper" class="hidden pt-4">
+          <div class="certificate-frame rounded-3xl p-6 sm:p-10 text-center max-w-3xl mx-auto space-y-5">
+            <div class="inline-flex items-center gap-2 px-4 py-1 rounded-full bg-azhar-dark text-azhar-amber text-xs font-extrabold">
+              <span>🕌</span>
+              <span>قطاع المعاهد الأزهرية — بوابة الامتحانات التفاعلية الشاملة</span>
+            </div>
+
+            <h3 class="font-serif text-3xl sm:text-4xl font-bold text-azhar-dark">
+              شهادة اجتياز وتفوق إلكترونية
+            </h3>
+
+            <div class="bg-white/95 rounded-2xl border border-amber-300 p-5 space-y-1.5">
+              <div class="text-xs font-bold text-gray-500">تُمنح هذه الشهادة للطالب / الطالبة</div>
+              <div id="certNameText" class="text-2xl font-black text-azhar-dark">طالب الأزهر الشريف</div>
+              <div id="certMetaText" class="text-xs font-bold text-emerald-700">المعاهد الأزهرية</div>
+            </div>
+
+            <div class="grid grid-cols-3 gap-3 sm:gap-4">
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                <div class="text-xs font-bold text-emerald-800">الدرجة المحققة</div>
+                <div id="certScoreText" class="text-xl sm:text-2xl font-black text-azhar-dark mt-1">12 / 12</div>
+              </div>
+              <div class="bg-amber-50 border border-amber-200 rounded-2xl p-3.5">
+                <div class="text-xs font-bold text-amber-800">النسبة المئوية</div>
+                <div id="certPercentText" class="text-xl sm:text-2xl font-black text-azhar-gold mt-1">100%</div>
+              </div>
+              <div class="bg-emerald-50 border border-emerald-200 rounded-2xl p-3.5">
+                <div class="text-xs font-bold text-emerald-800">التقدير العام</div>
+                <div id="certGradeBadge" class="text-base sm:text-lg font-black text-azhar-emerald mt-1">ممتاز 🌟</div>
+              </div>
+            </div>
+
+            <div class="text-xs font-bold text-gray-600">
+              الامتحان: <span id="certExamName" class="text-azhar-dark font-black"></span> • التاريخ: <span id="certIssueDate"></span>
+            </div>
+
+            <div class="no-print flex flex-wrap items-center justify-center gap-3 pt-2">
+              <button onclick="window.print()" class="px-5 py-2.5 rounded-xl bg-azhar-dark text-white font-extrabold text-sm hover:bg-emerald-900 transition">
+                🖨️ طباعة الشهادة والامتحان (A4)
+              </button>
+              <button onclick="resetActiveExam()" class="px-5 py-2.5 rounded-xl bg-azhar-gold text-white font-extrabold text-sm hover:bg-amber-700 transition">
+                🔄 إعادة المحاولة
+              </button>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ===================================================================== -->
+    <!-- القسم الثالث: دليل روابط النماذج الرسمية لجميع الصفوف (3ب – 2ث)        -->
+    <!-- ===================================================================== -->
+    <section id="gradesLinksSection" class="space-y-6">
+      <div class="bg-white rounded-3xl p-6 shadow-sm border border-emerald-900/10 flex flex-col md:flex-row md:items-center justify-between gap-4">
+        <div>
+          <h2 class="text-xl sm:text-2xl font-black text-azhar-dark flex items-center gap-2">
+            <span>📚</span>
+            <span>دليل روابط نماذج الامتحانات الرسمية لجميع الصفوف الأزهرية</span>
+          </h2>
+          <p class="text-xs sm:text-sm text-gray-600 mt-1">
+            روابط مباشرة لنماذج شهري أكتوبر ونوفمبر ونماذج الفصل الدراسي الأول من الصف الثالث الابتدائي حتى الثاني الثانوي.
+          </p>
+        </div>
+
+        <input
+          id="gradeSearchBox"
+          type="text"
+          oninput="renderAllGradesLinks(this.value)"
+          placeholder="🔍 ابحث باسم الصف (مثال: الأول الإعدادي، السادس الابتدائي)..."
+          class="no-print w-full md:w-80 px-4 py-2.5 rounded-xl bg-azhar-ivory border border-emerald-900/20 focus:border-azhar-emerald focus:outline-none text-sm font-bold"
+        />
+      </div>
+
+      <div id="allGradesLinksGrid" class="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
+        <!-- يُملأ ديناميكياً -->
+      </div>
+    </section>
+
+  </main>
+
+  <!-- تذييل البوابة -->
+  <footer class="bg-azhar-dark text-emerald-100 border-t-4 border-azhar-amber mt-12">
+    <div class="max-w-7xl mx-auto px-4 sm:px-6 py-8 flex flex-col sm:flex-row items-center justify-between gap-4 text-center sm:text-right">
+      <div>
+        <div class="font-serif text-xl font-bold text-white">بوابة امتحانات الأزهر الشريف التفاعلية الشاملة</div>
+        <p class="text-xs text-emerald-200 mt-1">ملف HTML مستقل بالكامل (Single-File) جاهز للاستضافة المجانية ومفتوح لجميع الطلاب والمعلمين.</p>
+      </div>
+      <div class="no-print flex flex-wrap items-center justify-center gap-2">
+        <button onclick="openHostingGuideModal()" class="px-4 py-2 rounded-xl bg-white/15 hover:bg-white/25 text-white font-bold text-xs transition">
+          🚀 خطوات رفع الصفحة على استضافة مجانية
+        </button>
+        <button onclick="copyPortalShareText()" class="px-4 py-2 rounded-xl bg-azhar-amber text-azhar-dark font-extrabold text-xs hover:bg-amber-400 transition">
+          🔗 نسخ رسالة المشاركة
+        </button>
+      </div>
+    </div>
+  </footer>
+
+  <!-- نافذة دليل الاستضافة المجانية الفورية (Modal) -->
+  <div id="hostingGuideModal" class="no-print hidden fixed inset-0 z-50 bg-black/60 backdrop-blur-sm flex items-center justify-center p-4">
+    <div class="bg-white rounded-3xl max-w-2xl w-full p-6 sm:p-8 border-2 border-azhar-amber shadow-2xl space-y-4 max-h-[90vh] overflow-y-auto">
+      <div class="flex items-center justify-between border-b pb-3">
+        <h3 class="text-lg sm:text-xl font-black text-azhar-dark">🚀 كيف تنشر هذه البوابة على استضافة مجانية في دقيقتين؟</h3>
+        <button onclick="closeHostingGuideModal()" class="w-8 h-8 rounded-full bg-gray-100 hover:bg-gray-200 font-bold text-gray-700">✕</button>
+      </div>
+
+      <p class="text-xs sm:text-sm text-gray-700 leading-relaxed">
+        تم تصميم هذه البوابة بالكامل في <strong>ملف واحد مستقل (Single-File HTML)</strong> لا يحتاج إلى خادم خلفي أو قاعدة بيانات، مما يتيح لك استضافتها مجاناً مدى الحياة ومشاركة رابطها المباشر مع جميع الطلاب:
+      </p>
+
+      <div class="space-y-3 text-xs sm:text-sm">
+        <div class="p-4 rounded-2xl bg-emerald-50 border border-emerald-200">
+          <div class="font-black text-azhar-dark mb-1">1️⃣ الطريقة الأسرع (بدون تسجيل حساب): Netlify Drop / Tiiny.host</div>
+          <p class="text-gray-700 leading-relaxed">
+            احفظ هذه الصفحة باسم <code class="px-1.5 py-0.5 bg-white rounded font-mono text-azhar-emerald font-bold">index.html</code>، ثم اسحب الملف وأفلته في موقع <strong>app.netlify.com/drop</strong> لتحصل فوراً على رابط <code class="font-mono">https://...netlify.app</code> جاهز للإرسال للطلاب.
+          </p>
+        </div>
+
+        <div class="p-4 rounded-2xl bg-amber-50 border border-amber-200">
+          <div class="font-black text-amber-950 mb-1">2️⃣ الاستضافة الدائمة المجانية: GitHub Pages</div>
+          <p class="text-gray-700 leading-relaxed">
+            أنشئ مستودعاً جديداً مجانياً على <strong>GitHub</strong>، وارفع فيه الملف باسم <code class="px-1.5 py-0.5 bg-white rounded font-mono text-amber-800 font-bold">index.html</code>، ثم فعّل <strong>Pages</strong> من الإعدادات لتحصل على رابط مجاني دائم وسريع جداً على الهواتف.
+          </p>
+        </div>
+      </div>
+
+      <div class="flex justify-end pt-2">
+        <button onclick="closeHostingGuideModal()" class="px-5 py-2.5 rounded-xl bg-azhar-dark text-white font-extrabold text-sm hover:bg-emerald-900 transition">
+          فهمت، إغلاق النافذة
+        </button>
+      </div>
+    </div>
+  </div>
+
+  <script>
+    // =========================================================================
+    // 1. قاعدة بيانات الامتحانات التفاعلية العشرة المجمعة من الدفتر
+    // =========================================================================
+    const INTERACTIVE_EXAMS = [
+      {
+        id: 'shafii_fiqh',
+        category: 'sharia',
+        icon: '🕌',
+        badge: 'شرعي • فقه شافعي',
+        title: 'الامتحان الشامل في الفقه الشافعي',
+        subtitle: 'الطهارة، أقسام المياه، الدباغ، الأواني، الوضوء، التيمم، وإزالة النجاسة',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — الفصل الدراسي الأول',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'ما حكم الماء القليل (دون القلتين) إذا وقعت فيه نجاسة ولم يتغير لونه أو طعمه أو ريحه في المذهب الشافعي؟',
+            options: ['طهور يصح التطهر به', 'طاهر في نفسه غير مطهر لغيره', 'متنجس لا يجوز التطهر به', 'مكروه استعماله فقط'],
+            correct: 2,
+            explanation: 'الماء القليل يتنجس بمجرد ملاقاة النجاسة وإن لم يتغير لحديث: «إذا بلغ الماء قلتين لم يحمل الخبث».'
+          },
+          {
+            type: 'mcq',
+            q: 'تُطهر النجاسة المغلظة (نجاسة الكلب والخنزير وما تولد منهما) في الفقه الشافعي بغسلها:',
+            options: ['مرة واحدة بالماء المطلق', 'ثلاث مرات بالماء والصابون', 'سبع مرات إحداهن بالتراب الطهور', 'بالرش بالماء فقط'],
+            correct: 2,
+            explanation: 'تُغسل سبع مرات بالماء الطهور إحداهن ممزوجة بالتراب الطهور المزيل لعين النجاسة.'
+          },
+          {
+            type: 'mcq',
+            q: 'أيٌّ مما يلي يُعد من فرائض الوضوء الستة عند الشافعية؟',
+            options: ['التسمية في أوله', 'المضمضة والاستنشاق', 'النية عند غسل أول جزء من الوجه', 'تثليث الغسل'],
+            correct: 2,
+            explanation: 'النية فرض من فرائض الوضوء ومحلها القلب ووقتها عند غسل أول جزء من الوجه، أما البقية فسنن.'
+          },
+          {
+            type: 'mcq',
+            q: 'حكم استعمال أواني الذهب والفضة في الأكل والشرب لغير ضرورة:',
+            options: ['مكروه تنزيهاً', 'حرام على الرجال والنساء', 'مباح للنساء دون الرجال', 'خلاف الأولى'],
+            correct: 1,
+            explanation: 'يحرم استعمال واتخاذ أواني الذهب والفضة على الرجال والنساء لنهي النبي ﷺ عن الشرب والأكل فيهما.'
+          },
+          {
+            type: 'tf',
+            q: 'يطهر جلد الميتة (غير الكلب والخنزير وما تولد منهما) ظاهراً وباطناً بالدباغ.',
+            correct: true,
+            explanation: 'صحيح؛ لقول النبي ﷺ: «أيما إهاب دُبغ فقد طهر» ويستثنى جلد الكلب والخنزير.'
+          },
+          {
+            type: 'tf',
+            q: 'يكفي في التيمم ضربة واحدة للوجه واليدين معاً في المذهب الشافعي.',
+            correct: false,
+            explanation: 'خطأ؛ التيمم عند الشافعية بضربتين: ضربة للوجه، وضربة لليدين مع المرفقين.'
+          }
+        ]
+      },
+      {
+        id: 'sharia_all',
+        category: 'sharia',
+        icon: '📜',
+        badge: 'شرعي • أصول الدين والفقه',
+        title: 'الامتحان الشامل في المواد الشرعية',
+        subtitle: 'التوحيد، السيرة النبوية، الحديث الشريف، التفسير، والفقه',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — مواد شرعية',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'في علم التوحيد: الصفات التي يجب لله تعالى الاتصاف بها عقلاً ونقلاً تُسمى الصفات:',
+            options: ['المستحيلة', 'الواجبة', 'الجائزة', 'العرضية'],
+            correct: 1,
+            explanation: 'الصفات الواجبة لله تعالى هي كل كمال يليق بذاته المقدسة كالوجود والقدم والبقاء والعلم والقدرة.'
+          },
+          {
+            type: 'mcq',
+            q: 'أول ما نزل من القرآن الكريم على النبي ﷺ في غار حراء هو صدر سورة:',
+            options: ['المدثر', 'العلق (اقرأ باسم ربك الذي خلق)', 'الفاتحة', 'المزمل'],
+            correct: 1,
+            explanation: 'نزل جبريل عليه السلام بأول خمس آيات من سورة العلق في غار حراء.'
+          },
+          {
+            type: 'mcq',
+            q: 'راوي حديث «إنما الأعمال بالنيات وإنما لكل امرئ ما نوى» هو الصحابي الجليل:',
+            options: ['أبو هريرة رضي الله عنه', 'عمر بن الخطاب رضي الله عنه', 'أنس بن مالك رضي الله عنه', 'عبد الله بن عباس رضي الله عنهما'],
+            correct: 1,
+            explanation: 'رواه أمير المؤمنين عمر بن الخطاب رضي الله عنه على المنبر.'
+          },
+          {
+            type: 'mcq',
+            q: 'ضد صفة (القِدَم) الواجبة لله تعالى هو:',
+            options: ['الفناء', 'الحدوث', 'العدم', 'العجز'],
+            correct: 1,
+            explanation: 'القِدَم معناه أنه لا بداية لوجوده تعالى، وضده الحدوث (أي الوجود بعد العدم) وهو مستحيل في حقه سبحانه.'
+          },
+          {
+            type: 'tf',
+            q: 'النية شرط لصحة سائر العبادات ومحلها القلب والتلفظ بها سنة عند الشافعية.',
+            correct: true,
+            explanation: 'صحيح؛ النية محلها القلب ويسن النطق بها باللسان ليساعد القلب.'
+          },
+          {
+            type: 'tf',
+            q: 'استمرت الدعوة الإسلامية السرية في مكة المكرمة خمس سنوات كاملة.',
+            correct: false,
+            explanation: 'خطأ؛ استمرت الدعوة السرية ثلاث سنوات قبل أن يُؤمر النبي ﷺ بالجهر بالدعوة.'
+          }
+        ]
+      },
+      {
+        id: 'oral_texts_voice',
+        category: 'sharia',
+        icon: '🎙️',
+        badge: 'عربي • شفوي بالصوت',
+        title: 'امتحان المطالعة والنصوص الشفوي بالصوت',
+        subtitle: 'نصوص «نصائح وحكم» للبارودي و«الأزهر في عيده الألفي» + قراءة صوتية',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — اللغة العربية',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 15,
+        specialWidget: 'voice_reader',
+        voicePassages: [
+          {
+            title: 'مقطع التسميع الأول: من نص «نصائح وحكم» لمحمود سامي البارودي',
+            text: 'تَعَلَّمْ فَلَيْسَ الْمَرْءُ يُولَدُ عَالِمًا ... وَلَيْسَ أَخُو عِلْمٍ كَمَنْ هُوَ جَاهِلُ'
+          },
+          {
+            title: 'مقطع التسميع الثاني: من نص «الأزهر الشريف في عيده الألفي» للدكتور حسن جاد',
+            text: 'أَزْهَرُ الدِّينِ وَالْعُرُوبَةِ دُمْتَ ... مَنَارًا لِلْعِلْمِ وَالْإِيمَانِ عَلَى مَرِّ الْعُصُورِ'
+          }
+        ],
+        questions: [
+          {
+            type: 'mcq',
+            q: 'قائل نص «نصائح وحكم» المقرر في الصف الأول الإعدادي الأزهري هو الشاعر:',
+            options: ['أحمد شوقي', 'محمود سامي البارودي', 'حافظ إبراهيم', 'إيليا أبو ماضي'],
+            correct: 1,
+            explanation: 'الشاعر محمود سامي البارودي رائد مدرسة الإحياء والبعث.'
+          },
+          {
+            type: 'mcq',
+            q: 'قائل نص «الأزهر الشريف في عيده الألفي» هو الدكتور:',
+            options: ['طه حسين', 'حسن جاد', 'عباس العقاد', 'مصطفى لطفي المنفلوطي'],
+            correct: 1,
+            explanation: 'الدكتور حسن جاد أستاذ الأدب بجامعة الأزهر الشريف.'
+          },
+          {
+            type: 'mcq',
+            q: 'علامة رفع المثنى في اللغة العربية هي:',
+            options: ['الضمة الظاهرة', 'الألف نيابة عن الضمة', 'الواو نيابة عن الضمة', 'ثبوت النون'],
+            correct: 1,
+            explanation: 'المثنى يُرفع بالألف ويُنصب ويُجر بالياء.'
+          },
+          {
+            type: 'mcq',
+            q: 'أسلوب الأمر «تعلَّمْ» في بداية بيت البارودي غرضه البلاغي:',
+            options: ['التهديد', 'النصح والإرشاد', 'التمني', 'التعجيز'],
+            correct: 1,
+            explanation: 'أسلوب أمر غرضه النصح والإرشاد والحث على طلب العلم.'
+          },
+          {
+            type: 'tf',
+            q: 'تُرفع الأسماء الستة (أب، أخ، حم، فو، ذو، هن) بشروطها بالواو وتُنصب بالألف وتُجر بالياء.',
+            correct: true,
+            explanation: 'صحيح؛ تعرب بالحروف نيابة عن الحركات إذا كانت مفردة مكبرة مضافة لغير ياء المتكلم.'
+          },
+          {
+            type: 'tf',
+            q: 'مرادف كلمة «العيد الألفي» للأزهر الشريف مرور مائة عام على إنشائه.',
+            correct: false,
+            explanation: 'خطأ؛ العيد الألفي يعني مرور ألف عام (عشرة قرون) على تأسيس الجامع الأزهر.'
+          }
+        ]
+      },
+      {
+        id: 'physics_ar',
+        category: 'science',
+        icon: '⚡',
+        badge: 'علوم • فيزياء عربي',
+        title: 'امتحان الفيزياء التفاعلي (المعاهد العربية)',
+        subtitle: 'الكثافة والطفو، الطاقة الميكانيكية، العمود البسيط، وانتقال الحرارة',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — فرع الفيزياء',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'جسم كتلته 40 جراماً وحجمه 50 سم³، عند وضعه في الماء النقي (كثافته 1 جم/سم³) فإنه:',
+            options: ['يغوص في الماء', 'يطفو فوق سطح الماء', 'يذوب في الماء', 'يتبخر فوراً'],
+            correct: 1,
+            explanation: 'الكثافة = الكتلة ÷ الحجم = 40 ÷ 50 = 0.8 جم/سم³ وهي أقل من كثافة الماء (1 جم/سم³) لذا يطفو.'
+          },
+          {
+            type: 'mcq',
+            q: 'في العمود الكهربائي البسيط تتحول الطاقة الكيميائية إلى طاقة:',
+            options: ['حرارية', 'كهربائية', 'مغناطيسية', 'ضوئية'],
+            correct: 1,
+            explanation: 'العمود الكهربائي البسيط يحول الطاقة الكيميائية إلى طاقة كهربائية.'
+          },
+          {
+            type: 'mcq',
+            q: 'عندما تزداد سرعة جسم متحرك إلى الضعف مع ثبات كتلته، فإن طاقة حركته:',
+            options: ['تقل للنصف', 'تزداد للضعف', 'تزداد إلى أربعة أمثالها', 'تظل ثابتة'],
+            correct: 2,
+            explanation: 'طاقة الحركة = ½ الكتلة × مربع السرعة، فمضاعفة السرعة تزيد طاقة الحركة (2)² = 4 أمثال.'
+          },
+          {
+            type: 'mcq',
+            q: 'تنتقل حرارة الشمس إلينا عبر الفضاء عن طريق:',
+            options: ['التوصيل فقط', 'الحمل فقط', 'الإشعاع', 'التوصيل والحمل معاً'],
+            correct: 2,
+            explanation: 'الإشعاع ينقل الحرارة في الفراغ والأوساط المادية دون الحاجة لوسط مادي.'
+          },
+          {
+            type: 'tf',
+            q: 'الطاقة الميكانيكية لجسم تساوي مجموع طاقتي الوضع والحركة له.',
+            correct: true,
+            explanation: 'صحيح؛ الطاقة الميكانيكية = طاقة الوضع + طاقة الحركة وتظل مقداراً ثابتاً في غياب الاحتكاك.'
+          },
+          {
+            type: 'tf',
+            q: 'يُصنع مقبض المكواة الكهربائية من النحاس لأنه عازل جيد للكهرباء والحرارة.',
+            correct: false,
+            explanation: 'خطأ؛ يُصنع من البلاستيك أو الخشب لأنه عازل، بينما النحاس موصل جيد.'
+          }
+        ]
+      },
+      {
+        id: 'science_en_bilingual',
+        category: 'science',
+        icon: '🔬',
+        badge: 'Science • مدارس اللغات + ترجمة',
+        title: 'Comprehensive Science Exam (مع زر الترجمة العربية)',
+        subtitle: 'Modern Periodic Table (₁₇Cl & ₁₄Si), Scientific Terms, and Give Reason',
+        gradeLabel: '1st Prep — Al-Azhar Language Institutes',
+        dir: 'ltr',
+        hasTranslationToggle: true,
+        durationMinutes: 25,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'In the Modern Periodic Table, the element Chlorine (₁₇Cl) is located in:',
+            ar: 'في الجدول الدوري الحديث، يقع عنصر الكلور (₁₇Cl) في:',
+            options: ['Period 2, Group 7A', 'Period 3, Group 7A (17)', 'Period 3, Group 1A', 'Period 4, Group 2A'],
+            arOptions: ['الدورة الثانية، المجموعة 7A', 'الدورة الثالثة، المجموعة 7A (17)', 'الدورة الثالثة، المجموعة 1A', 'الدورة الرابعة، المجموعة 2A'],
+            correct: 1,
+            explanation: '17Cl (2, 8, 7) has 3 energy levels (Period 3) and 7 valence electrons (Group 7A). | التوزيع (2, 8, 7): 3 مستويات طاقة = الدورة الثالثة، و7 إلكترونات في المستوى الأخير = المجموعة 7A.'
+          },
+          {
+            type: 'mcq',
+            q: 'Which of the following elements is a metalloid (semi-metal) used in electronics?',
+            ar: 'أيٌّ من العناصر الآتية يُعد شبه فلز يُستخدم في صناعة الإلكترونيات؟',
+            options: ['Sodium (₁₁Na)', 'Silicon (₁₄Si)', 'Chlorine (₁₇Cl)', 'Helium (₂He)'],
+            arOptions: ['الصوديوم (₁₁Na)', 'السيليكون (₁₄Si)', 'الكلور (₁₇Cl)', 'الهيليوم (₂He)'],
+            correct: 1,
+            explanation: 'Silicon (₁₄Si) is a metalloid in Period 3, Group 4A (14). | السيليكون شبه فلز يقع في الدورة الثالثة والمجموعة 4A.'
+          },
+          {
+            type: 'mcq',
+            q: 'An object of mass 40 g and volume 50 cm³ will ........ when placed in pure water (density = 1 g/cm³).',
+            ar: 'جسم كتلته 40 جم وحجمه 50 سم³ سوف ........ عند وضعه في الماء النقي (كثافته 1 جم/سم³).',
+            options: ['sink', 'float', 'dissolve', 'evaporate'],
+            arOptions: ['يغوص', 'يطفو', 'يذوب', 'يتبخر'],
+            correct: 1,
+            explanation: 'Density = 40 / 50 = 0.8 g/cm³ < 1 g/cm³, so it floats. | الكثافة 0.8 أقل من كثافة الماء لذا يطفو.'
+          },
+          {
+            type: 'mcq',
+            q: 'In the simple electric cell, chemical energy is converted into ........ energy.',
+            ar: 'في العمود الكهربائي البسيط، تتحول الطاقة الكيميائية إلى طاقة ........',
+            options: ['heat', 'electric', 'magnetic', 'sound'],
+            arOptions: ['حرارية', 'كهربائية', 'مغناطيسية', 'صوتية'],
+            correct: 1,
+            explanation: 'Simple electric cell converts chemical energy into electric energy. | يحول الطاقة الكيميائية إلى كهربائية.'
+          },
+          {
+            type: 'tf',
+            q: 'Elements in the same vertical group have similar chemical properties because they have the same number of valence electrons.',
+            ar: 'تتشابه عناصر المجموعة الرأسية الواحدة في الخواص الكيميائية لاتفاقها في عدد إلكترونات مستوى الطاقة الأخير.',
+            correct: true,
+            explanation: 'True; valence electrons determine chemical behavior. | صحيح؛ إلكترونات التكافؤ تحدد السلوك الكيميائي.'
+          },
+          {
+            type: 'tf',
+            q: 'Inert (noble) gases belong to Group 1A in the Modern Periodic Table.',
+            ar: 'تنتمي الغازات الخاملة (النبيلة) إلى المجموعة 1A في الجدول الدوري الحديث.',
+            correct: false,
+            explanation: 'False; inert gases belong to Zero Group (Group 18). | خطأ؛ الغازات الخاملة تقع في المجموعة الصفرية (18).'
+          }
+        ]
+      },
+      {
+        id: 'compass_magnetism',
+        category: 'science',
+        icon: '🧭',
+        badge: 'علوم • البوصلة والمغناطيسية',
+        title: 'امتحان البوصلة والقوى المغناطيسية',
+        subtitle: 'تركيب البوصلة، مغناطيسية الأرض، وتقطيع المغناطيس والمجال المغناطيسي',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — علوم',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'يتجه القطب الشمالي لإبرة البوصلة الحرة نحو الشمال الجغرافي للأرض لأن القطب المغناطيسي للأرض الموجود في الشمال هو قطب:',
+            options: ['شمالي', 'جنوبي', 'متعادل', 'شرقي'],
+            correct: 1,
+            explanation: 'الأقطاب المختلفة تتجاذب؛ لذا ينجذب القطب الشمالي للإبرة نحو القطب الجنوبي لمغناطيس الأرض الواقع قرب الشمال الجغرافي.'
+          },
+          {
+            type: 'mcq',
+            q: 'عند تقسيم قضيب مغناطيسي إلى أربعة أجزاء متساوية، فإن كل جزء يصبح:',
+            options: ['قطباً شمالياً مفرداً', 'قطباً جنوبياً مفرداً', 'مغناطيساً كاملاً له قطبان (شمالي وجنوبي)', 'غير ممغنط'],
+            correct: 2,
+            explanation: 'لا يوجد قطب مغناطيسي مفرد في الطبيعة؛ كل قطعة تصبح مغناطيساً مستقلّاً ذا قطبين.'
+          },
+          {
+            type: 'mcq',
+            q: 'تُصنع علبة البوصلة من مادة غير مغناطيسية مثل ........ حتى لا تؤثر على حركة الإبرة المغناطيسية:',
+            options: ['الحديد المطاوع', 'النحاس أو البلاستيك', 'النيكل', 'الكوبالت'],
+            correct: 1,
+            explanation: 'تُصنع من النحاس أو الألمنيوم أو البلاستيك حتى لا تنجذب الإبرة لجسم العلبة وتفقد دقتها.'
+          },
+          {
+            type: 'mcq',
+            q: 'تتركز قوة الجذب المغناطيسي للمغناطيس عند:',
+            options: ['منتصف المغناطيس', 'القطبين (الشمالي والجنوبي)', 'الحواف الجانبية فقط', 'بالتساوي في جميع أجزائه'],
+            correct: 1,
+            explanation: 'تبلغ قوة المغناطيس أقصاها عند القطبين وتنعدم تقريباً عند منطقة المنتصف.'
+          },
+          {
+            type: 'tf',
+            q: 'الأقطاب المغناطيسية المتشابهة تتنافر والأقطاب المختلفة تتجاذب.',
+            correct: true,
+            explanation: 'صحيح؛ هذا هو القانون الأساسي للتجاذب والتنافر المغناطيسي.'
+          },
+          {
+            type: 'tf',
+            q: 'الحديد والنيكل والكوبالت من المواد غير المغناطيسية.',
+            correct: false,
+            explanation: 'خطأ؛ الحديد والنيكل والكوبالت من المواد المغناطيسية التي تنجذب للمغناطيس.'
+          }
+        ]
+      },
+      {
+        id: 'social_model1',
+        category: 'math_social',
+        icon: '🌍',
+        badge: 'دراسات • النموذج الأول + خريطة',
+        title: 'الدراسات الاجتماعية (النموذج 1 + خريطة إفريقيا)',
+        subtitle: 'تضاريس قارة إفريقيا، البحر المتوسط، جبال أطلس، والحضارة المصرية',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — جغرافيا وتاريخ',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        specialWidget: 'africa_map',
+        questions: [
+          {
+            type: 'mcq',
+            q: 'يحد قارة إفريقيا من جهة الشمال البحر ........ الذي يفصلها عن قارة أوروبا:',
+            options: ['الأحمر', 'المتوسط', 'العربي', 'الأسود'],
+            correct: 1,
+            explanation: 'يحد إفريقيا شمالاً البحر المتوسط وشرقاً البحر الأحمر والمحيط الهندي.'
+          },
+          {
+            type: 'mcq',
+            q: 'تقع سلاسل جبال أطلس في الركن ........ من قارة إفريقيا:',
+            options: ['الشمالي الغربي', 'الشمالي الشرقي', 'الجنوبي الشرقي', 'الجنوبي الغربي'],
+            correct: 0,
+            explanation: 'تمتد جبال أطلس في شمال غرب إفريقيا (المغرب والجزائر وتونس).'
+          },
+          {
+            type: 'mcq',
+            q: 'يُعد منبع نهر النيل الدائم الذي يمده بالمياه طوال العام هو:',
+            options: ['هضبة إثيوبيا', 'هضبة البحيرات الاستوائية', 'هضبة الشطوط', 'جبال البحر الأحمر'],
+            correct: 1,
+            explanation: 'هضبة البحيرات الاستوائية منبع دائم، بينما هضبة إثيوبيا منبع موسمي.'
+          },
+          {
+            type: 'mcq',
+            q: 'أرسلت الملكة حتشبسوت رحلتين تجاريتين إلى بلاد ........ لجلب البخور والعاج:',
+            options: ['فينيقيا', 'بونت (الصومال حالياً)', 'بلاد الرافدين', 'اليونان'],
+            correct: 1,
+            explanation: 'أرسلت الملكة حتشبسوت بعثاتها التجارية الشهيرة إلى بلاد بونت.'
+          },
+          {
+            type: 'tf',
+            q: 'يمر في منتصف قارة إفريقيا تقريباً خط الاستواء.',
+            correct: true,
+            explanation: 'صحيح؛ يمر خط الاستواء بوسط القارة ومدار السرطان شمالها ومدار الجدي جنوبها.'
+          },
+          {
+            type: 'tf',
+            q: 'استخدم المصري القديم الكتابة الديموطيقية في النقش على جدران المعابد والمقابر.',
+            correct: false,
+            explanation: 'خطأ؛ الكتابة الهيروغليفية هي الخط الرسمي المقدس الذي نُقش على جدران المعابد والمقابر.'
+          }
+        ]
+      },
+      {
+        id: 'social_model2',
+        category: 'math_social',
+        icon: '🗺️',
+        badge: 'دراسات • النموذج الثاني',
+        title: 'الدراسات الاجتماعية (النموذج الثاني الشامل)',
+        subtitle: 'الأقاليم المناخية، حوض النيل، الملك نخاو الثاني، والتحنيط',
+        gradeLabel: 'الصف الأول الإعدادي الأزهري — جغرافيا وتاريخ',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 20,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'الأرض التي يجري فيها النهر أو أحد روافده وتنحدر مياهه إليها تُعرف بـ:',
+            options: ['المصب', 'حوض النهر', 'الدلتا', 'المنبع'],
+            correct: 1,
+            explanation: 'حوض النهر هو جميع الأراضي التي تجري فيها مياه النهر وروافده وتنحدر إليه.'
+          },
+          {
+            type: 'mcq',
+            q: 'يسود الأطراف الشمالية لقارة إفريقيا إقليم مناخ:',
+            options: ['الاستوائي', 'البحر المتوسط المعتدل الدافئ', 'الصحراوي الحار', 'الموسمي'],
+            correct: 1,
+            explanation: 'إقليم البحر المتوسط يسود السواحل الشمالية لإفريقيا ويتميز بصيف حار جاف وشتاء دافئ ممطر.'
+          },
+          {
+            type: 'mcq',
+            q: 'الملك الذي أعاد حفر قناة سيزوستريس وأرسل بعثة من الفينيقيين للدوران حول إفريقيا هو:',
+            options: ['أحمس الأول', 'نخاو الثاني', 'تحتمس الثالث', 'رمسيس الثاني'],
+            correct: 1,
+            explanation: 'الملك نخاو الثاني من ملوك العصر المتأخر (الأسرة 26) أرسل بعثة الفينيقيين للدوران حول إفريقيا.'
+          },
+          {
+            type: 'mcq',
+            q: 'برع المصريون القدماء في علم ........ لحفظ جثث موتاهم سليمة لاعتقادهم في البعث والخلود:',
+            options: ['الفلك', 'التحنيط والكيمياء', 'الهندسة المعمارية', 'الحساب'],
+            correct: 1,
+            explanation: 'التحنيط حفظ جثث الموتى سليمة لاعتقادهم بعودة الروح إلى الجسد مرة أخرى.'
+          },
+          {
+            type: 'tf',
+            q: 'يُعد مضيق باب المندب البوابة الجنوبية للبحر الأحمر التي تفصل إفريقيا عن آسيا.',
+            correct: true,
+            explanation: 'صحيح؛ يربط مضيق باب المندب بين البحر الأحمر وخليج عدن.'
+          },
+          {
+            type: 'tf',
+            q: 'تُعد هضبة إثيوبيا منبعاً دائماً لنهر النيل طوال شهور السنة.',
+            correct: false,
+            explanation: 'خطأ؛ هضبة إثيوبيا منبع موسمي تسقط عليه الأمطار صيفاً.'
+          }
+        ]
+      },
+      {
+        id: 'math_en_bilingual',
+        category: 'math_social',
+        icon: '📐',
+        badge: 'Math • رياضيات ولغات + رسومات',
+        title: 'Comprehensive Math & Geometry Exam (مع رسومات وترجمة)',
+        subtitle: 'Algebra, Parallelism, Triangles & Parallelograms with SVG Diagrams',
+        gradeLabel: '1st Prep — Al-Azhar Language Institutes',
+        dir: 'ltr',
+        hasTranslationToggle: true,
+        durationMinutes: 25,
+        specialWidget: 'geometry_diagram',
+        questions: [
+          {
+            type: 'mcq',
+            q: 'Look at the diagram above: If L₁ // L₂ and m(∠1) = 65°, find m(∠2) (same-side interior angles):',
+            ar: 'انظر الرسم الهندسي أعلاه: إذا كان المستقيم L₁ يوازي L₂ وقياس زاوية 1 = 65°، أوجد قياس زاوية 2 (داخلتان وفي جهة واحدة من القاطع):',
+            options: ['65°', '115°', '25°', '180°'],
+            arOptions: ['65°', '115°', '25°', '180°'],
+            correct: 1,
+            explanation: 'Same-side interior angles are supplementary: 180° - 65° = 115°. | الزاويتان الداخلتان وفي جهة واحدة من القاطع متكاملتان مجموعهما 180°.'
+          },
+          {
+            type: 'mcq',
+            q: 'The sum of measures of the interior angles of a convex pentagon equals:',
+            ar: 'مجموع قياسات الزوايا الداخلة للشكل الخماسي المحدب يساوي:',
+            options: ['360°', '540°', '720°', '180°'],
+            arOptions: ['360°', '540°', '720°', '180°'],
+            correct: 1,
+            explanation: 'Sum = (5 - 2) × 180° = 3 × 180° = 540°. | القانون: (ن - 2) × 180° = 540°.'
+          },
+          {
+            type: 'mcq',
+            q: 'The additive inverse of | -3/5 | is:',
+            ar: 'المعكوس الجمعي للعدد | -3/5 | هو:',
+            options: ['3/5', '-3/5', '5/3', '-5/3'],
+            arOptions: ['3/5', '-3/5', '5/3', '-5/3'],
+            correct: 1,
+            explanation: '| -3/5 | = 3/5, and its additive inverse is -3/5. | القيمة المطلقة = 3/5 ومعكوسها الجمعي -3/5.'
+          },
+          {
+            type: 'mcq',
+            q: 'A parallelogram with perpendicular diagonals and equal adjacent sides is a:',
+            ar: 'متوازي الأضلاع الذي قطراه متعامدان وضلعاه المتجاوران متساويان في الطول يكون:',
+            options: ['Rectangle', 'Rhombus', 'Trapezium', 'Scalene triangle'],
+            arOptions: ['مستطيلاً', 'معيناً', 'شبه منحرف', 'مثلثاً مختلف الأضلاع'],
+            correct: 1,
+            explanation: 'A rhombus has perpendicular diagonals and all four sides equal. | المعين أضلاعه متساوية وقطراه متعامدان.'
+          },
+          {
+            type: 'tf',
+            q: 'The length of the line segment joining the midpoints of two sides in a triangle equals half the length of the third side.',
+            ar: 'طول القطعة المستقيمة المرسومة بين منتصفي ضلعين في مثلث يساوي نصف طول الضلع الثالث.',
+            correct: true,
+            explanation: 'True; Midsegment Theorem in a triangle. | صحيح؛ نتيجة نظرية تنصيف أضلاع المثلث.'
+          },
+          {
+            type: 'tf',
+            q: 'The degree of the algebraic term ( 5x²y³ ) is the third degree.',
+            ar: 'درجة الحد الجبري ( 5 س² ص³ ) هي الدرجة الثالثة.',
+            correct: false,
+            explanation: 'False; Degree = 2 + 3 = 5 (Fifth degree). | خطأ؛ نجمع الأسس: 2 + 3 = 5 (الدرجة الخامسة).'
+          }
+        ]
+      },
+      {
+        id: 'misconceptions_challenge',
+        category: 'challenge',
+        icon: '⚠️',
+        badge: 'تحدي التفوق • كشف الفخاخ',
+        title: 'تحدي الأخطاء الشائعة وفخاخ الامتحانات',
+        subtitle: 'أشهر 6 فخاخ يقع فيها الطلاب في الفقه والفيزياء والرياضيات والدراسات',
+        gradeLabel: 'تحدي المراجعة النهائية — جميع المواد',
+        dir: 'rtl',
+        hasTranslationToggle: false,
+        durationMinutes: 15,
+        questions: [
+          {
+            type: 'mcq',
+            q: 'فخ الفيزياء: يتجه القطب الشمالي لإبرة البوصلة نحو الشمال الجغرافي للأرض لأن القطب المغناطيسي للأرض في الشمال هو قطب:',
+            options: ['شمالي مغناطيسي', 'جنوبي مغناطيسي', 'متعادل', 'موجب'],
+            correct: 1,
+            explanation: 'الفخ: يظن البعض أنه شمالي! الصواب أنه قطب جنوبي مغناطيسي يجذب القطب الشمالي للإبرة.'
+          },
+          {
+            type: 'mcq',
+            q: 'فخ الفقه الشافعي: غسل المرفقين مع اليدين والكعبين مع الرجلين في الوضوء حكمه:',
+            options: ['سنة مؤكدة', 'فرض لا يصح الوضوء إلا به', 'مستحب', 'مباح'],
+            correct: 1,
+            explanation: 'الفخ: يظن البعض أن غسل المرفقين والكعبين سنة! الصواب أنهما داخلان في الفرض لقوله تعالى: «إلى المرافق» و«إلى الكعبين».'
+          },
+          {
+            type: 'mcq',
+            q: 'فخ الرياضيات: المعكوس الجمعي للعدد | -7 | هو:',
+            options: ['+7', '-7', '1/7', '-1/7'],
+            correct: 1,
+            explanation: 'الفخ: الطالب يعكس إشارة -7 مباشرة فتصبح +7! الصواب أولاً نفك القيمة المطلقة | -7 | = 7 ثم نأخذ معكوسها الجمعي وهو -7.'
+          },
+          {
+            type: 'mcq',
+            q: 'فخ العلوم: عندما تقل كتلة قطعة من الحديد النقي إلى النصف فإن كثافتها:',
+            options: ['تقل إلى النصف', 'تزداد للضعف', 'تظل ثابتة لا تتغير', 'تساوي صفراً'],
+            correct: 2,
+            explanation: 'الفخ: الكثافة خاصية مميزة للمادة الواحدة لا تتغير بتغير الكتلة أو الحجم.'
+          },
+          {
+            type: 'tf',
+            q: 'فخ الهندسة: المستقيمان العموديان على ثالث في نفس المستوى يكونان متوازيين.',
+            correct: true,
+            explanation: 'صحيح؛ العموديان على ثالث متوازيان.'
+          },
+          {
+            type: 'tf',
+            q: 'فخ الدراسات: تقع جبال أطلس في الركن الشمالي الشرقي لقارة إفريقيا.',
+            correct: false,
+            explanation: 'خطأ؛ جبال أطلس تقع في الركن الشمالي الغربي لإفريقيا وليس الشرقي.'
+          }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 2. روابط النماذج الرسمية لجميع الصفوف (3 ابتدائي – 2 ثانوي)
+    // =========================================================================
+    const ALL_GRADES_LINKS = [
+      {
+        grade: 'الصف الثالث الابتدائي',
+        stage: 'المرحلة الابتدائية',
+        icon: '🌱',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1FmfQJXYPj/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1FK6175Fu3/' }
+        ]
+      },
+      {
+        grade: 'الصف الرابع الابتدائي',
+        stage: 'المرحلة الابتدائية',
+        icon: '🌿',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1A3dCP6n7G/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1Ap2M9GW8E/' }
+        ]
+      },
+      {
+        grade: 'الصف الخامس الابتدائي',
+        stage: 'المرحلة الابتدائية',
+        icon: '🌳',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1Fpm5hywEy/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1L5TBena3r/' }
+        ]
+      },
+      {
+        grade: 'الصف السادس الابتدائي',
+        stage: 'المرحلة الابتدائية',
+        icon: '🏅',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1CUQQ1L5Sd/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1FaPyJKVnc/' }
+        ]
+      },
+      {
+        grade: 'الصف الأول الإعدادي',
+        stage: 'المرحلة الإعدادية',
+        icon: '📘',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1EeoyByzph/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1Kxn1gmRiG/' }
+        ]
+      },
+      {
+        grade: 'الصف الثاني الإعدادي',
+        stage: 'المرحلة الإعدادية',
+        icon: '📙',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول', url: 'https://www.facebook.com/share/p/1A1zp9v9S3/' },
+          { title: 'نماذج شهري أكتوبر ونوفمبر', url: 'https://www.facebook.com/share/p/1Kxn1gmRiG/' }
+        ]
+      },
+      {
+        grade: 'الصف الثالث الإعدادي',
+        stage: 'المرحلة الإعدادية',
+        icon: '🏆',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول (الشهادة الإعدادية)', url: 'https://www.facebook.com/share/p/1A2UjBWxaQ/' }
+        ]
+      },
+      {
+        grade: 'الصف الأول الثانوي',
+        stage: 'المرحلة الثانوية',
+        icon: '🎓',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول (علمي وأدبي)', url: 'https://www.facebook.com/share/p/1Hd8j8ahxw/' }
+        ]
+      },
+      {
+        grade: 'الصف الثاني الثانوي',
+        stage: 'المرحلة الثانوية',
+        icon: '📜',
+        links: [
+          { title: 'نماذج الفصل الدراسي الأول (علمي وأدبي)', url: 'https://www.facebook.com/share/p/1AAxZ9sybM/' }
+        ]
+      }
+    ];
+
+    // =========================================================================
+    // 3. إدارة الحالة والتفاعل
+    // =========================================================================
+    let activeExamIndex = 0;
+    let currentCategoryFilter = 'all';
+    let answersMap = {};
+    let isExamGraded = false;
+    let showModelAnswers = false;
+    let showArabicClarification = true;
+    let completedExamIds = [];
+
+    // المؤقت الزمني
+    let remainingSeconds = 1200;
+    let clockInterval = null;
+    let isClockPaused = false;
+
+    function initApp() {
+      try {
+        const saved = localStorage.getItem('azhar_completed_exams');
+        if (saved) completedExamIds = JSON.parse(saved);
+      } catch (e) {}
+      updateCompletedCounter();
+      renderExamsLibrary();
+      loadExam(0, false);
+      renderAllGradesLinks('');
+    }
+
+    function updateCompletedCounter() {
+      document.getElementById('completedExamsStat').textContent = completedExamIds.length;
+    }
+
+    // عرض بطاقات الامتحانات الـ 10
+    function renderExamsLibrary() {
+      const grid = document.getElementById('examsCardsGrid');
+      grid.innerHTML = '';
+
+      INTERACTIVE_EXAMS.forEach((exam, idx) => {
+        if (currentCategoryFilter !== 'all' && exam.category !== currentCategoryFilter) return;
+
+        const isSelected = idx === activeExamIndex;
+        const isDone = completedExamIds.includes(exam.id);
+
+        const card = document.createElement('div');
+        card.className = `rounded-3xl p-5 transition-all duration-300 flex flex-col justify-between border-2 ${
+          isSelected
+            ? 'bg-emerald-50/90 border-azhar-emerald shadow-lg ring-2 ring-emerald-200'
+            : 'bg-white border-emerald-900/10 hover:border-azhar-gold shadow-sm hover:shadow-md'
+        }`;
+
+        card.innerHTML = `
+          <div class="space-y-3">
+            <div class="flex items-center justify-between gap-2">
+              <span class="px-3 py-1 rounded-full text-[11px] font-extrabold bg-emerald-100 text-azhar-dark">
+                ${exam.badge}
+              </span>
+              ${isDone ? '<span class="px-2.5 py-0.5 rounded-full text-[11px] font-black bg-amber-100 text-amber-900">✅ مُنجز</span>' : ''}
+            </div>
+
+            <div class="flex items-start gap-3">
+              <div class="w-12 h-12 rounded-2xl bg-azhar-dark text-azhar-amber flex items-center justify-center text-2xl shrink-0">
+                ${exam.icon}
+              </div>
+              <div>
+                <h3 class="font-black text-azhar-dark text-base leading-snug">${exam.title}</h3>
+                <p class="text-xs text-gray-600 mt-1 leading-relaxed">${exam.subtitle}</p>
+              </div>
+            </div>
+          </div>
+
+          <div class="pt-4 mt-4 border-t border-gray-100 flex items-center justify-between gap-2">
+            <span class="text-[11px] font-bold text-gray-500">⏱️ ${exam.durationMinutes} دقيقة • ${exam.questions.length} أسئلة</span>
+            <button
+              onclick="loadExam(${idx}, true)"
+              class="px-4 py-2 rounded-xl text-xs font-black transition ${
+                isSelected
+                  ? 'bg-azhar-dark text-azhar-amber'
+                  : 'bg-azhar-emerald hover:bg-azhar-dark text-white'
+              }"
+            >
+              ${isSelected ? '📍 قيد العرض الآن' : 'ابدأ الامتحان ←'}
+            </button>
+          </div>
+        `;
+        grid.appendChild(card);
+      });
+    }
+
+    function filterLibrary(cat) {
+      currentCategoryFilter = cat;
+      document.querySelectorAll('.lib-filter').forEach(btn => {
+        if (btn.dataset.cat === cat) {
+          btn.className = 'lib-filter px-3.5 py-2 rounded-xl text-xs font-extrabold bg-azhar-dark text-white transition';
+        } else if (btn.dataset.cat === 'challenge') {
+          btn.className = 'lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-amber-50 text-amber-900 border border-amber-200 hover:bg-amber-100 transition';
+        } else {
+          btn.className = 'lib-filter px-3.5 py-2 rounded-xl text-xs font-bold bg-emerald-50 text-azhar-dark hover:bg-emerald-100 transition';
+        }
+      });
+      renderExamsLibrary();
+    }
+
+    // تحميل امتحان تفاعلي في مساحة العمل
+    function loadExam(index, scrollToWorkspace = true) {
+      activeExamIndex = index;
+      const exam = INTERACTIVE_EXAMS[index];
+      answersMap = {};
+      isExamGraded = false;
+      showModelAnswers = false;
+
+      document.getElementById('certificateWrapper').classList.add('hidden');
+      document.getElementById('activeExamBadge').textContent = exam.badge;
+      document.getElementById('activeExamMeta').textContent = exam.gradeLabel;
+      document.getElementById('activeExamTitle').textContent = exam.title;
+      document.getElementById('activeExamDesc').textContent = exam.subtitle;
+      document.getElementById('totalMarksBadge').textContent = `الدرجة الكلية: ${exam.questions.length * 2} درجة`;
+
+      // إظهار أو إخفاء زر الترجمة العربية لمدارس اللغات
+      const transBtn = document.getElementById('arabicTranslationToggleBtn');
+      if (exam.hasTranslationToggle) {
+        transBtn.classList.remove('hidden');
+        transBtn.textContent = showArabicClarification ? '🌐 الترجمة العربية للتوضيح: مفعّلة' : '🌐 الترجمة العربية: مخفية';
+      } else {
+        transBtn.classList.add('hidden');
+      }
+
+      renderSpecialWidget(exam);
+      renderExamsLibrary();
+      updateExamProgress();
+      renderQuestions();
+      startExamTimer(exam.durationMinutes * 60);
+
+      if (scrollToWorkspace) {
+        document.getElementById('activeExamWorkspace').scrollIntoView({ behavior: 'smooth' });
+      }
+    }
+
+    function toggleArabicClarification() {
+      showArabicClarification = !showArabicClarification;
+      const transBtn = document.getElementById('arabicTranslationToggleBtn');
+      transBtn.textContent = showArabicClarification ? '🌐 الترجمة العربية للتوضيح: مفعّلة' : '🌐 الترجمة العربية: مخفية';
+      renderQuestions();
+    }
+
+    // الأدوات التفاعلية المتخصصة (خريطة إفريقيا، القراءة الصوتية، الرسم الهندسي)
+    function renderSpecialWidget(exam) {
+      const box = document.getElementById('specialInteractiveWidget');
+      if (!exam.specialWidget) {
+        box.classList.add('hidden');
+        box.innerHTML = '';
+        return;
+      }
+
+      box.classList.remove('hidden');
+
+      if (exam.specialWidget === 'voice_reader') {
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border-2 border-azhar-emerald/30 space-y-4">
+            <div class="flex items-center justify-between flex-wrap gap-2">
+              <h3 class="font-black text-azhar-dark text-base flex items-center gap-2">
+                <span>🔊</span>
+                <span>منصة الاستماع والنطق الشفوي للنصوص المقررة</span>
+              </h3>
+              <span class="text-xs font-bold text-emerald-700">اضغط «استماع بصوت الممتحن» لسماع الضبط الصحيح</span>
+            </div>
+            <div class="grid grid-cols-1 md:grid-cols-2 gap-4">
+              ${exam.voicePassages.map((p, i) => `
+                <div class="p-4 rounded-2xl bg-azhar-ivory border border-emerald-900/10 space-y-2.5">
+                  <div class="text-xs font-extrabold text-azhar-gold">${p.title}</div>
+                  <p class="font-serif text-lg font-bold text-azhar-dark leading-relaxed">${p.text}</p>
+                  <button type="button" onclick="speakArabicText(${i})" class="px-4 py-2 rounded-xl bg-azhar-dark hover:bg-emerald-900 text-white text-xs font-extrabold transition flex items-center gap-2">
+                    <span>🎙️</span>
+                    <span>استماع بصوت الممتحن</span>
+                  </button>
+                </div>
+              `).join('')}
+            </div>
+          </div>
+        `;
+      } else if (exam.specialWidget === 'africa_map') {
+        box.innerHTML = `
+          <div class="bg-white rounded-2xl p-5 border-2 border-azhar-emerald/30 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="space-y-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-azhar-dark text-xs font-extrabold">🗺️ خريطة إفريقيا الصماء التفاعلية</span>
+              <h3 class="font-black text-azhar-dark text-lg">استكشف المعالم الجغرافية على الخريطة</h3>
+              <p class="text-xs sm:text-sm text-gray-600 leading-relaxed">
+                انقر على الدبابيس المرقمة (1) و (2) على خريطة قارة إفريقيا للتعرف على الموقع الجغرافي قبل الإجابة عن الأسئلة:
+              </p>
+              <div id="mapPinInfo" class="p-3.5 rounded-xl bg-amber-50 border border-amber-200 text-xs sm:text-sm font-extrabold text-amber-950">
+                👆 انقر على الرقم (1) أو (2) فوق الخريطة لعرض البيان الجغرافي.
+              </div>
+            </div>
+
+            <div class="flex justify-center bg-sky-50/70 rounded-2xl p-4 border border-sky-200">
+              <svg viewBox="0 0 260 250" class="w-60 h-60">
+                <!-- شكل مبسط لقارة إفريقيا -->
+                <path d="M75,35 L145,35 L175,65 L205,95 L185,145 L155,215 L125,220 L110,165 L95,130 L55,115 L45,75 Z" fill="#d1fae5" stroke="#064e3b" stroke-width="3" />
+                <!-- دبوس 1: البحر المتوسط -->
+                <g class="cursor-pointer" onclick="showMapPin(1)">
+                  <circle cx="115" cy="20" r="13" fill="#d97706" />
+                  <text x="115" y="25" text-anchor="middle" fill="#ffffff" font-size="13" font-weight="bold">1</text>
+                </g>
+                <!-- دبوس 2: جبال أطلس -->
+                <g class="cursor-pointer" onclick="showMapPin(2)">
+                  <circle cx="72" cy="52" r="13" fill="#064e3b" />
+                  <text x="72" y="57" text-anchor="middle" fill="#fbbf24" font-size="13" font-weight="bold">2</text>
+                </g>
+              </svg>
+            </div>
+          </div>
+        `;
+      } else if (exam.specialWidget === 'geometry_diagram') {
+        box.innerHTML = `
+          <div dir="ltr" class="bg-white rounded-2xl p-5 border-2 border-azhar-emerald/30 grid grid-cols-1 md:grid-cols-2 gap-6 items-center">
+            <div class="space-y-2">
+              <span class="px-3 py-1 rounded-full bg-emerald-100 text-azhar-dark text-xs font-extrabold">📐 Interactive Geometry Diagram</span>
+              <h3 class="font-black text-azhar-dark text-lg">Parallel Lines & Transversal (L₁ // L₂)</h3>
+              <p class="text-xs sm:text-sm text-gray-600">
+                Use the diagram on the right to solve Question 1 below.
+              </p>
+              ${showArabicClarification ? '<p dir="rtl" class="text-xs font-bold text-emerald-800 bg-emerald-50 p-2.5 rounded-xl">💡 التوضيح: المستقيمان L₁ و L₂ متوازيان ويقطعهما قاطع، الزاويتان 1 و 2 داخلتان وفي جهة واحدة من القاطع.</p>' : ''}
+            </div>
+            <div class="flex justify-center bg-azhar-ivory rounded-2xl p-4 border border-emerald-900/10">
+              <svg viewBox="0 0 280 160" class="w-64 h-40">
+                <line x1="20" y1="45" x2="260" y2="45" stroke="#064e3b" stroke-width="3" />
+                <text x="25" y="36" fill="#064e3b" font-weight="bold" font-size="13">L₁</text>
+                <line x1="20" y1="115" x2="260" y2="115" stroke="#064e3b" stroke-width="3" />
+                <text x="25" y="135" fill="#064e3b" font-weight="bold" font-size="13">L₂</text>
+                <line x1="85" y1="15" x2="195" y2="145" stroke="#d97706" stroke-width="3" />
+                <text x="128" y="65" fill="#b45309" font-weight="bold" font-size="13">∠1 = 65°</text>
+                <text x="165" y="105" fill="#047857" font-weight="bold" font-size="13">∠2 = ?</text>
+              </svg>
+            </div>
+          </div>
+        `;
+      }
+    }
+
+    function speakArabicText(passageIndex) {
+      const exam = INTERACTIVE_EXAMS[activeExamIndex];
+      const text = exam.voicePassages[passageIndex].text;
+      if ('speechSynthesis' in window) {
+        window.speechSynthesis.cancel();
+        const utter = new SpeechSynthesisUtterance(text);
+        utter.lang = 'ar-SA';
+        utter.rate = 0.9;
+        window.speechSynthesis.speak(utter);
+        showToast('جارٍ قراءة النص بصوت الممتحن...', '🎙️');
+      } else {
+        showToast('متصفحك لا يدعم القراءة الصوتية التلقائية', '⚠️');
+      }
+    }
+
+    function showMapPin(pin) {
+      const el = document.getElementById('mapPinInfo');
+      if (!el) return;
+      if (pin === 1) {
+        el.textContent = '📍 رقم (1): البحر المتوسط — يحد قارة إفريقيا من جهة الشمال ويفصلها عن أوروبا.';
+      } else {
+        el.textContent = '📍 رقم (2): جبال أطلس — تقع في الركن الشمالي الغربي من قارة إفريقيا.';
+      }
+    }
+
+    // عرض الأسئلة التفاعلية
+    function renderQuestions() {
+      const exam = INTERACTIVE_EXAMS[activeExamIndex];
+      const container = document.getElementById('questionsListContainer');
+      const isLtr = exam.dir === 'ltr';
+
+      container.innerHTML = exam.questions.map((item, qIdx) => {
+        const userChoice = answersMap[qIdx];
+        let optionsHtml = '';
+
+        if (item.type === 'mcq') {
+          optionsHtml = `
+            <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+              ${item.options.map((opt, oIdx) => {
+                const letter = isLtr ? ['A', 'B', 'C', 'D'][oIdx] : ['أ', 'ب', 'جـ', 'د'][oIdx];
+                let styleClass = 'bg-azhar-ivory hover:bg-emerald-50 border-gray-200 text-gray-800';
+
+                if (!isExamGraded && userChoice === oIdx) {
+                  styleClass = 'bg-emerald-100 border-azhar-emerald text-azhar-dark font-extrabold ring-2 ring-azhar-emerald/30';
+                } else if (isExamGraded || showModelAnswers) {
+                  if (oIdx === item.correct) {
+                    styleClass = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold';
+                  } else if (userChoice === oIdx && userChoice !== item.correct) {
+                    styleClass = 'bg-red-100 border-red-500 text-red-950 font-bold';
+                  }
+                }
+
+                const arSub = (exam.hasTranslationToggle && showArabicClarification && item.arOptions)
+                  ? `<span dir="rtl" class="block text-xs text-emerald-800 font-semibold mt-0.5">${item.arOptions[oIdx]}</span>`
+                  : '';
+
+                return `
+                  <button
+                    type="button"
+                    ${isExamGraded ? 'disabled' : ''}
+                    onclick="selectOption(${qIdx}, ${oIdx})"
+                    class="w-full p-3.5 rounded-2xl border-2 transition flex items-center gap-3 ${isLtr ? 'text-left' : 'text-right'} ${styleClass}"
+                  >
+                    <span class="w-8 h-8 rounded-xl bg-white border border-gray-300 flex items-center justify-center font-black text-xs text-azhar-dark shrink-0">
+                      ${letter}
+                    </span>
+                    <span class="flex-1 text-sm">
+                      ${opt}
+                      ${arSub}
+                    </span>
+                    ${(isExamGraded || showModelAnswers) && oIdx === item.correct ? '<span>✅</span>' : ''}
+                    ${isExamGraded && userChoice === oIdx && userChoice !== item.correct ? '<span>❌</span>' : ''}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        } else if (item.type === 'tf') {
+          const tfChoices = isLtr
+            ? [{ val: true, label: 'True (✓)' }, { val: false, label: 'False (✗)' }]
+            : [{ val: true, label: 'صواب (✓)' }, { val: false, label: 'خطأ (✗)' }];
+
+          optionsHtml = `
+            <div class="grid grid-cols-2 gap-3 max-w-md">
+              ${tfChoices.map(ch => {
+                let styleClass = 'bg-azhar-ivory hover:bg-emerald-50 border-gray-200 text-gray-800';
+                if (!isExamGraded && userChoice === ch.val) {
+                  styleClass = 'bg-emerald-100 border-azhar-emerald text-azhar-dark font-extrabold ring-2 ring-azhar-emerald/30';
+                } else if (isExamGraded || showModelAnswers) {
+                  if (ch.val === item.correct) {
+                    styleClass = 'bg-emerald-100 border-emerald-600 text-emerald-950 font-extrabold';
+                  } else if (userChoice === ch.val && userChoice !== item.correct) {
+                    styleClass = 'bg-red-100 border-red-500 text-red-950 font-bold';
+                  }
+                }
+                return `
+                  <button
+                    type="button"
+                    ${isExamGraded ? 'disabled' : ''}
+                    onclick="selectOption(${qIdx}, ${ch.val})"
+                    class="p-3.5 rounded-2xl border-2 text-sm font-extrabold transition text-center ${styleClass}"
+                  >
+                    ${ch.label}
+                  </button>
+                `;
+              }).join('')}
+            </div>
+          `;
+        }
+
+        const arQuestionBox = (exam.hasTranslationToggle && showArabicClarification && item.ar)
+          ? `<div dir="rtl" class="p-3 rounded-xl bg-emerald-50/90 border border-emerald-200 text-xs sm:text-sm font-bold text-emerald-950">🌐 التوضيح بالعربية: ${item.ar}</div>`
+          : '';
+
+        const explanationBox = (isExamGraded || showModelAnswers)
+          ? `<div class="p-3.5 rounded-xl text-xs sm:text-sm font-semibold leading-relaxed ${
+              userChoice === item.correct
+                ? 'bg-emerald-50 border border-emerald-200 text-emerald-950'
+                : 'bg-amber-50 border border-amber-200 text-amber-950'
+            }">
+              <strong>${userChoice === item.correct ? '✅ إجابة صحيحة — التفسير المرجعي:' : '💡 الإجابة المرجعية والشرح:'}</strong> ${item.explanation}
+            </div>`
+          : '';
+
+        return `
+          <div dir="${exam.dir}" class="print-break-avoid bg-white rounded-3xl p-5 sm:p-6 border border-emerald-900/10 shadow-sm space-y-4">
+            <div class="flex items-start justify-between gap-3">
+              <h4 class="font-extrabold text-base sm:text-lg text-azhar-dark leading-relaxed">
+                <span class="inline-block px-2.5 py-0.5 rounded-xl bg-azhar-dark text-azhar-amber text-xs ml-2 mr-1">
+                  ${isLtr ? `Q${qIdx + 1}` : `س${qIdx + 1}`}
+                </span>
+                ${item.q}
+              </h4>
+              <span class="text-xs font-bold text-gray-400 shrink-0">${isLtr ? '2 Marks' : 'درجتان'}</span>
+            </div>
+            ${arQuestionBox}
+            ${optionsHtml}
+            ${explanationBox}
+          </div>
+        `;
+      }).join('');
+    }
+
+    function selectOption(qIdx, val) {
+      if (isExamGraded) return;
+      answersMap[qIdx] = val;
+      updateExamProgress();
+      renderQuestions();
+    }
+
+    function updateExamProgress() {
+      const total = INTERACTIVE_EXAMS[activeExamIndex].questions.length;
+      const count = Object.keys(answersMap).length;
+      const pct = Math.round((count / total) * 100);
+      document.getElementById('progressCounterBadge').textContent = `تمت الإجابة: ${count} / ${total}`;
+      document.getElementById('examProgressFill').style.width = `${pct}%`;
+    }
+
+    function submitAndGradeExam() {
+      const exam = INTERACTIVE_EXAMS[activeExamIndex];
+      const totalQ = exam.questions.length;
+
+      isExamGraded = true;
+      clearInterval(clockInterval);
+      isClockPaused = true;
+
+      let correctCount = 0;
+      exam.questions.forEach((q, idx) => {
+        if (answersMap[idx] === q.correct) correctCount++;
+      });
+
+      const score = correctCount * 2;
+      const maxScore = totalQ * 2;
+      const pct = Math.round((score / maxScore) * 100);
+
+      let rating = 'يحتاج مراجعة';
+      if (pct >= 90) rating = 'ممتاز مع مرتبة الشرف 🌟';
+      else if (pct >= 75) rating = 'جيد جداً 👏';
+      else if (pct >= 60) rating = 'جيد 👍';
+
+      if (!completedExamIds.includes(exam.id)) {
+        completedExamIds.push(exam.id);
+        try {
+          localStorage.setItem('azhar_completed_exams', JSON.stringify(completedExamIds));
+        } catch (e) {}
+        updateCompletedCounter();
+        renderExamsLibrary();
+      }
+
+      const name = document.getElementById('studentNameField').value.trim() || 'طالب / طالبة الأزهر الشريف';
+      const inst = document.getElementById('studentInstituteField').value.trim() || 'قطاع المعاهد الأزهرية';
+      const cls = document.getElementById('studentClassField').value.trim() || exam.gradeLabel;
+
+      document.getElementById('certNameText').textContent = name;
+      document.getElementById('certMetaText').textContent = `${inst} — ${cls}`;
+      document.getElementById('certScoreText').textContent = `${score} / ${maxScore}`;
+      document.getElementById('certPercentText').textContent = `${pct}%`;
+      document.getElementById('certGradeBadge').textContent = rating;
+      document.getElementById('certExamName').textContent = exam.title;
+      document.getElementById('certIssueDate').textContent = new Date().toLocaleDateString('ar-EG', {
+        year: 'numeric',
+        month: 'long',
+        day: 'numeric'
+      });
+
+      renderQuestions();
+      const certBox = document.getElementById('certificateWrapper');
+      certBox.classList.remove('hidden');
+      certBox.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      showToast(`تم التصحيح بنجاح! درجتك: ${score} من ${maxScore} (${pct}%)`, '🎓');
+    }
+
+    function toggleModelAnswersVisibility() {
+      showModelAnswers = !showModelAnswers;
+      renderQuestions();
+      showToast(showModelAnswers ? 'تم إظهار الإجابات المرجعية والشرح' : 'تم إخفاء الإجابات المرجعية', '📖');
+    }
+
+    function resetActiveExam() {
+      loadExam(activeExamIndex, false);
+      showToast('تمت إعادة ضبط الامتحان والمؤقت الزمني', '🔄');
+    }
+
+    // إدارة المؤقت الزمني
+    function startExamTimer(seconds) {
+      clearInterval(clockInterval);
+      remainingSeconds = seconds;
+      isClockPaused = false;
+      document.getElementById('pauseResumeBtn').textContent = '⏸️ إيقاف مؤقت';
+      renderClockText();
+
+      clockInterval = setInterval(() => {
+        if (isClockPaused || isExamGraded) return;
+        if (remainingSeconds > 0) {
+          remainingSeconds--;
+          renderClockText();
+        } else {
+          clearInterval(clockInterval);
+          submitAndGradeExam();
+        }
+      }, 1000);
+    }
+
+    function toggleTimerPause() {
+      if (isExamGraded) return;
+      isClockPaused = !isClockPaused;
+      document.getElementById('pauseResumeBtn').textContent = isClockPaused ? '▶️ استئناف' : '⏸️ إيقاف مؤقت';
+    }
+
+    function renderClockText() {
+      const m = Math.floor(remainingSeconds / 60);
+      const s = remainingSeconds % 60;
+      document.getElementById('timerClock').textContent = `${String(m).padStart(2, '0')}:${String(s).padStart(2, '0')}`;
+    }
+
+    // =========================================================================
+    // 4. عرض دليل روابط جميع الصفوف (3 ابتدائي – 2 ثانوي)
+    // =========================================================================
+    function renderAllGradesLinks(query) {
+      const grid = document.getElementById('allGradesLinksGrid');
+      const q = (query || '').trim().toLowerCase();
+
+      const filtered = ALL_GRADES_LINKS.filter(item =>
+        !q || item.grade.toLowerCase().includes(q) || item.stage.toLowerCase().includes(q)
+      );
+
+      grid.innerHTML = filtered.map(item => `
+        <div class="bg-white rounded-3xl p-5 border border-emerald-900/10 shadow-sm hover:shadow-md transition flex flex-col justify-between space-y-4">
+          <div class="flex items-center gap-3 border-b border-gray-100 pb-3">
+            <div class="w-11 h-11 rounded-2xl bg-azhar-dark text-azhar-amber flex items-center justify-center text-xl">
+              ${item.icon}
+            </div>
+            <div>
+              <span class="text-[11px] font-extrabold text-emerald-700 block">${item.stage}</span>
+              <h3 class="font-black text-azhar-dark text-base">${item.grade}</h3>
+            </div>
+          </div>
+
+          <div class="space-y-2.5">
+            ${item.links.map(lk => `
+              <div class="p-3 rounded-2xl bg-azhar-ivory border border-emerald-900/10 flex items-center justify-between gap-2">
+                <span class="text-xs font-extrabold text-gray-800">${lk.title}</span>
+                <div class="flex items-center gap-1.5 shrink-0 no-print">
+                  <a href="${lk.url}" target="_blank" rel="noopener noreferrer" class="px-3 py-1.5 rounded-xl bg-azhar-emerald hover:bg-azhar-dark text-white text-xs font-extrabold transition">
+                    فتح ↗
+                  </a>
+                  <button onclick="copyString('${lk.url}', 'تم نسخ رابط ${item.grade}')" class="px-2.5 py-1.5 rounded-xl bg-white border border-gray-200 hover:bg-amber-50 text-xs font-bold text-gray-700">
+                    📋
+                  </button>
+                </div>
+              </div>
+            `).join('')}
+          </div>
+        </div>
+      `).join('');
+    }
+
+    // =========================================================================
+    // 5. أدوات المشاركة والنوافذ المنبثقة
+    // =========================================================================
+    function copyString(text, msg) {
+      const ta = document.createElement('textarea');
+      ta.value = text;
+      ta.style.position = 'fixed';
+      ta.style.opacity = '0';
+      document.body.appendChild(ta);
+      ta.select();
+      try {
+        document.execCommand('copy');
+        showToast(msg || 'تم النسخ بنجاح!', '📋');
+      } catch (e) {}
+      document.body.removeChild(ta);
+    }
+
+    function copyPortalShareText() {
+      const msg = [
+        '🕌 بوابة امتحانات الأزهر الشريف التفاعلية الشاملة (مجانية ومفتوحة لجميع الطلاب):',
+        'تضم 10 امتحانات تفاعلية بالتصحيح التلقائي والشهادة + روابط نماذج كل الصفوف من 3 ابتدائي حتى 2 ثانوي:',
+        window.location.href
+      ].join('\n');
+      copyString(msg, 'تم نسخ رسالة ورابط البوابة لمشاركتها مع الطلاب!');
+    }
+
+    function openHostingGuideModal() {
+      document.getElementById('hostingGuideModal').classList.remove('hidden');
+    }
+
+    function closeHostingGuideModal() {
+      document.getElementById('hostingGuideModal').classList.add('hidden');
+    }
+
+    function showToast(text, emoji = '✅') {
+      const box = document.getElementById('toastNotification');
+      document.getElementById('toastText').textContent = text;
+      document.getElementById('toastEmoji').textContent = emoji;
+      box.classList.remove('translate-y-28', 'opacity-0');
+      clearTimeout(window._toastTimeout);
+      window._toastTimeout = setTimeout(() => {
+        box.classList.add('translate-y-28', 'opacity-0');
+      }, 3400);
+    }
+
+    window.addEventListener('DOMContentLoaded', initApp);
+  </script>
+</body>
+</html>
