@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النحو والصرف الشامل (المنادى والبدل والمدح والممنوع من الصرف) — الشهادة الإعدادية 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثالث الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>النحو والصرف الشامل (المنادى والبدل والمدح والممنوع من الصرف) — الشهادة الإعدادية 2026</h1>
+  <p>أنواع المنادى وإعرابه، البدل بأنواعه الثلاثة، أسلوبا المدح والذم، والممنوع من الصرف وعلامة جره.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"المنادى","q":"في قولنا: (يا طلابَ العلمِ، اجتهدوا)، نوع المنادى وحكمه الإعرابي:","options":["منادى مبني على الضم","منادى نكرة مقصودة","منادى مضاف منصوب وعلامة نصبه الفتحة","منادى علم مفرد"],"answer":2,"explanation":"المنادى المضاف والشبيه بالمضاف والنكرة غير المقصودة حكمها النصب."},{"topic":"المنادى المبني","q":"في قولنا: (يا محمدُ، أقبلْ)، يُعرب المنادى (محمدُ):","options":["منادى مرفوع بالضمة","منادى منصوب","مبتدأ مرفوع","منادى علم مفرد مبني على الضم في محل نصب"],"answer":3,"explanation":"العلم المفرد والنكرة المقصودة يُبنيان على ما يُرفعان به في محل نصب."},{"topic":"نداء ما فيه ال","q":"عند نداء كلمة (المسلمون) نستخدم:","options":["يا أيها المسلمون (ويُعرب المسلمون نعتاً مرفوعاً)","يا المسلمون","يا أيها المسلمين","يا أيتها المسلمون"],"answer":0,"explanation":"يُتوصل لنداء ما فيه (ال) بـ (أيها) للمذكر و(أيتها) للمؤنث."},{"topic":"البدل","q":"في قولنا: (أعجبني الأزهرُ مناهجُه)، كلمة (مناهجُه) تُعرب:","options":["بدل مطابق","بدل اشتمال مرفوع وعلامة رفعه الضمة","نعتاً مرفوعاً","توكيداً معنوياً"],"answer":1,"explanation":"المناهج مما يشتمل عليه الأزهر وليست جزءاً مادياً حقيقياً منه فهو بدل اشتمال."},{"topic":"البدل المطابق","q":"الاسم المعرف بـ (ال) الواقع بعد اسم الإشارة (إذا كان هو المشار إليه، مثل: هذا الطالبُ مجتهدٌ) يُعرب:","options":["خبراً مرفوعاً","مفعولاً به","بدلاً مطابقاً مرفوعاً","حالاً"],"answer":2,"explanation":"الاسم المقترن بأل بعد اسم الإشارة يُعرب بدلاً مطابقاً بشرط أن يكون هو المشار إليه."},{"topic":"المدح والذم","q":"في أسلوب المدح: (نعمَ الخلقُ الصدقُ)، إعراب كلمة (الصدقُ):","options":["فاعل نعم مرفوع","تمييز منصوب","مفعول به","مبتدأ مؤخر مرفوع (أو خبر لمبتدأ محذوف) وهو المخصوص بالمدح"],"answer":3,"explanation":"(نعم) فعل ماضٍ جامد، و(الخلق) فاعل، و(الصدق) المخصوص بالمدح."},{"topic":"حبذا ولا حبذا","q":"في قولنا: (حبَّذا الإخلاصُ)، الفاعل في الجملة هو:","options":["اسم الإشارة (ذا) المتصل بالفعل (حبَّ)","الإخلاص","ضمير مستتر","محذوف"],"answer":0,"explanation":"(حبَّ) فعل المدح، و(ذا) فاعل مبني في محل رفع، و(الإخلاص) مبتدأ مؤخر وجوباً."},{"topic":"الممنوع من الصرف","q":"تُمنع كلمة (مساجد) وكلمة (مصابيح) من الصرف لعلة واحدة هي:","options":["ألف التأنيث المقصورة","صيغة منتهى الجموع","ألف التأنيث الممدودة","العلمية والتأنيث"],"answer":1,"explanation":"صيغة منتهى الجموع كل جمع تكسير ثالثه ألف زائدة بعدها حرفان أو ثلاثة أوسطها ساكن."},{"topic":"جر الممنوع من الصرف","q":"يُجر الممنوع من الصرف بالفتحة نيابة عن الكسرة بشرط:","options":["أن يكون معرفة بأل","أن يكون مضافاً","ألا يقترن بـ (ال) وألا يُضاف لما بعده","أن يكون مثنى"],"answer":2,"explanation":"نقول: صليتُ في مساجدَ أثريةٍ (مجرور بالفتحة)، أما في المساجدِ فمجرور بالكسرة."},{"topic":"الممنوع لعلتين","q":"كلمة (عمر) وكلمة (أحمد) ممنوعتان من الصرف بسبب:","options":["صيغة منتهى الجموع","العلمية والعجمة","الوصفية وزيادة الألف والنون","العلمية والعدل في (عمر)، والعلمية ووزن الفعل في (أحمد)"],"answer":3,"explanation":"عمر معدول عن عامر، وأحمد علم على وزن الفعل (أفعل)."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

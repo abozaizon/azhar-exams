@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اللغة الإنجليزية واللغة الفرنسية — المرحلة الإعدادية الأزهرية 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">اللغات الأجنبية — المرحلة الإعدادية</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>اللغة الإنجليزية واللغة الفرنسية — المرحلة الإعدادية الأزهرية 2026</h1>
+  <p>اختبار شامل للغات الأجنبية بالإعدادية الأزهرية: قواعد ومفردات وترجمة اللغة الإنجليزية (EN) وأساسيات اللغة الفرنسية للمعاهد النموذجية (FR).</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      <button class="mode-chip" onclick="toggleArTranslations(this)">👁️ إخفاء الترجمة العربية المساعدة</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"ltr":true,"topic":"English — Grammar","q":"Al-Azhar students ______ hard every day to achieve excellence in both religious and modern sciences.","ar_trans":"طلاب الأزهر ______ بجد كل يوم لتحقيق التفوق في العلوم الدينية والحديثة.","options":["study","studies","studying","is studying"],"answer":0,"explanation":"Plural subject 'Al-Azhar students' takes the base verb 'study' in Present Simple."},{"ltr":true,"topic":"English — Comparatives","q":"The River Nile is ______ river in the world.","ar_trans":"نهر النيل هو ______ نهر في العالم.","options":["longer than","the longest","long","as long as"],"answer":1,"explanation":"Superlative form 'the longest' is used when comparing one thing to all others."},{"ltr":true,"topic":"English — Past Continuous","q":"While we ______ the Grand Egyptian Museum, we saw many ancient treasures.","ar_trans":"بينما كنا ______ المتحف المصري الكبير، شاهدنا العديد من الكنوز الأثرية.","options":["visited","visit","were visiting","are visiting"],"answer":2,"explanation":"Past Continuous ('were visiting') follows 'While' for an ongoing past action."},{"ltr":true,"topic":"English — Islamic Vocabulary","q":"Muslims fast during the holy month of Ramadan to learn patience, self-control, and ______ for the poor.","ar_trans":"يصوم المسلمون في شهر رمضان المبارك لتعلم الصبر وضبط النفس و______ مع الفقراء.","options":["selfishness","anger","laziness","sympathy"],"answer":3,"explanation":"Sympathy (التعاطف) is a key moral lesson of fasting in Al-Azhar English texts."},{"ltr":true,"topic":"English — Translation","q":"Choose the best Arabic translation: 'Seeking knowledge is a duty upon every Muslim.'","ar_trans":"اختر الترجمة العربية الأدق للجملة الإنجليزية أعلاه:","options":["طلب العلم فريضة على كل مسلم.","طلب العلم غير ضروري.","العلم يقتصر على الكبار فقط.","المسلم يترك طلب العلم."],"answer":0,"explanation":"Translation of the famous Prophetic Hadith: 'طلب العلم فريضة على كل مسلم.'"},{"ltr":true,"topic":"Français — Salutations","q":"En français, comment dit-on « صباح الخير » le matin à l'institut ?","ar_trans":"باللغة الفرنسية، كيف نقول «صباح الخير» في الصباح بالمعهد؟","options":["Bonsoir","Bonjour","Bonne nuit","Au revoir"],"answer":1,"explanation":"'Bonjour' means Good morning / Hello during the day."},{"ltr":true,"topic":"Français — Verbe Être","q":"Complétez avec le verbe « être » : Nous ______ élèves à Al-Azhar.","ar_trans":"أكمل بتصريف فعل (être): نحن ______ طلاب في الأزهر.","options":["êtes","sont","sommes","suis"],"answer":2,"explanation":"Conjugaison de 'être' au présent : je suis, tu es, il est, nous sommes, vous êtes, ils sont."},{"ltr":true,"topic":"Français — Articles Définis","q":"Choisissez l'article défini correct : ______ école est grande.","ar_trans":"اختر أداة المعرفة الصحيحة أمام كلمة (école): ______ مدرسة كبيرة.","options":["Le","La","Les","L'"],"answer":3,"explanation":"Devant une voyelle (e), 'la' devient 'l'' : L'école."},{"ltr":true,"topic":"Français — Les Nombres","q":"Quel est le résultat de : dix + cinq = ______ ?","ar_trans":"ما ناتج: dix (10) + cinq (5) = ______؟","options":["quinze","douze","vingt","treize"],"answer":0,"explanation":"10 (dix) + 5 (cinq) = 15 (quinze)."},{"ltr":true,"topic":"Français — Les Jours","q":"Quel jour vient après jeudi en français ?","ar_trans":"ما اليوم الذي يأتي بعد الخميس (jeudi) بالفرنسية؟","options":["mercredi","vendredi","mardi","lundi"],"answer":1,"explanation":"Lundi, mardi, mercredi, jeudi, vendredi (الجمعة)."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

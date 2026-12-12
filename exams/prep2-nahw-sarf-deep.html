@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>النحو والصرف المتقدم (المعرب والمبني والتوابع والميزان) — الثاني الإعدادي 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>النحو والصرف المتقدم (المعرب والمبني والتوابع والميزان) — الثاني الإعدادي 2026</h1>
+  <p>الأسماء المبنية، بناء الفعل الماضي والأمر والمضارع، النعت والحال والتوكيد والعطف، والمجرد والمزيد.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"المعرب والمبني","q":"جميع الأسماء التالية مبنية ما عدا:","options":["هذان (لأنه يعرب إعراب المثنى)","الذي","نحن","أين"],"answer":0,"explanation":"أسماء الإشارة مبنية ما عدا (هذان وهاتان) فهما معربان إعراب المثنى."},{"topic":"بناء الفعل المضارع","q":"يُبنى الفعل المضارع على السكون إذا اتصلت به:","options":["نون التوكيد الثقيلة","نون النسوة (مثل: الطالباتُ يكتبْنَ)","واو الجماعة","ألف الاثنين"],"answer":1,"explanation":"يُبنى المضارع على السكون مع نون النسوة، وعلى الفتح مع نون التوكيد."},{"topic":"النعت","q":"في قولنا (كافأتُ طالباً متفوقاً)، كلمة (متفوقاً) تُعرب:","options":["حالاً منصوبة","تمييزاً منصوباً","نعتاً منصوباً وعلامة نصبه الفتحة","مفعولاً به ثانياً"],"answer":2,"explanation":"النعت يتبع المنعوت في الإعراب والتعريف والتنكير والنوع والعدد."},{"topic":"الحال","q":"في قولنا (عاد الجنودُ منتصرين)، كلمة (منتصرين) تُعرب:","options":["نعتاً مرفوعاً","خبراً منصوباً","مفعولاً لأجله","حالاً منصوبة وعلامة نصبها الياء"],"answer":3,"explanation":"الحال اسم نكرة منصوب يبين هيئة صاحبه المعرفة (الجنود) وقت وقوع الفعل."},{"topic":"التوكيد المعنوي","q":"من ألفاظ التوكيد المعنوي التي تشترط اتصالها بضمير يعود على المؤكد:","options":["نفس، عين، كل، جميع، كلا، كلتا","غير وسوى","ذو وذات","بعض ومعظم"],"answer":0,"explanation":"نقول: حضر المديرُ نفسُه (نفس: توكيد معنوي مرفوع والهاء مضاف إليه)."},{"topic":"العطف","q":"حرف العطف الذي يفيد الترتيب مع التراخي (وجود مهلة زمنية) هو:","options":["الفاء","ثُمَّ","الواو","أو"],"answer":1,"explanation":"الواو لمطلق الجمع، الفاء للترتيب والتعقيب، وثم للترتيب والتراخي."},{"topic":"الصرف — المجرد والمزيد","q":"الفعل (اسْتَخْرَجَ) فعل ثلاثي مزيد بـ:","options":["حرف واحد","حرفين","ثلاثة أحرف (الألف والسين والتاء)","رباعي مجرد"],"answer":2,"explanation":"أصله المجرد (خَرَجَ) وزيدت عليه الهمزة والسين والتاء."},{"topic":"الميزان الصرفي","q":"وزن الفعل (قُلْ) في الميزان الصرفي هو:","options":["فَعَلَ","عُلْ","فِعْ","فُلْ (لحذف عين الكلمة الواو)"],"answer":3,"explanation":"أصلها (قَوَلَ) على وزن (فَعَلَ)؛ حُذفت الواو (العين) لالتقاء الساكنين فصار الوزن (فُلْ)."},{"topic":"الحال الجملة","q":"الجملة التي في محل نصب حال في قولنا (أقبل الطالبُ يبتسمُ) هي:","options":["يبتسمُ (جملة فعلية بعد معرفة)","أقبل الطالب","الطالب يبتسم","لا توجد حال"],"answer":0,"explanation":"القاعدة: الجمل وأشباه الجمل بعد النكرات صفات وبعد المعارف أحوال."},{"topic":"حروف العطف النافية","q":"حرف العطف الذي ينفي الحكم عما قبله ويثبته لما بعده (ويُسبق بنفي أو نهي) هو:","options":["الواو","لكنْ","الفاء","حتى"],"answer":1,"explanation":"نقول: ما صاحبتُ الكسولَ لكنِ المجتهدَ."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>
