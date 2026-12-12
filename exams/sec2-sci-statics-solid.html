@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الاستاتيكا والهندسة الفراغية (المتجهات والهرم والمخروط) — الثاني الثانوي 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>الاستاتيكا والهندسة الفراغية (المتجهات والهرم والمخروط) — الثاني الثانوي 2026</h1>
+  <p>محصلة قوتين متلاقيتين، تحليل القوة، اتزان جسم تحت تأثير 3 قوى، المستقيمات والمستويات، والهرم والمخروط.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"محصلة قوتين","q":"قوتان متلاقيتان في نقطة مقدارهما 6 نيوتن و 8 نيوتن وقياس الزاوية بينهما 90°، فإن مقدار محصلتهما يساوي:","options":["14 نيوتن","10 نيوتن","2 نيوتن","48 نيوتن"],"answer":1,"explanation":"عندما تكون القوتان متعامدتين: ح = √(ق₁² + ق₂²) = √(36 + 64) = 10 نيوتن."},{"topic":"القيمة العظمى والصغرى للمحصلة","q":"القيمة العظمى والقيمة الصغرى لمحصلة قوتين مقدارهما 9 نيوتن و 4 نيوتن على الترتيب هما:","options":["36 نيوتن و 5 نيوتن","13 نيوتن و 4 نيوتن","13 نيوتن و 5 نيوتن","9 نيوتن و 4 نيوتن"],"answer":2,"explanation":"العظمى = ق₁ + ق₂ = 13، والصغرى = |ق₁ - ق₂| = 5."},{"topic":"تساوي قوتين","q":"قوتان متساويتان في المقدار ومقدار كل منهما (ق) وقياس الزاوية بينهما 120°، فإن مقدار محصلتهما يساوي:","options":["2 ق","صفر","ق √3","ق"],"answer":3,"explanation":"ح = 2 ق جتا(120° / 2) = 2 ق × جتا 60° = 2 ق × ½ = ق."},{"topic":"قاعدة لامي","q":"إذا اتزن جسم تحت تأثير ثلاث قوى مستوية متلاقية في نقطة، فإن مقدار كل قوة يتناسب مع:","options":["جيب الزاوية المحصورة بين القوتين الأخريين","جيب تمام الزاوية","ظل الزاوية","مربع الزاوية"],"answer":0,"explanation":"قاعدة لامي: ق₁ / جا هـ₁ = ق₂ / جا هـ₂ = ق₃ / جا هـ₃."},{"topic":"المستوى المائل الأملس","q":"وضع جسم وزنه (و) على مستوى مائل أملس يميل على الأفقي بزاوية (هـ) ومنع من الانزلاق بقوة في اتجاه خط أكبر ميل، فإن مقدار رد فعل المستوى يساوي:","options":["و جا هـ","و جتا هـ","و ظا هـ","و"],"answer":1,"explanation":"في حالة الاتزان: ر = و جتا هـ، وقوة الشد ق = و جا هـ."},{"topic":"الهندسة الفراغية — المستويات","q":"أقل عدد من النقاط غير الواقعة على استقامة واحدة التي تحدد مستوياً وحيداً في الفراغ هو:","options":["نقطتان","أربع نقاط","ثلاث نقاط","نقطة واحدة"],"answer":2,"explanation":"أي ثلاث نقاط ليست على استقامة واحدة تعين مستوياً وحيداً."},{"topic":"الهرم الرباعي المنتظم","q":"هرم رباعي منتظم طول ضلع قاعدته 6 سم وارتفاعه الجانبي 5 سم، فإن مساحته الجانبية تساوي:","options":["30 سم²","120 سم²","96 سم²","60 سم²"],"answer":3,"explanation":"المساحة الجانبية للهرم المنتظم = ½ × محيط القاعدة × الارتفاع الجانبي = ½ × (4 × 6) × 5 = 60 سم²."},{"topic":"حجم الهرم","q":"حجم الهرم يساوي:","options":["ثلث مساحة القاعدة × الارتفاع (⅓ م × ع)","مساحة القاعدة × الارتفاع","نصف مساحة القاعدة × الارتفاع","محيط القاعدة × الارتفاع"],"answer":0,"explanation":"حجم الهرم = ⅓ × مساحة القاعدة × الارتفاع العمودي."},{"topic":"المخروط الدائري القائم","q":"مخروط دائري قائم طول نصف قطر قاعدته 6 سم وارتفاعه 8 سم، فإن طول راسمه (ل) يساوي:","options":["14 سم","10 سم","48 سم","2 سم"],"answer":1,"explanation":"الراسم والارتفاع ونصف القطر تكون مثلثاً قائماً: ل = √(6² + 8²) = 10 سم."},{"topic":"معادلة الدائرة","q":"معادلة الدائرة التي مركزها (2 ، -3) وطول نصف قطرها 5 وحدات هي:","options":["(س + 2)² + (ص - 3)² = 25","(س - 2)² + (ص + 3)² = 5","(س - 2)² + (ص + 3)² = 25","س² + ص² = 25"],"answer":2,"explanation":"الصورة القياسية لمعادلة الدائرة: (س - د)² + (ص - هـ)² = نق²."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

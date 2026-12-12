@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العلوم (الجدول الدوري والغلاف الجوي والحفريات) — الثاني الإعدادي 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>العلوم (الجدول الدوري والغلاف الجوي والحفريات) — الثاني الإعدادي 2026</h1>
+  <p>محاولات تصنيف العناصر، خواص المجموعات، الماء وخواصه الشاذة، طبقات الغلاف الجوي وتآكل الأوزون، والحفريات.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"تصنيف العناصر","q":"رتّب العالم مندليف العناصر تصاعدياً في جدوله الدوري حسب:","options":["أعدادها الذرية","أوزانها الذرية","أحجامها الذرية","أعداد النيوترونات"],"answer":1,"explanation":"مندليف رتبها حسب الأوزان الذرية، بينما موزلي والجدول الحديث حسب الأعداد الذرية."},{"topic":"تدرج الخواص","q":"في الدورة الواحدة بالجدول الدوري الحديث بزيادة العدد الذري فإن الحجم الذري:","options":["يزداد","يظل ثابتاً","يقل لزيادة قوة جذب النواة الموجبة لإلكترونات مستوى الطاقة الخارجي","ينعدم"],"answer":2,"explanation":"بزيادة العدد الذري في الدورة تزداد الشحنة الموجبة للنواة فيقل نصف القطر الذري."},{"topic":"أكاسيد العناصر","q":"تُسمى أكاسيد الفلزات (مثل MgO) بالأكاسيد القاعدية لأنها:","options":["تحمر ورقة عباد الشمس","لا تتفاعل مع الأحماض","غازات سامة","تذوب في الماء مكونة قلويات تزرق ورقة عباد الشمس"],"answer":3,"explanation":"أكسيد المغنيسيوم يذوب في الماء مكوناً هيدروكسيد المغنيسيوم القلوي."},{"topic":"خواص الماء","q":"يرجع شذوذ خواص الماء وارتفاع درجة غليانه (100°م) إلى وجود:","options":["الروابط الهيدروجينية بين جزيئات الماء","الروابط الأيونية","الروابط الفلزية","قوى الجاذبية فقط"],"answer":0,"explanation":"الروابط الهيدروجينية بين جزيئات الماء القطبية مسؤولة عن ارتفاع درجة غليانه وانخفاض كثافته عند التجمد."},{"topic":"التحليل الكهربي للماء","q":"عند التحليل الكهربي للماء المحمض، يكون حجم غاز الهيدروجين المتصاعد عند المهبط:","options":["نصف حجم الأكسجين","ضعف حجم غاز الأكسجين المتصاعد عند المصعد (نسبة 2 : 1)","مساوياً لحجم الأكسجين","ثلاثة أمثال الأكسجين"],"answer":1,"explanation":"صيغة الماء H₂O، لذا ينتج حجمان هيدروجين مقابل حجم واحد أكسجين."},{"topic":"طبقات الغلاف الجوي","q":"الطبقة الأولى من الغلاف الجوي التي تحدث فيها جميع الظواهر الجوية هي:","options":["الستراتوسفير","الميزوسفير","التروبوسفير","الثرموسفير"],"answer":2,"explanation":"التروبوسفير تحتوي على 75% من كتلة الغلاف الجوي وتحدث فيها الأمطار والرياح والسحب."},{"topic":"طبقة الأوزون","q":"توجد طبقة الأوزون (O₃) في طبقة:","options":["التروبوسفير","الميزوسفير","الإكسوسفير","الستراتوسفير على ارتفاع 20 إلى 40 كم"],"answer":3,"explanation":"تمتص طبقة الأوزون في الستراتوسفير معظم الأشعة فوق البنفسجية الضارة."},{"topic":"ملوثات الأوزون","q":"تُقاس درجة الأوزون بوحدة:","options":["الدوبسون (DU)","الباسكال","النيوتن","الجول"],"answer":0,"explanation":"درجة الأوزون الطبيعية تساوي 300 دوبسون."},{"topic":"الحفريات","q":"حفرية الماموث المحفوظة في الجليد وحفرية الكهرمان تُعد مثالاً على حفرية:","options":["قالب مصمت","كائن كامل","طابع","أثر"],"answer":1,"explanation":"الدفن السريع في الجليد أو الصمغ النباتي منع تحلل الكائن فحفظه كاملاً."},{"topic":"السجل الحفري","q":"يُعتبر طائر الأركيوبتركس حلقة وصل بين:","options":["الأسماك والبرمائيات","الطيور والثدييات","الزواحف والطيور","اللافقاريات والأسماك"],"answer":2,"explanation":"جمع الأركيوبتركس بين صفات الزواحف (أسنان ومخالب) وصفات الطيور (الريش)."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الدراسات الاجتماعية (قارة إفريقيا والحضارة المصرية القديمة) — الأول الإعدادي 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الأول الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>الدراسات الاجتماعية (قارة إفريقيا والحضارة المصرية القديمة) — الأول الإعدادي 2026</h1>
+  <p>تضاريس ومناخ قارة إفريقيا وحوض النيل والمضايق، وعصور الدولة القديمة والوسطى والحديثة والكتابة الهيروغليفية.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"جغرافيا إفريقيا","q":"يحد قارة إفريقيا من جهة الشمال:","options":["البحر الأحمر","المحيط الهندي","البحر المتوسط","المحيط الأطلنطي"],"answer":2,"explanation":"يفصل البحر المتوسط قارة إفريقيا عن قارة أوروبا شمالاً."},{"topic":"المضايق المائية","q":"المضيق الذي يربط البحر الأحمر بالمحيط الهندي وتتحكم فيه دول عربية وإفريقية هو:","options":["مضيق جبل طارق","مضيق هرمز","قناة بنما","مضيق باب المندب"],"answer":3,"explanation":"مضيق باب المندب مدخل البحر الأحمر الجنوبي، بينما جبل طارق في الشمال الغربي."},{"topic":"نهر النيل","q":"أطول أنهار العالم ويمر في شرق إفريقيا ليصب في البحر المتوسط هو:","options":["نهر النيل","نهر الكونغو","نهر النيجر","نهر الزمبيزي"],"answer":0,"explanation":"نهر النيل شريان الحياة في مصر ودول حوض النيل."},{"topic":"الأقاليم المناخية","q":"يتميز الإقليم الاستوائي في وسط إفريقيا بـ:","options":["الجفاف التام طوال العام","ارتفاع الحرارة وسقوط الأمطار الغزيرة طوال العام","سقوط الثلوج صيفاً","الأمطار الشتوية فقط"],"answer":1,"explanation":"يقع الإقليم الاستوائي حول دائرة الاستواء في حوض الكونغو."},{"topic":"الدولة القديمة","q":"صاحب أول بناء حجري ضخم في التاريخ (الهرم المدرج بسقارة) هو الملك:","options":["خوفو","أحمس","زوسر","تحتمس الثالث"],"answer":2,"explanation":"بنى الملك زوسر الهرم المدرج بمساعدة وزيره المهندس إيمحتب."},{"topic":"الدولة الوسطى","q":"يُطلق على عصر الدولة الوسطى في مصر القديمة اسم:","options":["عصر بناة الأهرام","عصر المجد الحربي","العصر المتأخر","عصر الرخاء الاقتصادي"],"answer":3,"explanation":"سُمي بعصر الرخاء الاقتصادي لاهتمام ملوكه بالزراعة والري والتجارة."},{"topic":"تحرير مصر","q":"نجح الملك أحمس في طرد الهكسوس من مصر مستخدماً سلاح:","options":["العجلات الحربية","الطائرات","المدافع","الغواصات"],"answer":0,"explanation":"طوّر أحمس الجيش المصري وأدخل العجلات الحربية فهزم الهكسوس."},{"topic":"الدولة الحديثة","q":"الملك الذي أقام أقدم إمبراطورية في التاريخ وانتصر في معركة مجدو هو:","options":["رمسيس الثاني","تحتمس الثالث","إخناتون","توت عنخ آمون"],"answer":1,"explanation":"قاد تحتمس الثالث 16 حملة عسكرية لتأمين حدود مصر."},{"topic":"التجارة الخارجية","q":"أرسلت الملكة حتشبسوت رحلتين تجاريتين إلى بلاد بونت (الصومال حالياً) لجلب:","options":["القمح والذرة","الحديد والصلب","البخور والعاج والأخشاب والأحجار الكريمة","البترول والغاز"],"answer":2,"explanation":"سُجلت تفاصيل رحلات بونت على جدران معبد الدير البحري بالأقصر."},{"topic":"الحضارة الكتابية","q":"عُرفت الكتابة المصرية القديمة باسم (الخط المقدس) وهي الكتابة:","options":["المسمارية","الفينيقية","اللاتينية","الهيروغليفية"],"answer":3,"explanation":"الهيروغليفية كلمة يونانية تعني الخط المقدس ونُقشت على جدران المعابد والمقابر."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

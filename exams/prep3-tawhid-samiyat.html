@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التوحيد والسيرة (السمعيات والبعث والحساب) — الشهادة الإعدادية الأزهرية 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثالث الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>التوحيد والسيرة (السمعيات والبعث والحساب) — الشهادة الإعدادية الأزهرية 2026</h1>
+  <p>الإيمان بالملائكة والجن، سؤال القبر ونعيمه وعذابه، أشراط الساعة، البعث والحشر والميزان والصراط والجنة والنار.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"السمعيات","q":"سُميت السمعيات بهذا الاسم لأن طريق ثبوتها هو:","options":["التجربة المعملية","السمع الوارد في الكتاب والسنة الصحيحة فقط","القياس العقلي المحض","الحدس والتخمين"],"answer":1,"explanation":"السمعيات أمور غيبية لا يستقل العقل بإدراكها وإنما تُعرف بالوحي الصادق."},{"topic":"الملائكة","q":"حكم الإيمان بوجود الملائكة الكرام:","options":["سنة مؤكدة","مباح","واجب شرعاً ومنكره كافر لإنكاره معلوماً من الدين بالضرورة","مستحب"],"answer":2,"explanation":"الإيمان بالملائكة ركن من أركان الإيمان الستة بنص القرآن والسنة."},{"topic":"سؤال القبر","q":"المَلَكان الموكلان بسؤال الميت في قبره عن ربه ودينه ونبيه هما:","options":["جبريل وميكائيل","إسرافيل وعزرائيل","رضوان ومالك","منكر ونكير"],"answer":3,"explanation":"يثبت الله المؤمنين بالقول الثابت في القبر ويضل الظالمين."},{"topic":"البعث","q":"البعث هو إحياء الله الموتى وإخراجهم من قبورهم بعد جمع أجزائهم الأصلية، وحكم الإيمان به:","options":["واجب شرعاً ومنكره كافر","جائز عقلاً غير واجب","مستحب","مختلف فيه"],"answer":0,"explanation":"البعث ثابت بالقرآن والسنة والإجماع والعقل يشهد بإمكانه."},{"topic":"الشفاعة العظمى","q":"صاحب الشفاعة العظمى لفصل القضاء بين الخلائق يوم القيامة هو:","options":["سيدنا آدم عليه السلام","سيدنا محمد ﷺ","سيدنا نوح عليه السلام","سيدنا إبراهيم عليه السلام"],"answer":1,"explanation":"هي المقام المحمود الذي وعده الله نبيه ﷺ في قوله: ﴿عَسَى أَن يَبْعَثَكَ رَبُّكَ مَقَامًا مَّحْمُودًا﴾."},{"topic":"الحوض المورود","q":"حوض النبي ﷺ يوم القيامة من شرب منه شربة:","options":["يظمأ بعد ألف سنة","يدخل الحساب","لم يظمأ بعدها أبداً","لا يتغير حاله"],"answer":2,"explanation":"أكرم الله نبيه ﷺ بالحوض المورود ماؤه أشد بياضاً من اللبن وأحلى من العسل."},{"topic":"الميزان","q":"الميزان يوم القيامة ميزان حقيقي له كفتان ولسان تُوزن به:","options":["الأجسام فقط","الأموال","الأنساب","صحائف الأعمال أو الأعمال نفسها بقدرة الله"],"answer":3,"explanation":"قال تعالى: ﴿وَنَضَعُ الْمَوَازِينَ الْقِسْطَ لِيَوْمِ الْقِيَامَةِ فَلَا تُظْلَمُ نَفْسٌ شَيْئًا﴾."},{"topic":"الصراط","q":"الصراط هو جسر ممدود على متن جهنم يمر عليه:","options":["جميع الناس المؤمنون والكافرون","الكافرون فقط","المؤمنون فقط","الملائكة فقط"],"answer":0,"explanation":"يمر الناس على الصراط بقدر أعمالهم، فمنهم من يمر كالبرق ومنهم كالريح ومنهم من يُكدس في النار."},{"topic":"الجنة والنار","q":"مذهب أهل السنة والجماعة في الجنة والنار أنهما:","options":["ستُخلقان يوم القيامة","مخلوقتان وموجودتان الآن وتبقيان أبد الآبدين","تفنيان بعد مدة","معنويتان لا حقيقة لهما"],"answer":1,"explanation":"قال تعالى في الجنة: ﴿أُعِدَّتْ لِلْمُتَّقِينَ﴾ وفي النار: ﴿أُعِدَّتْ لِلْكَافِرِينَ﴾ بصيغة الماضي."},{"topic":"السيرة — حجة الوداع","q":"حج النبي ﷺ حجة الوداع في السنة:","options":["الثامنة من الهجرة","التاسعة من الهجرة","العاشرة من الهجرة","الحادية عشرة من الهجرة"],"answer":2,"explanation":"خطب النبي ﷺ في حجة الوداع خطبته الجامعة التي أرسى فيها حقوق الإنسان وحرمة الدماء والأموال."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

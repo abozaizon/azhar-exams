@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التفسير وعلوم القرآن والحديث والتوحيد — الأول الثانوي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الأول الثانوي — علمي وأدبي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>التفسير وعلوم القرآن والحديث والتوحيد — الأول الثانوي الأزهري 2026</h1>
+  <p>الوحي ونزول القرآن وجمعه، مصطلح الحديث الصحيح والحسن والضعيف، وأقسام الحكم العقلي وصفات الله تعالى.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic":"علوم القرآن — الوحي","q":"المقصود بالوحي في الاصطلاح الشرعي:","options":["الإلهام الفطري للحيوان","الكلام النفسي","الرؤيا العادية","إعلام الله تعالى لأنبيائه ورسله بما يريد أن يبلغه إليهم من شرع أو كتاب"],"answer":3,"explanation":"الوحي مصدر هداية الله للبشرية عن طريق أنبيائه ورسله."},{"topic":"نزول القرآن","q":"أول ما نزل من القرآن الكريم على قلب النبي ﷺ في غار حراء:","options":["صدر سورة العلق ﴿اقْرَأْ بِاسْمِ رَبِّكَ الَّذِي خَلَقَ﴾","سورة الفاتحة","سورة المدثر","آية الكرسي"],"answer":0,"explanation":"نزلت الآيات الخمس الأولى من سورة العلق في ليلة القدر بغار حراء."},{"topic":"جمع القرآن","q":"تم جمع القرآن الكريم في مصحف واحد لأول مرة بعد استشهاد القراء في اليمامة في عهد الخليفة:","options":["عمر بن الخطاب","أبي بكر الصديق رضي الله عنه","عثمان بن عفان","علي بن أبي طالب"],"answer":1,"explanation":"جمعه أبو بكر الصديق بإشارة عمر وتنفيذ زيد بن ثابت، ثم نسخه عثمان في مصاحف للأمصار."},{"topic":"المكي والمدني","q":"الضابط الراجح عند العلماء في التفريق بين القرآن المكي والمدني هو:","options":["مكان النزول فقط","طول السورة وقصرها","زمن النزول؛ فما نزل قبل الهجرة فمكي وما نزل بعدها فمدني","وجود لفظ يا أيها الناس"],"answer":2,"explanation":"الاعتبار بالزمن قبل الهجرة أو بعدها ولو نزل بغير مكة أو المدينة."},{"topic":"مصطلح الحديث","q":"الحديث الذي اتصل سنده بنقل العدل الضابط عن مثله إلى منتهاه من غير شذوذ ولا علة هو:","options":["الحديث الضعيف","الحديث المرسل","الحديث المعضل","الحديث الصحيح لذاته"],"answer":3,"explanation":"شروط الصحيح خمسة: اتصال السند، عدالة الرواة، تمام الضبط، عدم الشذوذ، عدم العلة."},{"topic":"الحديث الحسن","q":"الفرق الأساسي بين الحديث الصحيح لذاته والحديث الحسن لذاته هو:","options":["أن راوي الحسن خفَّ ضبطه قليلاً عن ضبط راوي الصحيح","انقطاع السند في الحسن","جهالة الراوي","وجود علة قادحة"],"answer":0,"explanation":"الحسن يحتج به في الأحكام والعقائد كالصحيح."},{"topic":"السنة والسند والمتن","q":"سلسلة الرجال الموصلة للمتن تُسمى في مصطلح الحديث:","options":["المتن","السند (الإسناد)","التخريج","المسند"],"answer":1,"explanation":"السند طريق المتن، والمتن هو ما ينتهي إليه السند من الكلام."},{"topic":"التوحيد — المعرفة","q":"أول واجب على المكلف عند جمهور الأشاعرة هو:","options":["التقليد الأعمى","دراسة الفلك","المعرفة أو النظر المؤدي إلى معرفة الله تعالى","حفظ المتون فقط"],"answer":2,"explanation":"أول الواجبات معرفة الله تعالى بالدليل الإجمالي أو التفصيلي."},{"topic":"صفات المعاني","q":"صفات المعاني السبع الواجبة لله تعالى هي:","options":["الوجود، القدم، البقاء، الوحدانية","الصدق، الأمانة، التبليغ","الرحمة والرزق فقط","القدرة، الإرادة، العلم، الحياة، السمع، البصر، الكلام"],"answer":3,"explanation":"صفات المعاني سبع صفات وجودية قائمة بذاته تعالى."},{"topic":"تعلق القدرة والإرادة","q":"تتعلق صفة القدرة وصفة الإرادة لله تعالى بـ:","options":["الممكنات (الجائزات العقلية) فقط","الواجبات العقلية","المستحيلات العقلية","الواجبات والمستحيلات"],"answer":0,"explanation":"الواجب لا يقبل العدم والمستحيل لا يقبل الوجود، فتتعلق القدرة والإرادة بالممكنات."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

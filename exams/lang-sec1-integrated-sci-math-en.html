@@ -1,0 +1,60 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>Integrated Sciences & Math (Sec 1 Language Institutes) — العلوم المتكاملة والرياضيات لغات 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">معاهد اللغات — الأول الثانوي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>Integrated Sciences & Math (Sec 1 Language Institutes) — العلوم المتكاملة والرياضيات لغات 2026</h1>
+  <p>Al-Azhar Secondary 1 Language Institutes Exam: Aquatic Ecosystems, Water Properties, Complex Numbers & Triangle Similarity.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+      <button class="mode-chip" onclick="toggleArTranslations(this)">👁️ إخفاء الترجمة العربية المساعدة</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"ltr":true,"topic":"Integrated Sciences — Water Density","q":"Pure water reaches its maximum density (1 g/cm³) at a temperature of:","ar_trans":"يصل الماء النقي إلى أقصى كثافة له (1 جم/سم³) عند درجة حرارة:","options":["0°C","100°C","4°C","25°C"],"answer":2,"explanation":"Below 4°C, water expands due to hexagonal hydrogen-bonded ice crystal structure."},{"ltr":true,"topic":"Integrated Sciences — pH Scale","q":"A solution with a pH value of 3 is classified as:","ar_trans":"المحلول الذي له رقم هيدروجيني (pH = 3) يُصنَّف على أنه محلول:","options":["neutral","alkaline (basic)","pure water","acidic"],"answer":3,"explanation":"pH < 7 indicates an acidic solution; pH = 7 is neutral; pH > 7 is basic."},{"ltr":true,"topic":"Integrated Sciences — Atmosphere","q":"The most abundant gas in Earth's atmosphere (about 78%) is:","ar_trans":"أكثر الغازات وفرة في الغلاف الجوي للأرض (بنسبة 78% تقريباً) هو:","options":["Nitrogen (N₂)","Oxygen (O₂)","Carbon dioxide (CO₂)","Argon (Ar)"],"answer":0,"explanation":"Earth's dry atmosphere is ~78% N₂ and ~21% O₂."},{"ltr":true,"topic":"Integrated Sciences — Osmosis","q":"Marine bony fish excrete excess salts through specialized cells in their:","ar_trans":"تتخلص الأسماك العظمية البحرية من الأملاح الزائدة عن طريق خلايا متخصصة في:","options":["scales","gills","fins","eyes"],"answer":1,"explanation":"Chloride cells in the gills actively pump excess salt ions out into seawater."},{"ltr":true,"topic":"Integrated Sciences — Renewable Energy","q":"Solar and wind energy are classified as ______ energy sources.","ar_trans":"تُصنف الطاقة الشمسية وطاقة الرياح كمصادر طاقة:","options":["non-renewable fossil fuels","radioactive","renewable and clean","exhaustible"],"answer":2,"explanation":"Renewable energy replenishes naturally without greenhouse gas emissions."},{"ltr":true,"topic":"Math — Complex Numbers","q":"Simplify: i²⁵ + i²³ (where i² = -1) = ______.","ar_trans":"بسّط المقدار: i²⁵ + i²³ (حيث i² = -1) = ______.","options":["2i","-2i","2","0"],"answer":3,"explanation":"i²⁵ = i¹ = i, and i²³ = i³ = -i, so i + (-i) = 0."},{"ltr":true,"topic":"Math — Discriminant","q":"If the quadratic equation x² - 4x + k = 0 has two equal real roots, then k = ______.","ar_trans":"إذا كان للمعادلة التربيعية x² - 4x + k = 0 جذران حقيقيان متساويان، فإن k = ______.","options":["4","16","-4","2"],"answer":0,"explanation":"Discriminant b² - 4ac = 0 ⇒ (-4)² - 4(1)(k) = 0 ⇒ 16 - 4k = 0 ⇒ k = 4."},{"ltr":true,"topic":"Math — Radian Measure","q":"Convert 120° into radian measure:","ar_trans":"حوّل الزاوية 120° إلى القياس الدائري:","options":["π / 3","2π / 3","3π / 2","5π / 6"],"answer":1,"explanation":"120° × (π / 180°) = 2π / 3."},{"ltr":true,"topic":"Math — Trigonometric Identity","q":"If sin θ = 5/13 where θ is an acute angle, then tan θ = ______.","ar_trans":"إذا كان جا θ = 5/13 حيث θ زاوية حادة، فإن ظا θ = ______.","options":["12/13","12/5","5/12","13/5"],"answer":2,"explanation":"Adjacent side = √(13² - 5²) = 12, so tan θ = opposite / adjacent = 5/12."},{"ltr":true,"topic":"Math — Similarity","q":"Two similar polygons have a side ratio of 3 : 5. What is the ratio of their areas?","ar_trans":"مضلعان متشابهان النسبة بين طولي ضلعين متناظرين فيهما 3 : 5. ما النسبة بين مساحتيهما؟","options":["3 : 5","6 : 10","27 : 125","9 : 25"],"answer":3,"explanation":"Area ratio = (side ratio)² = (3/5)² = 9 : 25."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>
