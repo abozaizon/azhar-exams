@@ -71,7 +71,7 @@
         <option value="sec2-sci">الصف الثاني الثانوي — علمي</option>
         <option value="sec2-lit">الصف الثاني الثانوي — أدبي</option>
       </select>
-      <p class="schedule-note">تظهر الامتحانات مرتبة حسب اليوم وموعدها. المواد التي لا يتوفر لها امتحان تفاعلي مستقل في البوابة موضحة دون رابط.</p>
+      <p class="schedule-note">تُخفى الروابط التي تعيد الاختبار نفسه لمواد مختلفة داخل الجدول. عدد الأسئلة المعروض هو العدد المتاح فعلياً؛ لا يتوفر حالياً مصدر موثوق لإكمال 30 سؤالاً لكل مادة.</p>
       <div id="schedule-notes" class="schedule-notes"></div>
       <div id="schedule-content" class="schedule-days" aria-live="polite"></div>
     </div>
@@ -330,6 +330,26 @@
     }
   ];
 
+  const COMPOSITE_EXAM_SLUGS = {
+    'sec2-sci': new Set(['sec2-sci-tawhid-mantiq']),
+    'sec2-lit': new Set(['sec2-lit-fiqh-usul', 'sec2-lit-psychology', 'sec2-lit-philosophy'])
+  };
+
+  const SCHEDULED_EXAM_SLUGS = new Map(EXAM_SCHEDULES.map(schedule => {
+    const subjectsBySlug = new Map();
+    schedule.days.forEach(day => day.subjects.forEach(subject => subject.exams.forEach(slug => {
+      if (!subjectsBySlug.has(slug)) subjectsBySlug.set(slug, new Set());
+      subjectsBySlug.get(slug).add(subject.name);
+    })));
+
+    const dedicatedSlugs = [...subjectsBySlug]
+      .filter(([slug, subjects]) => subjects.size === 1
+        && !COMPOSITE_EXAM_SLUGS[schedule.id]?.has(slug)
+        && CATALOG.some(item => item.slug === slug && item.grade_id === schedule.id))
+      .map(([slug]) => slug);
+    return [schedule.id, new Set(dedicatedSlugs)];
+  }));
+
   function renderSchedule() {
     const select = document.getElementById('schedule-grade');
     const container = document.getElementById('schedule-content');
@@ -341,6 +361,7 @@
       return;
     }
 
+    const dedicatedSlugs = SCHEDULED_EXAM_SLUGS.get(schedule.id) || new Set();
     const notes = document.getElementById('schedule-notes');
     notes.innerHTML = schedule.notes.map(note => `<p>${note}</p>`).join('');
     container.innerHTML = schedule.days.map(day => `
@@ -352,6 +373,7 @@
         <div class="schedule-subjects">
           ${day.subjects.map(subject => {
             const links = subject.exams
+              .filter(slug => dedicatedSlugs.has(slug))
               .map(slug => CATALOG.find(item => item.slug === slug))
               .filter(Boolean);
             return `
@@ -359,7 +381,7 @@
                 <strong>${subject.name}</strong>
                 <span class="schedule-time">موعد الامتحان: ${subject.time}</span>
                 ${links.length
-                  ? links.map(item => `<a href="exams/${item.slug}.html" class="btn btn-primary">${item.title}</a>`).join('')
+                  ? links.map(item => `<a href="exams/${item.slug}.html" class="btn btn-primary">${subject.name} — ${item.count} أسئلة</a>`).join('')
                   : '<span class="schedule-unavailable">لا يتوفر امتحان تفاعلي مستقل لهذه المادة حالياً.</span>'}
               </div>
             `;
@@ -377,7 +399,9 @@
     const filtered = CATALOG.filter(item => {
       const matchGrade = activeGrade === 'all' || item.grade_id === activeGrade;
       const matchText = !q || item.title.toLowerCase().includes(q) || item.desc.toLowerCase().includes(q) || item.grade_label.toLowerCase().includes(q);
-      return matchGrade && matchText;
+      const scheduledSlugs = SCHEDULED_EXAM_SLUGS.get(item.grade_id);
+      const matchesSchedule = !scheduledSlugs || scheduledSlugs.has(item.slug);
+      return matchGrade && matchText && matchesSchedule;
     });
 
     document.getElementById('visible-count').textContent = `${filtered.length} امتحان متاح`;
