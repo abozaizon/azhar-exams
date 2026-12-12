@@ -43,6 +43,19 @@ function configureQuestionFormats(questions) {
   const offset = [...path].reduce((sum, char) => sum + char.charCodeAt(0), 0) % formats.length;
 
   questions.forEach((question, index) => {
+    if (question.sourceType) {
+      const sourceFormats = { mcq: 'choice', tf: 'true-false', term: 'fill', essay: 'essay' };
+      question.type = sourceFormats[question.sourceType];
+      if (!question.type) throw new Error(`نوع سؤال غير مدعوم: ${question.sourceType}`);
+      question.explanation = question.reason;
+      question.reference = question.ref;
+      if (question.type === 'true-false') question.statement = question.q;
+      if (question.type === 'fill' || question.type === 'essay') {
+        question.expectedAnswer = question.modelAnswer;
+      }
+      return;
+    }
+
     const correctAnswer = question.options[question.answer];
     question.type = formats[(index + offset) % formats.length];
 
@@ -61,10 +74,15 @@ function configureQuestionFormats(questions) {
 }
 
 function shuffleQuestionOptions(questions) {
-  const minOptionCount = Math.min(...questions.map(question => question.options.length));
+  const answerableQuestions = questions.filter(question =>
+    Array.isArray(question.options) && question.options.length > 1 && Number.isInteger(question.answer)
+  );
+  if (answerableQuestions.length === 0) return;
+
+  const minOptionCount = Math.min(...answerableQuestions.map(question => question.options.length));
   const positionOffset = Math.floor(Math.random() * minOptionCount);
 
-  questions.forEach((question, index) => {
+  answerableQuestions.forEach((question, index) => {
     const correctOption = question.options[question.answer];
     const options = question.options.filter((_, optionIndex) => optionIndex !== question.answer);
     for (let i = options.length - 1; i > 0; i--) {
@@ -117,31 +135,34 @@ function renderQuestions(questions) {
     const card = document.createElement('div');
     card.className = 'q-card';
     card.id = `q-card-${idx}`;
+    const renderText = value => q.sourceType ? escapeHtml(value) : value;
 
     const isLtr = Boolean(q.ltr);
     const qTextClass = isLtr ? 'q-en-primary' : 'q-text';
     const optClass = isLtr ? 'opt-label opt-ltr' : 'opt-label';
-    const enBlock = q.en ? `<div class="q-en">${q.en}</div>` : '';
-    const arTransBlock = q.ar_trans ? `<div class="q-ar-trans ${showArTrans ? '' : 'hidden-trans'}"><strong>ترجمة الفهم:</strong> ${q.ar_trans}</div>` : '';
+    const enBlock = q.en ? `<div class="q-en">${renderText(q.en)}</div>` : '';
+    const arTransBlock = q.ar_trans ? `<div class="q-ar-trans ${showArTrans ? '' : 'hidden-trans'}"><strong>ترجمة الفهم:</strong> ${renderText(q.ar_trans)}</div>` : '';
     const typeLabels = {
       choice: 'اختيار من متعدد',
       'true-false': 'صواب أو خطأ',
       fill: 'أكمل / إجابة قصيرة',
       essay: 'سؤال مقالي'
     };
-    const questionText = q.type === 'true-false' ? q.statement : q.q;
+    const questionText = renderText(q.type === 'true-false' ? q.statement : q.q);
+    const explanationText = renderText(q.explanation);
+    const expectedAnswer = renderText(q.expectedAnswer);
     const explanation = q.type === 'essay'
-      ? `<strong>💡 معيار الإجابة:</strong> ${q.explanation}<p><strong>إجابة مقترحة:</strong> ${q.expectedAnswer}</p>`
+      ? `<strong>💡 معيار الإجابة:</strong> ${explanationText}<p><strong>إجابة مقترحة:</strong> ${expectedAnswer}</p>`
       : q.type === 'fill'
-        ? `<strong>💡 الإجابة الصحيحة:</strong> ${q.expectedAnswer}<p>${q.explanation}</p>`
-        : `<strong>💡 ${q.type === 'true-false' ? 'الإجابة الصحيحة' : 'التوضيح والقاعدة'}:</strong> ${q.type === 'true-false' ? q.options[q.answer] : q.explanation}`;
+        ? `<strong>💡 الإجابة الصحيحة:</strong> ${expectedAnswer}<p>${explanationText}</p>`
+        : `<strong>💡 ${q.type === 'true-false' ? 'الإجابة الصحيحة' : 'التوضيح والقاعدة'}:</strong> ${q.type === 'true-false' ? renderText(q.options[q.answer]) : explanationText}`;
 
     let responseHtml = '';
     if (q.type === 'choice' || q.type === 'true-false') {
       const optsHtml = q.options.map((opt, oIdx) => `
         <label class="${optClass}" id="opt-${idx}-${oIdx}">
           <input type="radio" name="q_${idx}" value="${oIdx}" onchange="handleSelect(${idx}, ${oIdx})">
-          <span>${opt}</span>
+          <span>${renderText(opt)}</span>
         </label>
       `).join('');
       responseHtml = `<div class="options-list">${optsHtml}</div>`;
@@ -170,7 +191,7 @@ function renderQuestions(questions) {
             <button type="button" class="eval-btn" onclick="evaluateEssay(${idx}, false)">إجابتي تحتاج مراجعة</button>
           </div>
           <div class="model-answer" id="model-answer-${idx}" hidden>
-            <strong>إجابة مقترحة:</strong> ${q.expectedAnswer}
+            <strong>إجابة مقترحة:</strong> ${expectedAnswer}
           </div>
         </div>
       `;
@@ -179,7 +200,7 @@ function renderQuestions(questions) {
     card.innerHTML = `
       <div class="q-header">
         <span class="q-num">السؤال ${idx + 1} من ${questions.length}</span>
-        <span class="q-topic">${q.topic || 'منهج الأزهر 2026'}</span>
+        <span class="q-topic">${renderText(q.topic || 'منهج الأزهر 2026')}</span>
       </div>
       <span class="q-type">${typeLabels[q.type]}</span>
       <div class="${qTextClass}">${questionText}</div>
@@ -188,6 +209,7 @@ function renderQuestions(questions) {
       ${responseHtml}
       <div class="explanation-box" id="exp-${idx}">
         ${explanation}
+        ${q.reference ? `<p class="q-reference"><strong>مرجع السؤال:</strong> ${renderText(q.reference)}</p>` : ''}
       </div>
     `;
     container.appendChild(card);

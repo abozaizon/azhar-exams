@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Chemistry (Sec 2 Language Institutes) — الكيمياء لغات 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../assets/style.css">
+
+</head>
+
+<body>
+
+
+
+<div class="exam-topbar">
+
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
+  <div style="font-weight:800; color:#0f5132;">معاهد اللغات — الثاني الثانوي (علمي)</div>
+
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
+</div>
+
+
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
+  <h1>Chemistry (Sec 2 Language Institutes) — الكيمياء لغات 2026</h1>
+
+  <p>Al-Azhar Sec 2 Scientific Language Institutes Chemistry: Quantum Numbers, Electron Configuration, Ionization Energy & Oxides.</p>
+
+</header>
+
+
+
+<main class="container">
+
+  <div class="student-bar">
+
+    <div>
+
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
+    </div>
+
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+
+      <button class="mode-chip" onclick="toggleArTranslations(this)">👁️ إخفاء الترجمة العربية المساعدة</button>
+
+    </div>
+
+  </div>
+
+
+
+  <div id="questions-container"></div>
+
+
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
+    </button>
+
+  </div>
+
+
+
+  <div class="result-panel" id="result-panel"></div>
+
+</main>
+
+
+
+<footer>
+
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
+</footer>
+
+
+
+<script src="../assets/exam-engine.js"></script>
+
+<script>
+
+  window.EXAM_QUESTIONS = [{"ltr":true,"topic":"Chemistry — Quantum Numbers","q":"Which quantum number determines the shape of the electron cloud (sublevel)?","ar_trans":"أي عدد كم يحدد شكل السحابة الإلكترونية (المستوى الفرعي)؟","options":["Principal quantum number (n)","Magnetic quantum number (mₗ)","Spin quantum number (mₛ)","Subsidiary / Azimuthal quantum number (l)"],"answer":3,"explanation":"l = 0 (s spherical), l = 1 (p dumbbell), l = 2 (d), l = 3 (f)."},{"ltr":true,"topic":"Chemistry — Pauli Exclusion Principle","q":"No two electrons in the same atom can have the same four quantum numbers. This is:","ar_trans":"لا يتفق إلكترونان في ذرة واحدة في نفس أعداد الكم الأربعة. هذا هو:","options":["Pauli's Exclusion Principle","Hund's Rule","Aufbau Principle","Bohr's Postulate"],"answer":0,"explanation":"Two electrons in the same orbital must have opposite spins (+½ and -½)."},{"ltr":true,"topic":"Chemistry — Ionization Energy","q":"Why is the second ionization energy of Sodium (₁₁Na) extremely high?","ar_trans":"لماذا يكون جهد التأين الثاني للصوديوم (₁₁Na) مرتفعاً جداً؟","options":["Because sodium has a large radius","Because removing a second electron breaks a completely filled stable noble-gas shell","Because sodium is a non-metal","Because it has 2 valence electrons"],"answer":1,"explanation":"Na⁺ has the stable [Ne] 2s² 2p⁶ configuration."},{"ltr":true,"topic":"Chemistry — Electronegativity","q":"The element with the highest electronegativity in the Modern Periodic Table is:","ar_trans":"العنصر الأعلى سالبية كهربية في الجدول الدوري الحديث هو:","options":["Cesium (Cs)","Oxygen (O)","Fluorine (F)","Nitrogen (N)"],"answer":2,"explanation":"Fluorine has the smallest atomic radius among non-metals in Period 2 and highest electronegativity (4.0)."},{"ltr":true,"topic":"Chemistry — Amphoteric Oxides","q":"Aluminum oxide (Al₂O₃) is classified as an ______ oxide.","ar_trans":"يُصنَّف أكسيد الألومنيوم (Al₂O₃) على أنه أكسيد:","options":["acidic","basic","neutral","amphoteric"],"answer":3,"explanation":"Amphoteric oxides react with both acids and strong bases."}];
+
+  initExam(window.EXAM_QUESTIONS, 45);
+
+</script>
+
+</body>
+
+</html>
