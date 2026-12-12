@@ -56,6 +56,39 @@ body {
 
 .container { max-width: 1200px; margin: 0 auto; padding: 1.4rem 1rem 3rem; }
 
+.site-stats {
+  display: grid;
+  grid-template-columns: repeat(4, minmax(0, 1fr));
+  gap: 0.8rem;
+  margin-bottom: 1.1rem;
+}
+
+.stat-card {
+  min-height: 92px;
+  display: flex;
+  flex-direction: column;
+  align-items: center;
+  justify-content: center;
+  background: rgba(255, 255, 255, 0.96);
+  border: 1px solid var(--border);
+  border-radius: var(--radius);
+  box-shadow: var(--shadow);
+  text-align: center;
+}
+
+.stat-card strong {
+  color: var(--primary);
+  font-size: 1.45rem;
+  line-height: 1.2;
+}
+
+.stat-card span {
+  color: var(--muted);
+  font-size: 0.82rem;
+  font-weight: 700;
+  margin-top: 0.25rem;
+}
+
 .control-panel {
   background: var(--card);
   border-radius: var(--radius);
@@ -412,5 +445,6 @@ footer {
 }
 
 @media (max-width: 560px) {
+  .site-stats { grid-template-columns: repeat(2, minmax(0, 1fr)); }
   .result-history-item { align-items: flex-start; flex-direction: column; }
 }

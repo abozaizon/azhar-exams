@@ -59,7 +59,7 @@ function renderQuestions(questions) {
     card.innerHTML = `
       <div class="q-header">
         <span class="q-num">السؤال ${idx + 1} من ${questions.length}</span>
-        <span class="q-topic">${q.topic || 'منهج الأزهر 2026'}</span>
+        <span class="q-topic">${q.topic || 'منهج الأزهر 2026 — تحديث v3.1'}</span>
       </div>
       <div class="q-text">${q.q}</div>
       ${enBlock}
@@ -136,7 +136,7 @@ function submitExam(questions) {
     <p class="${historySaved ? 'history-saved' : 'history-save-error'}">${historySaved ? 'تم حفظ النتيجة على هذا الجهاز فقط.' : 'تعذر حفظ النتيجة على هذا الجهاز؛ يمكنك متابعة عرضها وطباعتها.'}</p>
     ${unanswered > 0 ? `<p style="color:#dc2626; font-size:0.9rem;">تنبيه: يوجد ${unanswered} سؤال لم يتم اختيار إجابة له.</p>` : ''}
     <div class="certificate" id="printable-cert">
-      <div style="color:#0f5132; font-weight:800; font-size:1.05rem;">الأزهر الشريف — بوابة الامتحانات التفاعلية 2026</div>
+      <div style="color:#0f5132; font-weight:800; font-size:1.05rem;">الأزهر الشريف — بوابة الامتحانات التفاعلية 2026 (v3.1)</div>
       <h2>شهادة تقدير وتفوق</h2>
       <p>تُمنح هذه الشهادة للطالب / الطالبة:</p>
       <div class="cert-name">${studentName}</div>
