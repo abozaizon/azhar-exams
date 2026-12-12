@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العلوم والدراسات الاجتماعية — الشهادة الإعدادية الأزهرية 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثالث الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>العلوم والدراسات الاجتماعية — الشهادة الإعدادية الأزهرية 2026</h1>
+  <p>الحركة في اتجاه واحد، المرايا والعدسات، قارات العالم، وتاريخ مصر الحديث.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "العلوم — السرعة", "q": "تتحرك سيارة بسرعة منتظمة 72 كم/ساعة، فتكون سرعتها بوحدة م/ث هي:", "options": ["20 م/ث", "720 م/ث", "36 م/ث", "10 م/ث"], "answer": 0, "explanation": "للتحويل من كم/س إلى م/ث نضرب في 5/18: 72 × (5/18) = 20 م/ث."}, {"topic": "العلوم — المرايا", "q": "الصورة المتكونة لجسم موضوع أمام مرآة مستوية تكون دائماً:", "options": ["تقديرية معتدلة مساوية للجسم معكوسة الوضع", "حقيقية مقلوبة", "مصغرة", "مكبرة"], "answer": 0, "explanation": "المرآة المستوية تعطي صورة تقديرية مساوية للجسم وعلى نفس البعد."}, {"topic": "العلوم — الانقسام الخلوي", "q": "يحدث الانقسام الميوزي (الاختزالي) في الخلايا:", "options": ["التناسلية لتكوين الأمشاج", "الجسدية للنمو", "العصبية", "الجلدية"], "answer": 0, "explanation": "ينتج عن الانقسام الميوزي 4 خلايا بكل منها نصف عدد الكروموسومات (N)."}, {"topic": "الجغرافيا", "q": "أكبر قارات العالم مساحة هي قارة:", "options": ["آسيا", "إفريقيا", "أوروبا", "أمريكا الشمالية"], "answer": 0, "explanation": "تبلغ مساحة قارة آسيا نحو 44.2 مليون كم² وهي أكبر القارات."}, {"topic": "التاريخ", "q": "تولى محمد علي حكم مصر عام 1805 م بإرادة شعبية قادها زعماء الشعب وعلى رأسهم:", "options": ["عمر مكرم نقيب الأشراف", "أحمد عرابي", "سعد زغلول", "مصطفى كامل"], "answer": 0, "explanation": "اجتمع زعماء الشعب والعلماء في دار المحكمة وقرروا عزل خورشيد وتعيين محمد علي."}, {"topic": "العلوم — العجلة", "q": "عندما يتحرك جسم بسرعة منتظمة فإن عجلة حركته تساوي:", "options": ["صفراً", "10 م/ث²", "قيمة سالبة", "قيمة موجبة"], "answer": 0, "explanation": "العجلة هي معدل التغير في السرعة، وبما أن السرعة ثابتة فالتغير يساوي صفراً."}, {"topic": "العلوم — العدسات", "q": "تُستخدم العدسة المقعرة لتصحيح عيب الإبصار المعروف بـ:", "options": ["قصر النظر", "طول النظر", "الكتاراكت", "عمى الألوان"], "answer": 0, "explanation": "تفرق العدسة المقعرة الأشعة قبل دخولها للعين فتتكون الصورة على الشبكية."}, {"topic": "الجغرافيا — الأنهار", "q": "أطول أنهار العالم هو نهر:", "options": ["النيل في قارة إفريقيا", "الأمازون", "المسيسيبي", "الدانوب"], "answer": 0, "explanation": "يمتد نهر النيل لمسافة تزيد على 6650 كم."}, {"topic": "التاريخ — الحملة الفرنسية", "q": "اكتشف جنود الحملة الفرنسية عام 1799 م حجر رشيد الذي أدى إلى:", "options": ["فك رموز الكتابة المصرية القديمة والتعرف على التاريخ الفرعوني", "اكتشاف البترول", "بناء السد العالي", "حفر قناة السويس"], "answer": 0, "explanation": "تمكن العالم شامبليون من فك رموز حجر رشيد عام 1822 م."}, {"topic": "التاريخ — الأزهر والمقاومة", "q": "كان الجامع الأزهر مقراً لقيادة ثورة القاهرة الأولى ضد الحملة الفرنسية في أكتوبر عام:", "options": ["1798 م", "1805 م", "1882 م", "1919 م"], "answer": 0, "explanation": "قاد علماء الأزهر وطلابه المقاومة الشعبية الباسلة ضد الاحتلال."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

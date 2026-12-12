@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفقه الشافعي — الصف الثاني الثانوي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>الفقه الشافعي — الصف الثاني الثانوي الأزهري 2026</h1>
+  <p>كتاب البيوع، الربا، الخيارات، السلم، الرهن، الحجر، الوكالة، والعارية وفق منهج الأزهر الشريف 2026.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "أركان البيع", "q": "أركان البيع عند السادة الشافعية عددها:", "options": ["ثلاثة (عاقد ومعقود عليه وصيغة) إجمالاً، وستة تفصيلاً", "ركنان فقط", "أربعة أركان", "خمسة أركان"], "answer": 0, "explanation": "أركان البيع إجمالاً ثلاثة: عاقد (بائع ومشترٍ)، ومعقود عليه (ثمن ومثمن)، وصيغة (إيجاب وقبول)."}, {"topic": "علة الربا", "q": "علة تحريم الربا في الذهب والفضة عند الشافعية هي:", "options": ["غلبة الثمنية", "الطعم", "الكيل والوزن", "الادخار"], "answer": 0, "explanation": "علة الربا في النقدين (الذهب والفضة) غلبة الثمنية، وفي المطعومات الطعم."}, {"topic": "بيع الربويات", "q": "إذا بيع الذهب بالذهب أو البر بالبر، يشترط لصحة البيع:", "options": ["التماثل والحلول والتقابض في المجلس", "التقابض فقط ولو مع التفاضل", "التماثل فقط ولو مؤجلاً", "مجرد التراضي"], "answer": 0, "explanation": "عند اتحاد الجنس والعلة يشترط ثلاثة شروط: التماثل، والحلول، والتقابض قبل التفرق."}, {"topic": "خيار المجلس", "q": "يثبت خيار المجلس لكل من المتبايعين:", "options": ["ما لم يتفرقا بأبدانهما أو يتخايرا", "لمدة ثلاثة أيام فقط", "للبائع دون المشتري", "في بيع السلم فقط"], "answer": 0, "explanation": "لقوله ﷺ: (المتبايعان بالخيار ما لم يتفرقا) وتُرجع في التفرق إلى العرف."}, {"topic": "خيار الشرط", "q": "أقصى مدة يجوز اشتراطها في خيار الشرط عند الشافعية هي:", "options": ["ثلاثة أيام", "سبعة أيام", "شهر كامل", "يوم واحد"], "answer": 0, "explanation": "مدة خيار الشرط لا تزيد على ثلاثة أيام من حين العقد أو التفرق."}, {"topic": "بيع السلم", "q": "يشترط في رأس مال السلم أن يُسلّم:", "options": ["في مجلس العقد قبل التفرق", "بعد شهر من العقد", "عند تسليم المسلم فيه", "على أقساط"], "answer": 0, "explanation": "السلم بيع شيء موصوف في الذمة ببدل يُعطى عاجلاً في مجلس العقد."}, {"topic": "الرهن", "q": "العين المرهونة تكون في يد المرتهن على سبيل:", "options": ["الأمانة فلا يضمنها إلا بالتعدي أو التقصير", "الضمان المطلق", "العارية", "الإجارة"], "answer": 0, "explanation": "الرهن أمانة في يد المرتهن لقوله ﷺ: (لا يغلق الرهن من صاحبه الذي رهنه)."}, {"topic": "الحجر", "q": "تصرفات السفيه المبذر لماله بعد الحجر عليه من القاضي تكون:", "options": ["غير نافذة (باطلة) في ماله", "صحيحة مطلقاً", "موقوفة على إجازة البائع", "صحيحة في الهبات فقط"], "answer": 0, "explanation": "يُحجر على السفيه حفظاً لماله، فلا يصح بيعه ولا شراؤه ولا تبرعه بعد الحجر."}, {"topic": "الوكالة", "q": "الوكالة من العقود:", "options": ["الجائزة من الطرفين فلكل منهما فسخها متى شاء", "اللازمة من الطرفين", "اللازمة من جهة الوكيل فقط", "المؤبدة"], "answer": 0, "explanation": "الوكالة عقد جائز غير لازم، فيجوز للموكل عزل الوكيل وللوكيل عزل نفسه."}, {"topic": "العارية", "q": "المستعير يضمن العين المعارة إذا تلفت:", "options": ["مطلقاً سواء بتعدٍ أو بغير تعدٍ (إلا إذا تلفت بالاستعمال المأذون فيه)", "بالتعدي فقط", "لا يضمنها أبداً", "إذا كانت ذهباً فقط"], "answer": 0, "explanation": "عند الشافعية يضمن المستعير قيمة العين المعارة يوم التلف لقوله ﷺ: (على اليد ما أخذت حتى تؤديه)."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

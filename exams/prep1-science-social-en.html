@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العلوم والدراسات واللغة الإنجليزية — الأول الإعدادي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الأول الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>العلوم والدراسات واللغة الإنجليزية — الأول الإعدادي الأزهري 2026</h1>
+  <p>المادة وتركيبها، الطاقة، المجموعة الشمسية، مصر القديمة، وأساسيات قواعد اللغة الإنجليزية.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "العلوم — المادة", "q": "أصغر جزء من المادة يمكن أن يوجد على حالة انفراد وتتضح فيه خواص المادة هو:", "options": ["الجزيء", "الذرة", "الإلكترون", "النيوترون"], "answer": 0, "explanation": "الجزيء هو وحدة بناء المادة التي تحتفظ بخواصها."}, {"topic": "العلوم — الطاقة", "q": "طاقة الوضع لجسم تزداد بزيادة كل من:", "options": ["وزن الجسم وارتفاعه عن سطح الأرض", "سرعة الجسم فقط", "حجم الجسم", "لونه"], "answer": 0, "explanation": "طاقة الوضع = الوزن × الارتفاع."}, {"topic": "الجغرافيا", "q": "الكوكب الذي يُعرف بتوأم الأرض لتقاربه معها في القطر والحجم والكتلة هو:", "options": ["الزهرة", "المريخ", "عطارد", "زحل"], "answer": 0, "explanation": "يُسمى كوكب الزهرة توأم الأرض لتشابههما الكبير في الحجم والكتلة."}, {"topic": "التاريخ", "q": "نجح الملك مينا (نارمر) في توحيد القطرين عام 3200 ق.م وبنى عاصمة موحدة هي:", "options": ["منف (الميناء الجميل)", "طيبة", "أخيتاتون", "الإسكندرية"], "answer": 0, "explanation": "أسس الملك مينا الأسرة الأولى ووحد مملكتي الشمال والجنوب."}, {"topic": "English Basics", "q": "My father ______ to work by car every morning.", "options": ["goes", "go", "going", "gone"], "answer": 0, "explanation": "المضارع البسيط مع الفاعل المفرد الغائب (My father) يأخذ الفعل مضافاً إليه es (goes)."}, {"topic": "العلوم — الكثافة", "q": "تُقاس الكثافة بوحدة:", "options": ["جم / سم³", "نيوتن", "جول", "متر / ثانية"], "answer": 0, "explanation": "الكثافة = الكتلة (جم) / الحجم (سم³)."}, {"topic": "العلوم — انتقال الحرارة", "q": "تنتقل حرارة الشمس إلينا عبر الفضاء عن طريق:", "options": ["الإشعاع الحراري", "التوصيل فقط", "الحمل فقط", "الاحتكاك"], "answer": 0, "explanation": "الإشعاع لا يحتاج إلى وسط مادي لانتقال الحرارة."}, {"topic": "الجغرافيا — دوائر العرض", "q": "دائرة العرض الرئيسية التي درجتها صفر وتقسم الأرض إلى نصفين شمالي وجنوبي هي:", "options": ["دائرة الاستواء", "مدار السرطان", "مدار الجدي", "خط جرينتش"], "answer": 0, "explanation": "دائرة الاستواء هي أكبر دوائر العرض."}, {"topic": "التاريخ — نهر النيل", "q": "أقام المصري القديم مقاييس على النيل لتحديد:", "options": ["منسوب المياه وتقدير الضرائب", "عدد السكان", "اتجاه الرياح", "درجة الحرارة"], "answer": 0, "explanation": "ارتبطت الزراعة والاقتصاد المصري بنظام فيضان النيل."}, {"topic": "English — Question Words", "q": "______ do you go to your Azhar institute? — At 7:30 a.m.", "options": ["When", "Where", "Who", "Which"], "answer": 0, "explanation": "نستخدم When للسؤال عن الوقت والزمن."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>
