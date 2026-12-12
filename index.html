@@ -3,10 +3,15 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة امتحانات الأزهر الشريف التفاعلية الشاملة | لجميع الطلاب</title>
-  <meta name="description" content="منصة تعليمية مجانية مفتوحة لجميع طلاب الأزهر الشريف — 11 اختباراً تفاعلياً بالتصحيح الفوري وشهادات التقدير + دليل روابط نماذج جميع الصفوف من الثالث الابتدائي حتى الثاني الثانوي." />
-  <meta property="og:title" content="بوابة امتحانات الأزهر الشريف التفاعلية الشاملة" />
-  <meta property="og:description" content="اختبارات إلكترونية تفاعلية بمؤقت وتصحيح فوري وشهادات اجتياز + روابط امتحانات جميع الصفوف الأزهرية." />
+  <meta http-equiv="Cache-Control" content="no-cache, no-store, must-revalidate" />
+  <meta http-equiv="Pragma" content="no-cache" />
+  <meta http-equiv="Expires" content="0" />
+  <title>بوابة امتحانات الأزهر الشريف التفاعلية الشاملة (v2.0) | لجميع الطلاب</title>
+  <meta name="description" content="منصة تعليمية مجانية مفتوحة لجميع طلاب الأزهر الشريف — 11 اختباراً تفاعلياً بالتصحيح الفوري وشهادات التقدير + دليل روابط نماذج جميع الصفوف." />
+  <link rel="canonical" href="https://abozaizon.github.io/azhar-exams/" />
+  <meta property="og:title" content="بوابة امتحانات الأزهر الشريف التفاعلية الشاملة (v2.0) | لجميع الطلاب" />
+  <meta property="og:description" content="منصة تعليمية مجانية مفتوحة لجميع طلاب الأزهر الشريف — 11 اختباراً تفاعلياً بالتصحيح الفوري وشهادات التقدير + دليل روابط نماذج جميع الصفوف." />
+  <meta property="og:url" content="https://abozaizon.github.io/azhar-exams/" />
   <meta property="og:type" content="website" />
   <link rel="icon" type="image/svg+xml" href="data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' viewBox='0 0 64 64'%3E%3Crect width='64' height='64' rx='16' fill='%23064e3b'/%3E%3Ccircle cx='32' cy='32' r='22' fill='none' stroke='%23f59e0b' stroke-width='3'/%3E%3Ctext x='32' y='40' font-size='22' font-family='serif' font-weight='bold' fill='%23fef3c7' text-anchor='middle'%3E%D8%A3%3C/text%3E%3C/svg%3E" />
   <link rel="preconnect" href="https://fonts.googleapis.com">
@@ -43,11 +48,10 @@
       background-size: 22px 22px;
     }
 
-    /* Header */
     .azhar-header {
       background: linear-gradient(135deg, #04392b 0%, var(--emerald-dark) 55%, var(--emerald-main) 100%);
       color: #fff;
-      padding: 26px 20px 30px;
+      padding: 24px 20px 28px;
       border-bottom: 4px solid var(--gold-main);
       position: relative;
       overflow: hidden;
@@ -92,7 +96,7 @@
     }
     .brand-title h1 {
       font-family: 'Amiri', 'Cairo', serif;
-      font-size: 1.75rem;
+      font-size: 1.7rem;
       line-height: 1.3;
       color: #fff;
     }
@@ -111,19 +115,22 @@
       border: 1px solid rgba(255,255,255,0.25);
       padding: 6px 13px;
       border-radius: 999px;
-      font-size: 0.84rem;
+      font-size: 0.83rem;
       font-weight: 700;
       color: #fef3c7;
     }
+    .pill-badge.version-tag {
+      background: rgba(245, 158, 11, 0.25);
+      border-color: #fde68a;
+      color: #fff;
+    }
 
-    /* Container */
     .container {
       max-width: 1140px;
       margin: 0 auto;
       padding: 22px 16px 60px;
     }
 
-    /* Student Profile Bar */
     .student-bar {
       background: var(--card-bg);
       border: 1.5px solid var(--gold-border);
@@ -135,7 +142,7 @@
     .student-bar-title {
       font-weight: 800;
       color: var(--emerald-dark);
-      font-size: 0.98rem;
+      font-size: 0.96rem;
       margin-bottom: 10px;
       display: flex;
       align-items: center;
@@ -171,7 +178,6 @@
       background: #fff;
     }
 
-    /* Top Tabs */
     .main-nav {
       display: flex;
       flex-wrap: wrap;
@@ -185,11 +191,12 @@
       background: #fff;
       font-family: 'Cairo', sans-serif;
       font-weight: 700;
-      font-size: 0.95rem;
+      font-size: 0.94rem;
       color: var(--text-main);
       cursor: pointer;
+      text-decoration: none;
       transition: all 0.2s;
-      display: flex;
+      display: inline-flex;
       align-items: center;
       gap: 8px;
     }
@@ -201,7 +208,6 @@
       box-shadow: 0 4px 12px rgba(6, 78, 59, 0.2);
     }
 
-    /* Filter & Search Bar */
     .filter-row {
       display: flex;
       flex-wrap: wrap;
@@ -242,10 +248,9 @@
       background: #fff;
     }
 
-    /* Exam Cards Grid */
     .exams-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(320px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(330px, 1fr));
       gap: 18px;
     }
     .exam-card {
@@ -258,7 +263,6 @@
       justify-content: space-between;
       box-shadow: 0 4px 14px rgba(0,0,0,0.03);
       transition: transform 0.2s, box-shadow 0.2s, border-color 0.2s;
-      position: relative;
     }
     .exam-card:hover {
       transform: translateY(-3px);
@@ -291,7 +295,7 @@
       border: 1px solid var(--gold-border);
     }
     .exam-card h3 {
-      font-size: 1.12rem;
+      font-size: 1.1rem;
       color: var(--emerald-dark);
       margin-bottom: 8px;
       line-height: 1.45;
@@ -299,7 +303,7 @@
     .exam-card p {
       font-size: 0.88rem;
       color: var(--text-muted);
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .card-meta {
       display: flex;
@@ -311,7 +315,7 @@
       background: #f8fafc;
       padding: 8px 12px;
       border-radius: 10px;
-      margin-bottom: 14px;
+      margin-bottom: 12px;
     }
     .completed-pill {
       background: var(--success-bg);
@@ -324,22 +328,45 @@
       margin-bottom: 10px;
       display: inline-block;
     }
+    .card-actions-row {
+      display: flex;
+      gap: 8px;
+      align-items: stretch;
+    }
     .btn-primary {
-      width: 100%;
-      padding: 11px 16px;
+      flex: 1;
+      padding: 10px 14px;
       border: none;
       border-radius: 11px;
       background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-main));
       color: #fff;
       font-family: 'Cairo', sans-serif;
       font-weight: 800;
-      font-size: 0.95rem;
+      font-size: 0.92rem;
       cursor: pointer;
+      text-decoration: none;
+      text-align: center;
       transition: opacity 0.2s;
     }
     .btn-primary:hover { opacity: 0.93; }
+    .btn-secondary-link {
+      padding: 10px 12px;
+      border-radius: 11px;
+      border: 1.5px solid var(--gold-main);
+      background: var(--gold-light);
+      color: var(--gold-dark);
+      font-family: 'Cairo', sans-serif;
+      font-weight: 800;
+      font-size: 0.84rem;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      white-space: nowrap;
+    }
+    .btn-secondary-link:hover { background: #fef3c7; }
 
-    /* Grades Links Directory */
     .grades-section {
       background: #fff;
       border-radius: 16px;
@@ -349,14 +376,14 @@
     }
     .grades-section h2 {
       color: var(--emerald-dark);
-      font-size: 1.25rem;
+      font-size: 1.22rem;
       margin-bottom: 14px;
       border-bottom: 2px solid var(--gold-border);
       padding-bottom: 8px;
     }
     .grade-links-grid {
       display: grid;
-      grid-template-columns: repeat(auto-fill, minmax(260px, 1fr));
+      grid-template-columns: repeat(auto-fill, minmax(265px, 1fr));
       gap: 12px;
     }
     .grade-link-card {
@@ -371,7 +398,7 @@
     }
     .grade-link-card h4 {
       color: var(--emerald-dark);
-      font-size: 1rem;
+      font-size: 0.98rem;
     }
     .grade-actions {
       display: flex;
@@ -398,6 +425,31 @@
       font-weight: 700;
       font-size: 0.82rem;
       cursor: pointer;
+    }
+
+    .url-directory-table {
+      width: 100%;
+      border-collapse: collapse;
+      margin-top: 10px;
+      font-size: 0.88rem;
+    }
+    .url-directory-table th, .url-directory-table td {
+      border: 1px solid var(--border-soft);
+      padding: 10px 12px;
+      text-align: right;
+    }
+    .url-directory-table th {
+      background: var(--emerald-light);
+      color: var(--emerald-dark);
+      font-weight: 800;
+    }
+    .url-code {
+      font-family: 'JetBrains Mono', monospace;
+      font-size: 0.8rem;
+      direction: ltr;
+      display: inline-block;
+      color: #0369a1;
+      word-break: break-all;
     }
 
     /* Active Exam View */
@@ -446,6 +498,8 @@
       font-weight: 700;
       font-size: 0.85rem;
       cursor: pointer;
+      text-decoration: none;
+      color: var(--text-main);
     }
     .hud-btn.gold { background: var(--gold-light); border-color: var(--gold-main); color: var(--gold-dark); }
     .progress-track {
@@ -623,7 +677,6 @@
       border: 1px solid #cbd5e1;
     }
 
-    /* Certificate */
     .certificate {
       background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%);
       border: 4px double var(--gold-main);
@@ -671,33 +724,32 @@
       body { background: #fff; }
       .certificate, .question-card { break-inside: avoid; box-shadow: none; }
     }
-  </style>
+</style>
 </head>
 <body>
-
   <header class="azhar-header">
     <div class="header-inner">
       <div class="brand-box">
         <div class="crest">الأزهر</div>
         <div class="brand-title">
           <h1>بوابة امتحانات الأزهر الشريف التفاعلية الشاملة</h1>
-          <p>منصة تعليمية مجانية مفتوحة لجميع الطلاب — ١١ اختباراً تفاعلياً بالتصحيح الفوري وشهادات التقدير + روابط جميع الصفوف</p>
+          <p>منصة تعليمية مجانية مفتوحة لجميع الطلاب — ١١ اختباراً تفاعلياً بصفحات مستقلة + دليل روابط جميع الصفوف</p>
         </div>
       </div>
       <div class="header-badges">
-        <span class="pill-badge">📚 ١١ امتحاناً تفاعلياً شاملاً</span>
+        <span class="pill-badge version-tag">✨ النسخة المحدثة v2.0</span>
+        <span class="pill-badge">📚 ١١ صفحة امتحان مستقلة</span>
         <span class="pill-badge">🎓 من ٣ ابتدائي إلى ٢ ثانوي</span>
-        <span class="pill-badge">🖨️ شهادة نتيجة + طباعة A4</span>
       </div>
     </div>
   </header>
 
   <div class="container">
-    <!-- Student Data Bar -->
+    
     <section class="student-bar no-print">
       <div class="student-bar-title">
         <span>👤 بيانات الطالب / الطالبة (تُحفظ تلقائياً وتظهر في شهادة النتيجة لجميع الاختبارات)</span>
-        <button class="hud-btn gold" onclick="sharePortal()">🔗 نسخ رابط البوابة لمشاركتها مع الطلاب</button>
+        <button class="hud-btn gold" onclick="sharePortal()">🔗 نسخ رابط الصفحة الحالية لمشاركتها مع الطلاب</button>
       </div>
       <div class="student-fields">
         <div class="field-group">
@@ -725,12 +777,12 @@
       </div>
     </section>
 
-    <!-- Main Portal View -->
+
     <div id="portalLobby">
       <nav class="main-nav no-print">
-        <button class="nav-btn active" id="tabInteractive" onclick="switchLobbyTab('interactive')">⚡ الامتحانات التفاعلية الإلكترونية (١١ نموذجاً شاملاً)</button>
+        <button class="nav-btn active" id="tabInteractive" onclick="switchLobbyTab('interactive')">⚡ الامتحانات التفاعلية الإلكترونية (١١ صفحة مستقلة)</button>
         <button class="nav-btn" id="tabAllGrades" onclick="switchLobbyTab('grades')">🗂️ دليل امتحانات جميع الصفوف الرسمية (٣ ابتدائي — ٢ ثانوي)</button>
-        <button class="nav-btn" id="tabHostGuide" onclick="switchLobbyTab('host')">🌐 تعليمات التحديث والنشر على GitHub Pages</button>
+        <button class="nav-btn" id="tabDirectory" onclick="switchLobbyTab('directory')">🔗 فهرس روابط جميع صفحات الموقع المباشرة (URLs)</button>
       </nav>
 
       <!-- Tab 1: Interactive Exams -->
@@ -752,13 +804,14 @@
 
       <!-- Tab 2: All Grades Official Models -->
       <div id="viewAllGrades" class="hidden">
-        <div class="filter-row no-print">
+        <div class="filter-row no-print" style="justify-content:space-between;">
           <div class="chip-group" id="stageChips">
             <button class="chip active" onclick="filterStages('all', this)">جميع المراحل</button>
             <button class="chip" onclick="filterStages('primary', this)">المرحلة الابتدائية (٣–٦)</button>
             <button class="chip" onclick="filterStages('prep', this)">المرحلة الإعدادية (١–٣)</button>
             <button class="chip" onclick="filterStages('sec', this)">المرحلة الثانوية (١–٢)</button>
           </div>
+          <a class="btn-secondary-link" href="./grades.html">فتح صفحة دليل الصفوف المستقلة (grades.html) ↗</a>
         </div>
         <div class="grades-section">
           <h2>أولاً: نماذج امتحانات شهري أكتوبر ونوفمبر (قطاع المعاهد الأزهرية)</h2>
@@ -770,33 +823,29 @@
         </div>
       </div>
 
-      <!-- Tab 3: GitHub Pages Hosting Instructions -->
-      <div id="viewHostGuide" class="hidden">
+      <!-- Tab 3: Complete Site URL Directory -->
+      <div id="viewDirectory" class="hidden">
         <div class="grades-section">
-          <h2>🚀 خطوات رفع الحزمة على GitHub Pages وتشغيل الرابط فوراً</h2>
-          <p style="margin-bottom:14px; color:var(--text-muted);">لضمان عمل موقعك على GitHub Pages بدون أي أخطاء، تأكد من <strong>فك ضغط ملف ZIP أولاً</strong> على جهازك، ثم رفع الملفات المستخرجة (<code>index.html</code> و <code>.nojekyll</code> و <code>404.html</code> و <code>README.md</code>) مباشرة إلى الجذر الرئيسي (Root) للمستودع وليس داخل مجلد فرعي:</p>
-          <div class="grade-links-grid">
-            <div class="grade-link-card">
-              <h4>1️⃣ فك الضغط ورفع الملفات إلى الجذر</h4>
-              <p style="font-size:0.88rem; color:var(--text-muted);">افتح المستودع <strong>github.com/abozaizon/azhar-exams</strong> واضغط <strong>Add file → Upload files</strong>، ثم اسحب الملفات الأربعة المستخرجة (أهمها <code>index.html</code>) واضغط <strong>Commit changes</strong>.</p>
-              <a class="btn-link" href="https://github.com/abozaizon/azhar-exams" target="_blank" rel="noopener">فتح المستودع على GitHub ↗</a>
-            </div>
-            <div class="grade-link-card">
-              <h4>2️⃣ التأكد من إعدادات Pages وكون المستودع Public</h4>
-              <p style="font-size:0.88rem; color:var(--text-muted);">من <strong>Settings → General</strong> تأكد أن المستودع <strong>Public</strong>، ومن <strong>Settings → Pages</strong> اختر Branch: <strong>main</strong> والمجلد <strong>/ (root)</strong> ثم اضغط <strong>Save</strong>.</p>
-              <a class="btn-link" href="https://github.com/abozaizon/azhar-exams/settings/pages" target="_blank" rel="noopener">فتح إعدادات Pages ↗</a>
-            </div>
-            <div class="grade-link-card">
-              <h4>3️⃣ متابعة البناء وفتح رابط الطلاب المباشر</h4>
-              <p style="font-size:0.88rem; color:var(--text-muted);">انتظر 1–2 دقيقة حتى تظهر العلامة الخضراء في تبويب <strong>Actions</strong>، ثم شارك الرابط المباشر <code>https://abozaizon.github.io/azhar-exams/</code> مع جميع الطلاب.</p>
-              <a class="btn-link" href="https://abozaizon.github.io/azhar-exams/" target="_blank" rel="noopener">فتح البوابة المنشورة ↗</a>
-            </div>
+          <h2>🔗 فهرس جميع روابط صفحات البوابة المباشرة على GitHub Pages</h2>
+          <p style="margin-bottom:12px; color:var(--text-muted);">جميع الصفحات التالية مرفقة كملفات HTML مستقلة داخل الحزمة بحيث يفتح كل رابط مباشرة ويعمل للمشاركة على واتساب وتيليجرام:</p>
+          <div style="overflow-x:auto;">
+            <table class="url-directory-table">
+              <thead>
+                <tr>
+                  <th>#</th>
+                  <th>اسم الصفحة / الامتحان</th>
+                  <th>الرابط المباشر الصحيح (URL)</th>
+                  <th>نسخ</th>
+                </tr>
+              </thead>
+              <tbody id="urlDirectoryBody"></tbody>
+            </table>
           </div>
         </div>
       </div>
     </div>
 
-    <!-- Active Exam Workspace -->
+    
     <div id="examWorkspace" class="hidden">
       <div class="exam-hud no-print">
         <div class="hud-top">
@@ -829,319 +878,18 @@
       <div id="resultArea"></div>
     </div>
 
+
     <footer class="footer-note no-print">
-      بوابة امتحانات الأزهر الشريف التفاعلية الشاملة — متاحة مجاناً لجميع طلاب المعاهد الأزهرية | استضافة GitHub Pages
+      بوابة امتحانات الأزهر الشريف التفاعلية الشاملة (الإصدار v2.0) — <a href="https://abozaizon.github.io/azhar-exams/" style="color:var(--emerald-dark); font-weight:700;">https://abozaizon.github.io/azhar-exams/</a>
     </footer>
   </div>
 
   <script>
-    const OFFICIAL_MODELS = {
-      octNov: [
-        { grade: "الصف الثالث الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1FK6175Fu3/" },
-        { grade: "الصف الرابع الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1Ap2M9GW8E/" },
-        { grade: "الصف الخامس الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1L5TBena3r/" },
-        { grade: "الصف السادس الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1FaPyJKVnc/" },
-        { grade: "الصف الأول الإعدادي الأزهري", stage: "prep", url: "https://www.facebook.com/share/p/1Kxn1gmRiG/" },
-        { grade: "الصف الثاني الإعدادي الأزهري", stage: "prep", url: "https://www.facebook.com/share/p/1Kxn1gmRiG/" }
-      ],
-      term1: [
-        { grade: "الصف الثالث الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1FmfQJXYPj/" },
-        { grade: "الصف الرابع الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1A3dCP6n7G/" },
-        { grade: "الصف الخامس الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1Fpm5hywEy/" },
-        { grade: "الصف السادس الابتدائي الأزهري", stage: "primary", url: "https://www.facebook.com/share/p/1CUQQ1L5Sd/" },
-        { grade: "الصف الأول الإعدادي الأزهري", stage: "prep", url: "https://www.facebook.com/share/p/1EeoyByzph/" },
-        { grade: "الصف الثاني الإعدادي الأزهري", stage: "prep", url: "https://www.facebook.com/share/p/1A1zp9v9S3/" },
-        { grade: "الصف الثالث الإعدادي الأزهري", stage: "prep", url: "https://www.facebook.com/share/p/1A2UjBWxaQ/" },
-        { grade: "الصف الأول الثانوي الأزهري", stage: "sec", url: "https://www.facebook.com/share/p/1Hd8j8ahxw/" },
-        { grade: "الصف الثاني الثانوي الأزهري", stage: "sec", url: "https://www.facebook.com/share/p/1AAxZ9sybM/" }
-      ]
-    };
-
-    const EXAMS_DB = [
-      {
-        id: "physics_ar",
-        title: "امتحان العلوم الشامل (فرع الفيزياء) — عربي",
-        category: "science",
-        catLabel: "العلوم والفيزياء",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 20,
-        totalMarks: 24,
-        desc: "اختبار تفاعلي شامل في الكثافة والطفو، طاقة الوضع والحركة، تحولات الطاقة والعمود البسيط، وانتقال الحرارة والتوصيل الكهربائي.",
-        wordBank: ["الكثافة", "الطاقة الميكانيكية", "الإشعاع الحراري", "طاقة الوضع", "العمود الكهربائي البسيط"],
-        questions: [
-          { type: "mcq", deg: 2, q: "إذا كانت كثافة مادة ما تساوي 0.8 جم/سم³، فإنها عند وضعها في الماء النقي (كثافته 1 جم/سم³) ..........", options: ["تغوص في الماء", "تطفو فوق سطح الماء", "تتعلق في منتصف الماء", "تذوب فوراً"], ans: 1, exp: "لأن كثافة المادة (0.8 جم/سم³) أقل من كثافة الماء النقي (1 جم/سم³) فتطفو فوق سطحه." },
-          { type: "mcq", deg: 2, q: "في العمود الكهربائي البسيط تتحول الطاقة .......... إلى طاقة كهربية.", options: ["الحرارية", "الميكانيكية", "الكيميائية", "الضوئية"], ans: 2, exp: "يعتمد العمود البسيط على التفاعلات الكيميائية في محلول حمض الكبريتيك المخفف لتحويل الطاقة الكيميائية إلى كهربية." },
-          { type: "mcq", deg: 2, q: "تنتقل حرارة الشمس إلينا عن طريق ..........", options: ["التوصيل فقط", "الحمل فقط", "الإشعاع", "التوصيل والحمل"], ans: 2, exp: "الإشعاع الحراري لا يحتاج إلى وسط مادي لانتقال الحرارة، لذا تنتقل حرارة الشمس عبر الفضاء بالإشعاع." },
-          { type: "mcq", deg: 2, q: "إذا زادت سرعة جسم متحرك إلى الضعف مع ثبوت كتلته، فإن طاقة حركته ..........", options: ["تقل للنصف", "تزداد للضعف", "تزداد إلى أربعة أمثالها", "تظل ثابتة"], ans: 2, exp: "طاقة الحركة = ½ × الكتلة × مربع السرعة، فعند مضاعفة السرعة (2)² = 4 أمثال." },
-          { type: "mcq", deg: 2, q: "تُصنع مقابض أواني الطهي من الخشب أو البلاستيك لأنها مواد ..........", options: ["جيدة التوصيل للحرارة", "رديئة التوصيل للحرارة", "عالية الكثافة", "مغناطيسية"], ans: 1, exp: "الخشب والبلاستيك من المواد العازلة (رديئة التوصيل للحرارة) لحماية اليد عند الاستخدام." },
-          { type: "tf", deg: 2, q: "مجموع طاقتي الوضع والحركة للجسم عند أي نقطة أثناء سقوطه يظل مقداراً ثابتاً.", ans: true, exp: "صواب؛ طبقاً لقانون بقاء الطاقة الميكانيكية (الطاقة الميكانيكية = طاقة الوضع + طاقة الحركة = مقدار ثابت)." },
-          { type: "tf", deg: 2, q: "الحجوم المتساوية من المواد المختلفة لها كتل متساوية.", ans: false, exp: "خطأ؛ الحجوم المتساوية من المواد المختلفة لها كتل مختلفة لاختلاف كثافة كل مادة عن الأخرى." },
-          { type: "tf", deg: 2, q: "المحلول السكري في الماء من المحاليل رديئة التوصيل للكهرباء.", ans: true, exp: "صواب؛ محلول السكر في الماء لا يتأين لذا فهو رديء التوصيل للكهرباء بعكس محاليل الأحماض والقلويات والأملاح." },
-          { type: "text", deg: 2, q: "اكتب المصطلح العلمي: كتلة وحدة الحجوم من المادة (أو كتلة 1 سم³ من المادة).", accepted: ["الكثافه", "كثافه"], modelAns: "الكثافة", exp: "الكثافة (ث) = الكتلة (ك) ÷ الحجم (ح)." },
-          { type: "text", deg: 2, q: "اكتب المصطلح العلمي: مجموع طاقتي الوضع والحركة للجسم.", accepted: ["الطاقه الميكانيكيه", "طاقه ميكانيكيه"], modelAns: "الطاقة الميكانيكية", exp: "الطاقة الميكانيكية هي مجموع طاقتي الوضع والحركة المؤثرة على الجسم." },
-          { type: "text", deg: 2, q: "مسألة: قطعة من الحديد كتلتها 78 جرام وحجمها 10 سم³، احسب كثافتها بوحدة جم/سم³ (اكتب الرقم فقط).", accepted: ["7.8", "7,8"], modelAns: "7.8 جم/سم³", exp: "الكثافة = الكتلة ÷ الحجم = 78 ÷ 10 = 7.8 جم/سم³." },
-          { type: "text", deg: 2, q: "مسألة: جسم وزنه 20 نيوتن موضوع على ارتفاع 5 أمتار من سطح الأرض، احسب طاقة وضعه بالجول (اكتب الرقم فقط).", accepted: ["100"], modelAns: "100 جول", exp: "طاقة الوضع = الوزن × الارتفاع = 20 × 5 = 100 جول." }
-        ]
-      },
-      {
-        id: "science_en_bi",
-        title: "Comprehensive Science Exam (Languages + ترجمة عربية)",
-        category: "languages",
-        catLabel: "Science (لغات)",
-        lang: "EN + ترجمة عربي",
-        isLtr: true,
-        hasBilingualHelp: true,
-        durationMin: 25,
-        totalMarks: 24,
-        desc: "امتحان العلوم الشامل لمدارس اللغات (Modern Periodic Table, Scientific Term, Give Reason) مع زر ترجمة عربية فورية للتوضيح.",
-        wordBank: ["Periodic Law", "Metalloids", "Valence electrons", "Atomic number", "Halogens"],
-        questions: [
-          { type: "mcq", deg: 2, q: "Elements in the modern periodic table are arranged in an ascending order according to their ..........", ar: "تُرتَّب العناصر في الجدول الدوري الحديث ترتيباً تصاعدياً حسب ..........", options: ["Atomic masses", "Atomic numbers", "Neutron numbers", "Densities"], ans: 1, exp: "Moseley arranged elements in ascending order according to their atomic numbers. (رتّب موزلي العناصر تصاعدياً حسب أعدادها الذرية)." },
-          { type: "mcq", deg: 2, q: "An element with atomic number 17 (₁₇Cl) is located in period .......... and group ..........", ar: "العنصر الذي عدده الذري 17 (الكلور) يقع في الدورة .......... والمجموعة ..........", options: ["Period 2, Group 7A", "Period 3, Group 7A (17)", "Period 3, Group 1A", "Period 4, Group 2A"], ans: 1, exp: "Electronic configuration of ₁₇Cl is (2, 8, 7): 3 energy levels = Period 3, 7 outer electrons = Group 7A (17)." },
-          { type: "mcq", deg: 2, q: "Silicon (₁₄Si) belongs to the category of ..........", ar: "ينتمي عنصر السيليكون (₁₄Si) إلى فئة ..........", options: ["Alkali metals", "Inert gases", "Metalloids (Semi-metals)", "Halogens"], ans: 2, exp: "Silicon (₁₄Si) is a metalloid that shares properties of both metals and nonmetals. (السيليكون من أشباه الفلزات)." },
-          { type: "mcq", deg: 2, q: "The most active metal in the periodic table is ..........", ar: "أنشط الفلزات في الجدول الدوري هو عنصر ..........", options: ["Sodium (Na)", "Lithium (Li)", "Cesium (Cs)", "Magnesium (Mg)"], ans: 2, exp: "Cesium (Cs) has the largest atomic size among metals, so it loses its valence electron most easily. (السيزيوم أكبر الفلزات حجماً ذرياً)." },
-          { type: "tf", deg: 2, q: "Elements of the same vertical group have the same number of electrons in the outermost energy level.", ar: "عناصر المجموعة الرأسية الواحدة تتشابه في عدد إلكترونات مستوى الطاقة الأخير.", ans: true, exp: "True; elements in the same group have identical valence electron counts, giving them similar chemical properties." },
-          { type: "tf", deg: 2, q: "Inert gases (Group 0) have 8 electrons in their outer shell except Helium which has 2 electrons.", ar: "الغازات الخاملة (المجموعة الصفرية) تحتوي على 8 إلكترونات في مستواها الأخير ما عدا الهيليوم فيحتوي على إلكترونين.", ans: true, exp: "True; Helium (₂He) is saturated with 2 electrons in K-shell, while other noble gases have 8." },
-          { type: "tf", deg: 2, q: "Atomic size increases across a period from left to right as atomic number increases.", ar: "يزداد الحجم الذري في الدورة الواحدة من اليسار إلى اليمين بزيادة العدد الذري.", ans: false, exp: "False; atomic size decreases across a period from left to right due to increased nuclear attraction." },
-          { type: "text", deg: 2, q: "Write the scientific term: Elements whose properties are intermediate between metals and nonmetals.", ar: "اكتب المصطلح العلمي: عناصر تجمع خواصها بين خواص الفلزات وخواص اللافلزات.", accepted: ["metalloids", "semi-metals", "semimetals"], modelAns: "Metalloids (أشباه الفلزات)", exp: "Metalloids include Boron, Silicon, Germanium, Arsenic, Antimony, and Tellurium." },
-          { type: "text", deg: 2, q: "Write the scientific term: The number of protons inside the nucleus of an atom.", ar: "اكتب المصطلح العلمي: عدد البروتونات الموجبة الموجودة داخل نواة الذرة.", accepted: ["atomic number"], modelAns: "Atomic number (العدد الذري)", exp: "Atomic number equals the number of protons in the nucleus." },
-          { type: "text", deg: 2, q: "Determine the period number of Silicon (₁₄Si) [write the number only: 1, 2, 3, or 4].", ar: "حدد رقم الدورة لعنصر السيليكون (₁₄Si) [اكتب الرقم فقط].", accepted: ["3", "third", "period 3"], modelAns: "Period 3 (الدورة الثالثة)", exp: "₁₄Si distributes as (2, 8, 4) across 3 energy levels -> Period 3." },
-          { type: "mcq", deg: 2, q: "Give Reason: Both Sodium (₁₁Na) and Potassium (₁₉K) are located in the same group (1A) because ..........", ar: "علل لما يأتي: يقع كل من الصوديوم (₁₁Na) والبوتاسيوم (₁₉K) في مجموعة واحدة (1A) لأن ..........", options: ["They have the same number of energy levels", "Each has 1 electron in its outermost energy level", "They have the same atomic mass", "Both are nonmetals"], ans: 1, exp: "₁₁Na (2,8,1) and ₁₉K (2,8,8,1) both end with 1 electron in their valence shell." },
-          { type: "mcq", deg: 2, q: "Give Reason: Water molecule (H₂O) is a polar compound because ..........", ar: "علل لما يأتي: جزيء الماء (H₂O) مركب قطبي لأن ..........", options: ["It boils at 100°C", "The difference in electronegativity between oxygen and hydrogen is relatively high", "It has covalent triple bonds", "It conducts electricity when pure"], ans: 1, exp: "Polar compounds have a relatively high electronegativity difference between their bonded elements." }
-        ]
-      },
-      {
-        id: "shafii_fiqh",
-        title: "الامتحان الشامل في الفقه الشافعي — أولى إعدادي أزهري",
-        category: "sharia",
-        catLabel: "الفقه الشافعي",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 25,
-        totalMarks: 24,
-        desc: "اختبار تفاعلي شامل في الطهارة وأقسام المياه، الدباغ والأواني، فرائض وسنن الوضوء، الغسل، المسح على الخفين، التيمم، وإزالة النجاسة بالأدلة.",
-        wordBank: ["الماء المطلق", "الدباغ", "النية", "المسح على الخفين", "النجاسة المغلظة"],
-        questions: [
-          { type: "mcq", deg: 2, q: "الطهارة في اللغة هي ..........", options: ["النظافة والحُسن", "الوضوء فقط", "إزالة الخبث دون الحدث", "الغسل بالماء الساخن"], ans: 0, exp: "الطهارة لغةً: النظافة والحسن، وشرعاً: فعل ما تُستباح به الصلاة." },
-          { type: "mcq", deg: 2, q: "الماء الذي تغيّر لونه أو طعمه أو ريحه بشيء طاهر تغيّراً كثيراً يسلب عنه اسم الماء يكون حكمه ..........", options: ["طهوراً مكروهاً", "طاهراً في نفسه غير مطهِّر لغيره", "متنجساً", "طهوراً بلا كراهة"], ans: 1, exp: "إذا تغير الماء بطاهر تغيراً كثيراً يسلب عنه إطلاق اسم الماء (كالشاي والمرق) صار طاهراً في نفسه غير مطهر لغيره." },
-          { type: "mcq", deg: 2, q: "عدد فرائض الوضوء في المذهب الشافعي .......... فرائض.", options: ["أربعة", "خمسة", "ستة", "سبعة"], ans: 2, exp: "فرائض الوضوء ستة: النية، غسل الوجه، غسل اليدين مع المرفقين، مسح شيء من الرأس، غسل الرجلين مع الكعبين، والترتيب." },
-          { type: "mcq", deg: 2, q: "مدة المسح على الخفين للمسافر ..........", options: ["يوم وليلة", "يومان بلياليهما", "ثلاثة أيام بلياليهن", "أسبوع كامل"], ans: 2, exp: "يمسح المقيم يوماً وليلة (24 ساعة)، والمسافر ثلاثة أيام بلياليهن (72 ساعة) لحديث علي رضي الله عنه." },
-          { type: "mcq", deg: 2, q: "النجاسة المغلظة (كنجاسة الكلب والخنزير) تُطهَّر بغسلها .......... إحداهن بالتراب الطهور.", options: ["ثلاث مرات", "خمس مرات", "سبع مرات", "مرة واحدة"], ans: 2, exp: "لقوله ﷺ: «طهور إناء أحدكم إذا ولغ فيه الكلب أن يغسله سبع مرات أولاهن بالتراب»." },
-          { type: "tf", deg: 2, q: "تطهر جلود الميتة بالدباغ ظاهراً وباطناً إلا جلد الكلب والخنزير وما تولد منهما.", ans: true, exp: "صواب؛ لحديث: «أيما إهاب دُبغ فقد طهُر»، ويُستثنى الكلب والخنزير لنجاسة عينهما." },
-          { type: "tf", deg: 2, q: "يُشترط في التيمم مسح جميع الرأس والرجلين بالتراب.", ans: false, exp: "خطأ؛ أركان التيمم أربعة فقط: النية، ومسح الوجه، ومسح اليدين مع المرفقين، والترتيب." },
-          { type: "tf", deg: 2, q: "بول الصبي الذكر الذي لم يبلغ الحولين ولم يأكل أو يشرب للتغذي غير اللبن نجاسته مخففة يُكتفى فيها بالرش.", ans: true, exp: "صواب؛ يُرش الماء عليه حتى يعمه ويغلبه دون اشتراط السيلان." },
-          { type: "text", deg: 2, q: "اكتب المصطلح الفقهي: هو ما يقع على اسم الماء بلا قيد (كماء المطر والبحر والنهر) وهو طاهر في نفسه مطهِّر لغيره.", accepted: ["الماء المطلق", "ماء مطلق", "الماء الطهور", "طهور"], modelAns: "الماء المطلق (الطهور)", exp: "الماء المطلق هو الباقي على أصل خلقته فيكون طهوراً." },
-          { type: "text", deg: 2, q: "اكتب المصطلح الفقهي: قصد الشيء مقترناً بفعله، ومحلها القلب ووقتُها عند غسل أول جزء من الوجه في الوضوء.", accepted: ["النيه", "نيه"], modelAns: "النية", exp: "النية ركن أساسي في الوضوء والغسل والتيمم لحديث «إنما الأعمال بالنيات»." },
-          { type: "mcq", deg: 2, q: "القلتان في تقدير الماء الكثير تساويان تقريباً .......... رطلاً بغدادياً.", options: ["مائة رطل", "ثلاثمائة رطل", "خمسمائة رطل", "ألف رطل"], ans: 2, exp: "القلتان خمسمائة رطل بغدادي تقريباً (نحو 190–216 لتراً)." },
-          { type: "mcq", deg: 2, q: "حكم استعمال أواني الذهب والفضة في الأكل والشرب لغير ضرورة ..........", options: ["مكروه تنزيهاً", "مباح", "حرام", "خلاف الأولى"], ans: 2, exp: "يحرم استعمال واتخاذ أواني الذهب والفضة لنهي النبي ﷺ الصريح عن الشرب والأكل فيها." }
-        ]
-      },
-      {
-        id: "sharia_all",
-        title: "الامتحان الشامل في المواد الشرعية (أصول الدين والفقه)",
-        category: "sharia",
-        catLabel: "المواد الشرعية",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 25,
-        totalMarks: 20,
-        desc: "امتحان جامع يغطي التوحيد، السيرة النبوية، الحديث الشريف، التفسير، والفقه لطلاب الصف الأول الإعدادي الأزهري.",
-        wordBank: ["علم التوحيد", "الصفات الواجبة لله", "دار الأرقم", "الحديث الشريف", "الصدق"],
-        questions: [
-          { type: "mcq", deg: 2, q: "(توحيد) الحكم العقلي ينحصر في ثلاثة أقسام هي ..........", options: ["الواجب والجائز والمستحيل", "الفرض والسنة والمباح", "الحلال والحرام والمكروه", "الماضي والحاضر والمستقبل"], ans: 0, exp: "أقسام الحكم العقلي ثلاثة: الواجب العقلي، والمستحيل العقلي، والجائز العقلي." },
-          { type: "mcq", deg: 2, q: "(توحيد) من الصفات السلبية الواجبة لله تعالى ..........", options: ["القدرة والإرادة", "القِدم والبقاء والمخالفة للحوادث", "العلم والحياة", "السمع والبصر"], ans: 1, exp: "الصفات السلبية خمس: القِدم، البقاء، المخالفة للحوادث، القيام بالنفس، الوحدانية." },
-          { type: "mcq", deg: 2, q: "(سيرة) اتخذ النبي ﷺ دار .......... مركزاً سرياً للدعوة وتربية الصحابة في مكة.", options: ["أبي بكر الصديق", "الأرقم بن أبي الأرقم", "عثمان بن عفان", "الندوة"], ans: 1, exp: "كانت دار الأرقم بن أبي الأرقم عند جبل الصفا أول مدرسة سرية في الإسلام." },
-          { type: "mcq", deg: 2, q: "(حديث) قال رسول الله ﷺ: «إنما الأعمال بالنيات، وإنما لكل امرئ ..........»", options: ["ما عمل", "ما نوى", "ما كسب", "ما قال"], ans: 1, exp: "رواه البخاري ومسلم عن عمر بن الخطاب رضي الله عنه: «وإنما لكل امرئ ما نوى»." },
-          { type: "mcq", deg: 2, q: "(تفسير) المراد بـ «المتقين» في قوله تعالى ﴿هُدًى لِّلْمُتَّقِينَ﴾ هم الذين ..........", options: ["يقتصرون على القول دون العمل", "يمتثلون أوامر الله ويجتنبون نواهيه", "يكثرون الجدال", "يؤخرون الصلاة"], ans: 1, exp: "التقوى هي وقاية النفس من عذاب الله بفعل المأمورات واجتناب المنهيات." },
-          { type: "tf", deg: 2, q: "(توحيد) الإيمان بالملائكة والكتب السماوية والرسل واليوم الآخر من أركان الإيمان الستة.", ans: true, exp: "صواب؛ أركان الإيمان ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره." },
-          { type: "tf", deg: 2, q: "(سيرة) استمرت الدعوة السرية في مكة المكرمة خمس سنوات كاملة.", ans: false, exp: "خطأ؛ استمرت الدعوة السرية ثلاث سنوات ثم نزل الأمر بالجهر بالدعوة." },
-          { type: "text", deg: 2, q: "(توحيد) اكتب المصطلح الشرعي: علم يبحث فيه عن ذات الله تعالى وما يجب له وما يجوز وما يستحيل، وعن الرسل والسمعيات.", accepted: ["علم التوحيد", "التوحيد", "اصول الدين"], modelAns: "علم التوحيد", exp: "علم التوحيد هو أشرف العلوم لتعلقه بذات الله تعالى وصفاته ورسله." },
-          { type: "text", deg: 2, q: "(فقه) اكتب المصطلح الشرعي: ما يُبتدأ به الوضوء والأعمال الطيبة بقول: بسم الله.", accepted: ["التسميه", "تسميه", "البسمله"], modelAns: "التسمية", exp: "التسمية من سنن الوضوء المؤكدة." },
-          { type: "mcq", deg: 2, q: "(حديث) من ثمرات الإخلاص في النية أن العمل المباح (كالأكل والنوم للتقوي على الطاعة) يصبح ..........", options: ["مكروهاً", "قُربةً يُثاب عليها المسلم", "لغواً لا أجر فيه", "واجباً عينياً"], ans: 1, exp: "بالنية الصالحة تتحول العادات المباحة إلى عبادات يثاب عليها المسلم." }
-        ]
-      },
-      {
-        id: "math_ar",
-        title: "امتحان الرياضيات الشامل (الجبر والهندسة حتى الدرس الثالث) — عربي",
-        category: "math",
-        catLabel: "الرياضيات والهندسة",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 25,
-        totalMarks: 20,
-        desc: "امتحان تفاعلي شامل في الجبر والأعداد النسبية والهندسة (العلاقات بين الزوايا، التوازي، والمثلث) مع خطوات الحل والبرهان.",
-        wordBank: ["المحايد الضربي", "متكاملتين", "متوازيين", "نصف", "8س"],
-        questions: [
-          { type: "mcq", deg: 2, q: "(جبر) المعكوس الجمعي للعدد |-3/5| هو ..........", options: ["3/5", "-3/5", "5/3", "-5/3"], ans: 1, exp: "القيمة المطلقة |-3/5| = 3/5، ومعكوسها الجمعي هو -3/5." },
-          { type: "mcq", deg: 2, q: "(جبر) درجة الحد الجبري 5س²ص³ هي الدرجة ..........", options: ["الثانية", "الثالثة", "الخامسة", "السادسة"], ans: 2, exp: "درجة الحد الجبري = مجموع أسس الرموز الجبرية = 2 + 3 = 5 (الخامسة)." },
-          { type: "mcq", deg: 2, q: "(جبر) إذا كانت الأعداد 3 ، 4 ، س ، 12 متناسبة، فإن قيمة س = ..........", options: ["6", "8", "9", "16"], ans: 2, exp: "3/4 = س/12 ⇐ س = (3 × 12) ÷ 4 = 9." },
-          { type: "mcq", deg: 2, q: "(هندسة) إذا كان ق(∠أ) = 55°، فإن قياس الزاوية المكملة لها يساوي ..........", options: ["35°", "125°", "145°", "305°"], ans: 1, exp: "الزاويتان المتكاملتان مجموع قياسيهما 180° ⇐ 180° - 55° = 125°." },
-          { type: "mcq", deg: 2, q: "(هندسة) إذا قطع مستقيم مستقيمين متوازيين، فإن كل زاويتين داخلتين وفي جهة واحدة من القاطع تكونان ..........", options: ["متتامتين", "متساويتين في القياس", "متكاملتين", "منعكستين"], ans: 2, exp: "الزاويتان الداخلتان وفي جهة واحدة من القاطع مجموع قياسيهما 180° (متكاملتان)." },
-          { type: "mcq", deg: 2, q: "(هندسة) في △ أ ب جـ، إذا كان ق(∠أ) = 50°، ق(∠ب) = 60°، فإن قياس الزاوية الخارجة للمثلث عند الرأس جـ يساوي ..........", options: ["70°", "110°", "120°", "130°"], ans: 1, exp: "قياس الزاوية الخارجة للمثلث = مجموع قياسَي الداخلتين عدا المجاورة لها = 50° + 60° = 110°." },
-          { type: "tf", deg: 2, q: "المحايد الضربي في مجموعة الأعداد النسبية (ن) هو الصفر.", ans: false, exp: "خطأ؛ المحايد الضربي في ن هو الواحد الصحيح (1)، أما الصفر فهو المحايد الجمعي." },
-          { type: "tf", deg: 2, q: "المستقيمان العموديان على ثالث في نفس المستوى يكونان متوازيين.", ans: true, exp: "صواب؛ المستقيمان العموديان على مستقيم ثالث في نفس المستوى متوازيان." },
-          { type: "text", deg: 2, q: "أكمل: مجموع قياسات الزوايا المتجمعة حول نقطة واحدة يساوي .......... درجة (اكتب الرقم فقط).", accepted: ["360", "360°"], modelAns: "360°", exp: "مجموع قياسات الزوايا المتجمعة حول نقطة واحدة = 360°." },
-          { type: "text", deg: 2, q: "احسب القيمة العددية للمقدار الجبري 3(2س - 4) + 2(س + 5) عندما س = 2 (اكتب الرقم فقط).", accepted: ["14"], modelAns: "14", exp: "6س - 12 + 2س + 10 = 8س - 2، وعند س = 2 يكون الناتج 8(2) - 2 = 14." }
-        ]
-      },
-      {
-        id: "social_1",
-        title: "الدراسات الاجتماعية — النموذج الأول (مع خريطة إفريقيا)",
-        category: "social",
-        catLabel: "الدراسات الاجتماعية",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 20,
-        totalMarks: 22,
-        desc: "امتحان تفاعلي في الجغرافيا والتاريخ مع خريطة صماء تفاعلية لقارة إفريقيا وتصحيح فوري للمصطلحات وأسئلة بم تفسر.",
-        wordBank: ["البحر المتوسط", "جبال أطلس", "نهر النيل", "مينا", "الصحراء الكبرى"],
-        hasAfricaMap: 1,
-        questions: [
-          { type: "mcq", deg: 2, q: "تُعد قارة إفريقيا .......... قارات العالم من حيث المساحة بعد قارة آسيا.", options: ["أكبر", "ثاني أكبر", "ثالث أكبر", "أصغر"], ans: 1, exp: "تأتي قارة إفريقيا في المركز الثاني عالمياً من حيث المساحة بنحو 30.3 مليون كم²." },
-          { type: "mcq", deg: 2, q: "يحد قارة إفريقيا من جهة الشمال ..........", options: ["المحيط الهندي", "البحر المتوسط", "المحيط الأطلنطي", "القطب الجنوبي"], ans: 1, exp: "يفصل البحر المتوسط قارة إفريقيا شمالاً عن قارة أوروبا." },
-          { type: "mcq", deg: 2, q: "نجح الملك .......... في توحيد مملكتي الشمال والجنوب عام 3200 ق.م.", options: ["خوفو", "مينا (نارمر)", "أحمس", "تحتمس الثالث"], ans: 1, exp: "وحّد الملك مينا (نارمر) القطرين وأسس الأسرة الأولى وبنى مدينة منف." },
-          { type: "mcq", deg: 2, q: "أطول أنهار العالم ويمر في شرق قارة إفريقيا ويصب في البحر المتوسط هو نهر ..........", options: ["الكونغو", "النيجر", "النيل", "الزمبيزي"], ans: 2, exp: "نهر النيل أطول أنهار العالم (نحو 6650 كم) ويصب في البحر المتوسط." },
-          { type: "tf", deg: 2, q: "تقع جبال أطلس في أقصى الشمال الغربي لقارة إفريقيا.", ans: true, exp: "صواب؛ تمتد سلاسل جبال أطلس في بلاد المغرب العربي شمال غرب إفريقيا." },
-          { type: "tf", deg: 2, q: "يُعرف عصر الدولة القديمة في مصر الفرعونية بعصر المجد الحربي.", ans: false, exp: "خطأ؛ يُعرف عصر الدولة القديمة بعصر بُناة الأهرامات، بينما عصر الدولة الحديثة هو عصر المجد الحربي." },
-          { type: "text", deg: 2, q: "اكتب المصطلح الجغرافي: أكبر صحراء حارة في العالم وتقع في شمال قارة إفريقيا.", accepted: ["الصحراء الكبرى", "صحراء كبرى"], modelAns: "الصحراء الكبرى", exp: "تمتد الصحراء الكبرى في شمال إفريقيا من البحر الأحمر شرقاً حتى المحيط الأطلنطي غرباً." },
-          { type: "text", deg: 2, q: "اكتب المصطلح التاريخي: كل ما أنتجه عقل الإنسان سواء كان مادياً أو أدبياً عبر العصور.", accepted: ["الحضاره", "حضاره"], modelAns: "الحضارة", exp: "الحضارة هي ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته." },
-          { type: "text", deg: 3, q: "سؤال الخريطة (رقم 1): ما اسم المسطح المائي الذي يحد قارة إفريقيا من الشمال؟", accepted: ["البحر المتوسط", "المتوسط"], modelAns: "البحر المتوسط", exp: "يقع البحر المتوسط شمال قارة إفريقيا." },
-          { type: "text", deg: 3, q: "سؤال الخريطة (رقم 2): ما اسم السلسلة الجبلية الواقعة في شمال غرب قارة إفريقيا؟", accepted: ["جبال اطلس", "اطلس"], modelAns: "جبال أطلس", exp: "تقع جبال أطلس في الشمال الغربي لقارة إفريقيا." }
-        ]
-      },
-      {
-        id: "social_2",
-        title: "الدراسات الاجتماعية — النموذج الثاني (مع خريطة إفريقيا)",
-        category: "social",
-        catLabel: "الدراسات الاجتماعية",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 20,
-        totalMarks: 22,
-        desc: "النموذج الثاني في الدراسات الاجتماعية (دائرة الاستواء، هضبة البحيرات، بلاد بونت، الملك نخاو الثاني، التحنيط، والهيروغليفية).",
-        wordBank: ["البحر الأحمر", "هضبة إثيوبيا", "حوض النهر", "التحنيط", "إقليم البحر المتوسط"],
-        hasAfricaMap: 2,
-        questions: [
-          { type: "mcq", deg: 2, q: "تمر دائرة العرض الرئيسية .......... في منتصف قارة إفريقيا تقريباً.", options: ["مدار السرطان", "دائرة الاستواء", "مدار الجدي", "الدائرة القطبية"], ans: 1, exp: "تمر دائرة الاستواء في وسط قارة إفريقيا فتقسمها إلى نصفين تقريباً." },
-          { type: "mcq", deg: 2, q: "تُعد هضبة .......... المصدر الدائم لمياه نهر النيل طوال العام.", options: ["الشطوط", "البحيرات الاستوائية", "إثيوبيا (الحبشة)", "التبت"], ans: 1, exp: "هضبة البحيرات الاستوائية منبع دائم لنهر النيل، بينما هضبة إثيوبيا منبع موسمي صيفي." },
-          { type: "mcq", deg: 2, q: "أرسلت الملكة حتشبسوت بعثتين تجاريتين إلى بلاد .......... لجلب البخور والعاج والأخشاب.", options: ["فينيقيا", "بونت (الصومال حالياً)", "اليونان", "العراق"], ans: 1, exp: "أرسلت الملكة حتشبسوت رحلتها التجارية الشهيرة إلى بلاد بونت (الصومال حالياً)." },
-          { type: "mcq", deg: 2, q: "استعان الملك .......... بالبحارة الفينيقيين للدوران حول قارة إفريقيا في رحلة استغرقت 3 سنوات.", options: ["نخاو الثاني", "رمسيس الثاني", "إخناتون", "توت عنخ آمون"], ans: 0, exp: "الملك نخاو الثاني من ملوك الأسرة السادسة والعشرين." },
-          { type: "tf", deg: 2, q: "سُميت الكتابة الهيروغليفية بالخط المقدس لأنها نُقشت على جدران المعابد والمقابر.", ans: true, exp: "صواب؛ الهيروغليفية كلمة يونانية تعني الخط المقدس." },
-          { type: "tf", deg: 2, q: "يتميز إقليم البحر المتوسط بسقوط الأمطار في فصل الصيف والجفاف شتاءً.", ans: false, exp: "خطأ؛ إقليم البحر المتوسط حار جاف صيفاً دافئ ممطر شتاءً." },
-          { type: "text", deg: 2, q: "اكتب المصطلح الجغرافي: الأرض التي يجري فيها النهر وأحد روافده أو تنحدر مياهه إليه.", accepted: ["حوض النهر", "الحوض النهري"], modelAns: "حوض النهر", exp: "حوض النهر يشمل المجرى الرئيسي والروافد والأراضي المنحدرة نحوه." },
-          { type: "text", deg: 2, q: "اكتب المصطلح التاريخي: عملية حفظ جثث الموتى سليمة لاعتقاد المصريين القدماء في البعث والخلود.", accepted: ["التحنيط", "تحنيط"], modelAns: "التحنيط", exp: "برع المصريون القدماء في التحنيط للحفاظ على الجسد للبعث." },
-          { type: "text", deg: 3, q: "سؤال الخريطة (رقم 3): ما اسم البحر الذي يحد قارة إفريقيا من جهة الشمال الشرقي؟", accepted: ["البحر الاحمر", "الاحمر"], modelAns: "البحر الأحمر", exp: "يفصل البحر الأحمر إفريقيا عن شبه الجزيرة العربية." },
-          { type: "text", deg: 3, q: "سؤال الخريطة (رقم 4): ما اسم الهضبة الواقعة في شرق إفريقيا وتُعد المنبع الموسمي لنهر النيل؟", accepted: ["هضبه اثيوبيا", "اثيوبيا", "الحبشه", "هضبه الحبشه"], modelAns: "هضبة إثيوبيا (الحبشة)", exp: "تمد هضبة إثيوبيا نهر النيل بنحو 84% من مياهه خلال موسم الفيضان الصيفي." }
-        ]
-      },
-      {
-        id: "oral_texts",
-        title: "المطالعة والنصوص — الامتحان الشفوي التفاعلي بالصوت",
-        category: "arabic",
-        catLabel: "المطالعة والنصوص",
-        lang: "عربي + نطق صوتي 🔊",
-        isLtr: false,
-        hasBilingualHelp: false,
-        hasVoice: true,
-        durationMin: 15,
-        totalMarks: 20,
-        desc: "محاكاة تفاعلية للامتحان الشفوي في نصوص «نصائح وحكم» للبارودي و«الأزهر الشريف في عيده الألفي» لحسن جاد والربط النحوي، مع قراءة صوتية للأسئلة!",
-        wordBank: ["محمود سامي البارودي", "الدكتور حسن جاد", "الاسم المعرب", "الأسلوب الإنشائي", "الجامع الأزهر"],
-        questions: [
-          { type: "mcq", deg: 2, q: "قائل نص «نصائح وحكم» المقرر في المطالعة والنصوص للصف الأول الإعدادي الأزهري هو الشاعر ..........", options: ["أحمد شوقي", "محمود سامي البارودي", "حافظ إبراهيم", "إبراهيم ناجي"], ans: 1, exp: "محمود سامي البارودي رائد مدرسة الإحياء والبعث في الشعر العربي الحديث." },
-          { type: "mcq", deg: 2, q: "قائل نص «الأزهر الشريف في عيده الألفي» هو الشاعر الدكتور ..........", options: ["حسن جاد", "طه حسين", "عباس العقاد", "فاروق جويدة"], ans: 0, exp: "الدكتور حسن جاد أحد أعلام الأدب والشعر في الأزهر الشريف." },
-          { type: "mcq", deg: 2, q: "المقصود بـ «العيد الألفي» للأزهر الشريف مرور .......... عام على تأسيسه وبنائه.", options: ["مائة", "خمسمائة", "ألف", "ألفين"], ans: 2, exp: "الألفية تعني مرور ألف عام هجري على إنشاء الجامع الأزهر." },
-          { type: "mcq", deg: 2, q: "(ربط النحو بالنصوص) في قولنا: «الأزهرُ منارةُ العلمِ»، كلمة (الأزهرُ) اسم معرب وعلامة رفعه ..........", options: ["الألف", "الواو", "الضمة الظاهرة", "ثبوت النون"], ans: 2, exp: "الأزهر: مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة لأنه اسم مفرد." },
-          { type: "mcq", deg: 2, q: "(ربط النحو بالنصوص) الأسماء الستة (أب، أخ، حم، فو، ذو، هن) تُرفع بـ .......... وتنصب بالألف وتجر بالياء.", options: ["الضمة", "الواو", "الألف", "الكسرة"], ans: 1, exp: "تُعرب الأسماء الستة بالحروف نيابة عن الحركات بشروطها المقررة في النحو الأزهري." },
-          { type: "tf", deg: 2, q: "الاسم المعرب هو الذي يتغير شكل آخره بتغير موقعه الإعرابي في الجملة.", ans: true, exp: "صواب؛ مثل: جاء الطالبُ، رأيت الطالبَ، سلمت على الطالبِ." },
-          { type: "tf", deg: 2, q: "استخدام أسلوب الأمر والنداء في قصيدة «نصائح وحكم» يفيد النصح والإرشاد والحث على مكارم الأخلاق.", ans: true, exp: "صواب؛ الأساليب الإنشائية في شعر الحكمة تهدف إلى التوجيه التربوي والأخلاقي." },
-          { type: "text", deg: 2, q: "سؤال شفوي وتحريري: ما واجب طالب العلم الأزهري تجاه الأزهر الشريف كما تفهم من النص؟ (اكتب كلمة مفتاحية مثل: الجد / الاجتهاد / نشر العلم)", accepted: ["الجد", "الاجتهاد", "نشر العلم", "الحفاظ", "طلب العلم", "العمل"], modelAns: "الجد والاجتهاد في طلب العلم والتحلي بالأخلاق ونشر الوسطية.", exp: "تُقبل كل إجابة تعبر عن الجد والاجتهاد ورفع راية العلم والأخلاق." },
-          { type: "mcq", deg: 2, q: "مرادف كلمة «منارة» في وصف الأزهر الشريف ..........", options: ["موضع الهداية والنور العلمي", "الحصن المغلق", "السوق التجاري", "الطريق الوعر"], ans: 0, exp: "المنارة موضع النور والهداية، كناية عن إشعاع الأزهر العلمي في العالم." },
-          { type: "mcq", deg: 2, q: "في قوله: «أخو العلمِ حيٌّ خالدٌ بعد موته»، نوع (أخو) من حيث الإعراب ..........", options: ["مثنى", "من الأسماء الستة مرفوع بالواو", "جمع مذكر سالم", "اسم مبني"], ans: 1, exp: "أخو: مبتدأ مرفوع وعلامة رفعه الواو لأنه من الأسماء الستة وهو مضاف." }
-        ]
-      },
-      {
-        id: "compass_science",
-        title: "العلوم — البوصلة والقوى المغناطيسية (شرح وتدريب شامل)",
-        category: "science",
-        catLabel: "العلوم والفيزياء",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 20,
-        totalMarks: 20,
-        desc: "اختبار تفاعلي متخصص في تركيب البوصلة، مغناطيسية الأرض، المواد المغناطيسية، وخواص الأقطاب المغناطيسية.",
-        wordBank: ["البوصلة", "القطب الشمالي", "الحديد والكوبالت", "المجال المغناطيسي", "التنافر"],
-        questions: [
-          { type: "mcq", deg: 2, q: "تُستخدم البوصلة في تحديد ..........", options: ["درجة الحرارة", "الاتجاهات الأصلية الأربعة", "كتلة الأجسام", "شدة التيار الكهربائي"], ans: 1, exp: "تعتمد البوصلة على حرية حركة الإبرة المغناطيسية لتحديد الشمال والجنوب والشرق والغرب." },
-          { type: "mcq", deg: 2, q: "تُصنع علبة البوصلة من مادة غير مغناطيسية مثل .......... حتى لا تؤثر على حركة الإبرة.", options: ["الحديد", "النيكل", "النحاس أو الألومنيوم", "الكوبالت"], ans: 2, exp: "تُصنع علبة البوصلة من النحاس أو الألومنيوم أو البلاستيك لأنها مواد غير مغناطيسية." },
-          { type: "mcq", deg: 2, q: "الأقطاب المغناطيسية المتشابهة .......... والأقطاب المختلفة ..........", options: ["تتجاذب — تتنافر", "تتنافر — تتجاذب", "لا تتأثر — تتنافر", "تتجاذب — تظل ثابتة"], ans: 1, exp: "قانون التجاذب والتنافر: الأقطاب المتشابهة تتنافر والمختلفة تتجاذب." },
-          { type: "mcq", deg: 2, q: "عند تقطيع مغناطيس مستقيم إلى عدة أجزاء صغيرة، فإن كل جزء يصبح ..........", options: ["قطباً شمالياً منفرداً", "قطباً جنوبياً منفرداً", "مغناطيساً كاملاً له قطبان شمالي وجنوبي", "قطعة حديد غير ممغنطة"], ans: 2, exp: "لا يوجد قطب مغناطيسي منفرد في الطبيعة؛ كل جزء يحتفظ بقطبين شمالي وجنوبي." },
-          { type: "mcq", deg: 2, q: "من أمثلة المواد المغناطيسية التي تنجذب للمغناطيس ..........", options: ["الخشب والزجاج", "الحديد والنيكل والكوبالت", "النحاس والألومنيوم", "البلاستيك والمطاط"], ans: 1, exp: "المواد المغناطيسية هي الحديد والنيكل والكوبالت والصلب." },
-          { type: "tf", deg: 2, q: "تتركز قوة المغناطيس عند منتصفه وتنعدم عند طرفيه.", ans: false, exp: "خطأ؛ تتركز قوة المغناطيس عند قطبيه (طرفيه) وتنعدم تقريباً في منتصفه." },
-          { type: "tf", deg: 2, q: "القطب الشمالي للإبرة المغناطيسية يتجه نحو الشمال الجغرافي للأرض لأنه ينجذب إلى القطب الجنوبي لمغناطيس الأرض العملاق.", ans: true, exp: "صواب؛ القطب الجنوبي لمغناطيس الأرض يقع بالقرب من القطب الشمالي الجغرافي." },
-          { type: "text", deg: 2, q: "اكتب المصطلح العلمي: أداة تُستخدم لتحديد الاتجاهات الأصلية الأربعة وتحتوي على إبرة مغناطيسية حرة الحركة.", accepted: ["البوصله", "بوصله"], modelAns: "البوصلة", exp: "البوصلة أداة ملاحية تعتمد على المجال المغناطيسي للأرض." },
-          { type: "text", deg: 2, q: "اكتب المصطلح العلمي: الحيز المحيط بالمغناطيس والذي تظهر فيه آثار قوته المغناطيسية.", accepted: ["المجال المغناطيسي", "مجال مغناطيسي"], modelAns: "المجال المغناطيسي", exp: "المجال المغناطيسي هو المنطقة المحيطة بالمغناطيس وتظهر فيها قواه." },
-          { type: "mcq", deg: 2, q: "إذا قُرب قطب شمالي لمغناطيس من القطب الشمالي لإبرة بوصلة مستقرة، فإن الإبرة ..........", options: ["تنجذب نحوه", "تبتعد وتتنافر معه", "لا تتحرك مطلقاً", "تنكسر"], ans: 1, exp: "لتشابه القطبين (شمالي مع شمالي) يحدث تنافر فتنحرف الإبرة مبتعدة." }
-        ]
-      },
-      {
-        id: "math_en_bi",
-        title: "Comprehensive Mathematics & Geometry Exam (مدارس اللغات)",
-        category: "languages",
-        catLabel: "Mathematics (لغات)",
-        lang: "EN + ترجمة عربي",
-        isLtr: true,
-        hasBilingualHelp: true,
-        durationMin: 25,
-        totalMarks: 20,
-        desc: "امتحان الرياضيات والهندسة (Algebra, Angle Relations, Parallelism & Parallelograms) لمدارس اللغات مع رسومات هندسية وترجمة عربية للفهم.",
-        wordBank: ["Supplementary", "Parallelogram", "Transversal", "Additive inverse", "180°"],
-        hasGeometrySvg: true,
-        questions: [
-          { type: "mcq", deg: 2, q: "The additive inverse of |-3/5| is ..........", ar: "المعكوس الجمعي للقيمة المطلقة |-3/5| هو ..........", options: ["3/5", "-3/5", "5/3", "-5/3"], ans: 1, exp: "|-3/5| = 3/5, and its additive inverse is -3/5." },
-          { type: "mcq", deg: 2, q: "The degree of the algebraic term 5x²y³ is ..........", ar: "درجة الحد الجبري 5x²y³ هي الدرجة ..........", options: ["Second (2nd)", "Third (3rd)", "Fifth (5th)", "Sixth (6th)"], ans: 2, exp: "Degree of term = sum of exponents of variables = 2 + 3 = 5 (Fifth degree)." },
-          { type: "mcq", deg: 2, q: "If m(∠A) = 55°, then the measure of its supplementary angle is ..........", ar: "إذا كان قياس زاوية أ = 55°، فإن قياس الزاوية المكملة لها يساوي ..........", options: ["35°", "125°", "145°", "305°"], ans: 1, exp: "Supplementary angles sum to 180° -> 180° - 55° = 125°." },
-          { type: "mcq", deg: 2, q: "In the opposite figure (L₁ // L₂): If the upper interior angle is 110°, then the same-side interior angle x = ..........", ar: "في الشكل المقابل (مستقيمان متوازيان): إذا كانت إحدى الزاويتين الداخلتين 110°، فإن الزاوية الداخلة الأخرى في نفس الجهة من القاطع تساوي ..........", options: ["110°", "70°", "90°", "180°"], ans: 1, exp: "Two interior angles on the same side of a transversal are supplementary: 180° - 110° = 70°." },
-          { type: "mcq", deg: 2, q: "In parallelogram ABCD, if m(∠A) = 75°, then m(∠B) = ..........", ar: "في متوازي الأضلاع أ ب جـ د، إذا كان قياس زاوية أ = 75°، فإن قياس زاوية ب المتتالية لها يساوي ..........", options: ["75°", "105°", "15°", "180°"], ans: 1, exp: "Every two consecutive angles in a parallelogram are supplementary: 180° - 75° = 105°." },
-          { type: "tf", deg: 2, q: "The sum of measures of interior angles of any triangle equals 180°.", ar: "مجموع قياسات الزوايا الداخلة لأي مثلث يساوي 180°.", ans: true, exp: "True; fundamental theorem of Euclidean geometry." },
-          { type: "tf", deg: 2, q: "The multiplicative identity in the set of rational numbers (ℚ) is zero.", ar: "المحايد الضربي في مجموعة الأعداد النسبية هو الصفر.", ans: false, exp: "False; the multiplicative identity in ℚ is 1, while 0 is the additive identity." },
-          { type: "text", deg: 2, q: "Complete: A quadrilateral in which each two opposite sides are parallel is called a ..........", ar: "أكمل: شكل رباعي فيه كل ضلعين متقابلين متوازيان يُسمى ..........", accepted: ["parallelogram"], modelAns: "Parallelogram (متوازي الأضلاع)", exp: "By definition, a parallelogram has two pairs of parallel opposite sides." },
-          { type: "text", deg: 2, q: "Calculate: Simplify and find the value of 3(2x - 4) + 2(x + 5) when x = 2 [write number only].", ar: "احسب القيمة العددية للمقدار 3(2س - 4) + 2(س + 5) عندما س = 2 [اكتب الرقم فقط].", accepted: ["14"], modelAns: "14", exp: "6x - 12 + 2x + 10 = 8x - 2 -> at x = 2: 8(2) - 2 = 14." },
-          { type: "mcq", deg: 2, q: "A parallelogram whose diagonals are perpendicular and equal in length is a ..........", ar: "متوازي الأضلاع الذي قطراه متعامدان ومتساويان في الطول يكون ..........", options: ["Rhombus", "Rectangle", "Square", "Trapezium"], ans: 2, exp: "Perpendicular + equal diagonals in a parallelogram define a Square (المربع)." }
-        ]
-      },
-      {
-        id: "physics_misconceptions",
-        title: "تحدي كروت الأخطاء الشائعة في العلوم والفيزياء (اختبار سريع)",
-        category: "science",
-        catLabel: "مراجعة الأخطاء الشائعة",
-        lang: "عربي (RTL)",
-        isLtr: false,
-        hasBilingualHelp: false,
-        durationMin: 15,
-        totalMarks: 16,
-        desc: "اختبار مركز لكشف وتصحيح أشهر فخاخ وأخطاء الامتحانات في الكثافة والطاقة والحرارة والكهرباء.",
-        wordBank: ["تظل ثابتة", "الماء المقطر", "مربع السرعة", "تقل طاقة الوضع"],
-        questions: [
-          { type: "mcq", deg: 2, q: "فخ شائع: إذا قُسِّم مكعب من النحاس إلى نصفين متساويين، فإن كثافة النصف الواحد ..........", options: ["تقل للنصف", "تزداد للضعف", "تظل ثابتة لا تتغير", "تصبح صفراً"], ans: 2, exp: "الكثافة خاصية مميزة للمادة الواحدة لا تتغير بتغير الكتلة أو الحجم." },
-          { type: "mcq", deg: 2, q: "فخ شائع: الماء النقي (المقطر) يُعتبر .......... التوصيل للكهرباء.", options: ["جيد", "رديء", "فائق", "مغناطيسي"], ans: 1, exp: "الماء النقي رديء التوصيل للكهرباء، بينما الماء المالح أو المحمض جيد التوصيل." },
-          { type: "mcq", deg: 2, q: "فخ شائع: عند سقوط جسم من أعلى لأسفل، فإن طاقة وضعه .......... وطاقة حركته ..........", options: ["تزداد — تقل", "تقل — تزداد", "تظل ثابتة — تزداد", "تقل — تقل"], ans: 1, exp: "أثناء السقوط يقل الارتفاع فتقل طاقة الوضع، وتزداد السرعة فتزداد طاقة الحركة ويبقى مجموعهما ثابتاً." },
-          { type: "tf", deg: 2, q: "تنتقل الحرارة في المعادن (المواد الصلبة) عن طريق الحمل الحراري.", ans: false, exp: "خطأ؛ تنتقل الحرارة في المواد الصلبة بالتوصيل، وفي السوائل والغازات بالحمل." },
-          { type: "tf", deg: 2, q: "طاقة الوضع لجسم موضوع على سطح الأرض (الارتفاع = صفر) تساوي صفراً.", ans: true, exp: "صواب؛ لأن طاقة الوضع = الوزن × الارتفاع = الوزن × 0 = صفر." },
-          { type: "tf", deg: 2, q: "القطب الموجب في العمود الكهربائي البسيط هو لوح الخارصين (Zn).", ans: false, exp: "خطأ؛ القطب الموجب (+) هو لوح النحاس (Cu)، والقطب السالب (-) هو لوح الخارصين (Zn)." },
-          { type: "text", deg: 2, q: "أكمل: يتوقف مقدار طاقة وضع الجسم على عاملين هما الوزن و..........", accepted: ["الارتفاع", "ارتفاع"], modelAns: "الارتفاع", exp: "طاقة الوضع = الوزن × الارتفاع." },
-          { type: "text", deg: 2, q: "أكمل: في الدينامو (المولد الكهربائي) تتحول الطاقة الميكانيكية إلى طاقة ..........", accepted: ["كهربيه", "كهربائيه", "الكهربيه", "الكهربائيه"], modelAns: "كهربية", exp: "يحول الدينامو الطاقة الميكانيكية (الحركية) إلى طاقة كهربية." }
-        ]
-      }
-    ];
+    const SITE_BASE_URL = "https://abozaizon.github.io/azhar-exams";
+    const STANDALONE_EXAM_ID = null;
+    const HOME_REL_PATH = "./index.html";
+    const OFFICIAL_MODELS = {"octNov": [{"grade": "الصف الثالث الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1FK6175Fu3/"}, {"grade": "الصف الرابع الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1Ap2M9GW8E/"}, {"grade": "الصف الخامس الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1L5TBena3r/"}, {"grade": "الصف السادس الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1FaPyJKVnc/"}, {"grade": "الصف الأول الإعدادي الأزهري", "stage": "prep", "url": "https://www.facebook.com/share/p/1Kxn1gmRiG/"}, {"grade": "الصف الثاني الإعدادي الأزهري", "stage": "prep", "url": "https://www.facebook.com/share/p/1Kxn1gmRiG/"}], "term1": [{"grade": "الصف الثالث الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1FmfQJXYPj/"}, {"grade": "الصف الرابع الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1A3dCP6n7G/"}, {"grade": "الصف الخامس الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1Fpm5hywEy/"}, {"grade": "الصف السادس الابتدائي الأزهري", "stage": "primary", "url": "https://www.facebook.com/share/p/1CUQQ1L5Sd/"}, {"grade": "الصف الأول الإعدادي الأزهري", "stage": "prep", "url": "https://www.facebook.com/share/p/1EeoyByzph/"}, {"grade": "الصف الثاني الإعدادي الأزهري", "stage": "prep", "url": "https://www.facebook.com/share/p/1A1zp9v9S3/"}, {"grade": "الصف الثالث الإعدادي الأزهري", "stage": "prep", "url": "https://www.facebook.com/share/p/1A2UjBWxaQ/"}, {"grade": "الصف الأول الثانوي الأزهري", "stage": "sec", "url": "https://www.facebook.com/share/p/1Hd8j8ahxw/"}, {"grade": "الصف الثاني الثانوي الأزهري", "stage": "sec", "url": "https://www.facebook.com/share/p/1AAxZ9sybM/"}]};
+    const EXAMS_DB = [{"id": "physics-ar", "title": "امتحان العلوم الشامل (فرع الفيزياء) — عربي", "category": "science", "catLabel": "العلوم والفيزياء", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 20, "totalMarks": 24, "desc": "اختبار تفاعلي شامل في الكثافة والطفو، طاقة الوضع والحركة، تحولات الطاقة والعمود البسيط، وانتقال الحرارة والتوصيل الكهربائي.", "wordBank": ["الكثافة", "الطاقة الميكانيكية", "الإشعاع الحراري", "طاقة الوضع", "العمود الكهربائي البسيط"], "questions": [{"type": "mcq", "deg": 2, "q": "إذا كانت كثافة مادة ما تساوي 0.8 جم/سم³، فإنها عند وضعها في الماء النقي (كثافته 1 جم/سم³) ..........", "options": ["تغوص في الماء", "تطفو فوق سطح الماء", "تتعلق في منتصف الماء", "تذوب فوراً"], "ans": 1, "exp": "لأن كثافة المادة (0.8 جم/سم³) أقل من كثافة الماء النقي (1 جم/سم³) فتطفو فوق سطحه."}, {"type": "mcq", "deg": 2, "q": "في العمود الكهربائي البسيط تتحول الطاقة .......... إلى طاقة كهربية.", "options": ["الحرارية", "الميكانيكية", "الكيميائية", "الضوئية"], "ans": 2, "exp": "يعتمد العمود البسيط على التفاعلات الكيميائية في محلول حمض الكبريتيك المخفف لتحويل الطاقة الكيميائية إلى كهربية."}, {"type": "mcq", "deg": 2, "q": "تنتقل حرارة الشمس إلينا عن طريق ..........", "options": ["التوصيل فقط", "الحمل فقط", "الإشعاع", "التوصيل والحمل"], "ans": 2, "exp": "الإشعاع الحراري لا يحتاج إلى وسط مادي لانتقال الحرارة، لذا تنتقل حرارة الشمس عبر الفضاء بالإشعاع."}, {"type": "mcq", "deg": 2, "q": "إذا زادت سرعة جسم متحرك إلى الضعف مع ثبوت كتلته، فإن طاقة حركته ..........", "options": ["تقل للنصف", "تزداد للضعف", "تزداد إلى أربعة أمثالها", "تظل ثابتة"], "ans": 2, "exp": "طاقة الحركة = ½ × الكتلة × مربع السرعة، فعند مضاعفة السرعة (2)² = 4 أمثال."}, {"type": "mcq", "deg": 2, "q": "تُصنع مقابض أواني الطهي من الخشب أو البلاستيك لأنها مواد ..........", "options": ["جيدة التوصيل للحرارة", "رديئة التوصيل للحرارة", "عالية الكثافة", "مغناطيسية"], "ans": 1, "exp": "الخشب والبلاستيك من المواد العازلة (رديئة التوصيل للحرارة) لحماية اليد عند الاستخدام."}, {"type": "tf", "deg": 2, "q": "مجموع طاقتي الوضع والحركة للجسم عند أي نقطة أثناء سقوطه يظل مقداراً ثابتاً.", "ans": true, "exp": "صواب؛ طبقاً لقانون بقاء الطاقة الميكانيكية (الطاقة الميكانيكية = طاقة الوضع + طاقة الحركة = مقدار ثابت)."}, {"type": "tf", "deg": 2, "q": "الحجوم المتساوية من المواد المختلفة لها كتل متساوية.", "ans": false, "exp": "خطأ؛ الحجوم المتساوية من المواد المختلفة لها كتل مختلفة لاختلاف كثافة كل مادة عن الأخرى."}, {"type": "tf", "deg": 2, "q": "المحلول السكري في الماء من المحاليل رديئة التوصيل للكهرباء.", "ans": true, "exp": "صواب؛ محلول السكر في الماء لا يتأين لذا فهو رديء التوصيل للكهرباء بعكس محاليل الأحماض والقلويات والأملاح."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح العلمي: كتلة وحدة الحجوم من المادة (أو كتلة 1 سم³ من المادة).", "accepted": ["الكثافه", "كثافه"], "modelAns": "الكثافة", "exp": "الكثافة (ث) = الكتلة (ك) ÷ الحجم (ح)."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح العلمي: مجموع طاقتي الوضع والحركة للجسم.", "accepted": ["الطاقه الميكانيكيه", "طاقه ميكانيكيه"], "modelAns": "الطاقة الميكانيكية", "exp": "الطاقة الميكانيكية هي مجموع طاقتي الوضع والحركة المؤثرة على الجسم."}, {"type": "text", "deg": 2, "q": "مسألة: قطعة من الحديد كتلتها 78 جرام وحجمها 10 سم³، احسب كثافتها بوحدة جم/سم³ (اكتب الرقم فقط).", "accepted": ["7.8", "7,8"], "modelAns": "7.8 جم/سم³", "exp": "الكثافة = الكتلة ÷ الحجم = 78 ÷ 10 = 7.8 جم/سم³."}, {"type": "text", "deg": 2, "q": "مسألة: جسم وزنه 20 نيوتن موضوع على ارتفاع 5 أمتار من سطح الأرض، احسب طاقة وضعه بالجول (اكتب الرقم فقط).", "accepted": ["100"], "modelAns": "100 جول", "exp": "طاقة الوضع = الوزن × الارتفاع = 20 × 5 = 100 جول."}]}, {"id": "science-en", "title": "Comprehensive Science Exam (Languages + ترجمة عربية)", "category": "languages", "catLabel": "Science (لغات)", "lang": "EN + ترجمة عربي", "isLtr": true, "hasBilingualHelp": true, "durationMin": 25, "totalMarks": 24, "desc": "امتحان العلوم الشامل لمدارس اللغات (Modern Periodic Table, Scientific Term, Give Reason) مع زر ترجمة عربية فورية للتوضيح.", "wordBank": ["Periodic Law", "Metalloids", "Valence electrons", "Atomic number", "Halogens"], "questions": [{"type": "mcq", "deg": 2, "q": "Elements in the modern periodic table are arranged in an ascending order according to their ..........", "ar": "تُرتَّب العناصر في الجدول الدوري الحديث ترتيباً تصاعدياً حسب ..........", "options": ["Atomic masses", "Atomic numbers", "Neutron numbers", "Densities"], "ans": 1, "exp": "Moseley arranged elements in ascending order according to their atomic numbers. (رتّب موزلي العناصر تصاعدياً حسب أعدادها الذرية)."}, {"type": "mcq", "deg": 2, "q": "An element with atomic number 17 (₁₇Cl) is located in period .......... and group ..........", "ar": "العنصر الذي عدده الذري 17 (الكلور) يقع في الدورة .......... والمجموعة ..........", "options": ["Period 2, Group 7A", "Period 3, Group 7A (17)", "Period 3, Group 1A", "Period 4, Group 2A"], "ans": 1, "exp": "Electronic configuration of ₁₇Cl is (2, 8, 7): 3 energy levels = Period 3, 7 outer electrons = Group 7A (17)."}, {"type": "mcq", "deg": 2, "q": "Silicon (₁₄Si) belongs to the category of ..........", "ar": "ينتمي عنصر السيليكون (₁₄Si) إلى فئة ..........", "options": ["Alkali metals", "Inert gases", "Metalloids (Semi-metals)", "Halogens"], "ans": 2, "exp": "Silicon (₁₄Si) is a metalloid that shares properties of both metals and nonmetals. (السيليكون من أشباه الفلزات)."}, {"type": "mcq", "deg": 2, "q": "The most active metal in the periodic table is ..........", "ar": "أنشط الفلزات في الجدول الدوري هو عنصر ..........", "options": ["Sodium (Na)", "Lithium (Li)", "Cesium (Cs)", "Magnesium (Mg)"], "ans": 2, "exp": "Cesium (Cs) has the largest atomic size among metals, so it loses its valence electron most easily. (السيزيوم أكبر الفلزات حجماً ذرياً)."}, {"type": "tf", "deg": 2, "q": "Elements of the same vertical group have the same number of electrons in the outermost energy level.", "ar": "عناصر المجموعة الرأسية الواحدة تتشابه في عدد إلكترونات مستوى الطاقة الأخير.", "ans": true, "exp": "True; elements in the same group have identical valence electron counts, giving them similar chemical properties."}, {"type": "tf", "deg": 2, "q": "Inert gases (Group 0) have 8 electrons in their outer shell except Helium which has 2 electrons.", "ar": "الغازات الخاملة (المجموعة الصفرية) تحتوي على 8 إلكترونات في مستواها الأخير ما عدا الهيليوم فيحتوي على إلكترونين.", "ans": true, "exp": "True; Helium (₂He) is saturated with 2 electrons in K-shell, while other noble gases have 8."}, {"type": "tf", "deg": 2, "q": "Atomic size increases across a period from left to right as atomic number increases.", "ar": "يزداد الحجم الذري في الدورة الواحدة من اليسار إلى اليمين بزيادة العدد الذري.", "ans": false, "exp": "False; atomic size decreases across a period from left to right due to increased nuclear attraction."}, {"type": "text", "deg": 2, "q": "Write the scientific term: Elements whose properties are intermediate between metals and nonmetals.", "ar": "اكتب المصطلح العلمي: عناصر تجمع خواصها بين خواص الفلزات وخواص اللافلزات.", "accepted": ["metalloids", "semi-metals", "semimetals"], "modelAns": "Metalloids (أشباه الفلزات)", "exp": "Metalloids include Boron, Silicon, Germanium, Arsenic, Antimony, and Tellurium."}, {"type": "text", "deg": 2, "q": "Write the scientific term: The number of protons inside the nucleus of an atom.", "ar": "اكتب المصطلح العلمي: عدد البروتونات الموجبة الموجودة داخل نواة الذرة.", "accepted": ["atomic number"], "modelAns": "Atomic number (العدد الذري)", "exp": "Atomic number equals the number of protons in the nucleus."}, {"type": "text", "deg": 2, "q": "Determine the period number of Silicon (₁₄Si) [write the number only: 1, 2, 3, or 4].", "ar": "حدد رقم الدورة لعنصر السيليكون (₁₄Si) [اكتب الرقم فقط].", "accepted": ["3", "third", "period 3"], "modelAns": "Period 3 (الدورة الثالثة)", "exp": "₁₄Si distributes as (2, 8, 4) across 3 energy levels -> Period 3."}, {"type": "mcq", "deg": 2, "q": "Give Reason: Both Sodium (₁₁Na) and Potassium (₁₉K) are located in the same group (1A) because ..........", "ar": "علل لما يأتي: يقع كل من الصوديوم (₁₁Na) والبوتاسيوم (₁₉K) في مجموعة واحدة (1A) لأن ..........", "options": ["They have the same number of energy levels", "Each has 1 electron in its outermost energy level", "They have the same atomic mass", "Both are nonmetals"], "ans": 1, "exp": "₁₁Na (2,8,1) and ₁₉K (2,8,8,1) both end with 1 electron in their valence shell."}, {"type": "mcq", "deg": 2, "q": "Give Reason: Water molecule (H₂O) is a polar compound because ..........", "ar": "علل لما يأتي: جزيء الماء (H₂O) مركب قطبي لأن ..........", "options": ["It boils at 100°C", "The difference in electronegativity between oxygen and hydrogen is relatively high", "It has covalent triple bonds", "It conducts electricity when pure"], "ans": 1, "exp": "Polar compounds have a relatively high electronegativity difference between their bonded elements."}]}, {"id": "shafii-fiqh", "title": "الامتحان الشامل في الفقه الشافعي — أولى إعدادي أزهري", "category": "sharia", "catLabel": "الفقه الشافعي", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 25, "totalMarks": 24, "desc": "اختبار تفاعلي شامل في الطهارة وأقسام المياه، الدباغ والأواني، فرائض وسنن الوضوء، الغسل، المسح على الخفين، التيمم، وإزالة النجاسة بالأدلة.", "wordBank": ["الماء المطلق", "الدباغ", "النية", "المسح على الخفين", "النجاسة المغلظة"], "questions": [{"type": "mcq", "deg": 2, "q": "الطهارة في اللغة هي ..........", "options": ["النظافة والحُسن", "الوضوء فقط", "إزالة الخبث دون الحدث", "الغسل بالماء الساخن"], "ans": 0, "exp": "الطهارة لغةً: النظافة والحسن، وشرعاً: فعل ما تُستباح به الصلاة."}, {"type": "mcq", "deg": 2, "q": "الماء الذي تغيّر لونه أو طعمه أو ريحه بشيء طاهر تغيّراً كثيراً يسلب عنه اسم الماء يكون حكمه ..........", "options": ["طهوراً مكروهاً", "طاهراً في نفسه غير مطهِّر لغيره", "متنجساً", "طهوراً بلا كراهة"], "ans": 1, "exp": "إذا تغير الماء بطاهر تغيراً كثيراً يسلب عنه إطلاق اسم الماء (كالشاي والمرق) صار طاهراً في نفسه غير مطهر لغيره."}, {"type": "mcq", "deg": 2, "q": "عدد فرائض الوضوء في المذهب الشافعي .......... فرائض.", "options": ["أربعة", "خمسة", "ستة", "سبعة"], "ans": 2, "exp": "فرائض الوضوء ستة: النية، غسل الوجه، غسل اليدين مع المرفقين، مسح شيء من الرأس، غسل الرجلين مع الكعبين، والترتيب."}, {"type": "mcq", "deg": 2, "q": "مدة المسح على الخفين للمسافر ..........", "options": ["يوم وليلة", "يومان بلياليهما", "ثلاثة أيام بلياليهن", "أسبوع كامل"], "ans": 2, "exp": "يمسح المقيم يوماً وليلة (24 ساعة)، والمسافر ثلاثة أيام بلياليهن (72 ساعة) لحديث علي رضي الله عنه."}, {"type": "mcq", "deg": 2, "q": "النجاسة المغلظة (كنجاسة الكلب والخنزير) تُطهَّر بغسلها .......... إحداهن بالتراب الطهور.", "options": ["ثلاث مرات", "خمس مرات", "سبع مرات", "مرة واحدة"], "ans": 2, "exp": "لقوله ﷺ: «طهور إناء أحدكم إذا ولغ فيه الكلب أن يغسله سبع مرات أولاهن بالتراب»."}, {"type": "tf", "deg": 2, "q": "تطهر جلود الميتة بالدباغ ظاهراً وباطناً إلا جلد الكلب والخنزير وما تولد منهما.", "ans": true, "exp": "صواب؛ لحديث: «أيما إهاب دُبغ فقد طهُر»، ويُستثنى الكلب والخنزير لنجاسة عينهما."}, {"type": "tf", "deg": 2, "q": "يُشترط في التيمم مسح جميع الرأس والرجلين بالتراب.", "ans": false, "exp": "خطأ؛ أركان التيمم أربعة فقط: النية، ومسح الوجه، ومسح اليدين مع المرفقين، والترتيب."}, {"type": "tf", "deg": 2, "q": "بول الصبي الذكر الذي لم يبلغ الحولين ولم يأكل أو يشرب للتغذي غير اللبن نجاسته مخففة يُكتفى فيها بالرش.", "ans": true, "exp": "صواب؛ يُرش الماء عليه حتى يعمه ويغلبه دون اشتراط السيلان."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح الفقهي: هو ما يقع على اسم الماء بلا قيد (كماء المطر والبحر والنهر) وهو طاهر في نفسه مطهِّر لغيره.", "accepted": ["الماء المطلق", "ماء مطلق", "الماء الطهور", "طهور"], "modelAns": "الماء المطلق (الطهور)", "exp": "الماء المطلق هو الباقي على أصل خلقته فيكون طهوراً."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح الفقهي: قصد الشيء مقترناً بفعله، ومحلها القلب ووقتُها عند غسل أول جزء من الوجه في الوضوء.", "accepted": ["النيه", "نيه"], "modelAns": "النية", "exp": "النية ركن أساسي في الوضوء والغسل والتيمم لحديث «إنما الأعمال بالنيات»."}, {"type": "mcq", "deg": 2, "q": "القلتان في تقدير الماء الكثير تساويان تقريباً .......... رطلاً بغدادياً.", "options": ["مائة رطل", "ثلاثمائة رطل", "خمسمائة رطل", "ألف رطل"], "ans": 2, "exp": "القلتان خمسمائة رطل بغدادي تقريباً (نحو 190–216 لتراً)."}, {"type": "mcq", "deg": 2, "q": "حكم استعمال أواني الذهب والفضة في الأكل والشرب لغير ضرورة ..........", "options": ["مكروه تنزيهاً", "مباح", "حرام", "خلاف الأولى"], "ans": 2, "exp": "يحرم استعمال واتخاذ أواني الذهب والفضة لنهي النبي ﷺ الصريح عن الشرب والأكل فيها."}]}, {"id": "sharia-all", "title": "الامتحان الشامل في المواد الشرعية (أصول الدين والفقه)", "category": "sharia", "catLabel": "المواد الشرعية", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 25, "totalMarks": 20, "desc": "امتحان جامع يغطي التوحيد، السيرة النبوية، الحديث الشريف، التفسير، والفقه لطلاب الصف الأول الإعدادي الأزهري.", "wordBank": ["علم التوحيد", "الصفات الواجبة لله", "دار الأرقم", "الحديث الشريف", "التسمية"], "questions": [{"type": "mcq", "deg": 2, "q": "(توحيد) الحكم العقلي ينحصر في ثلاثة أقسام هي ..........", "options": ["الواجب والجائز والمستحيل", "الفرض والسنة والمباح", "الحلال والحرام والمكروه", "الماضي والحاضر والمستقبل"], "ans": 0, "exp": "أقسام الحكم العقلي ثلاثة: الواجب العقلي، والمستحيل العقلي، والجائز العقلي."}, {"type": "mcq", "deg": 2, "q": "(توحيد) من الصفات السلبية الواجبة لله تعالى ..........", "options": ["القدرة والإرادة", "القِدم والبقاء والمخالفة للحوادث", "العلم والحياة", "السمع والبصر"], "ans": 1, "exp": "الصفات السلبية خمس: القِدم، البقاء، المخالفة للحوادث، القيام بالنفس، الوحدانية."}, {"type": "mcq", "deg": 2, "q": "(سيرة) اتخذ النبي ﷺ دار .......... مركزاً سرياً للدعوة وتربية الصحابة في مكة.", "options": ["أبي بكر الصديق", "الأرقم بن أبي الأرقم", "عثمان بن عفان", "الندوة"], "ans": 1, "exp": "كانت دار الأرقم بن أبي الأرقم عند جبل الصفا أول مدرسة سرية في الإسلام."}, {"type": "mcq", "deg": 2, "q": "(حديث) قال رسول الله ﷺ: «إنما الأعمال بالنيات، وإنما لكل امرئ ..........»", "options": ["ما عمل", "ما نوى", "ما كسب", "ما قال"], "ans": 1, "exp": "رواه البخاري ومسلم عن عمر بن الخطاب رضي الله عنه: «وإنما لكل امرئ ما نوى»."}, {"type": "mcq", "deg": 2, "q": "(تفسير) المراد بـ «المتقين» في قوله تعالى ﴿هُدًى لِّلْمُتَّقِينَ﴾ هم الذين ..........", "options": ["يقتصرون على القول دون العمل", "يمتثلون أوامر الله ويجتنبون نواهيه", "يكثرون الجدال", "يؤخرون الصلاة"], "ans": 1, "exp": "التقوى هي وقاية النفس من عذاب الله بفعل المأمورات واجتناب المنهيات."}, {"type": "tf", "deg": 2, "q": "(توحيد) الإيمان بالملائكة والكتب السماوية والرسل واليوم الآخر من أركان الإيمان الستة.", "ans": true, "exp": "صواب؛ أركان الإيمان ستة: الإيمان بالله وملائكته وكتبه ورسله واليوم الآخر والقدر خيره وشره."}, {"type": "tf", "deg": 2, "q": "(سيرة) استمرت الدعوة السرية في مكة المكرمة خمس سنوات كاملة.", "ans": false, "exp": "خطأ؛ استمرت الدعوة السرية ثلاث سنوات ثم نزل الأمر بالجهر بالدعوة."}, {"type": "text", "deg": 2, "q": "(توحيد) اكتب المصطلح الشرعي: علم يبحث فيه عن ذات الله تعالى وما يجب له وما يجوز وما يستحيل، وعن الرسل والسمعيات.", "accepted": ["علم التوحيد", "التوحيد", "اصول الدين"], "modelAns": "علم التوحيد", "exp": "علم التوحيد هو أشرف العلوم لتعلقه بذات الله تعالى وصفاته ورسله."}, {"type": "text", "deg": 2, "q": "(فقه) اكتب المصطلح الشرعي: ما يُبتدأ به الوضوء والأعمال الطيبة بقول: بسم الله.", "accepted": ["التسميه", "تسميه", "البسمله"], "modelAns": "التسمية", "exp": "التسمية من سنن الوضوء المؤكدة."}, {"type": "mcq", "deg": 2, "q": "(حديث) من ثمرات الإخلاص في النية أن العمل المباح (كالأكل والنوم للتقوي على الطاعة) يصبح ..........", "options": ["مكروهاً", "قُربةً يُثاب عليها المسلم", "لغواً لا أجر فيه", "واجباً عينياً"], "ans": 1, "exp": "بالنية الصالحة تتحول العادات المباحة إلى عبادات يثاب عليها المسلم."}]}, {"id": "math-ar", "title": "امتحان الرياضيات الشامل (الجبر والهندسة حتى الدرس الثالث) — عربي", "category": "math", "catLabel": "الرياضيات والهندسة", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 25, "totalMarks": 20, "desc": "امتحان تفاعلي شامل في الجبر والأعداد النسبية والهندسة (العلاقات بين الزوايا، التوازي، والمثلث) مع خطوات الحل والبرهان.", "wordBank": ["المحايد الضربي", "متكاملتين", "متوازيين", "نصف", "8س"], "questions": [{"type": "mcq", "deg": 2, "q": "(جبر) المعكوس الجمعي للعدد |-3/5| هو ..........", "options": ["3/5", "-3/5", "5/3", "-5/3"], "ans": 1, "exp": "القيمة المطلقة |-3/5| = 3/5، ومعكوسها الجمعي هو -3/5."}, {"type": "mcq", "deg": 2, "q": "(جبر) درجة الحد الجبري 5س²ص³ هي الدرجة ..........", "options": ["الثانية", "الثالثة", "الخامسة", "السادسة"], "ans": 2, "exp": "درجة الحد الجبري = مجموع أسس الرموز الجبرية = 2 + 3 = 5 (الخامسة)."}, {"type": "mcq", "deg": 2, "q": "(جبر) إذا كانت الأعداد 3 ، 4 ، س ، 12 متناسبة، فإن قيمة س = ..........", "options": ["6", "8", "9", "16"], "ans": 2, "exp": "3/4 = س/12 ⇐ س = (3 × 12) ÷ 4 = 9."}, {"type": "mcq", "deg": 2, "q": "(هندسة) إذا كان ق(∠أ) = 55°، فإن قياس الزاوية المكملة لها يساوي ..........", "options": ["35°", "125°", "145°", "305°"], "ans": 1, "exp": "الزاويتان المتكاملتان مجموع قياسيهما 180° ⇐ 180° - 55° = 125°."}, {"type": "mcq", "deg": 2, "q": "(هندسة) إذا قطع مستقيم مستقيمين متوازيين، فإن كل زاويتين داخلتين وفي جهة واحدة من القاطع تكونان ..........", "options": ["متتامتين", "متساويتين في القياس", "متكاملتين", "منعكستين"], "ans": 2, "exp": "الزاويتان الداخلتان وفي جهة واحدة من القاطع مجموع قياسيهما 180° (متكاملتان)."}, {"type": "mcq", "deg": 2, "q": "(هندسة) في △ أ ب جـ، إذا كان ق(∠أ) = 50°، ق(∠ب) = 60°، فإن قياس الزاوية الخارجة للمثلث عند الرأس جـ يساوي ..........", "options": ["70°", "110°", "120°", "130°"], "ans": 1, "exp": "قياس الزاوية الخارجة للمثلث = مجموع قياسَي الداخلتين عدا المجاورة لها = 50° + 60° = 110°."}, {"type": "tf", "deg": 2, "q": "المحايد الضربي في مجموعة الأعداد النسبية (ن) هو الصفر.", "ans": false, "exp": "خطأ؛ المحايد الضربي في ن هو الواحد الصحيح (1)، أما الصفر فهو المحايد الجمعي."}, {"type": "tf", "deg": 2, "q": "المستقيمان العموديان على ثالث في نفس المستوى يكونان متوازيين.", "ans": true, "exp": "صواب؛ المستقيمان العموديان على مستقيم ثالث في نفس المستوى متوازيان."}, {"type": "text", "deg": 2, "q": "أكمل: مجموع قياسات الزوايا المتجمعة حول نقطة واحدة يساوي .......... درجة (اكتب الرقم فقط).", "accepted": ["360", "360°"], "modelAns": "360°", "exp": "مجموع قياسات الزوايا المتجمعة حول نقطة واحدة = 360°."}, {"type": "text", "deg": 2, "q": "احسب القيمة العددية للمقدار الجبري 3(2س - 4) + 2(س + 5) عندما س = 2 (اكتب الرقم فقط).", "accepted": ["14"], "modelAns": "14", "exp": "6س - 12 + 2س + 10 = 8س - 2، وعند س = 2 يكون الناتج 8(2) - 2 = 14."}]}, {"id": "social-1", "title": "الدراسات الاجتماعية — النموذج الأول (مع خريطة إفريقيا)", "category": "social", "catLabel": "الدراسات الاجتماعية", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 20, "totalMarks": 22, "desc": "امتحان تفاعلي في الجغرافيا والتاريخ مع خريطة صماء تفاعلية لقارة إفريقيا وتصحيح فوري للمصطلحات وأسئلة بم تفسر.", "wordBank": ["البحر المتوسط", "جبال أطلس", "نهر النيل", "مينا", "الصحراء الكبرى"], "hasAfricaMap": 1, "questions": [{"type": "mcq", "deg": 2, "q": "تُعد قارة إفريقيا .......... قارات العالم من حيث المساحة بعد قارة آسيا.", "options": ["أكبر", "ثاني أكبر", "ثالث أكبر", "أصغر"], "ans": 1, "exp": "تأتي قارة إفريقيا في المركز الثاني عالمياً من حيث المساحة بنحو 30.3 مليون كم²."}, {"type": "mcq", "deg": 2, "q": "يحد قارة إفريقيا من جهة الشمال ..........", "options": ["المحيط الهندي", "البحر المتوسط", "المحيط الأطلنطي", "القطب الجنوبي"], "ans": 1, "exp": "يفصل البحر المتوسط قارة إفريقيا شمالاً عن قارة أوروبا."}, {"type": "mcq", "deg": 2, "q": "نجح الملك .......... في توحيد مملكتي الشمال والجنوب عام 3200 ق.م.", "options": ["خوفو", "مينا (نارمر)", "أحمس", "تحتمس الثالث"], "ans": 1, "exp": "وحّد الملك مينا (نارمر) القطرين وأسس الأسرة الأولى وبنى مدينة منف."}, {"type": "mcq", "deg": 2, "q": "أطول أنهار العالم ويمر في شرق قارة إفريقيا ويصب في البحر المتوسط هو نهر ..........", "options": ["الكونغو", "النيجر", "النيل", "الزمبيزي"], "ans": 2, "exp": "نهر النيل أطول أنهار العالم (نحو 6650 كم) ويصب في البحر المتوسط."}, {"type": "tf", "deg": 2, "q": "تقع جبال أطلس في أقصى الشمال الغربي لقارة إفريقيا.", "ans": true, "exp": "صواب؛ تمتد سلاسل جبال أطلس في بلاد المغرب العربي شمال غرب إفريقيا."}, {"type": "tf", "deg": 2, "q": "يُعرف عصر الدولة القديمة في مصر الفرعونية بعصر المجد الحربي.", "ans": false, "exp": "خطأ؛ يُعرف عصر الدولة القديمة بعصر بُناة الأهرامات، بينما عصر الدولة الحديثة هو عصر المجد الحربي."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح الجغرافي: أكبر صحراء حارة في العالم وتقع في شمال قارة إفريقيا.", "accepted": ["الصحراء الكبرى", "صحراء كبرى"], "modelAns": "الصحراء الكبرى", "exp": "تمتد الصحراء الكبرى في شمال إفريقيا من البحر الأحمر شرقاً حتى المحيط الأطلنطي غرباً."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح التاريخي: كل ما أنتجه عقل الإنسان سواء كان مادياً أو أدبياً عبر العصور.", "accepted": ["الحضاره", "حضاره"], "modelAns": "الحضارة", "exp": "الحضارة هي ثمرة أي مجهود يقوم به الإنسان نتيجة تفاعله مع البيئة لتحسين ظروف حياته."}, {"type": "text", "deg": 3, "q": "سؤال الخريطة (رقم 1): ما اسم المسطح المائي الذي يحد قارة إفريقيا من الشمال؟", "accepted": ["البحر المتوسط", "المتوسط"], "modelAns": "البحر المتوسط", "exp": "يقع البحر المتوسط شمال قارة إفريقيا."}, {"type": "text", "deg": 3, "q": "سؤال الخريطة (رقم 2): ما اسم السلسلة الجبلية الواقعة في شمال غرب قارة إفريقيا؟", "accepted": ["جبال اطلس", "اطلس"], "modelAns": "جبال أطلس", "exp": "تقع جبال أطلس في الشمال الغربي لقارة إفريقيا."}]}, {"id": "social-2", "title": "الدراسات الاجتماعية — النموذج الثاني (مع خريطة إفريقيا)", "category": "social", "catLabel": "الدراسات الاجتماعية", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 20, "totalMarks": 22, "desc": "النموذج الثاني في الدراسات الاجتماعية (دائرة الاستواء، هضبة البحيرات، بلاد بونت، الملك نخاو الثاني، التحنيط، والهيروغليفية).", "wordBank": ["البحر الأحمر", "هضبة إثيوبيا", "حوض النهر", "التحنيط", "إقليم البحر المتوسط"], "hasAfricaMap": 2, "questions": [{"type": "mcq", "deg": 2, "q": "تمر دائرة العرض الرئيسية .......... في منتصف قارة إفريقيا تقريباً.", "options": ["مدار السرطان", "دائرة الاستواء", "مدار الجدي", "الدائرة القطبية"], "ans": 1, "exp": "تمر دائرة الاستواء في وسط قارة إفريقيا فتقسمها إلى نصفين تقريباً."}, {"type": "mcq", "deg": 2, "q": "تُعد هضبة .......... المصدر الدائم لمياه نهر النيل طوال العام.", "options": ["الشطوط", "البحيرات الاستوائية", "إثيوبيا (الحبشة)", "التبت"], "ans": 1, "exp": "هضبة البحيرات الاستوائية منبع دائم لنهر النيل، بينما هضبة إثيوبيا منبع موسمي صيفي."}, {"type": "mcq", "deg": 2, "q": "أرسلت الملكة حتشبسوت بعثتين تجاريتين إلى بلاد .......... لجلب البخور والعاج والأخشاب.", "options": ["فينيقيا", "بونت (الصومال حالياً)", "اليونان", "العراق"], "ans": 1, "exp": "أرسلت الملكة حتشبسوت رحلتها التجارية الشهيرة إلى بلاد بونت (الصومال حالياً)."}, {"type": "mcq", "deg": 2, "q": "استعان الملك .......... بالبحارة الفينيقيين للدوران حول قارة إفريقيا في رحلة استغرقت 3 سنوات.", "options": ["نخاو الثاني", "رمسيس الثاني", "إخناتون", "توت عنخ آمون"], "ans": 0, "exp": "الملك نخاو الثاني من ملوك الأسرة السادسة والعشرين."}, {"type": "tf", "deg": 2, "q": "سُميت الكتابة الهيروغليفية بالخط المقدس لأنها نُقشت على جدران المعابد والمقابر.", "ans": true, "exp": "صواب؛ الهيروغليفية كلمة يونانية تعني الخط المقدس."}, {"type": "tf", "deg": 2, "q": "يتميز إقليم البحر المتوسط بسقوط الأمطار في فصل الصيف والجفاف شتاءً.", "ans": false, "exp": "خطأ؛ إقليم البحر المتوسط حار جاف صيفاً دافئ ممطر شتاءً."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح الجغرافي: الأرض التي يجري فيها النهر وأحد روافده أو تنحدر مياهه إليه.", "accepted": ["حوض النهر", "الحوض النهري"], "modelAns": "حوض النهر", "exp": "حوض النهر يشمل المجرى الرئيسي والروافد والأراضي المنحدرة نحوه."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح التاريخي: عملية حفظ جثث الموتى سليمة لاعتقاد المصريين القدماء في البعث والخلود.", "accepted": ["التحنيط", "تحنيط"], "modelAns": "التحنيط", "exp": "برع المصريون القدماء في التحنيط للحفاظ على الجسد للبعث."}, {"type": "text", "deg": 3, "q": "سؤال الخريطة (رقم 3): ما اسم البحر الذي يحد قارة إفريقيا من جهة الشمال الشرقي؟", "accepted": ["البحر الاحمر", "الاحمر"], "modelAns": "البحر الأحمر", "exp": "يفصل البحر الأحمر إفريقيا عن شبه الجزيرة العربية."}, {"type": "text", "deg": 3, "q": "سؤال الخريطة (رقم 4): ما اسم الهضبة الواقعة في شرق إفريقيا وتُعد المنبع الموسمي لنهر النيل؟", "accepted": ["هضبه اثيوبيا", "اثيوبيا", "الحبشه", "هضبه الحبشه"], "modelAns": "هضبة إثيوبيا (الحبشة)", "exp": "تمد هضبة إثيوبيا نهر النيل بنحو 84% من مياهه خلال موسم الفيضان الصيفي."}]}, {"id": "oral-texts", "title": "المطالعة والنصوص — الامتحان الشفوي التفاعلي بالصوت", "category": "arabic", "catLabel": "المطالعة والنصوص", "lang": "عربي + نطق صوتي 🔊", "isLtr": false, "hasBilingualHelp": false, "hasVoice": true, "durationMin": 15, "totalMarks": 20, "desc": "محاكاة تفاعلية للامتحان الشفوي في نصوص «نصائح وحكم» للبارودي و«الأزهر الشريف في عيده الألفي» لحسن جاد والربط النحوي، مع قراءة صوتية للأسئلة!", "wordBank": ["محمود سامي البارودي", "الدكتور حسن جاد", "الاسم المعرب", "الأسلوب الإنشائي", "الجامع الأزهر"], "questions": [{"type": "mcq", "deg": 2, "q": "قائل نص «نصائح وحكم» المقرر في المطالعة والنصوص للصف الأول الإعدادي الأزهري هو الشاعر ..........", "options": ["أحمد شوقي", "محمود سامي البارودي", "حافظ إبراهيم", "إبراهيم ناجي"], "ans": 1, "exp": "محمود سامي البارودي رائد مدرسة الإحياء والبعث في الشعر العربي الحديث."}, {"type": "mcq", "deg": 2, "q": "قائل نص «الأزهر الشريف في عيده الألفي» هو الشاعر الدكتور ..........", "options": ["حسن جاد", "طه حسين", "عباس العقاد", "فاروق جويدة"], "ans": 0, "exp": "الدكتور حسن جاد أحد أعلام الأدب والشعر في الأزهر الشريف."}, {"type": "mcq", "deg": 2, "q": "المقصود بـ «العيد الألفي» للأزهر الشريف مرور .......... عام على تأسيسه وبنائه.", "options": ["مائة", "خمسمائة", "ألف", "ألفين"], "ans": 2, "exp": "الألفية تعني مرور ألف عام هجري على إنشاء الجامع الأزهر."}, {"type": "mcq", "deg": 2, "q": "(ربط النحو بالنصوص) في قولنا: «الأزهرُ منارةُ العلمِ»، كلمة (الأزهرُ) اسم معرب وعلامة رفعه ..........", "options": ["الألف", "الواو", "الضمة الظاهرة", "ثبوت النون"], "ans": 2, "exp": "الأزهر: مبتدأ مرفوع وعلامة رفعه الضمة الظاهرة لأنه اسم مفرد."}, {"type": "mcq", "deg": 2, "q": "(ربط النحو بالنصوص) الأسماء الستة (أب، أخ، حم، فو، ذو، هن) تُرفع بـ .......... وتنصب بالألف وتجر بالياء.", "options": ["الضمة", "الواو", "الألف", "الكسرة"], "ans": 1, "exp": "تُعرب الأسماء الستة بالحروف نيابة عن الحركات بشروطها المقررة في النحو الأزهري."}, {"type": "tf", "deg": 2, "q": "الاسم المعرب هو الذي يتغير شكل آخره بتغير موقعه الإعرابي في الجملة.", "ans": true, "exp": "صواب؛ مثل: جاء الطالبُ، رأيت الطالبَ، سلمت على الطالبِ."}, {"type": "tf", "deg": 2, "q": "استخدام أسلوب الأمر والنداء في قصيدة «نصائح وحكم» يفيد النصح والإرشاد والحث على مكارم الأخلاق.", "ans": true, "exp": "صواب؛ الأساليب الإنشائية في شعر الحكمة تهدف إلى التوجيه التربوي والأخلاقي."}, {"type": "text", "deg": 2, "q": "سؤال شفوي وتحريري: ما واجب طالب العلم الأزهري تجاه الأزهر الشريف كما تفهم من النص؟ (اكتب كلمة مفتاحية مثل: الجد / الاجتهاد / نشر العلم)", "accepted": ["الجد", "الاجتهاد", "نشر العلم", "الحفاظ", "طلب العلم", "العمل"], "modelAns": "الجد والاجتهاد في طلب العلم والتحلي بالأخلاق ونشر الوسطية.", "exp": "تُقبل كل إجابة تعبر عن الجد والاجتهاد ورفع راية العلم والأخلاق."}, {"type": "mcq", "deg": 2, "q": "مرادف كلمة «منارة» في وصف الأزهر الشريف ..........", "options": ["موضع الهداية والنور العلمي", "الحصن المغلق", "السوق التجاري", "الطريق الوعر"], "ans": 0, "exp": "المنارة موضع النور والهداية، كناية عن إشعاع الأزهر العلمي في العالم."}, {"type": "mcq", "deg": 2, "q": "في قوله: «أخو العلمِ حيٌّ خالدٌ بعد موته»، نوع (أخو) من حيث الإعراب ..........", "options": ["مثنى", "من الأسماء الستة مرفوع بالواو", "جمع مذكر سالم", "اسم مبني"], "ans": 1, "exp": "أخو: مبتدأ مرفوع وعلامة رفعه الواو لأنه من الأسماء الستة وهو مضاف."}]}, {"id": "compass-science", "title": "العلوم — البوصلة والقوى المغناطيسية (شرح وتدريب شامل)", "category": "science", "catLabel": "العلوم والفيزياء", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 20, "totalMarks": 20, "desc": "اختبار تفاعلي متخصص في تركيب البوصلة، مغناطيسية الأرض، المواد المغناطيسية، وخواص الأقطاب المغناطيسية.", "wordBank": ["البوصلة", "القطب الشمالي", "الحديد والكوبالت", "المجال المغناطيسي", "التنافر"], "questions": [{"type": "mcq", "deg": 2, "q": "تُستخدم البوصلة في تحديد ..........", "options": ["درجة الحرارة", "الاتجاهات الأصلية الأربعة", "كتلة الأجسام", "شدة التيار الكهربائي"], "ans": 1, "exp": "تعتمد البوصلة على حرية حركة الإبرة المغناطيسية لتحديد الشمال والجنوب والشرق والغرب."}, {"type": "mcq", "deg": 2, "q": "تُصنع علبة البوصلة من مادة غير مغناطيسية مثل .......... حتى لا تؤثر على حركة الإبرة.", "options": ["الحديد", "النيكل", "النحاس أو الألومنيوم", "الكوبالت"], "ans": 2, "exp": "تُصنع علبة البوصلة من النحاس أو الألومنيوم أو البلاستيك لأنها مواد غير مغناطيسية."}, {"type": "mcq", "deg": 2, "q": "الأقطاب المغناطيسية المتشابهة .......... والأقطاب المختلفة ..........", "options": ["تتجاذب — تتنافر", "تتنافر — تتجاذب", "لا تتأثر — تتنافر", "تتجاذب — تظل ثابتة"], "ans": 1, "exp": "قانون التجاذب والتنافر: الأقطاب المتشابهة تتنافر والمختلفة تتجاذب."}, {"type": "mcq", "deg": 2, "q": "عند تقطيع مغناطيس مستقيم إلى عدة أجزاء صغيرة، فإن كل جزء يصبح ..........", "options": ["قطباً شمالياً منفرداً", "قطباً جنوبياً منفرداً", "مغناطيساً كاملاً له قطبان شمالي وجنوبي", "قطعة حديد غير ممغنطة"], "ans": 2, "exp": "لا يوجد قطب مغناطيسي منفرد في الطبيعة؛ كل جزء يحتفظ بقطبين شمالي وجنوبي."}, {"type": "mcq", "deg": 2, "q": "من أمثلة المواد المغناطيسية التي تنجذب للمغناطيس ..........", "options": ["الخشب والزجاج", "الحديد والنيكل والكوبالت", "النحاس والألومنيوم", "البلاستيك والمطاط"], "ans": 1, "exp": "المواد المغناطيسية هي الحديد والنيكل والكوبالت والصلب."}, {"type": "tf", "deg": 2, "q": "تتركز قوة المغناطيس عند منتصفه وتنعدم عند طرفيه.", "ans": false, "exp": "خطأ؛ تتركز قوة المغناطيس عند قطبيه (طرفيه) وتنعدم تقريباً في منتصفه."}, {"type": "tf", "deg": 2, "q": "القطب الشمالي للإبرة المغناطيسية يتجه نحو الشمال الجغرافي للأرض لأنه ينجذب إلى القطب الجنوبي لمغناطيس الأرض العملاق.", "ans": true, "exp": "صواب؛ القطب الجنوبي لمغناطيس الأرض يقع بالقرب من القطب الشمالي الجغرافي."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح العلمي: أداة تُستخدم لتحديد الاتجاهات الأصلية الأربعة وتحتوي على إبرة مغناطيسية حرة الحركة.", "accepted": ["البوصله", "بوصله"], "modelAns": "البوصلة", "exp": "البوصلة أداة ملاحية تعتمد على المجال المغناطيسي للأرض."}, {"type": "text", "deg": 2, "q": "اكتب المصطلح العلمي: الحيز المحيط بالمغناطيس والذي تظهر فيه آثار قوته المغناطيسية.", "accepted": ["المجال المغناطيسي", "مجال مغناطيسي"], "modelAns": "المجال المغناطيسي", "exp": "المجال المغناطيسي هو المنطقة المحيطة بالمغناطيس وتظهر فيها قواه."}, {"type": "mcq", "deg": 2, "q": "إذا قُرب قطب شمالي لمغناطيس من القطب الشمالي لإبرة بوصلة مستقرة، فإن الإبرة ..........", "options": ["تنجذب نحوه", "تبتعد وتتنافر معه", "لا تتحرك مطلقاً", "تنكسر"], "ans": 1, "exp": "لتشابه القطبين (شمالي مع شمالي) يحدث تنافر فتنحرف الإبرة مبتعدة."}]}, {"id": "math-en", "title": "Comprehensive Mathematics & Geometry Exam (مدارس اللغات)", "category": "languages", "catLabel": "Mathematics (لغات)", "lang": "EN + ترجمة عربي", "isLtr": true, "hasBilingualHelp": true, "durationMin": 25, "totalMarks": 20, "desc": "امتحان الرياضيات والهندسة (Algebra, Angle Relations, Parallelism & Parallelograms) لمدارس اللغات مع رسومات هندسية وترجمة عربية للفهم.", "wordBank": ["Supplementary", "Parallelogram", "Transversal", "Additive inverse", "180°"], "hasGeometrySvg": true, "questions": [{"type": "mcq", "deg": 2, "q": "The additive inverse of |-3/5| is ..........", "ar": "المعكوس الجمعي للقيمة المطلقة |-3/5| هو ..........", "options": ["3/5", "-3/5", "5/3", "-5/3"], "ans": 1, "exp": "|-3/5| = 3/5, and its additive inverse is -3/5."}, {"type": "mcq", "deg": 2, "q": "The degree of the algebraic term 5x²y³ is ..........", "ar": "درجة الحد الجبري 5x²y³ هي الدرجة ..........", "options": ["Second (2nd)", "Third (3rd)", "Fifth (5th)", "Sixth (6th)"], "ans": 2, "exp": "Degree of term = sum of exponents of variables = 2 + 3 = 5 (Fifth degree)."}, {"type": "mcq", "deg": 2, "q": "If m(∠A) = 55°, then the measure of its supplementary angle is ..........", "ar": "إذا كان قياس زاوية أ = 55°، فإن قياس الزاوية المكملة لها يساوي ..........", "options": ["35°", "125°", "145°", "305°"], "ans": 1, "exp": "Supplementary angles sum to 180° -> 180° - 55° = 125°."}, {"type": "mcq", "deg": 2, "q": "In the opposite figure (L₁ // L₂): If the upper interior angle is 110°, then the same-side interior angle x = ..........", "ar": "في الشكل المقابل (مستقيمان متوازيان): إذا كانت إحدى الزاويتين الداخلتين 110°، فإن الزاوية الداخلة الأخرى في نفس الجهة من القاطع تساوي ..........", "options": ["110°", "70°", "90°", "180°"], "ans": 1, "exp": "Two interior angles on the same side of a transversal are supplementary: 180° - 110° = 70°."}, {"type": "mcq", "deg": 2, "q": "In parallelogram ABCD, if m(∠A) = 75°, then m(∠B) = ..........", "ar": "في متوازي الأضلاع أ ب جـ د، إذا كان قياس زاوية أ = 75°، فإن قياس زاوية ب المتتالية لها يساوي ..........", "options": ["75°", "105°", "15°", "180°"], "ans": 1, "exp": "Every two consecutive angles in a parallelogram are supplementary: 180° - 75° = 105°."}, {"type": "tf", "deg": 2, "q": "The sum of measures of interior angles of any triangle equals 180°.", "ar": "مجموع قياسات الزوايا الداخلة لأي مثلث يساوي 180°.", "ans": true, "exp": "True; fundamental theorem of Euclidean geometry."}, {"type": "tf", "deg": 2, "q": "The multiplicative identity in the set of rational numbers (ℚ) is zero.", "ar": "المحايد الضربي في مجموعة الأعداد النسبية هو الصفر.", "ans": false, "exp": "False; the multiplicative identity in ℚ is 1, while 0 is the additive identity."}, {"type": "text", "deg": 2, "q": "Complete: A quadrilateral in which each two opposite sides are parallel is called a ..........", "ar": "أكمل: شكل رباعي فيه كل ضلعين متقابلين متوازيان يُسمى ..........", "accepted": ["parallelogram"], "modelAns": "Parallelogram (متوازي الأضلاع)", "exp": "By definition, a parallelogram has two pairs of parallel opposite sides."}, {"type": "text", "deg": 2, "q": "Calculate: Simplify and find the value of 3(2x - 4) + 2(x + 5) when x = 2 [write number only].", "ar": "احسب القيمة العددية للمقدار 3(2س - 4) + 2(س + 5) عندما س = 2 [اكتب الرقم فقط].", "accepted": ["14"], "modelAns": "14", "exp": "6x - 12 + 2x + 10 = 8x - 2 -> at x = 2: 8(2) - 2 = 14."}, {"type": "mcq", "deg": 2, "q": "A parallelogram whose diagonals are perpendicular and equal in length is a ..........", "ar": "متوازي الأضلاع الذي قطراه متعامدان ومتساويان في الطول يكون ..........", "options": ["Rhombus", "Rectangle", "Square", "Trapezium"], "ans": 2, "exp": "Perpendicular + equal diagonals in a parallelogram define a Square (المربع)."}]}, {"id": "physics-misconceptions", "title": "تحدي كروت الأخطاء الشائعة في العلوم والفيزياء (اختبار سريع)", "category": "science", "catLabel": "مراجعة الأخطاء الشائعة", "lang": "عربي (RTL)", "isLtr": false, "hasBilingualHelp": false, "durationMin": 15, "totalMarks": 16, "desc": "اختبار مركز لكشف وتصحيح أشهر فخاخ وأخطاء الامتحانات في الكثافة والطاقة والحرارة والكهرباء.", "wordBank": ["تظل ثابتة", "الماء المقطر", "مربع السرعة", "تقل طاقة الوضع"], "questions": [{"type": "mcq", "deg": 2, "q": "فخ شائع: إذا قُسِّم مكعب من النحاس إلى نصفين متساويين، فإن كثافة النصف الواحد ..........", "options": ["تقل للنصف", "تزداد للضعف", "تظل ثابتة لا تتغير", "تصبح صفراً"], "ans": 2, "exp": "الكثافة خاصية مميزة للمادة الواحدة لا تتغير بتغير الكتلة أو الحجم."}, {"type": "mcq", "deg": 2, "q": "فخ شائع: الماء النقي (المقطر) يُعتبر .......... التوصيل للكهرباء.", "options": ["جيد", "رديء", "فائق", "مغناطيسي"], "ans": 1, "exp": "الماء النقي رديء التوصيل للكهرباء، بينما الماء المالح أو المحمض جيد التوصيل."}, {"type": "mcq", "deg": 2, "q": "فخ شائع: عند سقوط جسم من أعلى لأسفل، فإن طاقة وضعه .......... وطاقة حركته ..........", "options": ["تزداد — تقل", "تقل — تزداد", "تظل ثابتة — تزداد", "تقل — تقل"], "ans": 1, "exp": "أثناء السقوط يقل الارتفاع فتقل طاقة الوضع، وتزداد السرعة فتزداد طاقة الحركة ويبقى مجموعهما ثابتاً."}, {"type": "tf", "deg": 2, "q": "تنتقل الحرارة في المعادن (المواد الصلبة) عن طريق الحمل الحراري.", "ans": false, "exp": "خطأ؛ تنتقل الحرارة في المواد الصلبة بالتوصيل، وفي السوائل والغازات بالحمل."}, {"type": "tf", "deg": 2, "q": "طاقة الوضع لجسم موضوع على سطح الأرض (الارتفاع = صفر) تساوي صفراً.", "ans": true, "exp": "صواب؛ لأن طاقة الوضع = الوزن × الارتفاع = الوزن × 0 = صفر."}, {"type": "tf", "deg": 2, "q": "القطب الموجب في العمود الكهربائي البسيط هو لوح الخارصين (Zn).", "ans": false, "exp": "خطأ؛ القطب الموجب (+) هو لوح النحاس (Cu)، والقطب السالب (-) هو لوح الخارصين (Zn)."}, {"type": "text", "deg": 2, "q": "أكمل: يتوقف مقدار طاقة وضع الجسم على عاملين هما الوزن و..........", "accepted": ["الارتفاع", "ارتفاع"], "modelAns": "الارتفاع", "exp": "طاقة الوضع = الوزن × الارتفاع."}, {"type": "text", "deg": 2, "q": "أكمل: في الدينامو (المولد الكهربائي) تتحول الطاقة الميكانيكية إلى طاقة ..........", "accepted": ["كهربيه", "كهربائيه", "الكهربيه", "الكهربائيه"], "modelAns": "كهربية", "exp": "يحول الدينامو الطاقة الميكانيكية (الحركية) إلى طاقة كهربية."}]}];
 
     let currentFilter = 'all';
     let currentStageFilter = 'all';
@@ -1153,12 +901,23 @@
     let showArabicHelp = true;
     let answerKeyVisible = false;
 
+    function getCanonicalBase() {
+      if (window.location.protocol.startsWith('http') && window.location.hostname.includes('github.io')) {
+        return SITE_BASE_URL;
+      }
+      return SITE_BASE_URL;
+    }
+
+    function getExamDirectUrl(examId) {
+      return `${SITE_BASE_URL}/exams/${examId}.html`;
+    }
+
     function loadStudentProfile() {
       try {
         const saved = JSON.parse(localStorage.getItem('azhar_student_profile') || '{}');
-        if (saved.name) document.getElementById('studentName').value = saved.name;
-        if (saved.institute) document.getElementById('studentInstitute').value = saved.institute;
-        if (saved.grade) document.getElementById('studentGrade').value = saved.grade;
+        if (saved.name && document.getElementById('studentName')) document.getElementById('studentName').value = saved.name;
+        if (saved.institute && document.getElementById('studentInstitute')) document.getElementById('studentInstitute').value = saved.institute;
+        if (saved.grade && document.getElementById('studentGrade')) document.getElementById('studentGrade').value = saved.grade;
       } catch(e) {}
     }
 
@@ -1186,12 +945,17 @@
     }
 
     function switchLobbyTab(tab) {
-      document.getElementById('viewInteractive').classList.toggle('hidden', tab !== 'interactive');
-      document.getElementById('viewAllGrades').classList.toggle('hidden', tab !== 'grades');
-      document.getElementById('viewHostGuide').classList.toggle('hidden', tab !== 'host');
-      document.getElementById('tabInteractive').classList.toggle('active', tab === 'interactive');
-      document.getElementById('tabAllGrades').classList.toggle('active', tab === 'grades');
-      document.getElementById('tabHostGuide').classList.toggle('active', tab === 'host');
+      const views = ['viewInteractive', 'viewAllGrades', 'viewDirectory'];
+      const tabs = ['tabInteractive', 'tabAllGrades', 'tabDirectory'];
+      const map = { interactive: 0, grades: 1, directory: 2 };
+      views.forEach((v, i) => {
+        const el = document.getElementById(v);
+        if (el) el.classList.toggle('hidden', map[tab] !== i);
+      });
+      tabs.forEach((t, i) => {
+        const el = document.getElementById(t);
+        if (el) el.classList.toggle('active', map[tab] === i);
+      });
     }
 
     function filterExams(cat, btn) {
@@ -1210,7 +974,8 @@
 
     function renderExamCards() {
       const grid = document.getElementById('examsGrid');
-      const query = (document.getElementById('examSearch').value || '').trim().toLowerCase();
+      if (!grid) return;
+      const query = (document.getElementById('examSearch')?.value || '').trim().toLowerCase();
       const scores = getSavedScores();
       const filtered = EXAMS_DB.filter(ex => {
         const matchCat = currentFilter === 'all' || ex.category === currentFilter;
@@ -1220,6 +985,7 @@
 
       grid.innerHTML = filtered.map(ex => {
         const prev = scores[ex.id];
+        const directUrl = getExamDirectUrl(ex.id);
         return `
           <div class="exam-card">
             <div>
@@ -1237,7 +1003,10 @@
                 <span>🏆 ${ex.totalMarks} درجة</span>
                 <span>⏱ ${ex.durationMin} دقيقة</span>
               </div>
-              <button class="btn-primary" onclick="startExam('${ex.id}')">🚀 ابدأ الامتحان التفاعلي الآن</button>
+              <div class="card-actions-row">
+                <a class="btn-primary" href="./exams/${ex.id}.html" onclick="if(window.location.protocol==='file:'){event.preventDefault();startExam('${ex.id}');}">🚀 ابدأ الامتحان الآن</a>
+                <button type="button" class="btn-secondary-link" onclick="copyText('${directUrl}', '✅ تم نسخ رابط صفحة الامتحان المباشر:\n${directUrl}')">🔗 نسخ الرابط</button>
+              </div>
             </div>
           </div>
         `;
@@ -1246,8 +1015,10 @@
 
     function renderOfficialLinks() {
       const renderList = (arr, targetId) => {
+        const el = document.getElementById(targetId);
+        if (!el) return;
         const items = arr.filter(i => currentStageFilter === 'all' || i.stage === currentStageFilter);
-        document.getElementById(targetId).innerHTML = items.map(item => `
+        el.innerHTML = items.map(item => `
           <div class="grade-link-card">
             <h4>📘 ${item.grade}</h4>
             <div class="grade-actions">
@@ -1261,6 +1032,28 @@
       renderList(OFFICIAL_MODELS.term1, 'term1Grid');
     }
 
+    function renderUrlDirectory() {
+      const tbody = document.getElementById('urlDirectoryBody');
+      if (!tbody) return;
+      const staticPages = [
+        { title: "الصفحة الرئيسية الشاملة للبوابة (v2.0)", url: `${SITE_BASE_URL}/` },
+        { title: "صفحة دليل امتحانات جميع الصفوف (٣ ابتدائي — ٢ ثانوي)", url: `${SITE_BASE_URL}/grades.html` }
+      ];
+      const examPages = EXAMS_DB.map(ex => ({
+        title: ex.title,
+        url: getExamDirectUrl(ex.id)
+      }));
+      const all = [...staticPages, ...examPages];
+      tbody.innerHTML = all.map((p, idx) => `
+        <tr>
+          <td>${idx + 1}</td>
+          <td><strong>${p.title}</strong></td>
+          <td><a class="url-code" href="${p.url}" target="_blank" rel="noopener">${p.url}</a></td>
+          <td><button class="btn-copy" onclick="copyText('${p.url}', '✅ تم نسخ الرابط: ${p.url}')">نسخ الرابط</button></td>
+        </tr>
+      `).join('');
+    }
+
     function copyText(txt, msg) {
       if (navigator.clipboard) {
         navigator.clipboard.writeText(txt).then(() => alert(msg)).catch(() => prompt('انسخ الرابط التالي:', txt));
@@ -1270,10 +1063,8 @@
     }
 
     function sharePortal() {
-      const urlToCopy = window.location.protocol.startsWith('http')
-        ? window.location.href
-        : 'https://abozaizon.github.io/azhar-exams/';
-      copyText(urlToCopy, '✅ تم نسخ رابط البوابة التعليمية! يمكنك إرساله لأي طالب على واتساب أو تيليجرام.');
+      const urlToCopy = STANDALONE_EXAM_ID ? getExamDirectUrl(STANDALONE_EXAM_ID) : `${SITE_BASE_URL}/`;
+      copyText(urlToCopy, `✅ تم نسخ الرابط المباشر المحدث:\n${urlToCopy}`);
     }
 
     function startExam(examId) {
@@ -1283,7 +1074,8 @@
       answerKeyVisible = false;
       showArabicHelp = true;
       document.getElementById('resultArea').innerHTML = '';
-      document.getElementById('portalLobby').classList.add('hidden');
+      const lobby = document.getElementById('portalLobby');
+      if (lobby) lobby.classList.add('hidden');
       document.getElementById('examWorkspace').classList.remove('hidden');
       document.getElementById('hudExamTitle').textContent = activeExam.title;
 
@@ -1308,6 +1100,10 @@
 
     function exitExam() {
       clearInterval(timerInterval);
+      if (STANDALONE_EXAM_ID) {
+        window.location.href = HOME_REL_PATH;
+        return;
+      }
       activeExam = null;
       document.getElementById('examWorkspace').classList.add('hidden');
       document.getElementById('portalLobby').classList.remove('hidden');
@@ -1315,8 +1111,9 @@
     }
 
     function renderExamBanner() {
-      const sName = document.getElementById('studentName').value || 'طالب أزهري مجتهد';
-      const sInst = document.getElementById('studentInstitute').value || 'قطاع المعاهد الأزهرية';
+      const sName = document.getElementById('studentName')?.value || 'طالب أزهري مجتهد';
+      const sInst = document.getElementById('studentInstitute')?.value || 'قطاع المعاهد الأزهرية';
+      const directUrl = getExamDirectUrl(activeExam.id);
       let extraSvg = '';
       if (activeExam.hasAfricaMap) {
         extraSvg = `
@@ -1361,8 +1158,13 @@
       }
 
       document.getElementById('examBanner').innerHTML = `
-        <h2 style="color:var(--emerald-dark); font-size:1.3rem; margin-bottom:6px;">${activeExam.title}</h2>
-        <p style="font-size:0.9rem; color:var(--text-muted);">الطالب: <strong>${sName}</strong> | المعهد: <strong>${sInst}</strong> | الدرجة الكلية: <strong>${activeExam.totalMarks} درجة</strong> | الزمن: <strong>${activeExam.durationMin} دقيقة</strong></p>
+        <div style="display:flex; justify-content:space-between; align-items:flex-start; flex-wrap:wrap; gap:10px;">
+          <div>
+            <h2 style="color:var(--emerald-dark); font-size:1.3rem; margin-bottom:6px;">${activeExam.title}</h2>
+            <p style="font-size:0.9rem; color:var(--text-muted);">الطالب: <strong>${sName}</strong> | المعهد: <strong>${sInst}</strong> | الدرجة الكلية: <strong>${activeExam.totalMarks} درجة</strong> | الزمن: <strong>${activeExam.durationMin} دقيقة</strong></p>
+          </div>
+          <button type="button" class="hud-btn gold no-print" onclick="copyText('${directUrl}', '✅ تم نسخ رابط هذه الصفحة لمشاركتها:\n${directUrl}')">🔗 نسخ رابط هذه الصفحة</button>
+        </div>
         <div class="word-bank-box">
           <details>
             <summary style="cursor:pointer; font-weight:800; color:var(--gold-dark);">💡 بنك المصطلحات المساعد (اضغط لإظهار الكلمات المفتاحية الاسترشادية)</summary>
@@ -1525,9 +1327,9 @@
       else if (pct >= 65) gradeText = 'جيد 👍';
       else if (pct >= 50) gradeText = 'مقبول ✔️';
 
-      const sName = document.getElementById('studentName').value || 'طالب أزهري مجتهد';
-      const sInst = document.getElementById('studentInstitute').value || 'قطاع المعاهد الأزهرية';
-      const sGrade = document.getElementById('studentGrade').value;
+      const sName = document.getElementById('studentName')?.value || 'طالب أزهري مجتهد';
+      const sInst = document.getElementById('studentInstitute')?.value || 'قطاع المعاهد الأزهرية';
+      const sGrade = document.getElementById('studentGrade')?.value || 'الصف الأول الإعدادي الأزهري';
 
       document.getElementById('resultArea').innerHTML = `
         <div class="certificate">
@@ -1544,7 +1346,7 @@
           <p style="font-size:0.9rem; color:var(--text-muted);">الاختبار: <strong>${activeExam.title}</strong> | التاريخ: ${new Date().toLocaleDateString('ar-EG')}</p>
           <div style="margin-top:16px; display:flex; justify-content:center; gap:10px; flex-wrap:wrap;" class="no-print">
             <button class="hud-btn gold" onclick="window.print()">🖨️ طباعة الشهادة ونموذج الإجابة (A4)</button>
-            <button class="hud-btn" onclick="copyText('حصلت على ${earned}/${activeExam.totalMarks} (${pct}%) في ${activeExam.title} على بوابة امتحانات الأزهر التفاعلية!', 'تم نسخ نتيجة الشهادة لمشاركتها!')">📤 مشاركة النتيجة</button>
+            <button class="hud-btn" onclick="copyText('حصلت على ${earned}/${activeExam.totalMarks} (${pct}%) في ${activeExam.title} على بوابة امتحانات الأزهر التفاعلية: ${getExamDirectUrl(activeExam.id)}', 'تم نسخ نتيجة الشهادة ورابط الاختبار لمشاركتها!')">📤 مشاركة النتيجة والرابط</button>
           </div>
         </div>
       `;
@@ -1612,6 +1414,15 @@
     loadStudentProfile();
     renderExamCards();
     renderOfficialLinks();
-  </script>
+    renderUrlDirectory();
+
+    const params = new URLSearchParams(window.location.search);
+    const queryExam = params.get('exam');
+    if (STANDALONE_EXAM_ID) {
+      startExam(STANDALONE_EXAM_ID);
+    } else if (queryExam && EXAMS_DB.some(e => e.id === queryExam)) {
+      startExam(queryExam);
+    }
+</script>
 </body>
 </html>
