@@ -14,6 +14,8 @@
   <span class="hero-badge">الإصدار المحدث v3.0 — متوافق مع مناهج ونماذج الأزهر الشريف 2026</span>
   <h1>🕌 بوابة امتحانات الأزهر الشريف التفاعلية</h1>
   <p>منصة تعليمية مجانية شاملة تضم 36 امتحاناً تفاعلياً (360 سؤالاً نموذجياً) للمرحلتين الإعدادية والثانوية الأزهرية، مع تصحيح ذكي فوري، محاكاة الامتحان الرسمي، بطاقات الأخطاء الشائعة، تحديات العب وافهم، وروابط النماذج الرسمية المباشرة.</p>
+  <div id="visitor-count" class="visitor-count" role="status" aria-live="polite">جارٍ تحميل عدد الزيارات...</div>
+  <p class="visitor-privacy-note">عداد تقريبي عبر خدمة خارجية؛ لا تُرسل إليها أسماء الطلاب أو نتائجهم.</p>
 </header>
 
 <main class="container">
@@ -35,6 +37,7 @@
       <button class="mode-chip" onclick="showSection('mistakes-section', this)">⚠️ الأخطاء الشائعة والتركات الامتحانية</button>
       <button class="mode-chip" onclick="showSection('games-section', this)">🎮 العب وافهم (تحدي السرعة)</button>
       <button class="mode-chip" onclick="showSection('official-section', this)">🏛️ النماذج الرسمية وروابط المراجعة</button>
+      <button class="mode-chip" onclick="showSection('results-section', this); renderResultHistory()">📊 نتائجي السابقة</button>
     </div>
 
     <input type="text" id="search-input" class="search-box" placeholder="🔍 ابحث باسم المادة أو الدرس (مثال: فيزياء، تاريخ، نحو، فقه شافعي، رياضيات)..." oninput="renderCatalog()">
@@ -50,6 +53,17 @@
       <strong>📌 تحديث منهج الصف الثاني الثانوي العلمي 2026:</strong> تم إدراج مادة <strong>التاريخ الإسلامي</strong> ضمن امتحانات القسم العلمي، وإلغاء مادة الأحياء من هذا الصف وفق الخطة الدراسية المعتمدة لقطاع المعاهد الأزهرية.
     </div>
     <div class="grid" id="exams-grid"></div>
+  </section>
+
+  <section id="results-section" class="app-section" style="display:none;">
+    <div class="section-head">
+      <h2>📊 سجل نتائج امتحاناتي</h2>
+      <button class="btn btn-outline" onclick="clearResultHistory()">مسح السجل</button>
+    </div>
+    <div class="module-panel">
+      <p class="history-privacy-note">تُحفظ نتائجك على هذا الجهاز فقط، ولا تُرسل إلى خدمة عدّ الزوار.</p>
+      <div id="result-history-list" class="result-history-list" aria-live="polite"></div>
+    </div>
   </section>
 
   <!-- Section 2: Common Mistakes -->
@@ -188,6 +202,76 @@
     }
   }
 
+  const RESULT_HISTORY_KEY = 'azhar-exam-results-v1';
+
+  function renderResultHistory() {
+    const list = document.getElementById('result-history-list');
+    let results;
+    try {
+      results = JSON.parse(localStorage.getItem(RESULT_HISTORY_KEY) || '[]');
+      if (!Array.isArray(results)) throw new Error('سجل النتائج ليس قائمة صالحة');
+    } catch (error) {
+      console.error('تعذر قراءة سجل النتائج المحفوظ على هذا الجهاز.', error);
+      list.textContent = 'تعذر قراءة سجل النتائج المحفوظ على هذا الجهاز.';
+      return;
+    }
+
+    list.replaceChildren();
+    if (results.length === 0) {
+      list.textContent = 'لا توجد نتائج محفوظة بعد. أكمل أحد الامتحانات لحفظ نتيجته هنا.';
+      return;
+    }
+
+    results.forEach(result => {
+      const item = document.createElement('article');
+      item.className = 'result-history-item';
+      const details = document.createElement('div');
+      const title = document.createElement('strong');
+      title.textContent = result.title;
+      const date = document.createElement('div');
+      date.className = 'result-history-date';
+      date.textContent = new Date(result.date).toLocaleString('ar-EG');
+      const score = document.createElement('span');
+      score.className = 'badge-count';
+      score.textContent = `${result.score} من ${result.total} (${result.pct}%)`;
+      details.append(title, date);
+      item.append(details, score);
+      list.appendChild(item);
+    });
+  }
+
+  function clearResultHistory() {
+    if (!confirm('هل تريد مسح جميع النتائج المحفوظة على هذا الجهاز؟')) return;
+    try {
+      localStorage.removeItem(RESULT_HISTORY_KEY);
+      renderResultHistory();
+    } catch (error) {
+      console.error('تعذر مسح سجل النتائج من هذا الجهاز.', error);
+      document.getElementById('result-history-list').textContent = 'تعذر مسح سجل النتائج من هذا الجهاز.';
+    }
+  }
+
+  async function updateVisitorCount() {
+    const counter = document.getElementById('visitor-count');
+    const counterUrl = 'https://api.counterapi.dev/v1/abozaizon-azhar-exams/homepage-visitors';
+    const lastCountedKey = 'azhar-visitor-counted-at';
+
+    try {
+      const lastCountedAt = Number(localStorage.getItem(lastCountedKey) || 0);
+      const countToday = Date.now() - lastCountedAt < 24 * 60 * 60 * 1000;
+      const response = await fetch(countToday ? counterUrl : `${counterUrl}/up`);
+      if (!response.ok) throw new Error(`خدمة عدّ الزوار أعادت الحالة ${response.status}`);
+      const data = await response.json();
+      if (!Number.isFinite(data.count)) throw new Error('استجابة خدمة عدّ الزوار غير صالحة');
+
+      if (!countToday) localStorage.setItem(lastCountedKey, String(Date.now()));
+      counter.textContent = `👥 إجمالي الزيارات التقريبي: ${data.count.toLocaleString('ar-EG')}`;
+    } catch (error) {
+      console.error('تعذر تحميل عدد الزيارات.', error);
+      counter.textContent = 'عداد الزوار غير متاح حالياً';
+    }
+  }
+
   const GAME_ITEMS = [
     { q: "في الفيزياء: ما الكمية التي لا تتغير عند انتقال الضوء من الهواء إلى الزجاج؟", opts: ["التردد", "السرعة", "الطول الموجي"], ans: 0 },
     { q: "في النحو: ما نوع الخبر في قولنا (الأزهرُ تاريخُه عريقٌ)؟", opts: ["جملة اسمية", "مفرد", "شبه جملة"], ans: 0 },
@@ -236,6 +320,7 @@
 
   renderCatalog();
   renderGame();
+  updateVisitorCount();
 </script>
 </body>
 </html>

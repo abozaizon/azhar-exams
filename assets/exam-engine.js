@@ -86,6 +86,7 @@ function handleSelect(qIdx, oIdx) {
 }
 
 function submitExam(questions) {
+  if (examSubmitted) return;
   examSubmitted = true;
   if (timerInterval) clearInterval(timerInterval);
 
@@ -115,12 +116,24 @@ function submitExam(questions) {
   const studentName = (document.getElementById('student-name').value || '').trim() || 'طالب/ة الأزهر الشريف';
   const examTitle = document.title;
   const today = new Date().toLocaleDateString('ar-EG', { year: 'numeric', month: 'long', day: 'numeric' });
+  let historySaved = false;
+
+  try {
+    const history = JSON.parse(localStorage.getItem('azhar-exam-results-v1') || '[]');
+    if (!Array.isArray(history)) throw new Error('سجل النتائج ليس قائمة صالحة');
+    history.unshift({ title: examTitle, score, total, pct, date: new Date().toISOString() });
+    localStorage.setItem('azhar-exam-results-v1', JSON.stringify(history.slice(0, 100)));
+    historySaved = true;
+  } catch (error) {
+    console.error('تعذر حفظ نتيجة الامتحان على هذا الجهاز.', error);
+  }
 
   const panel = document.getElementById('result-panel');
   panel.style.display = 'block';
   panel.innerHTML = `
     <h3>📊 نتيجة التقييم النهائي</h3>
     <p style="font-size:1.15rem; margin:0.5rem 0;">حصلت على <strong>${score}</strong> من <strong>${total}</strong> (${pct}%) — التقدير: <strong>${gradeText}</strong></p>
+    <p class="${historySaved ? 'history-saved' : 'history-save-error'}">${historySaved ? 'تم حفظ النتيجة على هذا الجهاز فقط.' : 'تعذر حفظ النتيجة على هذا الجهاز؛ يمكنك متابعة عرضها وطباعتها.'}</p>
     ${unanswered > 0 ? `<p style="color:#dc2626; font-size:0.9rem;">تنبيه: يوجد ${unanswered} سؤال لم يتم اختيار إجابة له.</p>` : ''}
     <div class="certificate" id="printable-cert">
       <div style="color:#0f5132; font-weight:800; font-size:1.05rem;">الأزهر الشريف — بوابة الامتحانات التفاعلية 2026</div>
