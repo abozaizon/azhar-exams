@@ -1,0 +1,119 @@
+<!DOCTYPE html>
+
+<html lang="ar" dir="rtl">
+
+<head>
+
+  <meta charset="UTF-8">
+
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+  <title>Science (Prep 2 Language Institutes) — العلوم لغات 2026</title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
+  <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
+  <link rel="stylesheet" href="../assets/style.css">
+
+</head>
+
+<body>
+
+
+
+<div class="exam-topbar">
+
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
+  <div style="font-weight:800; color:#0f5132;">معاهد اللغات — الثاني الإعدادي</div>
+
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
+</div>
+
+
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
+  <h1>Science (Prep 2 Language Institutes) — العلوم لغات 2026</h1>
+
+  <p>Al-Azhar Language Institutes Prep 2 Science: Periodic Trends, Water, Atmosphere & Fossils.</p>
+
+</header>
+
+
+
+<main class="container">
+
+  <div class="student-bar">
+
+    <div>
+
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
+    </div>
+
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+
+      <button class="mode-chip" onclick="toggleArTranslations(this)">👁️ إخفاء الترجمة العربية المساعدة</button>
+
+    </div>
+
+  </div>
+
+
+
+  <div id="questions-container"></div>
+
+
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
+    </button>
+
+  </div>
+
+
+
+  <div class="result-panel" id="result-panel"></div>
+
+</main>
+
+
+
+<footer>
+
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
+</footer>
+
+
+
+<script src="../assets/exam-engine.js"></script>
+
+<script>
+
+  window.EXAM_QUESTIONS = [{"ltr":true,"topic":"Science — Atomic Size","q":"In the same period of the Modern Periodic Table, as the atomic number increases, the atomic size:","ar_trans":"في الدورة الواحدة بالجدول الدوري الحديث بزيادة العدد الذري فإن الحجم الذري:","options":["increases","remains constant","decreases","doubles"],"answer":2,"explanation":"Greater nuclear positive charge pulls outer electrons closer, decreasing atomic radius."},{"ltr":true,"topic":"Science — Water Bonds","q":"The abnormal boiling point of water (100°C) is due to the presence of ______ bonds between water molecules.","ar_trans":"يرجع ارتفاع درجة غليان الماء (100°م) إلى وجود روابط ______ بين جزيئات الماء.","options":["ionic","metallic","nuclear","hydrogen"],"answer":3,"explanation":"Hydrogen bonds hold polar water molecules together."},{"ltr":true,"topic":"Science — Ozone Layer","q":"The Ozone layer is located in the ______ layer of the atmosphere.","ar_trans":"تقع طبقة الأوزون في طبقة ______ من الغلاف الجوي.","options":["Stratosphere","Troposphere","Mesosphere","Exosphere"],"answer":0,"explanation":"Ozone (O₃) is concentrated in the Stratosphere between 20 km and 40 km."},{"ltr":true,"topic":"Science — Electrolysis","q":"During the electrolysis of acidified water, the volume of hydrogen gas evolved is ______ the volume of oxygen gas.","ar_trans":"أثناء التحليل الكهربي للماء المحمض، يكون حجم غاز الهيدروجين المتصاعد ______ حجم غاز الأكسجين.","options":["half","twice","equal to","four times"],"answer":1,"explanation":"Water is H₂O, producing a 2:1 ratio of H₂ to O₂."},{"ltr":true,"topic":"Science — Fossils","q":"Archaeopteryx is considered a linking fossil between:","ar_trans":"يُعتبر طائر الأركيوبتركس حلقة وصل بين:","options":["fish and amphibians","birds and mammals","reptiles and birds","insects and fish"],"answer":2,"explanation":"It possessed both reptilian teeth/claws and avian feathers."}];
+
+  initExam(window.EXAM_QUESTIONS, 45);
+
+</script>
+
+</body>
+
+</html>
