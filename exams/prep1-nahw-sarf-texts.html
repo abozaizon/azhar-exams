@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>المطالعة والنصوص وفنون الكتابة والإملاء — الأول الإعدادي الأزهري 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">الأول الإعدادي الأزهري</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>المطالعة والنصوص وفنون الكتابة والإملاء — الأول الإعدادي الأزهري 2026</h1>
+
   <p>نصوص الأزهر الشريف في عيده الألفي ونصائح وحكم للبارودي، معاني المفردات ومواطن الجمال والتطبيق النحوي والإملائي.</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
-      
+
+
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"topic":"النصوص — نصائح وحكم","q":"قائل نص (نصائح وحكم) الذي مطلعه: (إِذَا الْمَرْءُ لَمْ يَدْفَعْ يَدَ الْجَوْرِ إِنْ سَطَتْ...) هو الشاعر:","options":["أحمد شوقي","محمود سامي البارودي","حافظ إبراهيم","إبراهيم ناجي"],"answer":1,"explanation":"محمود سامي البارودي رائد مدرسة الإحياء والبعث في الشعر العربي الحديث."},{"topic":"معاني المفردات","q":"مرادف كلمة (الْجَوْرِ) في قول البارودي (يَدَ الْجَوْرِ):","options":["العدل والإنصاف","الكرم والجود","الظلم والطغيان","السرعة والعجلة"],"answer":2,"explanation":"الجَوْر هو الظلم ومجاوزة الحد، ومضاده العدل."},{"topic":"مواطن الجمال","q":"التعبير في قول الشاعر (يَدَ الْجَوْرِ) فيه تصوير جميل حيث:","options":["أسلوب نداء للتعظيم","ترادف يؤكد المعنى","أسلوب أمر للنصح","صوّر الجور (الظلم) بإنسان له يد تبطش وتعتدي"],"answer":3,"explanation":"استعارة مكنية تشخص الظلم في صورة إنسان ظالم يمد يده بالأذى."},{"topic":"المطالعة — الأزهر الشريف","q":"بُني الجامع الأزهر الشريف في مدينة القاهرة على يد القائد:","options":["جوهر الصقلي في عهد المعز لدين الله الفاطمي","صلاح الدين الأيوبي","عمرو بن العاص","الظاهر بيبرس"],"answer":0,"explanation":"تأسس الجامع الأزهر عام 359 هـ / 970 م وأقيمت فيه أول صلاة جمعة عام 361 هـ."},{"topic":"رسالة الأزهر","q":"يتميز المنهج الأزهري عبر أكثر من ألف عام بـ:","options":["الاقتصار على علوم اللغة فقط","الوسطية والاعتدال والجمع بين علوم الدين والدنيا","الانغلاق الفكري","ترك التراث العلمي"],"answer":1,"explanation":"الأزهر الشريف منارة الوسطية وحافظ التراث الإسلامي والعربي."},{"topic":"الإملاء — الهمزة المتوسطة","q":"تُكتب الهمزة المتوسطة في كلمة (مُؤْمِن) على الواو لأن:","options":["الهمزة مفتوحة","ما قبلها مكسور","الهمزة ساكنة وما قبلها مضموم، والضمة أقوى من السكون","ما قبلها ألف مد"],"answer":2,"explanation":"ترتيب قوة الحركات: الكسرة ثم الضمة ثم الفتحة ثم السكون."},{"topic":"الإملاء — الهمزة المتطرفة","q":"تُكتب الهمزة المتطرفة في كلمة (شَاطِئ) على الياء (نبرة) لأن:","options":["ما قبلها مضموم","ما قبلها مفتوح","ما قبلها ساكن","ما قبلها مكسور"],"answer":3,"explanation":"الهمزة المتطرفة تُكتب على حرف يناسب حركة الحرف الذي قبلها."},{"topic":"التطبيق النحوي","q":"إعراب كلمة (منارةً) في قولنا: (ظلَّ الأزهرُ منارةً للعلم):","options":["خبر ظل منصوب وعلامة نصبه الفتحة","مفعول به منصوب","حال منصوبة","تمييز منصوب"],"answer":0,"explanation":"(ظل) من أخوات كان ترفع المبتدأ وتنصب الخبر."},{"topic":"علامات الترقيم","q":"علامة الترقيم التي توضع بين الجملتين اللتين تكون إحداهما سبباً للأخرى هي:","options":["علامة الاستفهام (؟)","الفاصلة المنقوطة (؛)","النقطتان الرأسيتان (:)","الشرطتان (- -)"],"answer":1,"explanation":"تُوضع الفاصلة المنقوطة لبيان العلاقة السببية بين الجملتين."},{"topic":"الكشف في المعجم","q":"نكشف في المعجم الوجيز عن كلمة (الاستقامة) في مادة:","options":["(س ق م)","(ق م م)","(ق و م)","(و ق م)"],"answer":2,"explanation":"أصلها قام يقوم فالألف أصلها واو، ومادتها (ق و م)."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>

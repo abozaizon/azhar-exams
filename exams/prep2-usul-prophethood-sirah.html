@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>أصول الدين (النبوات والتفسير والحديث والسيرة) — الثاني الإعدادي 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">الثاني الإعدادي الأزهري</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>أصول الدين (النبوات والتفسير والحديث والسيرة) — الثاني الإعدادي 2026</h1>
+
   <p>الصفات الواجبة والمستحيلة للرسل، المعجزات، تفسير الآيات المقررة، الأحاديث النبوية، وغزوات الرسول ﷺ.</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
-      
+
+
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"topic":"التوحيد — النبوات","q":"الصفات الواجبة للرسل عليهم السلام إجمالاً عددها:","options":["أربع صفات (الصدق، الأمانة، التبليغ، الفطانة)","ثلاث صفات","ست صفات","سبع صفات"],"answer":0,"explanation":"يجب للرسل الصدق والأمانة وتبليغ ما أُمروا بتبليغه والفطانة (الذكاء التام)."},{"topic":"المستحيل في حق الرسل","q":"الصفة التي تستحيل في حق الأنبياء والرسل لأنها تنافي الفطانة هي:","options":["الأكل والشرب","البلادة والغفلة","النوم","المرض غير المنفّر"],"answer":1,"explanation":"البلادة تستحيل في حقهم أما الأكل والشرب والنوم فمن الجائزات البشرية."},{"topic":"المعجزة","q":"الأمر الخارق للعادة يظهره الله على يد مدعي النبوة تصديقاً له في دعواه يُسمى:","options":["الكرامة","الإرهاص","المعجزة","الاستدراج"],"answer":2,"explanation":"المعجزة مقرونة بالتحدي مع عدم المعارضة، وأعظم معجزات نبينا ﷺ القرآن الكريم."},{"topic":"أولو العزم","q":"أولو العزم من الرسل عددهم خمسة، وهم:","options":["آدم ونوح وهود وصالح ولوط","يوسف ويعقوب وإسحاق وإسماعيل","داود وسليمان وأيوب ويونس","نوح وإبراهيم وموسى وعيسى ومحمد عليهم السلام"],"answer":3,"explanation":"أولو العزم هم أصحاب الصبر العظيم والشرائع الكبرى الخمسة."},{"topic":"التفسير","q":"المراد بـ (الْقِسْطِ) في قوله تعالى: ﴿يَا أَيُّهَا الَّذِينَ آمَنُوا كُونُوا قَوَّامِينَ بِالْقِسْطِ﴾:","options":["العدل التام في الأقوال والأفعال","التجارة والبيع","الصدقة التطوعية","السفر في الأرض"],"answer":0,"explanation":"القسط هو العدل، وأمر الله المؤمنين بالقيام بالعدل ولو على أنفسهم أو الأقربين."},{"topic":"الحديث النبوي","q":"قوله ﷺ: (لا يؤمن أحدكم حتى يحب لأخيه ما يحب لنفسه) ينفي هنا:","options":["أصل الإسلام بالكلية","كمال الإيمان الواجب لا أصل الإيمان","وجوب الصلاة","صحة الصيام"],"answer":1,"explanation":"أي لا يكمل إيمان المؤمن الكمال الواجب حتى يحب الخير لإخوانه كما يحبه لنفسه."},{"topic":"الحديث — بر الوالدين","q":"أحق الناس بحسن صحابة الإنسان كما بين النبي ﷺ في الحديث الصحيح هي:","options":["الصديق الوفي","الجار القريب","الأم (كررها ثلاث مرات ثم الأب)","الأخ الأكبر"],"answer":2,"explanation":"كُررت الأم ثلاثاً لعظم مشقتها في الحمل والوضع والرضاعة والتربية."},{"topic":"السيرة — غزوة بدر","q":"وقعت غزوة بدر الكبرى في السنة الثانية من الهجرة يوم:","options":["العاشر من المحرم","الثاني عشر من ربيع الأول","التاسع من ذي الحجة","السابع عشر من شهر رمضان"],"answer":3,"explanation":"كانت غزوة بدر في 17 رمضان سنة 2 هـ وسماها الله يوم الفرقان."},{"topic":"غزوة أحد","q":"السبب الرئيس لتحول النصر إلى هزيمة للمسلمين في غزوة أحد هو:","options":["مخالفة الرماة أمر النبي ﷺ ونزولهم عن الجبل لجمع الغنائم","قلة عدد المسلمين","عدم وجود أسلحة","انسحاب المهاجرين"],"answer":0,"explanation":"ترك الرماة مواقعهم فالتف خالد بن الوليد (قبل إسلامه) من خلف الجبل."},{"topic":"غزوة الخندق","q":"الصحابي الذي أشار على النبي ﷺ بحفر الخندق في غزوة الأحزاب هو:","options":["أبو بكر الصديق","سلمان الفارسي رضي الله عنه","علي بن أبي طالب","سعد بن معاذ"],"answer":1,"explanation":"أشار سلمان الفارسي بحفر الخندق شمال المدينة لحمايتها من جيش الأحزاب."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>

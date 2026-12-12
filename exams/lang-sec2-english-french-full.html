@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>اللغة الإنجليزية (والمستوى الرفيع) واللغة الفرنسية — الثاني الثانوي 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">اللغات الأجنبية — الثاني الثانوي الأزهري</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>اللغة الإنجليزية (والمستوى الرفيع) واللغة الفرنسية — الثاني الثانوي 2026</h1>
+
   <p>اختبار متكامل للغات الأجنبية بالثاني الثانوي الأزهري: قواعد الإنجليزية والمستوى الرفيع (Rays of Wisdom) والترجمة + قواعد ومواقف اللغة الفرنسية.</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+
       <button class="mode-chip" onclick="toggleArTranslations(this)">👁️ إخفاء الترجمة العربية المساعدة</button>
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"ltr":true,"topic":"English — Modal Verbs","q":"You ______ park your car here; there is a 'No Parking' sign.","ar_trans":"لا يجب أن توقف سيارتك هنا؛ توجد لافتة ممنوع الانتظار.","options":["needn't","don't have to","mustn't","should"],"answer":2,"explanation":"'Mustn't' expresses prohibition against rules or laws."},{"ltr":true,"topic":"English — Conditionals","q":"If she had studied harder, she ______ higher marks in the exam.","ar_trans":"لو كانت قد ذاكرت بجد أكبر، لكانت قد حصلت على درجات أعلى في الامتحان.","options":["will get","would get","got","would have got"],"answer":3,"explanation":"Third Conditional: If + Past Perfect, ... would have + Past Participle."},{"ltr":true,"topic":"English — Passive Voice","q":"Al-Azhar Mosque ______ over a thousand years ago and remains a beacon of moderation.","ar_trans":"بُني الجامع الأزهر منذ أكثر من ألف عام ولا يزال منارة للوسطية.","options":["was built","built","is building","has built"],"answer":0,"explanation":"Past Simple Passive ('was built') is required because the mosque received the action."},{"ltr":true,"topic":"Al-Azhar Reader — Rays of Wisdom","q":"According to Islamic teachings in 'Rays of Wisdom', true brotherhood requires believers to:","ar_trans":"وفق التعاليم الإسلامية في كتاب (أشعة من الحكمة)، تتطلب الأخوة الحقيقية من المؤمنين أن:","options":["compete for worldly pride","support one another and avoid envy or backbiting","ignore the needs of neighbors","separate from society"],"answer":1,"explanation":"Islamic brotherhood emphasizes mutual solidarity, mercy, and sincerity."},{"ltr":true,"topic":"English — Translation","q":"Translate into Arabic: 'Moderation and tolerance are the core pillars of Al-Azhar's message to the world.'","ar_trans":"اختر الترجمة العربية الأدق للجملة الإنجليزية أعلاه:","options":["التشدد والتعصب هما أساس رسالة الأزهر.","الوسطية لا علاقة لها بالتسامح.","الوسطية والتسامح هما الركيزتان الأساسيتان لرسالة الأزهر إلى العالم.","رسالة الأزهر تقتصر على العلوم فقط."],"answer":2,"explanation":"Moderation = الوسطية، tolerance = التسامح، core pillars = الركيزتان الأساسيتان."},{"ltr":true,"topic":"Français — Le Futur Proche","q":"Choisissez la forme correcte du futur proche : Demain, nous ______ visiter la bibliothèque.","ar_trans":"اختر صيغة المستقبل القريب الصحيحة: غداً، نحن ______ زيارة المكتبة.","options":["sommes","avons","faisons","allons"],"answer":3,"explanation":"Futur proche = aller au présent (nous allons) + infinitif (visiter)."},{"ltr":true,"topic":"Français — Les Prépositions","q":"Il habite ______ Caire, en Égypte.","ar_trans":"هو يسكن ______ القاهرة، في مصر.","options":["au","à la","en","aux"],"answer":0,"explanation":"Devant une ville masculine commençant par une consonne (Le Caire), on utilise 'au'."},{"ltr":true,"topic":"Français — Situations","q":"Pour demander l'heure poliment en français, on dit :","ar_trans":"للسؤال عن الوقت بأدب باللغة الفرنسية، نقول:","options":["Quel âge as-tu ?","Quelle heure est-il, s'il vous plaît ?","Où habites-tu ?","Comment t'appelles-tu ?"],"answer":1,"explanation":"'Quelle heure est-il ?' sert à demander l'heure."},{"ltr":true,"topic":"Français — L'Impératif","q":"Le professeur dit aux élèves : « ______ vos devoirs avec soin ! »","ar_trans":"يقول المعلم للطلاب: « ______ واجباتكم بعناية! »","options":["Fais","Font","Faites","Faire"],"answer":2,"explanation":"Impératif de 'faire' à la 2e personne du pluriel (vous) : Faites !"},{"ltr":true,"topic":"Français — Traduction","q":"Traduisez en arabe : « La lecture nourrit l'esprit et développe la culture. »","ar_trans":"ترجم إلى العربية: « La lecture nourrit l'esprit et développe la culture. »","options":["القراءة تضعف العقل.","الثقافة لا تحتاج إلى قراءة.","الكتابة تمنع الثقافة.","القراءة تغذي العقل وتنمي الثقافة."],"answer":3,"explanation":"La lecture = القراءة، nourrit l'esprit = تغذي العقل، développe la culture = تنمي الثقافة."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>

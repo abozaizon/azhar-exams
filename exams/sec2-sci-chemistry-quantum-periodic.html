@@ -1,60 +1,119 @@
 <!DOCTYPE html>
+
 <html lang="ar" dir="rtl">
+
 <head>
+
   <meta charset="UTF-8">
+
   <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
   <title>الكيمياء المتقدمة (أعداد الكم والتوزيع والجدول الدوري) — الثاني الثانوي 2026</title>
+
   <link rel="preconnect" href="https://fonts.googleapis.com">
+
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+
   <link rel="icon" href="../favicon.svg" type="image/svg+xml">
+
   <link rel="stylesheet" href="../assets/style.css">
+
 </head>
+
 <body>
 
+
+
 <div class="exam-topbar">
+
   <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+
   <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+
   <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+
 </div>
 
+
+
 <header class="hero" style="padding:1.6rem 1rem 2rem;">
+
   <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+
   <h1>الكيمياء المتقدمة (أعداد الكم والتوزيع والجدول الدوري) — الثاني الثانوي 2026</h1>
+
   <p>طيف الانبعاث الخطي، نموذج بور، أعداد الكم الأربعة، قواعد التوزيع الإلكتروني، وتدرج الخواص في الجدول الدوري.</p>
+
 </header>
 
+
+
 <main class="container">
+
   <div class="student-bar">
+
     <div>
+
       <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+
       <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+
     </div>
+
     <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+
       <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+
       <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
-      
+
+
+
     </div>
+
   </div>
+
+
 
   <div id="questions-container"></div>
 
+
+
   <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+
     <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+
       ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+
     </button>
+
   </div>
 
+
+
   <div class="result-panel" id="result-panel"></div>
+
 </main>
 
+
+
 <footer>
+
   بوابة امتحانات الأزهر الشريف التفاعلية (v3.5 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+
 </footer>
 
+
+
 <script src="../assets/exam-engine.js"></script>
+
 <script>
+
   window.EXAM_QUESTIONS = [{"topic":"نموذج بور","q":"الفرق في الطاقة بين مستويات الطاقة الرئيسية في ذرة الهيدروجين كلما ابتعدنا عن النواة:","options":["يزداد تدريجياً","يظل متساوياً","يقل تدريجياً","ينعدم عند المستوى الثاني"],"answer":2,"explanation":"تتقارب مستويات الطاقة كلما ابتعدنا عن النواة فيقل فرق الطاقة بينها."},{"topic":"أعداد الكم الأربعة","q":"عدد الكم الذي يحدد عدد الأوربيتالات في المستوى الفرعي الواحد واتجاهاتها الفراغية هو:","options":["عدد الكم الرئيسي (n)","عدد الكم الثانوي (l)","عدد الكم المغزلي (mₛ)","عدد الكم المغناطيسي (mₗ)"],"answer":3,"explanation":"يأخذ mₗ القيم من -l إلى +l مروراً بالصفر."},{"topic":"مبدأ الاستبعاد لباولي","q":"ينص مبدأ الاستبعاد للعالم باولي على أنه:","options":["لا يتفق إلكترونان في ذرة واحدة في نفس أعداد الكم الأربعة","تُملأ المستويات الأقل طاقة أولاً","لا يحدث ازدواج إلا بعد ملء الأوربيتالات فرادى","الإلكترون جسيم مادي فقط"],"answer":0,"explanation":"حتى لو اشترك إلكترونان في نفس الأوربيتال فإنهما يختلفان في عدد الكم المغزلي (+½ و -½)."},{"topic":"التوزيع الإلكتروني الشاذ","q":"التوزيع الإلكتروني الصحيح لذرة النحاس ₂₉Cu هو:","options":["[Ar] 4s² 3d⁹","[Ar] 4s¹ 3d¹⁰ (لزيادة استقرار الذرة عندما يكون 3d تام الامتلاء)","[Ar] 4s² 3d¹⁰","[Ar] 4s⁰ 3d¹⁰"],"answer":1,"explanation":"الكروم ₂₄Cr والنحاس ₂₉Cu يشذان في التوزيع ليكون المستوى 3d نصف ممتلئ أو تام الامتلاء."},{"topic":"قاعدة هوند","q":"عدد الإلكترونات المفردة في المستوى الفرعي 3d لعنصر الحديد ₂₆Fe في حالته المستقرة يساوي:","options":["6 إلكترونات مفردة","2 إلكترون مفرد","4 إلكترونات مفردة","صفر"],"answer":2,"explanation":"توزيع الحديد [Ar] 4s² 3d⁶؛ تتوزع 5 إلكترونات فرادى في أوربيتالات 3d الخمسة ويزدوج السادس فيبقى 4 مفردة."},{"topic":"نصف القطر الأيوني","q":"نصف قطر أيون الفلز الموجب (الكاتيون مثل Na⁺) مقارنة بنصف قطر ذرته المتعادلة (Na) يكون:","options":["أكبر","مساوياً له","ضعف نصف القطر الذري","أصغر لزيادة شحنة النواة الفعالة وقلة عدد مستويات الطاقة"],"answer":3,"explanation":"فقد الإلكترونات يزيد جذب النواة للإلكترونات المتبقية فيقل نصف القطر."},{"topic":"جهد التأين","q":"جهد التأين الثاني لعنصر الصوديوم ₁₁Na مرتفع جداً بشكل غير عادي لأن:","options":["كسر مستوى طاقة مكتمل (2p⁶) يتطلب طاقة هائلة","حجمه الذري كبير جداً","عدده الذري فردي","نصف قطره يزداد"],"answer":0,"explanation":"بعد فقد إلكترون 3s¹ يصل الصوديوم لتركيب الغاز النبيل النيون المستقر."},{"topic":"السالبية الكهربية","q":"أعلى عناصر الجدول الدوري الحديث في السالبية الكهربية هو عنصر:","options":["السيزيوم (Cs)","الفلور (F = 4.0)","الأكسجين (O)","الكلور (Cl)"],"answer":1,"explanation":"الفلور أصغر اللافلزات حجماً ذرياً في الدورة الثانية وأعلاها سالبية كهربية."},{"topic":"الأكاسيد المترددة","q":"من أمثلة الأكاسيد المترددة التي تتفاعل مع الأحماض كقواعد ومع القواعد كأحماض:","options":["أكسيد الصوديوم (Na₂O)","ثاني أكسيد الكربون (CO₂)","أكسيد الألومنيوم (Al₂O₃) وأكسيد الخارصين (ZnO)","ثالث أكسيد الكبريت (SO₃)"],"answer":2,"explanation":"الأكاسيد المترددة تظهر سلوكاً مزدوجاً في التفاعلات الكيميائية."},{"topic":"أعداد التأكسد","q":"عدد تأكسد الأكسجين في مركب فوق أكسيد الهيدروجين (H₂O₂) يساوي:","options":["-2","+2","صفر","-1"],"answer":3,"explanation":"عدد تأكسد الأكسجين -2 في معظم مركباته، و -1 في فوق الأكاسيد، و +2 مع الفلور (OF₂)."}];
+
   initExam(window.EXAM_QUESTIONS, 45);
+
 </script>
+
 </body>
+
 </html>
