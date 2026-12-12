@@ -36,6 +36,7 @@
     <div style="text-align:center; font-weight:800; color:#78350f; margin-top:0.5rem;">2️⃣ اختر نظام التدريب والمراجعة:</div>
     <div class="mode-bar">
       <button class="mode-chip active" onclick="showSection('exams-section', this)">📝 الامتحانات التفاعلية والشهادات</button>
+      <button class="mode-chip" onclick="showSection('schedule-section', this); renderSchedule()">📅 جدول الامتحانات حسب الصف</button>
       <button class="mode-chip" onclick="showSection('mistakes-section', this)">⚠️ الأخطاء الشائعة والتركات الامتحانية</button>
       <button class="mode-chip" onclick="showSection('games-section', this)">🎮 العب وافهم (تحدي السرعة)</button>
       <button class="mode-chip" onclick="showSection('official-section', this)">🏛️ النماذج الرسمية وروابط المراجعة</button>
@@ -55,6 +56,25 @@
       <strong>📌 تحديث منهج الصف الثاني الثانوي العلمي 2026:</strong> تم إدراج مادة <strong>التاريخ الإسلامي</strong> ضمن امتحانات القسم العلمي، وإلغاء مادة الأحياء من هذا الصف وفق الخطة الدراسية المعتمدة لقطاع المعاهد الأزهرية.
     </div>
     <div class="grid" id="exams-grid"></div>
+  </section>
+
+  <section id="schedule-section" class="app-section" style="display:none;">
+    <div class="section-head">
+      <h2>📅 جدول امتحانات الفصل الدراسي الأول 2026–2027</h2>
+      <span class="badge-count">حسب الجداول المرفقة</span>
+    </div>
+    <div class="module-panel">
+      <label class="schedule-label" for="schedule-grade">اختر الصف أو الشعبة:</label>
+      <select id="schedule-grade" class="schedule-select" onchange="renderSchedule()">
+        <option value="prep1">الصف الأول الإعدادي</option>
+        <option value="prep2">الصف الثاني الإعدادي</option>
+        <option value="sec2-sci">الصف الثاني الثانوي — علمي</option>
+        <option value="sec2-lit">الصف الثاني الثانوي — أدبي</option>
+      </select>
+      <p class="schedule-note">تظهر الامتحانات مرتبة حسب اليوم وموعدها. المواد التي لا يتوفر لها امتحان تفاعلي مستقل في البوابة موضحة دون رابط.</p>
+      <div id="schedule-notes" class="schedule-notes"></div>
+      <div id="schedule-content" class="schedule-days" aria-live="polite"></div>
+    </div>
   </section>
 
   <section id="results-section" class="app-section" style="display:none;">
@@ -158,6 +178,197 @@
 
 <script>
   const CATALOG = [{"slug": "sec2-sci-physics", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الفيزياء — الصف الثاني الثانوي الأزهري (علمي) 2026", "desc": "الحركة الموجية، خصائص الضوء، الانعكاس والانكسار، التداخل والحيود، وسريان الموائع مع المصطلحات الإنجليزية.", "count": 10}, {"slug": "sec2-sci-chemistry", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الكيمياء — الصف الثاني الثانوي الأزهري (علمي) 2026", "desc": "بنية الذرة وأعداد الكم، الجدول الدوري الحديث وتدرج الخواص، وأعداد التأكسد — محاكاة نماذج الأزهر 2026.", "count": 10}, {"slug": "sec2-sci-pure-math", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الرياضيات البحتة (جبر وتفاضل ومثلثات) — الثاني الثانوي الأزهري 2026", "desc": "الدوال الحقيقية ورسم المنحنيات، الأسس واللوغاريتمات، النهايات والاتصال، وقانون الجيب وجيب التمام.", "count": 10}, {"slug": "sec2-sci-applied-math", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الرياضيات التطبيقية (استاتيكا وهندسة فراغية) — الثاني الثانوي الأزهري 2026", "desc": "محصلة قوتين متلاقيتين في نقطة، تحليل القوة، اتزان جسم تحت تأثير قوى، المستقيمات والمستويات والهرم والمخروط.", "count": 10}, {"slug": "sec2-sci-history", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي (مقرر 2026)", "title": "التاريخ الإسلامي — الصف الثاني الثانوي الأزهري (علمي) 2026", "desc": "مقرر التاريخ المُضاف حديثاً للقسم العلمي بالأزهر 2026: حضارات شبه الجزيرة العربية، السيرة النبوية، وبناء الدولة الإسلامية.", "count": 10}, {"slug": "sec2-sci-fiqh-shafii", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الفقه الشافعي — الصف الثاني الثانوي الأزهري 2026", "desc": "كتاب البيوع، الربا، الخيارات، السلم، الرهن، الحجر، الوكالة، والعارية وفق منهج الأزهر الشريف 2026.", "count": 10}, {"slug": "sec2-sci-fiqh-hanafi", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الفقه الحنفي — الصف الثاني الثانوي الأزهري 2026", "desc": "البيوع الفاسدة والمكروهة، خيار الشرط والرؤية والعيب، الربا، الصرف، والإجارة وفق المذهب الحنفي 2026.", "count": 10}, {"slug": "sec2-sci-tafsir-hadith", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "التفسير والحديث — الصف الثاني الثانوي الأزهري 2026", "desc": "تفسير آيات من سورتي آل عمران والنساء، وشرح الأحاديث النبوية المقررة في الأخلاق والمعاملات — 2026.", "count": 10}, {"slug": "sec2-sci-tawhid-mantiq", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "التوحيد والمنطق — الصف الثاني الثانوي الأزهري 2026", "desc": "السمعيات، الملائكة والجن، النبوات والمعجزات، ومبادئ علم المنطق والتصورات والتصديقات — 2026.", "count": 10}, {"slug": "sec2-sci-nahw-sarf", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "النحو والصرف — الصف الثاني الثانوي الأزهري 2026", "desc": "إعراب الفعل المضارع (نواصبه وجوازمه)، اقتران جواب الشرط بالفاء، والمصادر القياسية والسماعية — 2026.", "count": 10}, {"slug": "sec2-sci-balagha-adab", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "البلاغة والأدب والنصوص — الثاني الثانوي الأزهري 2026", "desc": "المحسنات البديعية (الطباق، المقابلة، الجناس، السجع، التورية)، وتاريخ الأدب في العصر الجاهلي وصدر الإسلام والأموي.", "count": 10}, {"slug": "sec2-sci-english", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "اللغة الإنجليزية — الصف الثاني الثانوي الأزهري 2026", "desc": "Grammar (Modals, Conditionals, Comparative, Passive), Vocabulary, and Al-Azhar Translation Style 2026.", "count": 10}, {"slug": "sec2-lit-geography", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "جغرافية التنمية — الصف الثاني الثانوي الأزهري (أدبي) 2026", "desc": "مفهوم التنمية، التقنيات الحديثة في الجغرافيا، الموارد المائية والمعدنية ومصادر الطاقة.", "count": 10}, {"slug": "sec2-lit-history", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "التاريخ الموسع — الصف الثاني الثانوي الأزهري (أدبي) 2026", "desc": "الحضارة الإسلامية، نظم الحكم والإدارة، الدواوين، والازدهار العلمي في العصرين الأموي والعباسي.", "count": 10}, {"slug": "sec2-lit-psychology", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "علم النفس والاجتماع — الصف الثاني الثانوي الأزهري (أدبي) 2026", "desc": "مدارس علم النفس، مناهج البحث، الدوافع والانفعالات، البناء الاجتماعي والتنشئة.", "count": 10}, {"slug": "sec2-lit-philosophy", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "الفلسفة والمنطق — الصف الثاني الثانوي الأزهري (أدبي) 2026", "desc": "طبيعة الموقف الفلسفي، العلاقة بين الفلسفة والدين والعلم، الاستدلال المباشر ومربع أرسطو.", "count": 10}, {"slug": "sec2-lit-arabic-full", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "اللغة العربية المتكاملة (نحو وصرف وبلاغة وأدب وعروض) — 2026", "desc": "اختبار شامل في النحو والصرف والبلاغة والأدب والنصوص وعلم العروض للقسم الأدبي.", "count": 10}, {"slug": "sec2-lit-sharia-full", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "العلوم الشرعية المتكاملة (فقه وتفسير وحديث وتوحيد) — 2026", "desc": "مراجعة شاملة لأهم مسائل الفقه والتفسير والحديث والتوحيد والمنطق للقسم الأدبي.", "count": 10}, {"slug": "sec1-sharia", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "العلوم الشرعية (فقه وتفسير وحديث وتوحيد) — الأول الثانوي الأزهري 2026", "desc": "الطهارة والصلاة، مقدمات علوم القرآن، مصطلح الحديث، وأصول العقيدة الإسلامية.", "count": 10}, {"slug": "sec1-arabic", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "اللغة العربية (نحو وصرف وبلاغة وأدب ونصوص) — الأول الثانوي الأزهري 2026", "desc": "كان وأخواتها، إن وأخواتها، الميزان الصرفي، التشبيه والاستعارة، وأدب العصر الجاهلي.", "count": 10}, {"slug": "sec1-integrated-sciences", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "العلوم المتكاملة (Integrated Sciences) — الأول الثانوي الأزهري 2026", "desc": "النظام البيئي المائي، الغلاف الجوي، التوازن البيئي، والطاقة وفق المنهج المطور 2026.", "count": 10}, {"slug": "sec1-math", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "الرياضيات (جبر وحساب مثلثات وهندسة) — الأول الثانوي الأزهري 2026", "desc": "الأعداد المركبة، بحث إشارة الدالة، الزاوية الموجهة، وتشابه المثلثات.", "count": 10}, {"slug": "sec1-history-geo", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "التاريخ والجغرافيا — الأول الثانوي الأزهري 2026", "desc": "الحضارة المصرية القديمة، مصادر دراسة التاريخ، وموقع مصر الجغرافي وتضاريسها.", "count": 10}, {"slug": "sec1-english", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "اللغة الإنجليزية — الأول الثانوي الأزهري 2026", "desc": "Past Simple vs Past Continuous, Present Perfect, Ecotourism Vocabulary & Al-Azhar Translation.", "count": 10}, {"slug": "prep3-sharia", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "أصول الدين والفقه — الشهادة الإعدادية الأزهرية 2026", "desc": "السمعيات (النعيم والعذاب، البعث والحساب، الجنة والنار)، التفسير والحديث، والفقه.", "count": 10}, {"slug": "prep3-arabic", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "اللغة العربية (نحو وصرف ومطالعة ونصوص) — الشهادة الإعدادية الأزهرية 2026", "desc": "المنادى وأنواعه، البدل، أسلوب المدح والذم، والممنوع من الصرف.", "count": 10}, {"slug": "prep3-math", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "الرياضيات (جبر وحساب مثلثات وهندسة) — الشهادة الإعدادية الأزهرية 2026", "desc": "الدوال كثيرات الحدود، النسبة والتناسب، النسب المثلثية للزوايا الحادة، والبعد بين نقطتين.", "count": 10}, {"slug": "prep3-science-social", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "العلوم والدراسات الاجتماعية — الشهادة الإعدادية الأزهرية 2026", "desc": "الحركة في اتجاه واحد، المرايا والعدسات، قارات العالم، وتاريخ مصر الحديث.", "count": 10}, {"slug": "prep2-sharia", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "أصول الدين والفقه — الثاني الإعدادي الأزهري 2026", "desc": "التوحيد (النبوات)، التفسير والحديث، السيرة النبوية، وأحكام الصيام والزكاة.", "count": 10}, {"slug": "prep2-arabic", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "اللغة العربية (نحو وصرف ومطالعة ونصوص) — الثاني الإعدادي الأزهري 2026", "desc": "المعرب والمبني من الأسماء والأفعال، النعت، العطف، الحال، التوكيد، والمجرد والمزيد.", "count": 10}, {"slug": "prep2-math", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "الرياضيات (جبر وهندسة) — الثاني الإعدادي الأزهري 2026", "desc": "الجذر التكعيبي، مجموعة الأعداد الحقيقية، الفترات، متوسطات المثلث والمثلث المتساوي الساقين.", "count": 10}, {"slug": "prep2-science-social", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "العلوم والدراسات الاجتماعية — الثاني الإعدادي الأزهري 2026", "desc": "الجدول الدوري الحديث، خواص العناصر، الغلاف الجوي، جغرافية الوطن العربي، والسيرة النبوية.", "count": 10}, {"slug": "prep1-sharia", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "أصول الدين والفقه — الأول الإعدادي الأزهري 2026", "desc": "التوحيد (صفات الله الواجبة)، التفسير والحديث، السيرة، وأحكام الطهارة والصلاة.", "count": 10}, {"slug": "prep1-arabic", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "اللغة العربية (النحو والصرف والمطالعة) — الأول الإعدادي الأزهري 2026", "desc": "همزة القطع وألف الوصل، أنواع الخبر، الضمائر البارزة والمستترة، الفعل الصحيح والمعتل، اللازم والمتعدي، والمبني للمجهول.", "count": 10}, {"slug": "prep1-math", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "الرياضيات (جبر وهندسة) — الأول الإعدادي الأزهري 2026", "desc": "الأعداد النسبية، القوى والأسس، الحدود والمقادير الجبرية، والزوايا والتطابق والتوازي.", "count": 10}, {"slug": "prep1-science-social-en", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "العلوم والدراسات واللغة الإنجليزية — الأول الإعدادي الأزهري 2026", "desc": "المادة وتركيبها، الطاقة، المجموعة الشمسية، مصر القديمة، وأساسيات قواعد اللغة الإنجليزية.", "count": 10}, {"slug": "lang-prep-english-french", "grade_id": "lang", "grade_label": "اللغات الأجنبية — المرحلة الإعدادية", "title": "اللغة الإنجليزية واللغة الفرنسية — المرحلة الإعدادية الأزهرية 2026", "desc": "اختبار شامل للغات الأجنبية بالإعدادية الأزهرية: قواعد ومفردات وترجمة اللغة الإنجليزية (EN) وأساسيات اللغة الفرنسية للمعاهد النموذجية (FR).", "count": 10}, {"slug": "lang-prep1-math-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الأول الإعدادي", "title": "Mathematics & Geometry (Prep 1 Language Institutes) — الرياضيات لغات 2026", "desc": "Al-Azhar Language Institutes Math Exam: Rational Numbers, Algebra, Angles, Parallel Lines & Triangles (with Arabic Translation).", "count": 10}, {"slug": "lang-prep1-science-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الأول الإعدادي", "title": "Science (Prep 1 Language Institutes) — العلوم لغات + ترجمة عربية 2026", "desc": "Al-Azhar Language Institutes Science Exam: Matter, Density, Atomic Structure, Periodic Table & Energy (with Arabic Comprehension Translation).", "count": 10}, {"slug": "lang-prep2-science-math-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الثاني الإعدادي", "title": "Science & Mathematics (Prep 2 Language Institutes) — العلوم والرياضيات لغات 2026", "desc": "Al-Azhar Language Institutes Prep 2 Exam: Periodic Trends, Water, Atmosphere, Real Numbers & Isosceles Triangles.", "count": 10}, {"slug": "lang-prep3-science-math-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الثالث الإعدادي", "title": "Science & Mathematics (Prep 3 Language Institutes) — العلوم والرياضيات لغات 2026", "desc": "Al-Azhar Language Institutes Prep 3 Exam: Motion, Mirrors & Lenses, Cell Division, Trigonometry & Coordinate Geometry.", "count": 10}, {"slug": "lang-sec1-integrated-sci-math-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الأول الثانوي", "title": "Integrated Sciences & Math (Sec 1 Language Institutes) — العلوم المتكاملة والرياضيات لغات 2026", "desc": "Al-Azhar Secondary 1 Language Institutes Exam: Aquatic Ecosystems, Water Properties, Complex Numbers & Triangle Similarity.", "count": 10}, {"slug": "lang-sec2-english-french-full", "grade_id": "lang", "grade_label": "اللغات الأجنبية — الثاني الثانوي الأزهري", "title": "اللغة الإنجليزية (والمستوى الرفيع) واللغة الفرنسية — الثاني الثانوي 2026", "desc": "اختبار متكامل للغات الأجنبية بالثاني الثانوي الأزهري: قواعد الإنجليزية والمستوى الرفيع (Rays of Wisdom) والترجمة + قواعد ومواقف اللغة الفرنسية.", "count": 10}, {"slug": "lang-sec2-physics-chem-en", "grade_id": "lang", "grade_label": "معاهد اللغات — الثاني الثانوي (علمي)", "title": "Physics & Chemistry (Sec 2 Language Institutes) — الفيزياء والكيمياء لغات 2026", "desc": "Al-Azhar Sec 2 Scientific Language Institutes Exam: Wave Motion, Total Internal Reflection, Quantum Numbers & Periodic Trends.", "count": 10}, {"slug": "prep1-fiqh-shafii-deep", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "الفقه الشافعي الشامل (كتاب الطهارة) — الأول الإعدادي الأزهري 2026", "desc": "أقسام المياه السبعة، القليل والكثير، الدباغ، السواك، فروض الوضوء وسننه ونواقضه، الغسل، المسح على الخفين، والتيمم.", "count": 10}, {"slug": "prep1-nahw-sarf-texts", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "المطالعة والنصوص وفنون الكتابة والإملاء — الأول الإعدادي الأزهري 2026", "desc": "نصوص الأزهر الشريف في عيده الألفي ونصائح وحكم للبارودي، معاني المفردات ومواطن الجمال والتطبيق النحوي والإملائي.", "count": 10}, {"slug": "prep1-science-compass-energy", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "العلوم المتكاملة (الجدول الدوري والطاقة والمغناطيسية) — الأول الإعدادي 2026", "desc": "الجدول الدوري الحديث والأقلاء، الكثافة والطفو، طاقة الوضع والحركة، وانتقال الحرارة والبوصلة المغناطيسية.", "count": 10}, {"slug": "prep1-social-africa-pharaohs", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "الدراسات الاجتماعية (قارة إفريقيا والحضارة المصرية القديمة) — الأول الإعدادي 2026", "desc": "تضاريس ومناخ قارة إفريقيا وحوض النيل والمضايق، وعصور الدولة القديمة والوسطى والحديثة والكتابة الهيروغليفية.", "count": 10}, {"slug": "prep1-usul-din-deep", "grade_id": "prep1", "grade_label": "الأول الإعدادي الأزهري", "title": "أصول الدين المتكامل (التوحيد والتفسير والحديث والسيرة) — الأول الإعدادي 2026", "desc": "الحكم العقلي والصفات الواجبة لله، تفسير سورتي المجادلة والممتحنة، الأحاديث النبوية، والسيرة من البعثة للهجرة.", "count": 10}, {"slug": "prep2-fiqh-fasting-zakat", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "الفقه (أحكام الصيام والاعتكاف والزكاة) — الثاني الإعدادي الأزهري 2026", "desc": "شروط وجوب الصيام وأركانه ومبطلاته، الأعذار المبيحة للفطر، وأموال الزكاة وأنصبتها ومصارفها الثمانية.", "count": 10}, {"slug": "prep2-nahw-sarf-deep", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "النحو والصرف المتقدم (المعرب والمبني والتوابع والميزان) — الثاني الإعدادي 2026", "desc": "الأسماء المبنية، بناء الفعل الماضي والأمر والمضارع، النعت والحال والتوكيد والعطف، والمجرد والمزيد.", "count": 10}, {"slug": "prep2-science-periodic-atmosphere", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "العلوم (الجدول الدوري والغلاف الجوي والحفريات) — الثاني الإعدادي 2026", "desc": "محاولات تصنيف العناصر، خواص المجموعات، الماء وخواصه الشاذة، طبقات الغلاف الجوي وتآكل الأوزون، والحفريات.", "count": 10}, {"slug": "prep2-social-arab-world", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "الدراسات الاجتماعية (الوطن العربي والسيرة النبوية) — الثاني الإعدادي 2026", "desc": "الموقع الفلكي والجغرافي للوطن العربي، التضاريس والمناخ، وبناء الدولة الإسلامية في المدينة وغزوات الرسول ﷺ.", "count": 10}, {"slug": "prep2-usul-prophethood-sirah", "grade_id": "prep2", "grade_label": "الثاني الإعدادي الأزهري", "title": "أصول الدين (النبوات والتفسير والحديث والسيرة) — الثاني الإعدادي 2026", "desc": "الصفات الواجبة والمستحيلة للرسل، المعجزات، تفسير الآيات المقررة، الأحاديث النبوية، وغزوات الرسول ﷺ.", "count": 10}, {"slug": "prep3-nahw-sarf-full", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "النحو والصرف الشامل (المنادى والبدل والمدح والممنوع من الصرف) — الشهادة الإعدادية 2026", "desc": "أنواع المنادى وإعرابه، البدل بأنواعه الثلاثة، أسلوبا المدح والذم، والممنوع من الصرف وعلامة جره.", "count": 10}, {"slug": "prep3-science-motion-optics", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "العلوم (الحركة والمرايا والعدسات والانقسام الخلوي) — الشهادة الإعدادية 2026", "desc": "السرعة المنتظمة والعجلة، الكميات القياسية والمتجهة، المرايا الكرية والعدسات، الكون، والانقسام الميتوزي والميوزي.", "count": 10}, {"slug": "prep3-social-world-modern-egypt", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "الدراسات الاجتماعية (جغرافية العالم وتاريخ مصر الحديث) — الشهادة الإعدادية 2026", "desc": "قارات العالم التضاريس والمناخ والسكان، والحملة الفرنسية، محمد علي وبناء مصر الحديثة، والثورة العرابية.", "count": 10}, {"slug": "prep3-tafsir-hadith-fiqh", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "التفسير والحديث والفقه — الشهادة الإعدادية الأزهرية 2026", "desc": "تفسير الآيات المقررة، شرح الأحاديث النبوية في الأخلاق والمعاملات، وأحكام الأيمان والنذور والأقضية والشهادات.", "count": 10}, {"slug": "prep3-tawhid-samiyat", "grade_id": "prep3", "grade_label": "الثالث الإعدادي الأزهري", "title": "التوحيد والسيرة (السمعيات والبعث والحساب) — الشهادة الإعدادية الأزهرية 2026", "desc": "الإيمان بالملائكة والجن، سؤال القبر ونعيمه وعذابه، أشراط الساعة، البعث والحشر والميزان والصراط والجنة والنار.", "count": 10}, {"slug": "sec1-fiqh-usul", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "الفقه وأصول الفقه (العبادات ومبادئ أصول الفقه) — الأول الثانوي 2026", "desc": "أحكام الطهارة والصلاة والزكاة، ومقدمات علم أصول الفقه والأحكام التكليفية والوضعية.", "count": 10}, {"slug": "sec1-integrated-sci-env", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "العلوم المتكاملة والبيئة (Integrated Sciences 2026) — الأول الثانوي الأزهري", "desc": "الخواص الفيزيائية والكيميائية للماء، الغلاف المائي والجوي، التنوع البيولوجي والتوازن البيئي والطاقة المستدامة.", "count": 10}, {"slug": "sec1-math-algebra-geo", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "الرياضيات المتقدمة (الأعداد المركبة والمثلثات والتشابه) — الأول الثانوي 2026", "desc": "الأعداد المركبة، جذرا المعادلة التربيعية، بحث إشارة الدالة، الزاوية الموجهة والدوال المثلثية، وتشابه المثلثات.", "count": 10}, {"slug": "sec1-nahw-sarf-balagha", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "النحو والصرف والبلاغة والأدب — الأول الثانوي الأزهري 2026", "desc": "الأفعال الناقصة والتامة، كاد وأخواتها، إن وأخواتها، الميزان الصرفي، التشبيه والاستعارة، وأدب العصر الجاهلي.", "count": 10}, {"slug": "sec1-tafsir-hadith-tawhid", "grade_id": "sec1", "grade_label": "الأول الثانوي — علمي وأدبي", "title": "التفسير وعلوم القرآن والحديث والتوحيد — الأول الثانوي الأزهري 2026", "desc": "الوحي ونزول القرآن وجمعه، مصطلح الحديث الصحيح والحسن والضعيف، وأقسام الحكم العقلي وصفات الله تعالى.", "count": 10}, {"slug": "sec2-lit-fiqh-usul", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "الفقه وأصول الفقه (المعاملات المالية والأدلة الشرعية) — الثاني الثانوي 2026", "desc": "أحكام البيوع والربا والصرف والسلم والرهن والإجارة، ومباحث الأدلة الشرعية (الكتاب والسنة والإجماع والقياس).", "count": 10}, {"slug": "sec2-lit-geo-psych-phil", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "الجغرافيا وعلم النفس والفلسفة (تطبيقات القسم الأدبي) — الثاني الثانوي 2026", "desc": "جغرافية التنمية والموارد، مدارس علم النفس والدوافع والانفعالات، والموقف الفلسفي وعلاقته بالدين والعلم.", "count": 10}, {"slug": "sec2-lit-history-civilization", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "التاريخ والحضارة الإسلامية (موسع للقسم الأدبي) — الثاني الثانوي 2026", "desc": "الدولة الأموية والعباسية، نظام الخلافة والوزارة والدواوين والقضاء، والازدهار العلمي والترجمة في الحضارة الإسلامية.", "count": 10}, {"slug": "sec2-lit-mantiq-arood", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "المنطق القديم والعروض والقافية (خاص بالقسم الأدبي) — الثاني الثانوي 2026", "desc": "مبادئ علم المنطق، الدلالات، الكليات الخمس، المعرفات، والبحور الشعرية والتفعيلات والزحافات والعلل والقافية.", "count": 10}, {"slug": "sec2-lit-nahw-balagha-adab", "grade_id": "sec2-lit", "grade_label": "الثاني الثانوي — أدبي", "title": "النحو والصرف والبلاغة والأدب (القسم الأدبي) — الثاني الثانوي 2026", "desc": "نواصب المضارع وجوازمه، اقتران جواب الشرط بالفاء، المحسنات البديعية اللفظية والمعنوية، وتاريخ الأدب.", "count": 10}, {"slug": "sec2-sci-calculus-trig", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "التفاضل وحساب المثلثات (النهايات والاتصال وقانون الجيب) — الثاني الثانوي 2026", "desc": "نهاية الدالة عند نقطة وعند اللانهاية، النهايات المثلثية، بحث الاتصال، وحل المثلث بقانوني الجيب وجيب التمام.", "count": 10}, {"slug": "sec2-sci-chemistry-quantum-periodic", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الكيمياء المتقدمة (أعداد الكم والتوزيع والجدول الدوري) — الثاني الثانوي 2026", "desc": "طيف الانبعاث الخطي، نموذج بور، أعداد الكم الأربعة، قواعد التوزيع الإلكتروني، وتدرج الخواص في الجدول الدوري.", "count": 10}, {"slug": "sec2-sci-islamic-history-2026", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي (مقرر 2026)", "title": "التاريخ الإسلامي الشامل (مقرر القسم العلمي 2026) — الثاني الثانوي الأزهري", "desc": "مقرر التاريخ الإسلامي المُدرج حديثاً للقسم العلمي بالأزهر 2026: حضارات شبه الجزيرة، السيرة، وبناء الدولة الإسلامية.", "count": 10}, {"slug": "sec2-sci-physics-waves-optics", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الفيزياء المتقدمة (الموجات والضوء والمنشور واللزوجة) — الثاني الثانوي 2026", "desc": "الحركة الاهتزازية والموجية، الانعكاس الكلي والزاوية الحرجة، المنشور الثلاثي والرقيق، ومعادلة الاستمرارية واللزوجة.", "count": 10}, {"slug": "sec2-sci-statics-solid", "grade_id": "sec2-sci", "grade_label": "الثاني الثانوي — علمي", "title": "الاستاتيكا والهندسة الفراغية (المتجهات والهرم والمخروط) — الثاني الثانوي 2026", "desc": "محصلة قوتين متلاقيتين، تحليل القوة، اتزان جسم تحت تأثير 3 قوى، المستقيمات والمستويات، والهرم والمخروط.", "count": 10}];
+  const EXAM_SCHEDULES = [
+    {
+      id: 'prep1',
+      notes: ['يمتحن المبصرون شفهياً في القرآن الكريم وتجويده والمطالعة والنصوص.', 'يمتحن المكفوفون شفهياً في المواد المقررة عليهم.'],
+      days: [
+        { date: 'الخميس 31/12/2026', subjects: [
+          { name: 'الفقه', time: '9:00–10:30 صباحاً', exams: ['prep1-fiqh-shafii-deep'] },
+          { name: 'اللغة العربية — الورقة الأولى (النحو)', time: '11:00–12:30 ظهراً', exams: ['prep1-arabic'] }
+        ] },
+        { date: 'السبت 02/01/2027', subjects: [
+          { name: 'أصول الدين — الورقة الأولى (الحديث والسيرة)', time: '9:00–10:30 صباحاً', exams: ['prep1-usul-din-deep'] },
+          { name: 'العلوم', time: '11:00–12:30 ظهراً', exams: ['prep1-science-compass-energy'] }
+        ] },
+        { date: 'الأحد 03/01/2027', subjects: [
+          { name: 'اللغة العربية — الورقة الثانية (المطالعة والنصوص والكتابة)', time: '9:00–10:30 صباحاً', exams: ['prep1-nahw-sarf-texts'] },
+          { name: 'الرياضيات', time: '11:00 صباحاً–1:00 ظهراً', exams: ['prep1-math'] }
+        ] },
+        { date: 'الاثنين 04/01/2027', subjects: [
+          { name: 'أصول الدين — الورقة الثانية (التفسير والتوحيد)', time: '9:00–10:30 صباحاً', exams: ['prep1-usul-din-deep'] },
+          { name: 'الدراسات الاجتماعية', time: '11:00–12:30 ظهراً', exams: ['prep1-social-africa-pharaohs'] }
+        ] },
+        { date: 'الثلاثاء 05/01/2027', subjects: [
+          { name: 'القرآن الكريم وتجويده', time: '9:00–10:30 صباحاً', exams: [] },
+          { name: 'الكمبيوتر وتكنولوجيا المعلومات والاتصالات', time: '11:00–12:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الأربعاء 06/01/2027', subjects: [
+          { name: 'اللغة الإنجليزية', time: '9:00–11:00 صباحاً', exams: ['lang-prep-english-french'] },
+          { name: 'التربية الفنية', time: '11:30 صباحاً–12:30 ظهراً', exams: [] },
+          { name: 'المستوى الرفيع (للمعاهد النموذجية والخاصة فقط)', time: '1:00–2:30 ظهراً', exams: [] }
+        ] }
+      ]
+    },
+    {
+      id: 'prep2',
+      notes: ['يمتحن المبصرون شفهياً في القرآن الكريم وتجويده والمطالعة والنصوص.', 'يمتحن المكفوفون شفهياً في المواد المقررة عليهم.'],
+      days: [
+        { date: 'الخميس 31/12/2026', subjects: [
+          { name: 'الفقه', time: '9:00–10:30 صباحاً', exams: ['prep2-fiqh-fasting-zakat'] },
+          { name: 'اللغة العربية — الورقة الأولى (النحو والصرف)', time: '11:00–12:30 ظهراً', exams: ['prep2-nahw-sarf-deep'] }
+        ] },
+        { date: 'السبت 02/01/2027', subjects: [
+          { name: 'أصول الدين — الورقة الأولى (الحديث والسيرة)', time: '9:00–10:30 صباحاً', exams: ['prep2-usul-prophethood-sirah'] },
+          { name: 'العلوم', time: '11:00–12:30 ظهراً', exams: ['prep2-science-periodic-atmosphere'] }
+        ] },
+        { date: 'الأحد 03/01/2027', subjects: [
+          { name: 'اللغة العربية — الورقة الثانية (المطالعة والنصوص والكتابة)', time: '9:00–10:30 صباحاً', exams: ['prep2-arabic'] },
+          { name: 'الرياضيات', time: '11:00 صباحاً–1:00 ظهراً', exams: ['prep2-math'] }
+        ] },
+        { date: 'الاثنين 04/01/2027', subjects: [
+          { name: 'أصول الدين — الورقة الثانية (التفسير والتوحيد)', time: '9:00–10:30 صباحاً', exams: ['prep2-usul-prophethood-sirah'] },
+          { name: 'الدراسات الاجتماعية', time: '11:00–12:30 ظهراً', exams: ['prep2-social-arab-world'] }
+        ] },
+        { date: 'الثلاثاء 05/01/2027', subjects: [
+          { name: 'القرآن الكريم وتجويده', time: '9:00–10:30 صباحاً', exams: [] },
+          { name: 'الكمبيوتر وتكنولوجيا المعلومات والاتصالات', time: '11:00–12:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الأربعاء 06/01/2027', subjects: [
+          { name: 'اللغة الإنجليزية', time: '9:00–11:00 صباحاً', exams: ['lang-prep-english-french'] },
+          { name: 'التربية الفنية', time: '11:30 صباحاً–12:30 ظهراً', exams: [] },
+          { name: 'المستوى الرفيع (للمعاهد النموذجية والخاصة فقط)', time: '1:00–2:30 ظهراً', exams: [] }
+        ] }
+      ]
+    },
+    {
+      id: 'sec2-sci',
+      notes: ['يمتحن المبصرون شفهياً في القرآن الكريم والحديث.'],
+      days: [
+        { date: 'الخميس 31/12/2026', subjects: [
+          { name: 'الفقه', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-fiqh-shafii', 'sec2-sci-fiqh-hanafi'] },
+          { name: 'الرياضيات البحتة', time: '11:00 صباحاً–1:00 ظهراً', exams: ['sec2-sci-pure-math', 'sec2-sci-calculus-trig'] }
+        ] },
+        { date: 'السبت 02/01/2027', subjects: [
+          { name: 'الحديث', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-tafsir-hadith'] },
+          { name: 'الصرف', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-nahw-sarf'] }
+        ] },
+        { date: 'الأحد 03/01/2027', subjects: [
+          { name: 'القرآن الكريم', time: '9:00–10:30 صباحاً', exams: [] },
+          { name: 'الفيزياء', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-physics', 'sec2-sci-physics-waves-optics'] }
+        ] },
+        { date: 'الاثنين 04/01/2027', subjects: [
+          { name: 'اللغة الإنجليزية', time: '9:00–11:00 صباحاً', exams: ['sec2-sci-english'] },
+          { name: 'التربية الفنية', time: '11:30 صباحاً–12:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الثلاثاء 05/01/2027', subjects: [
+          { name: 'التفسير', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-tafsir-hadith'] },
+          { name: 'التاريخ', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-islamic-history-2026'] }
+        ] },
+        { date: 'الأربعاء 06/01/2027', subjects: [
+          { name: 'الأدب والنصوص', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-balagha-adab'] },
+          { name: 'الكيمياء', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-chemistry', 'sec2-sci-chemistry-quantum-periodic'] }
+        ] },
+        { date: 'السبت 09/01/2027', subjects: [
+          { name: 'النحو', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-nahw-sarf'] },
+          { name: 'التوحيد', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-tawhid-mantiq'] },
+          { name: 'المستوى الرفيع (للمعاهد النموذجية والخاصة فقط)', time: '1:00–3:00 ظهراً', exams: [] }
+        ] },
+        { date: 'الأحد 10/01/2027', subjects: [
+          { name: 'البلاغة', time: '9:00–10:30 صباحاً', exams: ['sec2-sci-balagha-adab'] },
+          { name: 'المطالعة والإنشاء', time: '11:00–12:30 ظهراً', exams: ['sec2-sci-balagha-adab'] },
+          { name: 'تكنولوجيا المعلومات والاتصالات', time: '1:00–2:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الاثنين 11/01/2027', subjects: [
+          { name: 'تطبيقات الرياضيات', time: '9:00–11:00 صباحاً', exams: ['sec2-sci-applied-math', 'sec2-sci-statics-solid'] }
+        ] }
+      ]
+    },
+    {
+      id: 'sec2-lit',
+      notes: ['يمتحن المبصرون شفهياً في القرآن الكريم والحديث.'],
+      days: [
+        { date: 'الخميس 31/12/2026', subjects: [
+          { name: 'الفقه', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-fiqh-usul', 'sec2-lit-sharia-full'] },
+          { name: 'العروض والقافية', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-mantiq-arood'] }
+        ] },
+        { date: 'السبت 02/01/2027', subjects: [
+          { name: 'الحديث', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-sharia-full'] },
+          { name: 'علم النفس', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-psychology', 'sec2-lit-geo-psych-phil'] }
+        ] },
+        { date: 'الأحد 03/01/2027', subjects: [
+          { name: 'القرآن الكريم', time: '9:00–10:30 صباحاً', exams: [] },
+          { name: 'الصرف', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-nahw-balagha-adab', 'sec2-lit-arabic-full'] }
+        ] },
+        { date: 'الاثنين 04/01/2027', subjects: [
+          { name: 'اللغة الإنجليزية — الورقة الأولى', time: '9:00–11:00 صباحاً', exams: ['lang-sec2-english-french-full'] },
+          { name: 'التربية الفنية', time: '11:30 صباحاً–12:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الثلاثاء 05/01/2027', subjects: [
+          { name: 'التفسير', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-sharia-full'] },
+          { name: 'التاريخ', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-history-civilization', 'sec2-lit-history'] }
+        ] },
+        { date: 'الأربعاء 06/01/2027', subjects: [
+          { name: 'النحو', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-nahw-balagha-adab', 'sec2-lit-arabic-full'] },
+          { name: 'التوحيد', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-sharia-full'] }
+        ] },
+        { date: 'السبت 09/01/2027', subjects: [
+          { name: 'اللغة الإنجليزية — الورقة الثانية', time: '9:00–10:30 صباحاً', exams: ['lang-sec2-english-french-full'] },
+          { name: 'الجغرافيا', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-geography', 'sec2-lit-geo-psych-phil'] },
+          { name: 'المستوى الرفيع (للمعاهد النموذجية والخاصة فقط)', time: '1:00–3:00 ظهراً', exams: [] }
+        ] },
+        { date: 'الأحد 10/01/2027', subjects: [
+          { name: 'الأدب والنصوص', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-arabic-full', 'sec2-lit-nahw-balagha-adab'] },
+          { name: 'المطالعة والإنشاء', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-arabic-full'] },
+          { name: 'تكنولوجيا المعلومات والاتصالات', time: '1:00–2:30 ظهراً', exams: [] }
+        ] },
+        { date: 'الاثنين 11/01/2027', subjects: [
+          { name: 'البلاغة', time: '9:00–10:30 صباحاً', exams: ['sec2-lit-nahw-balagha-adab', 'sec2-lit-arabic-full'] },
+          { name: 'المنطق القديم', time: '11:00–12:30 ظهراً', exams: ['sec2-lit-mantiq-arood', 'sec2-lit-philosophy'] }
+        ] }
+      ]
+    }
+  ];
+
+  function renderSchedule() {
+    const select = document.getElementById('schedule-grade');
+    const container = document.getElementById('schedule-content');
+    if (!select || !container) return;
+
+    const schedule = EXAM_SCHEDULES.find(item => item.id === select.value);
+    if (!schedule) {
+      container.textContent = 'لا يوجد جدول متاح لهذا الصف حالياً.';
+      return;
+    }
+
+    const notes = document.getElementById('schedule-notes');
+    notes.innerHTML = schedule.notes.map(note => `<p>${note}</p>`).join('');
+    container.innerHTML = schedule.days.map(day => `
+      <article class="schedule-day">
+        <div class="schedule-day-header">
+          <h3>${day.date}</h3>
+          <span class="badge-count">${day.subjects.length} مواد</span>
+        </div>
+        <div class="schedule-subjects">
+          ${day.subjects.map(subject => {
+            const links = subject.exams
+              .map(slug => CATALOG.find(item => item.slug === slug))
+              .filter(Boolean);
+            return `
+              <div class="schedule-subject">
+                <strong>${subject.name}</strong>
+                <span class="schedule-time">موعد الامتحان: ${subject.time}</span>
+                ${links.length
+                  ? links.map(item => `<a href="exams/${item.slug}.html" class="btn btn-primary">${item.title}</a>`).join('')
+                  : '<span class="schedule-unavailable">لا يتوفر امتحان تفاعلي مستقل لهذه المادة حالياً.</span>'}
+              </div>
+            `;
+          }).join('')}
+        </div>
+      </article>
+    `).join('');
+  }
+
   let activeGrade = 'all';
 
   function renderCatalog() {
