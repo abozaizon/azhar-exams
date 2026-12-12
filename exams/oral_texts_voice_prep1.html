@@ -1,0 +1,747 @@
+<!DOCTYPE html>
+<html dir="rtl" lang="ar">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>المطالعة والنصوص — الامتحان الشفوي التفاعلي بالصوت | بوابة امتحانات الأزهر</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800&family=JetBrains+Mono:wght@600&display=swap" rel="stylesheet">
+  <style>
+    :root {
+      --emerald-dark: #064e3b;
+      --emerald-main: #047857;
+      --emerald-light: #ecfdf5;
+      --emerald-border: #a7f3d0;
+      --gold-dark: #b45309;
+      --gold-main: #d97706;
+      --gold-light: #fffbeb;
+      --gold-border: #fde68a;
+      --ivory: #fafaf5;
+      --card-bg: #ffffff;
+      --text-main: #1e293b;
+      --text-muted: #475569;
+      --border-soft: #e2e8f0;
+      --success: #15803d;
+      --success-bg: #f0fdf4;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Cairo', Tahoma, Arial, sans-serif;
+      background-color: var(--ivory);
+      color: var(--text-main);
+      line-height: 1.7;
+      background-image: radial-gradient(#04785712 1px, transparent 1px);
+      background-size: 22px 22px;
+    }
+    .azhar-header {
+      background: linear-gradient(135deg, #04392b 0%, var(--emerald-dark) 55%, var(--emerald-main) 100%);
+      color: #fff;
+      padding: 24px 20px 28px;
+      border-bottom: 4px solid var(--gold-main);
+    }
+    .header-inner {
+      max-width: 1160px;
+      margin: 0 auto;
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      justify-content: space-between;
+      gap: 16px;
+    }
+    .brand-box { display: flex; align-items: center; gap: 14px; }
+    .crest {
+      width: 60px; height: 60px; border-radius: 16px;
+      background: linear-gradient(145deg, #f59e0b, #b45309);
+      display: flex; align-items: center; justify-content: center;
+      font-family: 'Amiri', serif; font-size: 26px; color: #fff;
+      border: 2px solid #fef3c7; flex-shrink: 0;
+    }
+    .brand-title h1 { font-family: 'Amiri', 'Cairo', serif; font-size: 1.65rem; line-height: 1.3; }
+    .brand-title p { font-size: 0.9rem; color: #d1fae5; }
+    .pill-badge {
+      background: rgba(255,255,255,0.14);
+      border: 1px solid rgba(255,255,255,0.28);
+      padding: 6px 13px; border-radius: 999px;
+      font-size: 0.84rem; font-weight: 700; color: #fef3c7;
+    }
+    .container { max-width: 1160px; margin: 0 auto; padding: 20px 16px 60px; }
+    .student-bar {
+      background: var(--card-bg); border: 1.5px solid var(--gold-border);
+      border-radius: 16px; padding: 16px 20px; margin-bottom: 20px;
+    }
+    .student-fields {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 12px; margin-top: 10px;
+    }
+    .field-group label { display: block; font-size: 0.82rem; font-weight: 700; color: var(--text-muted); margin-bottom: 4px; }
+    .field-group input, .field-group select {
+      width: 100%; padding: 9px 12px; border: 1.5px solid var(--border-soft);
+      border-radius: 10px; font-family: inherit; font-size: 0.92rem; background: #f8fafc;
+    }
+    .main-nav { display: flex; flex-wrap: wrap; gap: 10px; margin-bottom: 20px; }
+    .nav-btn {
+      padding: 10px 16px; border-radius: 12px; border: 1.5px solid var(--border-soft);
+      background: #fff; font-family: inherit; font-weight: 700; font-size: 0.93rem;
+      cursor: pointer; color: var(--text-main);
+    }
+    .nav-btn.active { background: var(--emerald-dark); color: #fff; border-color: var(--emerald-dark); }
+    .filter-row {
+      display: flex; flex-wrap: wrap; gap: 10px; align-items: center;
+      justify-content: space-between; margin-bottom: 18px;
+    }
+    .chip-group { display: flex; flex-wrap: wrap; gap: 8px; }
+    .chip {
+      padding: 7px 14px; border-radius: 999px; border: 1px solid var(--border-soft);
+      background: #fff; font-family: inherit; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+    }
+    .chip.active, .chip:hover { background: var(--emerald-light); color: var(--emerald-dark); border-color: var(--emerald-main); }
+    .search-box {
+      padding: 8px 14px; border-radius: 10px; border: 1.5px solid var(--border-soft);
+      font-family: inherit; font-size: 0.9rem; min-width: 240px; background: #fff;
+    }
+    .exams-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(320px, 1fr)); gap: 16px; }
+    .exam-card {
+      background: var(--card-bg); border: 1.5px solid var(--border-soft);
+      border-radius: 16px; padding: 18px; display: flex; flex-direction: column;
+      justify-content: space-between; gap: 12px;
+    }
+    .exam-card:hover { border-color: var(--emerald-main); }
+    .card-top { display: flex; justify-content: space-between; gap: 8px; flex-wrap: wrap; }
+    .subject-tag {
+      font-size: 0.78rem; font-weight: 800; padding: 3px 10px; border-radius: 8px;
+      background: var(--emerald-light); color: var(--emerald-dark); border: 1px solid var(--emerald-border);
+    }
+    .lang-tag {
+      font-size: 0.75rem; font-weight: 700; padding: 3px 9px; border-radius: 8px;
+      background: var(--gold-light); color: var(--gold-dark); border: 1px solid var(--gold-border);
+    }
+    .exam-card h3 { font-size: 1.06rem; color: var(--emerald-dark); margin: 8px 0 6px; }
+    .exam-card p { font-size: 0.86rem; color: var(--text-muted); }
+    .card-meta {
+      display: flex; flex-wrap: wrap; gap: 10px; font-size: 0.8rem; font-weight: 700;
+      color: var(--text-muted); background: #f8fafc; padding: 8px 10px; border-radius: 10px;
+    }
+    .completed-pill {
+      background: var(--success-bg); color: var(--success); border: 1px solid #bbf7d0;
+      padding: 4px 10px; border-radius: 8px; font-size: 0.8rem; font-weight: 800; display: inline-block;
+    }
+    .btn-primary {
+      width: 100%; padding: 10px 14px; border: none; border-radius: 10px;
+      background: linear-gradient(135deg, var(--emerald-dark), var(--emerald-main));
+      color: #fff; font-family: inherit; font-weight: 800; font-size: 0.92rem; cursor: pointer;
+    }
+    .btn-secondary {
+      padding: 8px 12px; border-radius: 10px; border: 1.5px solid var(--emerald-main);
+      background: #fff; color: var(--emerald-dark); font-family: inherit; font-weight: 700;
+      font-size: 0.84rem; text-decoration: none; text-align: center; cursor: pointer;
+    }
+    .grades-section {
+      background: #fff; border-radius: 16px; border: 1.5px solid var(--border-soft);
+      padding: 20px; margin-bottom: 20px;
+    }
+    .grades-section h2 {
+      color: var(--emerald-dark); font-size: 1.2rem; margin-bottom: 14px;
+      border-bottom: 2px solid var(--gold-border); padding-bottom: 8px;
+    }
+    .grade-links-grid { display: grid; grid-template-columns: repeat(auto-fill, minmax(260px, 1fr)); gap: 12px; }
+    .grade-link-card {
+      border: 1.5px solid var(--border-soft); border-radius: 12px; padding: 14px;
+      background: #fafaf8; display: flex; flex-direction: column; justify-content: space-between; gap: 10px;
+    }
+    .btn-link {
+      flex: 1; text-align: center; text-decoration: none; padding: 8px 10px;
+      border-radius: 8px; background: var(--emerald-main); color: #fff; font-weight: 700; font-size: 0.84rem;
+    }
+    .btn-copy {
+      padding: 8px 10px; border-radius: 8px; border: 1px solid var(--gold-main);
+      background: var(--gold-light); color: var(--gold-dark); font-family: inherit;
+      font-weight: 700; font-size: 0.82rem; cursor: pointer;
+    }
+    .exam-hud {
+      position: sticky; top: 0; z-index: 50; background: rgba(255,255,255,0.96);
+      border-bottom: 2px solid var(--gold-main); padding: 12px 16px; margin-bottom: 18px; border-radius: 0 0 14px 14px;
+    }
+    .hud-top {
+      max-width: 1120px; margin: 0 auto; display: flex; flex-wrap: wrap;
+      align-items: center; justify-content: space-between; gap: 10px;
+    }
+    .timer-box {
+      font-family: 'JetBrains Mono', monospace; font-size: 1rem; font-weight: 700;
+      padding: 6px 12px; border-radius: 10px; background: var(--emerald-light);
+      color: var(--emerald-dark); border: 1.5px solid var(--emerald-border); display: flex; align-items: center; gap: 8px;
+    }
+    .hud-btn {
+      padding: 7px 12px; border-radius: 8px; border: 1px solid var(--border-soft);
+      background: #fff; font-family: inherit; font-weight: 700; font-size: 0.84rem; cursor: pointer;
+    }
+    .hud-btn.gold { background: var(--gold-light); border-color: var(--gold-main); color: var(--gold-dark); }
+    .progress-track { max-width: 1120px; margin: 8px auto 0; height: 8px; background: #e2e8f0; border-radius: 999px; overflow: hidden; }
+    .progress-fill { height: 100%; background: linear-gradient(90deg, var(--emerald-main), var(--gold-main)); width: 0%; transition: width 0.3s; }
+    .exam-banner { background: #fff; border: 2px solid var(--emerald-main); border-radius: 16px; padding: 18px; margin-bottom: 16px; }
+    .word-bank-box { background: var(--gold-light); border: 1.5px solid var(--gold-border); border-radius: 12px; padding: 12px 14px; margin-top: 10px; }
+    .word-bank-items { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 8px; }
+    .wb-tag { background: #fff; border: 1px solid var(--gold-main); color: var(--gold-dark); padding: 4px 10px; border-radius: 8px; font-size: 0.84rem; font-weight: 700; }
+    .question-card { background: #fff; border: 1.5px solid var(--border-soft); border-radius: 14px; padding: 18px; margin-bottom: 14px; }
+    .question-card.correct-card { border-color: #22c55e; background: #f0fdf4; }
+    .question-card.wrong-card { border-color: #ef4444; background: #fef2f2; }
+    .q-header { display: flex; justify-content: space-between; align-items: center; gap: 8px; margin-bottom: 10px; }
+    .q-num { background: var(--emerald-dark); color: #fff; padding: 3px 11px; border-radius: 8px; font-size: 0.84rem; font-weight: 800; }
+    .q-deg { font-size: 0.82rem; font-weight: 700; color: var(--gold-dark); background: var(--gold-light); padding: 3px 10px; border-radius: 8px; }
+    .q-text { font-size: 1.02rem; font-weight: 700; margin-bottom: 8px; }
+    .ar-hint {
+      direction: rtl; text-align: right; background: #f0fdf4; border-right: 4px solid var(--emerald-main);
+      padding: 8px 12px; border-radius: 8px; font-size: 0.9rem; color: var(--emerald-dark); margin-bottom: 10px;
+    }
+    .options-list { display: grid; gap: 8px; margin-top: 8px; }
+    .option-btn {
+      text-align: inherit; padding: 10px 14px; border-radius: 10px; border: 1.5px solid var(--border-soft);
+      background: #f8fafc; font-family: inherit; font-size: 0.94rem; font-weight: 600; cursor: pointer;
+    }
+    .option-btn.selected { background: var(--emerald-dark); color: #fff; border-color: var(--emerald-dark); }
+    .tf-row { display: flex; gap: 10px; margin-top: 8px; }
+    .tf-btn {
+      flex: 1; padding: 10px; border-radius: 10px; border: 1.5px solid var(--border-soft);
+      background: #f8fafc; font-family: inherit; font-weight: 800; cursor: pointer;
+    }
+    .tf-btn.selected { background: var(--emerald-dark); color: #fff; border-color: var(--emerald-dark); }
+    .text-answer-input {
+      width: 100%; padding: 10px 12px; border-radius: 10px; border: 1.5px solid var(--border-soft);
+      font-family: inherit; font-size: 0.95rem; margin-top: 8px; background: #f8fafc;
+    }
+    .feedback-box { margin-top: 10px; padding: 10px 12px; border-radius: 10px; font-size: 0.88rem; background: #fff; border: 1px solid #cbd5e1; }
+    .certificate {
+      background: linear-gradient(180deg, #ffffff 0%, #fffbeb 100%); border: 4px double var(--gold-main);
+      border-radius: 20px; padding: 26px 20px; margin: 22px 0; text-align: center;
+    }
+    .cert-title { font-family: 'Amiri', serif; font-size: 1.85rem; color: var(--emerald-dark); margin: 6px 0; }
+    .score-circle {
+      display: inline-flex; flex-direction: column; align-items: center; justify-content: center;
+      width: 124px; height: 124px; border-radius: 50%; background: var(--emerald-dark);
+      color: #fff; border: 4px solid var(--gold-main); margin: 12px 0; font-weight: 800;
+    }
+    .score-circle span { font-size: 1.5rem; color: #fde68a; }
+    .hidden { display: none !important; }
+    @media print {
+      .no-print, .exam-hud, .main-nav, .student-bar { display: none !important; }
+      body { background: #fff; }
+    }
+  </style>
+</head>
+<body>
+  <header class="azhar-header">
+    <div class="header-inner">
+      <div class="brand-box">
+        <div class="crest">الأزهر</div>
+        <div class="brand-title">
+          <h1>بوابة امتحانات الأزهر الشريف التفاعلية الشاملة</h1>
+          <p>حزمة الامتحانات التفاعلية الكاملة — أولى إعدادي أزهري (عربي ولغات) + ثاني ثانوي أزهري (علمي وأدبي) + روابط جميع الصفوف</p>
+        </div>
+      </div>
+      <div style="display:flex; flex-wrap:wrap; gap:8px;">
+        <span class="pill-badge">📚 ٢٩ امتحاناً تفاعلياً</span>
+        <span class="pill-badge">🎓 من ٣ ابتدائي إلى ٢ ثانوي</span>
+        <span class="pill-badge">🖨️ شهادة نتيجة + A4</span>
+      </div>
+    </div>
+  </header>
+
+  <div class="container">
+    <section class="student-bar no-print">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:8px;">
+        <strong style="color:var(--emerald-dark);">👤 بيانات الطالب / الطالبة (تُحفظ تلقائياً وتظهر في شهادة النتيجة)</strong>
+        <button class="hud-btn gold" onclick="copyText(window.location.href, 'تم نسخ الرابط لمشاركته مع الطلاب!')">🔗 نسخ رابط الصفحة</button>
+      </div>
+      <div class="student-fields">
+        <div class="field-group">
+          <label>اسم الطالب / الطالبة</label>
+          <input type="text" id="studentName" placeholder="اكتب اسمك الثلاثي..." oninput="saveProfile()">
+        </div>
+        <div class="field-group">
+          <label>المعهد الأزهري / المدرسة</label>
+          <input type="text" id="studentInstitute" placeholder="مثال: معهد بنين / فتيات الأزهر..." oninput="saveProfile()">
+        </div>
+        <div class="field-group">
+          <label>الصف الدراسي</label>
+          <select id="studentGrade" onchange="saveProfile()">
+            <option value="الصف الأول الإعدادي الأزهري">الصف الأول الإعدادي الأزهري</option>
+            <option value="الصف الثاني الثانوي الأزهري">الصف الثاني الثانوي الأزهري</option>
+            <option value="الصف الثاني الإعدادي الأزهري">الصف الثاني الإعدادي الأزهري</option>
+            <option value="الصف الثالث الإعدادي الأزهري">الصف الثالث الإعدادي الأزهري</option>
+            <option value="الصف السادس الابتدائي الأزهري">الصف السادس الابتدائي الأزهري</option>
+            <option value="الصف الخامس الابتدائي الأزهري">الصف الخامس الابتدائي الأزهري</option>
+            <option value="الصف الرابع الابتدائي الأزهري">الصف الرابع الابتدائي الأزهري</option>
+            <option value="الصف الثالث الابتدائي الأزهري">الصف الثالث الابتدائي الأزهري</option>
+            <option value="الصف الأول الثانوي الأزهري">الصف الأول الثانوي الأزهري</option>
+          </select>
+        </div>
+      </div>
+    </section>
+
+    <div id="portalLobby" class="hidden">
+      <nav class="main-nav no-print">
+        <button class="nav-btn active" id="tabExams" onclick="switchTab('exams')">⚡ الامتحانات التفاعلية (٢٩ نموذجاً)</button>
+        <button class="nav-btn" id="tabLinks" onclick="switchTab('links')">🗂️ دليل روابط النماذج الرسمية لجميع الصفوف</button>
+        <button class="nav-btn" id="tabHost" onclick="switchTab('host')">🌐 نشر الحزمة مجاناً (GitHub / Netlify)</button>
+      </nav>
+
+      <div id="viewExams">
+        <div class="filter-row no-print">
+          <div class="chip-group" id="gradeChips">
+            <button class="chip active" onclick="filterGrade('all', this)">الكل (٢٩)</button>
+            <button class="chip" onclick="filterGrade('prep1', this)">أولى إعدادي أزهري (١٠)</button>
+            <button class="chip" onclick="filterGrade('sec2', this)">ثاني ثانوي أزهري (١٩)</button>
+            <button class="chip" onclick="filterGrade('lang', this)">مدارس اللغات (EN + عربي)</button>
+          </div>
+          <input type="text" class="search-box" id="examSearch" placeholder="🔍 ابحث عن مادة أو امتحان..." oninput="renderCards()">
+        </div>
+        <div class="exams-grid" id="examsGrid"></div>
+      </div>
+
+      <div id="viewLinks" class="hidden">
+        <div class="grades-section">
+          <h2>أولاً: نماذج شهري أكتوبر ونوفمبر</h2>
+          <div class="grade-links-grid" id="octNovGrid"></div>
+        </div>
+        <div class="grades-section">
+          <h2>ثانياً: نماذج الفصل الدراسي الأول (من ٣ ابتدائي حتى ٢ ثانوي)</h2>
+          <div class="grade-links-grid" id="term1Grid"></div>
+        </div>
+      </div>
+
+      <div id="viewHost" class="hidden">
+        <div class="grades-section">
+          <h2>🚀 خطوات نشر الحزمة على استضافة مجانية</h2>
+          <p style="color:var(--text-muted); margin-bottom:12px;">يحتوي ملف الـ ZIP على <strong>index.html</strong> في الجذر بالإضافة إلى مجلد <strong>exams/</strong> الذي يضم ملف HTML مستقلاً لكل امتحان، وملف <strong>.nojekyll</strong> لضمان عمل GitHub Pages بسلاسة.</p>
+          <ul style="padding-right:20px; color:var(--text-main);">
+            <li><strong>GitHub Pages:</strong> ارفع محتويات مجلد الـ ZIP (بما فيها <code>index.html</code> ومجلد <code>exams</code> و<code>.nojekyll</code>) إلى فرع <code>main</code> في المستودع، ثم فعّل Pages من Settings → Pages.</li>
+            <li><strong>Netlify Drop / Tiiny.host:</strong> اسحب ملف الـ ZIP أو مجلد الملفات المستخرج وأفلته مباشرة للحصول على رابط مجاني فوري.</li>
+          </ul>
+        </div>
+      </div>
+    </div>
+
+    <div id="examWorkspace" class="">
+      <div class="exam-hud no-print">
+        <div class="hud-top">
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <a class='hud-btn' href='../index.html'>⬅ العودة للبوابة الرئيسية</a>
+            <strong id="hudTitle" style="color:var(--emerald-dark); font-size:0.95rem;"></strong>
+          </div>
+          <div style="display:flex; align-items:center; gap:8px; flex-wrap:wrap;">
+            <span id="hudProg" style="font-size:0.86rem; font-weight:800; color:var(--emerald-dark);">تمت الإجابة: 0 / 0</span>
+            <button class="hud-btn gold hidden" id="trBtn" onclick="toggleAr()">🌐 الترجمة العربية: مفعّلة</button>
+            <div class="timer-box">
+              <span>⏱ <span id="timerTxt">20:00</span></span>
+              <button class="hud-btn" onclick="toggleTimer()" id="tToggle">إيقاف</button>
+              <button class="hud-btn" onclick="resetTimer()">إعادة</button>
+            </div>
+          </div>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progFill"></div></div>
+      </div>
+
+      <div class="exam-banner" id="examBanner"></div>
+      <div id="qContainer"></div>
+
+      <div style="display:flex; flex-wrap:wrap; gap:10px; margin-top:18px;" class="no-print">
+        <button class="btn-primary" style="flex:2; min-width:220px;" onclick="gradeExam()">✅ اعتماد الإجابات وعرض النتيجة والشهادة</button>
+        <button class="hud-btn gold" style="flex:1; min-width:170px;" onclick="toggleKey()">📖 إظهار / إخفاء الإجابة المرجعية</button>
+        <button class="hud-btn" style="flex:1; min-width:140px;" onclick="window.print()">🖨️ طباعة A4</button>
+      </div>
+      <div id="resultBox"></div>
+    </div>
+  </div>
+
+  <script>
+    const EXAMS = [{"id": "oral_texts_voice_prep1", "file": "exams/oral_texts_voice_prep1.html", "title": "المطالعة والنصوص — الامتحان الشفوي التفاعلي بالصوت", "grade": "الصف الأول الإعدادي الأزهري", "track": "عربي + نطق صوتي 🔊", "subject": "المطالعة والنصوص", "hasVoice": true, "durationMin": 15, "marks": 30, "desc": "محاكاة الامتحان الشفوي لنصوص «نصائح وحكم» للبارودي و«الأزهر الشريف في عيده الألفي» لحسن جاد والربط النحوي مع قراءة صوتية.", "wordBank": ["محمود سامي البارودي", "الدكتور حسن جاد", "الاسم المعرب", "الألفية", "منارة العلم"], "questions": [{"type": "mcq", "deg": 3, "q": "قائل نص «نصائح وحكم» المقرر في المطالعة والنصوص هو الشاعر ..........", "options": ["أحمد شوقي", "محمود سامي البارودي", "حافظ إبراهيم", "إبراهيم ناجي"], "ans": 1, "exp": "محمود سامي البارودي رائد الإحياء والبعث."}, {"type": "mcq", "deg": 3, "q": "قائل نص «الأزهر الشريف في عيده الألفي» هو الشاعر الدكتور ..........", "options": ["حسن جاد", "طه حسين", "عباس العقاد", "فاروق جويدة"], "ans": 0, "exp": "الدكتور حسن جاد."}, {"type": "mcq", "deg": 3, "q": "المقصود بـ «العيد الألفي» للأزهر الشريف مرور .......... عام على تأسيسه.", "options": ["مائة", "خمسمائة", "ألف", "ألفين"], "ans": 2, "exp": "العيد الألفي يعني مرور ألف عام هجري."}, {"type": "mcq", "deg": 3, "q": "(ربط النحو) في قولنا: «الأزهرُ منارةُ العلمِ»، (الأزهرُ) اسم معرب وعلامة رفعه ..........", "options": ["الألف", "الواو", "الضمة الظاهرة", "ثبوت النون"], "ans": 2, "exp": "مبتدأ مرفوع بالضمة الظاهرة لأنه مفرد."}, {"type": "mcq", "deg": 3, "q": "(ربط النحو) الأسماء الستة تُرفع بـ .......... وتنصب بالألف وتجر بالياء.", "options": ["الضمة", "الواو", "الألف", "الكسرة"], "ans": 1, "exp": "تُرفع الأسماء الستة بالواو بشروطها."}, {"type": "tf", "deg": 3, "q": "الاسم المعرب هو الذي يتغير شكل آخره بتغير موقعه الإعرابي في الجملة.", "ans": true, "exp": "صواب؛ مثل: جاء الطالبُ، رأيت الطالبَ، سلمت على الطالبِ."}, {"type": "tf", "deg": 3, "q": "الأساليب الإنشائية في «نصائح وحكم» تفيد النصح والإرشاد والحث على مكارم الأخلاق.", "ans": true, "exp": "صواب؛ لترسيخ القيم الأخلاقية."}, {"type": "text", "deg": 3, "q": "سؤال شفوي: ما واجب طالب العلم الأزهري تجاه الأزهر الشريف؟ (اكتب كلمة مفتاحية مثل: الجد / الاجتهاد / طلب العلم)", "accepted": ["الجد", "الاجتهاد", "نشر العلم", "الحفاظ", "طلب العلم", "العمل"], "modelAns": "الجد والاجتهاد في طلب العلم ونشر الوسطية", "exp": "تُقبل كل إجابة تعبر عن الجد والاجتهاد ورفع راية العلم."}, {"type": "mcq", "deg": 3, "q": "دلالة وصف الأزهر الشريف بالمنارة ..........", "options": ["هداية ونور العلم", "العزلة", "التجارة فقط", "الغموض"], "ans": 0, "exp": "المنارة رمز الهداية والنور العلمي."}, {"type": "mcq", "deg": 3, "q": "في قولنا: «أخو العلمِ محبٌ للخير»، (أخو) مبتدأ مرفوع بـ ..........", "options": ["الضمة", "الواو لأنه من الأسماء الستة", "الألف", "الفتحة"], "ans": 1, "exp": "أخو من الأسماء الستة مرفوع بالواو."}]}];
+    const SINGLE_MODE = true;
+    const OFFICIAL = {
+      octNov: [
+        { grade: "الصف الثالث الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1FK6175Fu3/" },
+        { grade: "الصف الرابع الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1Ap2M9GW8E/" },
+        { grade: "الصف الخامس الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1L5TBena3r/" },
+        { grade: "الصف السادس الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1FaPyJKVnc/" },
+        { grade: "الصف الأول الإعدادي الأزهري", url: "https://www.facebook.com/share/p/1Kxn1gmRiG/" },
+        { grade: "الصف الثاني الإعدادي الأزهري", url: "https://www.facebook.com/share/p/1Kxn1gmRiG/" }
+      ],
+      term1: [
+        { grade: "الصف الثالث الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1FmfQJXYPj/" },
+        { grade: "الصف الرابع الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1A3dCP6n7G/" },
+        { grade: "الصف الخامس الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1Fpm5hywEy/" },
+        { grade: "الصف السادس الابتدائي الأزهري", url: "https://www.facebook.com/share/p/1CUQQ1L5Sd/" },
+        { grade: "الصف الأول الإعدادي الأزهري", url: "https://www.facebook.com/share/p/1EeoyByzph/" },
+        { grade: "الصف الثاني الإعدادي الأزهري", url: "https://www.facebook.com/share/p/1A1zp9v9S3/" },
+        { grade: "الصف الثالث الإعدادي الأزهري", url: "https://www.facebook.com/share/p/1A2UjBWxaQ/" },
+        { grade: "الصف الأول الثانوي الأزهري", url: "https://www.facebook.com/share/p/1Hd8j8ahxw/" },
+        { grade: "الصف الثاني الثانوي الأزهري", url: "https://www.facebook.com/share/p/1AAxZ9sybM/" }
+      ]
+    };
+
+    let gradeFilter = 'all';
+    let curExam = null;
+    let answers = {};
+    let secLeft = 1200;
+    let tHandle = null;
+    let tPaused = false;
+    let arVisible = true;
+    let keyVisible = false;
+
+    function loadProfile() {
+      try {
+        const p = JSON.parse(localStorage.getItem('azhar_profile_v2') || '{}');
+        if (p.name) document.getElementById('studentName').value = p.name;
+        if (p.inst) document.getElementById('studentInstitute').value = p.inst;
+        if (p.grade) document.getElementById('studentGrade').value = p.grade;
+      } catch(e) {}
+    }
+    function saveProfile() {
+      try {
+        localStorage.setItem('azhar_profile_v2', JSON.stringify({
+          name: document.getElementById('studentName').value,
+          inst: document.getElementById('studentInstitute').value,
+          grade: document.getElementById('studentGrade').value
+        }));
+      } catch(e) {}
+    }
+    function getScores() {
+      try { return JSON.parse(localStorage.getItem('azhar_scores_v2') || '{}'); } catch(e) { return {}; }
+    }
+    function saveScore(id, sc, tot) {
+      try {
+        const s = getScores();
+        s[id] = { sc, tot, d: new Date().toLocaleDateString('ar-EG') };
+        localStorage.setItem('azhar_scores_v2', JSON.stringify(s));
+      } catch(e) {}
+    }
+
+    function switchTab(t) {
+      document.getElementById('viewExams').classList.toggle('hidden', t !== 'exams');
+      document.getElementById('viewLinks').classList.toggle('hidden', t !== 'links');
+      document.getElementById('viewHost').classList.toggle('hidden', t !== 'host');
+      document.getElementById('tabExams').classList.toggle('active', t === 'exams');
+      document.getElementById('tabLinks').classList.toggle('active', t === 'links');
+      document.getElementById('tabHost').classList.toggle('active', t === 'host');
+    }
+
+    function filterGrade(g, btn) {
+      gradeFilter = g;
+      document.querySelectorAll('#gradeChips .chip').forEach(c => c.classList.remove('active'));
+      if (btn) btn.classList.add('active');
+      renderCards();
+    }
+
+    function renderCards() {
+      const grid = document.getElementById('examsGrid');
+      if (!grid) return;
+      const q = (document.getElementById('examSearch').value || '').trim().toLowerCase();
+      const scores = getScores();
+      const list = EXAMS.filter(ex => {
+        const isPrep1 = ex.grade.includes('الأول الإعدادي');
+        const isSec2 = ex.grade.includes('الثاني الثانوي');
+        const isLang = Boolean(ex.isLtr);
+        let matchG = true;
+        if (gradeFilter === 'prep1') matchG = isPrep1;
+        else if (gradeFilter === 'sec2') matchG = isSec2;
+        else if (gradeFilter === 'lang') matchG = isLang;
+        const matchQ = !q || ex.title.toLowerCase().includes(q) || ex.subject.toLowerCase().includes(q) || ex.desc.toLowerCase().includes(q);
+        return matchG && matchQ;
+      });
+      grid.innerHTML = list.map(ex => {
+        const prev = scores[ex.id];
+        return `
+          <div class="exam-card">
+            <div>
+              <div class="card-top">
+                <span class="subject-tag">${ex.subject}</span>
+                <span class="lang-tag">${ex.track}</span>
+              </div>
+              <h3>${ex.title}</h3>
+              <p>${ex.desc}</p>
+              ${prev ? `<div class="completed-pill">✅ نتيجتك السابقة: ${prev.sc} / ${prev.tot} (${prev.d})</div>` : ''}
+            </div>
+            <div>
+              <div class="card-meta" style="margin-bottom:10px;">
+                <span>📝 ${ex.questions.length} سؤال</span>
+                <span>🏆 ${ex.marks} درجة</span>
+                <span>⏱ ${ex.durationMin} دقيقة</span>
+              </div>
+              <div style="display:flex; gap:8px;">
+                <button class="btn-primary" style="flex:2;" onclick="openExam('${ex.id}')">🚀 ابدأ الامتحان</button>
+                <a class="btn-secondary" href="${ex.file}" target="_blank">صفحة مستقلة ↗</a>
+              </div>
+            </div>
+          </div>
+        `;
+      }).join('');
+    }
+
+    function renderLinks() {
+      const fill = (arr, id) => {
+        const el = document.getElementById(id);
+        if (!el) return;
+        el.innerHTML = arr.map(x => `
+          <div class="grade-link-card">
+            <strong style="color:var(--emerald-dark);">📘 ${x.grade}</strong>
+            <div style="display:flex; gap:8px;">
+              <a class="btn-link" href="${x.url}" target="_blank" rel="noopener">فتح النماذج ↗</a>
+              <button class="btn-copy" onclick="copyText('${x.url}', 'تم نسخ الرابط!')">نسخ</button>
+            </div>
+          </div>
+        `).join('');
+      };
+      fill(OFFICIAL.octNov, 'octNovGrid');
+      fill(OFFICIAL.term1, 'term1Grid');
+    }
+
+    function copyText(txt, msg) {
+      if (navigator.clipboard) navigator.clipboard.writeText(txt).then(() => alert(msg)).catch(() => prompt('انسخ الرابط:', txt));
+      else prompt('انسخ الرابط:', txt);
+    }
+
+    function openExam(id) {
+      curExam = EXAMS.find(e => e.id === id);
+      if (!curExam) return;
+      answers = {};
+      keyVisible = false;
+      arVisible = true;
+      document.getElementById('resultBox').innerHTML = '';
+      if (SINGLE_MODE === false) document.getElementById('portalLobby').classList.add('hidden');
+      document.getElementById('examWorkspace').classList.remove('hidden');
+      document.getElementById('hudTitle').textContent = curExam.title;
+      const trBtn = document.getElementById('trBtn');
+      if (curExam.hasAr) {
+        trBtn.classList.remove('hidden');
+        trBtn.textContent = '🌐 الترجمة العربية: مفعّلة';
+      } else {
+        trBtn.classList.add('hidden');
+      }
+      renderBanner();
+      renderQuestions();
+      updateProg();
+      secLeft = curExam.durationMin * 60;
+      tPaused = false;
+      document.getElementById('tToggle').textContent = 'إيقاف';
+      runTimer();
+      window.scrollTo({ top: 0, behavior: 'smooth' });
+    }
+
+    function exitExam() {
+      clearInterval(tHandle);
+      curExam = null;
+      document.getElementById('examWorkspace').classList.add('hidden');
+      document.getElementById('portalLobby').classList.remove('hidden');
+      renderCards();
+    }
+
+    function renderBanner() {
+      const sName = document.getElementById('studentName').value || 'طالب أزهري مجتهد';
+      const sInst = document.getElementById('studentInstitute').value || 'قطاع المعاهد الأزهرية';
+      let mapHtml = '';
+      if (curExam.hasMap === 1 || curExam.hasMap === 2) {
+        mapHtml = `
+          <div style="background:#f8fafc; border:1px solid var(--border-soft); border-radius:12px; padding:12px; margin-top:10px; text-align:center;">
+            <strong>🗺️ خريطة قارة إفريقيا الصماء التفاعلية:</strong>
+            <svg viewBox="0 0 360 250" width="100%" style="max-width:330px; display:block; margin:8px auto;">
+              <rect x="0" y="0" width="360" height="250" rx="12" fill="#e0f2fe"/>
+              <path d="M105,50 L175,48 L225,60 L255,110 L230,165 L195,220 L165,218 L148,165 L100,138 L82,96 Z" fill="#fef3c7" stroke="#b45309" stroke-width="2.5"/>
+              <circle cx="165" cy="40" r="9" fill="#dc2626"/><text x="165" y="44" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">1</text>
+              <circle cx="112" cy="68" r="9" fill="#047857"/><text x="112" y="72" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">2</text>
+              <circle cx="238" cy="74" r="9" fill="#0369a1"/><text x="238" y="78" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">3</text>
+              <circle cx="232" cy="116" r="9" fill="#b45309"/><text x="232" y="120" fill="#fff" font-size="11" font-weight="bold" text-anchor="middle">4</text>
+            </svg>
+          </div>
+        `;
+      }
+      let geoHtml = '';
+      if (curExam.hasGeo) {
+        geoHtml = `
+          <div style="background:#f8fafc; border:1px solid var(--border-soft); border-radius:12px; padding:12px; margin-top:10px; text-align:center;" dir="ltr">
+            <strong>📐 Reference Diagram (L₁ // L₂ & Parallelogram ABCD):</strong>
+            <svg viewBox="0 0 400 115" width="100%" style="max-width:380px; display:block; margin:8px auto;">
+              <line x1="20" y1="25" x2="160" y2="25" stroke="#064e3b" stroke-width="2.5"/>
+              <line x1="20" y1="85" x2="160" y2="85" stroke="#064e3b" stroke-width="2.5"/>
+              <line x1="65" y1="10" x2="120" y2="100" stroke="#d97706" stroke-width="2.5"/>
+              <text x="92" y="42" fill="#064e3b" font-size="11" font-weight="bold">110°</text>
+              <text x="110" y="78" fill="#dc2626" font-size="11" font-weight="bold">x°</text>
+              <polygon points="230,85 258,25 365,25 337,85" fill="#ecfdf5" stroke="#047857" stroke-width="2.5"/>
+              <text x="222" y="92" fill="#064e3b" font-size="11" font-weight="bold">A(75°)</text>
+              <text x="340" y="92" fill="#dc2626" font-size="11" font-weight="bold">B(?)</text>
+            </svg>
+          </div>
+        `;
+      }
+      document.getElementById('examBanner').innerHTML = `
+        <h2 style="color:var(--emerald-dark); font-size:1.25rem;">${curExam.title}</h2>
+        <p style="font-size:0.88rem; color:var(--text-muted); margin-top:4px;">الطالب: <strong>${sName}</strong> | المعهد: <strong>${sInst}</strong> | الدرجة: <strong>${curExam.marks}</strong> | الزمن: <strong>${curExam.durationMin} د</strong></p>
+        <div class="word-bank-box">
+          <details>
+            <summary style="cursor:pointer; font-weight:800; color:var(--gold-dark);">💡 بنك المصطلحات المساعد (اضغط للعرض)</summary>
+            <div class="word-bank-items">${curExam.wordBank.map(w => `<span class="wb-tag">${w}</span>`).join('')}</div>
+          </details>
+        </div>
+        ${mapHtml}
+        ${geoHtml}
+      `;
+    }
+
+    function speak(txt) {
+      if (!('speechSynthesis' in window)) { alert('المتصفح لا يدعم القراءة الصوتية.'); return; }
+      window.speechSynthesis.cancel();
+      const u = new SpeechSynthesisUtterance(txt);
+      u.lang = 'ar-SA';
+      window.speechSynthesis.speak(u);
+    }
+
+    function renderQuestions() {
+      const c = document.getElementById('qContainer');
+      const ltr = curExam.isLtr ? 'dir="ltr" style="text-align:left;"' : '';
+      c.innerHTML = curExam.questions.map((it, i) => {
+        let body = '';
+        if (it.type === 'mcq') {
+          body = `<div class="options-list" ${ltr}>` + it.options.map((op, oi) => `
+            <button type="button" class="option-btn ${answers[i] === oi ? 'selected' : ''}" onclick="pickMcq(${i},${oi})">(${String.fromCharCode(65+oi)}) ${op}</button>
+          `).join('') + `</div>`;
+        } else if (it.type === 'tf') {
+          body = `
+            <div class="tf-row">
+              <button type="button" class="tf-btn ${answers[i] === true ? 'selected' : ''}" onclick="pickTf(${i},true)">${curExam.isLtr ? '✓ True (صواب)' : '✓ صواب'}</button>
+              <button type="button" class="tf-btn ${answers[i] === false ? 'selected' : ''}" onclick="pickTf(${i},false)">${curExam.isLtr ? '✗ False (خطأ)' : '✗ خطأ'}</button>
+            </div>`;
+        } else {
+          body = `<input type="text" class="text-answer-input" ${ltr} placeholder="${curExam.isLtr ? 'Type answer...' : 'اكتب إجابتك...'}" value="${answers[i] || ''}" oninput="pickTxt(${i},this.value)">`;
+        }
+        const vBtn = curExam.hasVoice ? `<button type="button" class="hud-btn gold" onclick="speak(\`${it.q.replace(/"/g,'')}\`)">🔊 استمع</button>` : '';
+        const arDiv = (curExam.hasAr && it.ar && arVisible) ? `<div class="ar-hint">🌐 <strong>توضيح:</strong> ${it.ar}</div>` : '';
+        return `
+          <div class="question-card" id="qc_${i}">
+            <div class="q-header">
+              <div style="display:flex; gap:8px; align-items:center;"><span class="q-num">سؤال ${i+1}</span>${vBtn}</div>
+              <span class="q-deg">${it.deg} درجات</span>
+            </div>
+            <div class="q-text" ${ltr}>${it.q}</div>
+            ${arDiv}
+            ${body}
+            <div class="feedback-box hidden" id="fb_${i}"></div>
+          </div>`;
+      }).join('');
+    }
+
+    function toggleAr() {
+      arVisible = !arVisible;
+      document.getElementById('trBtn').textContent = arVisible ? '🌐 الترجمة العربية: مفعّلة' : '🌐 الترجمة العربية: مخفية';
+      renderQuestions();
+    }
+    function pickMcq(i, oi) { answers[i] = oi; renderQuestions(); updateProg(); }
+    function pickTf(i, val) { answers[i] = val; renderQuestions(); updateProg(); }
+    function pickTxt(i, val) { answers[i] = val; updateProg(); }
+
+    function updateProg() {
+      if (!curExam) return;
+      const tot = curExam.questions.length;
+      let done = 0;
+      curExam.questions.forEach((_, i) => {
+        const v = answers[i];
+        if (v !== undefined && v !== null && String(v).trim() !== '') done++;
+      });
+      document.getElementById('hudProg').textContent = `تمت الإجابة: ${done} / ${tot}`;
+      document.getElementById('progFill').style.width = `${Math.round((done/tot)*100)}%`;
+    }
+
+    function norm(s) {
+      return String(s || '').toLowerCase().trim()
+        .replace(/[ً-ٟ]/g,'').replace(/[أإآ]/g,'ا').replace(/ة/g,'ه').replace(/ى/g,'ي')
+        .replace(/^ال/,'').replace(/^(the|a|an)\s+/i,'').replace(/\s+/g,' ');
+    }
+
+    function isCorrect(it, ans) {
+      if (ans === undefined || ans === null || String(ans).trim() === '') return false;
+      if (it.type === 'mcq' || it.type === 'tf') return ans === it.ans;
+      const nu = norm(ans);
+      return it.accepted.some(a => {
+        const na = norm(a);
+        return nu === na || (na.length >= 4 && nu.includes(na));
+      });
+    }
+
+    function gradeExam() {
+      if (!curExam) return;
+      clearInterval(tHandle);
+      let earned = 0;
+      curExam.questions.forEach((it, i) => {
+        const ok = isCorrect(it, answers[i]);
+        if (ok) earned += it.deg;
+        const card = document.getElementById(`qc_${i}`);
+        const fb = document.getElementById(`fb_${i}`);
+        card.classList.remove('correct-card','wrong-card');
+        card.classList.add(ok ? 'correct-card' : 'wrong-card');
+        const ansTxt = it.type === 'mcq' ? it.options[it.ans] : (it.type === 'tf' ? (it.ans ? 'صواب (True)' : 'خطأ (False)') : it.modelAns);
+        fb.classList.remove('hidden');
+        fb.innerHTML = `<div>${ok ? '✅ <strong>صحيح!</strong>' : '❌ <strong>غير صحيح.</strong>'} الإجابة: <strong>${ansTxt}</strong></div><div style="color:var(--text-muted); margin-top:4px;">💡 ${it.exp}</div>`;
+      });
+      saveScore(curExam.id, earned, curExam.marks);
+      const pct = Math.round((earned / curExam.marks) * 100);
+      const rank = pct >= 90 ? 'ممتاز مع مرتبة الشرف 🌟' : (pct >= 80 ? 'جيد جداً 👏' : (pct >= 65 ? 'جيد 👍' : (pct >= 50 ? 'مقبول ✔️' : 'يحتاج مراجعة')));
+      const sName = document.getElementById('studentName').value || 'طالب أزهري مجتهد';
+      const sInst = document.getElementById('studentInstitute').value || 'قطاع المعاهد الأزهرية';
+      document.getElementById('resultBox').innerHTML = `
+        <div class="certificate">
+          <div style="color:var(--gold-dark); font-weight:800;">قطاع المعاهد الأزهرية</div>
+          <div class="cert-title">شهادة اجتياز وتفوق إلكترونية</div>
+          <p>تشهد البوابة بأن الطالب / الطالبة: <strong>${sName}</strong> (${sInst})</p>
+          <div class="score-circle"><span>${earned} / ${curExam.marks}</span><small>${pct}%</small></div>
+          <div style="font-size:1.1rem; font-weight:800; color:var(--emerald-dark);">التقدير: ${rank}</div>
+          <p style="font-size:0.88rem; color:var(--text-muted); margin-top:6px;">${curExam.title} — ${new Date().toLocaleDateString('ar-EG')}</p>
+        </div>`;
+      document.getElementById('resultBox').scrollIntoView({ behavior: 'smooth' });
+    }
+
+    function toggleKey() {
+      if (!curExam) return;
+      keyVisible = !keyVisible;
+      curExam.questions.forEach((it, i) => {
+        const fb = document.getElementById(`fb_${i}`);
+        const ansTxt = it.type === 'mcq' ? it.options[it.ans] : (it.type === 'tf' ? (it.ans ? 'صواب (True)' : 'خطأ (False)') : it.modelAns);
+        if (keyVisible) {
+          fb.classList.remove('hidden');
+          fb.innerHTML = `<div>📖 <strong>الإجابة المرجعية:</strong> ${ansTxt}</div><div style="color:var(--text-muted); margin-top:4px;">💡 ${it.exp}</div>`;
+        } else fb.classList.add('hidden');
+      });
+    }
+
+    function runTimer() {
+      clearInterval(tHandle);
+      drawTimer();
+      tHandle = setInterval(() => {
+        if (tPaused) return;
+        secLeft--;
+        drawTimer();
+        if (secLeft <= 0) { clearInterval(tHandle); gradeExam(); }
+      }, 1000);
+    }
+    function drawTimer() {
+      const m = Math.floor(Math.max(0, secLeft) / 60);
+      const s = Math.max(0, secLeft) % 60;
+      document.getElementById('timerTxt').textContent = `${String(m).padStart(2,'0')}:${String(s).padStart(2,'0')}`;
+    }
+    function toggleTimer() {
+      tPaused = !tPaused;
+      document.getElementById('tToggle').textContent = tPaused ? 'استئناف' : 'إيقاف';
+    }
+    function resetTimer() {
+      if (!curExam) return;
+      secLeft = curExam.durationMin * 60;
+      tPaused = false;
+      document.getElementById('tToggle').textContent = 'إيقاف';
+      drawTimer();
+    }
+
+    loadProfile();
+    renderCards();
+    renderLinks();
+    if (SINGLE_MODE && EXAMS.length === 1) {
+      openExam(EXAMS[0].id);
+    }
+  </script>
+</body>
+</html>
