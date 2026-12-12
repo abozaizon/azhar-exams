@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>جغرافية التنمية — الصف الثاني الثانوي الأزهري (أدبي) 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — أدبي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>جغرافية التنمية — الصف الثاني الثانوي الأزهري (أدبي) 2026</h1>
+  <p>مفهوم التنمية، التقنيات الحديثة في الجغرافيا، الموارد المائية والمعدنية ومصادر الطاقة.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "مفهوم التنمية", "q": "التنمية التي تلبي حاجات الجيل الحاضر دون الإضرار بحقوق الأجيال القادمة هي:", "options": ["التنمية المستدامة", "التنمية الفردية", "النمو العشوائي", "الاستنزاف"], "answer": 0, "explanation": "التنمية المستدامة توازن بين الاقتصاد والبيئة وحقوق الأجيال المستقبلية."}, {"topic": "التقنيات الحديثة", "q": "تُستخدم المرئيات الفضائية ونظم المعلومات الجغرافية (GIS) في:", "options": ["رصد التعديات على الأراضي الزراعية وتحديد مواقع المياه الجوفية", "إلغاء الخرائط الورقية فقط", "قياس الضغط الجوي يدوياً", "تحديد أسعار العملات"], "answer": 0, "explanation": "توفر الاستشعار عن بُعد ونظم GIS قواعد بيانات مكانية دقيقة."}, {"topic": "الموارد المائية", "q": "يُعد نهر النيل من الأنهار الدولية ويمثل المصدر الرئيس للمياه العذبة في مصر بنسبة تزيد على:", "options": ["90% من الموارد المائية", "30% فقط", "50%", "15%"], "answer": 0, "explanation": "يعتمد الأمن المائي المصري بصورة أساسية على مياه نهر النيل."}, {"topic": "مصادر الطاقة", "q": "من أهم مصادر الطاقة المتجددة النظيفة في مصر مشروع بنبان للطاقة الشمسية في محافظة:", "options": ["أسوان", "الإسكندرية", "مطروح", "دمياط"], "answer": 0, "explanation": "يُعد مجمع بنبان في أسوان من أكبر محطات الطاقة الشمسية في العالم."}, {"topic": "التنمية الاقتصادية", "q": "تُقاس قوة الاقتصاد وتنوعه بزيادة مساهمة قطاع:", "options": ["الصناعة التحويلية والتكنولوجيا", "المواد الخام غير المصنعة", "الاستهلاك الترفي", "الاستيراد"], "answer": 0, "explanation": "التصنيع يرفع القيمة المضافة للمواد الخام ويوفر فرص العمل."}, {"topic": "مبادئ التنمية", "q": "تكامل القطاعات الاقتصادية بحيث لا ينمو قطاع على حساب آخر يسمى مبدأ:", "options": ["التكامل", "الشمولية", "الاستدامة", "الفردية"], "answer": 0, "explanation": "مبادئ التنمية الثلاثة: الشمولية، والتكامل، والاستدامة."}, {"topic": "الموارد المعدنية", "q": "يدخل معدن الفوسفات في صناعة:", "options": ["الأسمدة الكيماوية والمبيدات", "الأسلاك الكهربائية", "الألومنيوم", "الزجاج الشفاف فقط"], "answer": 0, "explanation": "تنتج مصر كميات كبيرة من الفوسفات وتصدره وتصنع منه الأسمدة."}, {"topic": "حوض النيل", "q": "ينبع نهر النيل من مصدرين رئيسيين هما الهضبة الاستوائية وهضبة:", "options": ["الحبشة (إثيوبيا) التي تمد النيل بنحو 84% من مياهه", "الشطوط", "الأناضول", "التبت"], "answer": 0, "explanation": "تعد هضبة الحبشة المنبع الموسمي المغذي الأكبر لنهر النيل."}, {"topic": "الأمن الغذائي", "q": "لتحقيق الأمن الغذائي والتغلب على الفجوة الغذائية تتوسع الدولة في:", "options": ["استصلاح الأراضي الصحراوية واستنباط سلالات عالية الإنتاجية", "تجريف الأراضي الزراعية", "البناء على الأرض الزراعية", "تقليل الرقعة المزروعة"], "answer": 0, "explanation": "التوسع الأفقي والرأسي أساس تحقيق الأمن الغذائي."}, {"topic": "السياحة البيئية", "q": "تُعرف زيارة المحميات الطبيعية مع الحفاظ على التوازن البيئي بـ:", "options": ["السياحة البيئية المستدامة", "السياحة العلاجية", "سياحة المؤتمرات", "السياحة الرياضية"], "answer": 0, "explanation": "تهدف السياحة البيئية لحماية التنوع البيولوجي ودعم المجتمعات المحلية."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العلوم المتكاملة (Integrated Sciences) — الأول الثانوي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الأول الثانوي — علمي وأدبي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>العلوم المتكاملة (Integrated Sciences) — الأول الثانوي الأزهري 2026</h1>
+  <p>النظام البيئي المائي، الغلاف الجوي، التوازن البيئي، والطاقة وفق المنهج المطور 2026.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "النظام البيئي المائي", "q": "تبلغ نسبة المياه العذبة من إجمالي المياه على سطح كوكب الأرض حوالي:", "options": ["2.5% إلى 3% فقط", "71%", "50%", "25%"], "answer": 0, "explanation": "معظم مياه الأرض (حوالي 97%) مياه مالحة في البحار والمحيطات."}, {"topic": "خواص الماء", "q": "ترجع درجة غليان الماء المرتفعة نسبياً (100°C) إلى وجود:", "options": ["الروابط الهيدروجينية بين جزيئات الماء", "الروابط الأيونية", "قوى التشتت فقط", "كبر الكتلة المولية"], "answer": 0, "explanation": "الروابط الهيدروجينية القوية بين جزيئات الماء القطبية تتطلب طاقة حرارية كبيرة لكسرها."}, {"topic": "الغلاف الجوي", "q": "الطبقة الجوية التي تحتوي على طبقة الأوزون التي تحمي الأرض من الأشعة فوق البنفسجية هي:", "options": ["الستراتوسفير (Stratosphere)", "التروبوسفير", "الميزوسفير", "الثيرموسفير"], "answer": 0, "explanation": "تقع طبقة الأوزون في الجزء السفلي من الستراتوسفير على ارتفاع 20–40 كم."}, {"topic": "التوازن البيئي", "q": "تُعرف الكائنات التي تصنع غذاءها بنفسها عن طريق البناء الضوئي بـ:", "options": ["الكائنات المنتجة (Producers)", "المستهلكة", "المحللة", "المتطفلة"], "answer": 0, "explanation": "النباتات الخضراء والطحالب هي قاعدة الهرم الغذائي في النظم البيئية."}, {"topic": "الطاقة والاستدامة", "q": "زيادة نسبة غاز ثاني أكسيد الكربون في الغلاف الجوي تؤدي إلى ظاهرة:", "options": ["الاحتباس الحراري (Global Warming)", "تآكل طبقة الأوزون فقط", "انخفاض درجة حرارة الأرض", "زيادة الملوحة"], "answer": 0, "explanation": "CO2 من الغازات الدفيئة التي تحتجز الأشعة تحت الحمراء وترفع حرارة الأرض."}, {"topic": "كثافة الماء", "q": "يطفو الجليد فوق سطح الماء السائل عند تجمد البحيرات لأن:", "options": ["كثافة الجليد أقل من كثافة الماء السائل عند 4°C", "كثافة الجليد أكبر", "الماء المالح لا يتجمد", "الضغط الجوي يرفعه"], "answer": 0, "explanation": "شذوذ تمدد الماء عند التبريد تحت 4°C يحفظ الحياة المائية في المناطق القطبية."}, {"topic": "الأس الهيدروجيني pH", "q": "الرقم الهيدروجيني (pH) للماء النقي المتعادل عند 25°C يساوي:", "options": ["7", "2", "11", "0"], "answer": 0, "explanation": "pH = 7 متعادل، أقل من 7 حامضي، وأكبر من 7 قاعدي."}, {"topic": "تركيب الهواء", "q": "الغاز الذي يشكل النسبة الكبرى من الهواء الجوي (حوالي 78%) هو غاز:", "options": ["النيتروجين (N2)", "الأكسجين (O2)", "ثاني أكسيد الكربون", "الأرجون"], "answer": 0, "explanation": "النيتروجين 78% والأكسجين 21% وباقي الغازات 1%."}, {"topic": "التربة والزراعة", "q": "إضافة الأسمدة العضوية والاعتماد على المكافحة الحيوية للآفات يحقق:", "options": ["الزراعة المستدامة وحماية التربة من التلوث", "تملح التربة", "تصحر الأراضي", "تلوث المياه الجوفية"], "answer": 0, "explanation": "تقلل الزراعة المستدامة من الأثر الكيميائي الضار على النظام البيئي."}, {"topic": "الطاقة المتجددة", "q": "أي مما يلي يُعد من مصادر الطاقة النظيفة غير الناضبة؟", "options": ["طاقة الرياح والطاقة الشمسية", "الفحم الحجري", "البترول", "الغاز الطبيعي"], "answer": 0, "explanation": "الطاقة الشمسية وطاقة الرياح متجددة ولا تنتج انبعاثات كربونية."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

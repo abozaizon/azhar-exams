@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفلسفة والمنطق — الصف الثاني الثانوي الأزهري (أدبي) 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — أدبي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>الفلسفة والمنطق — الصف الثاني الثانوي الأزهري (أدبي) 2026</h1>
+  <p>طبيعة الموقف الفلسفي، العلاقة بين الفلسفة والدين والعلم، الاستدلال المباشر ومربع أرسطو.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "الموقف الفلسفي", "q": "يتسم الموقف الفلسفي بالدهشة والتساؤل والتروي والبصيرة، ويهدف إلى:", "options": ["الوصول إلى العلل البعيدة والمبادئ الأولى للوجود", "العلل القريبة الجزئية فقط", "التعصب للرأي الواحد", "إلغاء التفكير العقلي"], "answer": 0, "explanation": "تبحث الفلسفة في الكليات والعلل البعيدة بينما يبحث العلم التجريبي في العلل القريبة."}, {"topic": "الفلسفة والدين", "q": "العلاقة بين الفلسفة الحقة والدين الإسلامي علاقة:", "options": ["تكامل وتوافق في البحث عن الحقيقة", "تناقض وصراع", "انفصال تام", "إلغاء متبادل"], "answer": 0, "explanation": "الحق لا يضاد الحق بل يوافقه ويشهد له، كما قرر فلاسفة الإسلام كابن رشد."}, {"topic": "مربع أرسطو", "q": "التقابل بين القضية الكلية الموجبة (كل الطلاب ناجحون) والجزئية السالبة (بعض الطلاب ليسوا ناجحين) يسمى:", "options": ["التناقض", "التضاد", "الدخول تحت التضاد", "التداخل"], "answer": 0, "explanation": "التناقض يكون بين قضيتين تختلفان في الكم والكيف معاً ولا تصدقان معاً ولا تكذبان معاً."}, {"topic": "القياس الأرسطي", "q": "في القياس الصحيح من الشكل الأول، يشترط أن تكون المقدمة الصغرى:", "options": ["موجبة", "سالبة", "جزئية سالبة", "مهملة"], "answer": 0, "explanation": "شرطا إنتاج الشكل الأول: إيجاب الصغرى وكلية الكبرى."}, {"topic": "الاستغراق في القضايا", "q": "القضية الكلية السالبة (لا أحد من العلماء جاهل) تستغرق:", "options": ["الموضوع والمحمول معاً", "الموضوع فقط", "المحمول فقط", "لا تستغرق أياً منهما"], "answer": 0, "explanation": "الكلية السالبة تستغرق كلاً من الموضوع والمحمول."}, {"topic": "خصائص الموقف الفلسفي", "q": "قدرة الفيلسوف على عدم الانخداع بالمظاهر السطحية للأشياء تسمى:", "options": ["البصيرة", "الدهشة", "التقليد", "الجمود"], "answer": 0, "explanation": "البصيرة تعني النفاذ إلى جوهر الأشياء وحقيقتها الكامنة."}, {"topic": "تطور الفلسفة", "q": "اهتمت الفلسفة الإسلامية بالتوفيق بين:", "options": ["العقل والنقل (الحكمة والشريعة)", "الأساطير والخرافات", "المادية والعدمية", "السفسطة والشك"], "answer": 0, "explanation": "أثبت فلاسفة الإسلام أن العقل الصريح يوافق النقل الصحيح."}, {"topic": "قانون التضاد", "q": "على مربع أرسطو، القضيتان الكلية الموجبة والكلية السالبة:", "options": ["لا تصدقان معاً وقد تكذبان معاً", "تصدقان معاً", "لا تكذبان معاً", "تتفقان في الكيف"], "answer": 0, "explanation": "حكم التضاد بين الكليتين: لا تصدقان معاً، وقد تكذبان معاً."}, {"topic": "حدود القياس", "q": "الحد الذي يظهر في المقدمتين ويختفي في النتيجة يسمى:", "options": ["الحد الأوسط", "الحد الأكبر", "الحد الأصغر", "الموضوع"], "answer": 0, "explanation": "الحد الأوسط هو الرابط بين المقدمة الكبرى والصغرى."}, {"topic": "الحجة الاستنباطية", "q": "تُوصَف الحجة الاستنباطية بأنها:", "options": ["صحيحة أو باطلة بحسب لزوم النتيجة عن المقدمات", "صادقة أو كاذبة", "احتمالية دائماً", "تجريبية فقط"], "answer": 0, "explanation": "الصحة والبطلان وصفان للحجج الاستنباطية بناءً على صورتها المنطقية."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

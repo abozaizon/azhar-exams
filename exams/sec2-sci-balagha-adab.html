@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>البلاغة والأدب والنصوص — الثاني الثانوي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>البلاغة والأدب والنصوص — الثاني الثانوي الأزهري 2026</h1>
+  <p>المحسنات البديعية (الطباق، المقابلة، الجناس، السجع، التورية)، وتاريخ الأدب في العصر الجاهلي وصدر الإسلام والأموي.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "علم البديع", "q": "واضع أصول علم البديع ومؤلف كتاب (البديع) هو:", "options": ["عبد الله بن المعتز", "عبد القاهر الجرجاني", "السكاكي", "الجاحظ"], "answer": 0, "explanation": "ألف ابن المعتز كتاب (البديع) عام 274 هـ وجمع فيه فنون البديع."}, {"topic": "الطباق", "q": "قوله تعالى: ﴿وَتَحْسَبُهُمْ أَيْقَاظًا وَهُمْ رُقُودٌ﴾ يشتمل على:", "options": ["طباق إيجاب بين (أيقاظاً) و(رقود)", "طباق سلب", "جناس تام", "سجع"], "answer": 0, "explanation": "طباق الإيجاب هو الجمع بين اللفظ وضده في الكلام دون أداة نفي."}, {"topic": "المقابلة", "q": "قوله تعالى: ﴿فَلْيَضْحَكُوا قَلِيلًا وَلْيَبْكُوا كَثِيرًا﴾ مثال على:", "options": ["المقابلة", "الجناس الناقص", "رد العجز على الصدر", "الالتفات"], "answer": 0, "explanation": "المقابلة أن يُؤتى بمعنيين أو أكثر ثم يُؤتى بما يقابل ذلك على الترتيب."}, {"topic": "الجناس التام", "q": "قول الشاعر: (وسلا مصر هل سلا القلب عنها)، بين (سلا) الأولى و(سلا) الثانية:", "options": ["جناس تام لاتفاقهما في اللفظ واختلافهما في المعنى", "طباق سلب", "مقابلة", "ترادف"], "answer": 0, "explanation": "الأولى فعل أمر من السؤال (اسألا)، والثانية فعل ماضٍ من السلو والنسيان."}, {"topic": "التورية", "q": "ذكر لفظ مفرد له معنيان: قريب غير مقصود وبعيد هو المقصود، يسمى:", "options": ["التورية", "المشاكلة", "الاستخدام", "الطي والنشر"], "answer": 0, "explanation": "التورية من المحسنات المعنوية اللطيفة وتعتمد على إخفاء المعنى المراد وراء معنى قريب."}, {"topic": "الأدب الجاهلي", "q": "سميت المعلقات بهذا الاسم لأنها:", "options": ["كانت تُكتب بماء الذهب وتُعلق على أستار الكعبة لروعتها", "نُظمت في عصر صدر الإسلام", "تتحدث عن الفلك فقط", "لا تتجاوز عشرة أبيات"], "answer": 0, "explanation": "المعلقات قصائد طوال من أجود الشعر الجاهلي عُلقت على أستار الكعبة أو بالأذهان."}, {"topic": "أغراض الشعر الجاهلي", "q": "تبدأ القصيدة الجاهلية غالباً بـ:", "options": ["الوقوف على الأطلال والغزل", "وصف القصور العباسية", "الزهد والتصوف", "الرثاء فقط"], "answer": 0, "explanation": "جرت عادة شعراء الجاهلية على استهلال قصائدهم بالوقوف على الأطلال."}, {"topic": "أدب صدر الإسلام", "q": "من أبرز الآثار التي أحدثها القرآن الكريم في اللغة والأدب العربي:", "options": ["توحيد اللهجات العربية وتهذيب الألفاظ واستحداث أغراض جديدة", "إلغاء الشعر تماماً", "إهمال الخطابة", "العودة للألفاظ الوحشية"], "answer": 0, "explanation": "هذّب الإسلام ألفاظ الشعر وارتقى بمعانيه وازدهرت الخطابة."}, {"topic": "العصر الأموي", "q": "شعر (النقائض) الذي اشتهر في العصر الأموي دار بين الشعراء وعلى رأسهم:", "options": ["جرير والفرزدق والأخطل", "امرؤ القيس وطرفة", "المتنبي وأبو تمام", "شوقي وحافظ"], "answer": 0, "explanation": "النقائض قصائد يفتخر فيها الشاعر بنفسه ويهجو خصمه على نفس الوزن والقافية."}, {"topic": "الخطابة الأموية", "q": "ازدهرت الخطابة في العصر الأموي ازدهاراً كبيراً بسبب:", "options": ["تعدد الأحزاب السياسية واتساع الفتوحات وكثرة الوفود", "قلة الخطباء", "منع الشعر", "ضعف اللغة"], "answer": 0, "explanation": "كانت الخطابة لسان الأحزاب السياسية والولاة في المحافل والفتوحات."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

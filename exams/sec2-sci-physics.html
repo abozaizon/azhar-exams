@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الفيزياء — الصف الثاني الثانوي الأزهري (علمي) 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>الفيزياء — الصف الثاني الثانوي الأزهري (علمي) 2026</h1>
+  <p>الحركة الموجية، خصائص الضوء، الانعكاس والانكسار، التداخل والحيود، وسريان الموائع مع المصطلحات الإنجليزية.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "الحركة الاهتزازية والموجية", "q": "إذا كان الزمن الدوري لبندول بسيط 0.02 ثانية، فإن تردده يساوي:", "en": "If the periodic time (T) of a simple pendulum is 0.02 s, its frequency (ν) equals:", "options": ["50 Hz", "20 Hz", "0.02 Hz", "500 Hz"], "answer": 0, "explanation": "التردد ν = 1 / T = 1 / 0.02 = 50 هرتز (Hz)."}, {"topic": "انتشار الموجات", "q": "عند انتقال موجة صوتية من الهواء إلى الماء، فإن الكمية الفيزيائية التي تظل ثابتة هي:", "en": "When a sound wave travels from air into water, the physical quantity that remains constant is:", "options": ["التردد (Frequency)", "السرعة (Speed)", "الطول الموجي (Wavelength)", "سعة الاهتزازة (Amplitude)"], "answer": 0, "explanation": "التردد يعتمد على المصدر المهتز فقط، لذا يظل ثابتاً عند انتقال الموجة بين وسطين مختلفين."}, {"topic": "انكسار الضوء", "q": "معامل الانكسار المطلق لأي وسط شفاف دائماً:", "en": "The absolute refractive index (n) of any transparent medium is always:", "options": ["أكبر من الواحد الصحيح", "أقل من الواحد الصحيح", "يساوي الصفر", "يساوي الواحد الصحيح دائماً"], "answer": 0, "explanation": "لأن سرعة الضوء في الفراغ c أكبر دائماً من سرعته في أي وسط مادي v، فإن n = c / v > 1."}, {"topic": "الانعكاس الكلي", "q": "تحدث ظاهرة الانعكاس الكلي عندما ينتقل الضوء من وسط:", "en": "Total internal reflection occurs when light travels from a medium of:", "options": ["أكبر كثافة ضوئية إلى أقل كثافة ضوئية بزاوية سقوط أكبر من الزاوية الحرجة", "أقل كثافة ضوئية إلى أكبر كثافة ضوئية", "أكبر كثافة ضوئية بزاوية سقوط تساوي صفراً", "متساوي الكثافة الضوئية"], "answer": 0, "explanation": "شرطا الانعكاس الكلي: الانتقال من وسط أكبر كثافة ضوئية إلى أقل كثافة ضوئية، وأن تكون زاوية السقوط φ > φc."}, {"topic": "تداخل الضوء", "q": "في تجربة الشق المزدوج ليونج، تزداد المسافة بين هدبتين متتاليتين من نفس النوع (Δy) عند:", "en": "In Young's double-slit experiment, the fringe separation (Δy) increases by:", "options": ["زيادة الطول الموجي للضوء المستخدم (λ)", "زيادة المسافة بين الشقين (d)", "تقليل المسافة بين الحائل والشقين (R)", "استخدام ضوء بنفسجي بدلاً من الأحمر"], "answer": 0, "explanation": "من العلاقة Δy = (λ · R) / d يتضح أن Δy تتناسب طردياً مع الطول الموجي λ."}, {"topic": "المنشور الثلاثي", "q": "في وضع النهاية الصغرى للانحراف في المنشور الثلاثي، تكون:", "en": "At the position of minimum deviation in a triangular prism:", "options": ["زاوية السقوط الأولى تساوي زاوية الخروج الثانية (φ1 = θ2)", "زاوية الانكسار الأولى تساوي صفراً", "زاوية رأس المنشور تساوي زاوية الانحراف", "الشعاع يخرج مماساً للوجه الثاني"], "answer": 0, "explanation": "في وضع النهاية الصغرى للانحراف يتماثل مسار الشعاع داخل المنشور فتتساوى زاويتا السقوط والخروج φ1 = θ2 = φ0."}, {"topic": "المنشور الرقيق", "q": "يتوقف الانحراف في المنشور الرقيق على:", "en": "Deviation in a thin prism depends on:", "options": ["زاوية رأس المنشور ومعامل انكسار مادته فقط", "زاوية السقوط الأولى", "مساحة قاعدة المنشور", "درجة حرارة الغرفة فقط"], "answer": 0, "explanation": "المنشور الرقيق يكون دائماً في وضع النهاية الصغرى للانحراف α0 = A(n - 1) فلا يعتمد على زاوية السقوط."}, {"topic": "السريان المستقر", "q": "في السريان الهادئ (المستقر) لسائل داخل أنبوبة، النسبة بين معدل السريان الحجمي ومعدل السريان الكتلي تساوي:", "en": "In steady flow of a liquid, the ratio of volume flow rate (Qv) to mass flow rate (Qm) equals:", "options": ["مقلوب كثافة السائل (1 / ρ)", "كثافة السائل (ρ)", "سرعة السائل (v)", "مساحة المقطع (A)"], "answer": 0, "explanation": "بما أن Qm = ρ · Qv، فإن Qv / Qm = 1 / ρ."}, {"topic": "معادلة الاستمرارية", "q": "تتناسب سرعة سريان سائل في أنبوبة سرياناً هادئاً تناسباً:", "en": "The flow speed of a liquid in a pipe in steady flow is:", "options": ["عكسياً مع مساحة مقطع الأنبوبة", "طردياً مع مساحة مقطع الأنبوبة", "عكسياً مع نصف القطر فقط", "طردياً مع مربع نصف القطر"], "answer": 0, "explanation": "وفق معادلة الاستمرارية A1 v1 = A2 v2، السرعة تتناسب عكسياً مع مساحة المقطع."}, {"topic": "اللزوجة", "q": "تزداد مقاومة الهواء لحركة السيارة بسرعات عالية جداً تناسباً مع:", "en": "Air resistance to a car moving at very high speeds increases proportionally to:", "options": ["مربع سرعة السيارة", "سرعة السيارة فقط", "الجذر التربيعي للسرعة", "كتلة الوقود"], "answer": 0, "explanation": "في السرعات الكبيرة تتناسب مقاومة الهواء الناتجة عن اللزوجة طردياً مع مربع السرعة مما يزيد استهلاك الوقود."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

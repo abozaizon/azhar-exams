@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اللغة العربية (نحو وصرف ومطالعة ونصوص) — الثاني الإعدادي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>اللغة العربية (نحو وصرف ومطالعة ونصوص) — الثاني الإعدادي الأزهري 2026</h1>
+  <p>المعرب والمبني من الأسماء والأفعال، النعت، العطف، الحال، التوكيد، والمجرد والمزيد.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "المعرب والمبني", "q": "جميع الضمائر وأسماء الإشارة والأسماء الموصولة مبنية ما عدا:", "options": ["المثنى من أسماء الإشارة والموصولة (هذان، هاتان، اللذان، اللتان)", "أنا ونحن", "الذي والتي", "هذا وهذه"], "answer": 0, "explanation": "هذان وهاتان واللذان واللتان تعرب إعراب المثنى بالألف رفعاً وبالياء نصباً وجراً."}, {"topic": "بناء الفعل المضارع", "q": "يبنى الفعل المضارع على السكون إذا اتصلت به:", "options": ["نون النسوة (الطالبات يكتبْنَ)", "نون التوكيد", "واو الجماعة", "ألف الاثنين"], "answer": 0, "explanation": "يبنى المضارع على السكون مع نون النسوة، وعلى الفتح مع نون التوكيد."}, {"topic": "التوكيد المعنوي", "q": "من ألفاظ التوكيد المعنوي التي يشترط اتصالها بضمير يطابق المؤكد:", "options": ["نفس وعين وكل وجميع وكلا وكلتا", "يا وأيا", "إنّ وأنّ", "كان وأصبح"], "answer": 0, "explanation": "نقول: حضر الطلاب كلُّهم، حيث (كلهم) توكيد معنوي مرفوع."}, {"topic": "الحال", "q": "صاحب الحال في الجملة الفعلية يكون دائماً:", "options": ["معرفة (مثل: عاد الجيشُ منتصراً)", "نكرة محضة", "فعل أمر", "حرف جر"], "answer": 0, "explanation": "الحال نكرة منصوبة تبين هيئة صاحبها المعرفة وقت وقوع الفعل."}, {"topic": "الصرف", "q": "الفعل (دحرج) فعل رباعي:", "options": ["مجرد على وزن فَعْلَلَ", "مزيد بحرف", "مزيد بحرفين", "ثلاثي"], "answer": 0, "explanation": "جميع حروف (دحرج) أصلية لا يمكن الاستغناء عن أحدها فهو رباعي مجرد."}, {"topic": "النعت", "q": "النعت المفرد يطابق المنعوت في:", "options": ["أربعة من عشرة (الإعراب والنوع والعدد والتعريف أو التنكير)", "الإعراب فقط", "النوع فقط", "العدد فقط"], "answer": 0, "explanation": "نقول: هذا طالبٌ مجتهدٌ، وهذان طالبان مجتهدان."}, {"topic": "العطف", "q": "حرف العطف الذي يفيد الترتيب والتعقيب (السرعة) هو:", "options": ["الفاء (دخل المعلم فالتلاميذ)", "ثم", "أو", "لكن"], "answer": 0, "explanation": "الواو لمطلق الجمع، والفاء للترتيب والتعقيب، وثم للترتيب والتراخي."}, {"topic": "الصرف — المزيد", "q": "الفعل (استغفر) فعل ثلاثي مزيد بـ:", "options": ["ثلاثة أحرف (الألف والسين والتاء) وأصله غفر", "حرف واحد", "حرفين", "رباعي مجرد"], "answer": 0, "explanation": "أصل الفعل (غفر) وزيدت عليه الهمزة والسين والتاء."}, {"topic": "الكشف في المعجم", "q": "نكشف في المعجم الوجيز عن كلمة (استقامة) في مادة:", "options": ["ق - و - م", "س - ق - م", "ق - م - م", "أ - ق - م"], "answer": 0, "explanation": "نرد الكلمة إلى ماضيها المجرد (قام) وأصل الألف واو (يقوم) فالمادة (ق و م)."}, {"topic": "النصوص", "q": "يدعو الشعر العربي الأصيل في منهج الأزهر إلى:", "options": ["الاعتزاز بالدين والوطن ومكارم الأخلاق وطلب العلم", "اليأس والتشاؤم", "الكسل", "العصبية"], "answer": 0, "explanation": "النصوص المختارة تغرس القيم الدينية والوطنية الرفيعة."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

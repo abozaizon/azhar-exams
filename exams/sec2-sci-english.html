@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>اللغة الإنجليزية — الصف الثاني الثانوي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — علمي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>اللغة الإنجليزية — الصف الثاني الثانوي الأزهري 2026</h1>
+  <p>Grammar (Modals, Conditionals, Comparative, Passive), Vocabulary, and Al-Azhar Translation Style 2026.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "Modals of Necessity", "q": "You ______ wear a seatbelt when you drive; it is the law.", "en": "اختر الفعل الناقص المناسب للتعبير عن الإلزام القانوني:", "options": ["must", "might", "needn't", "couldn't"], "answer": 0, "explanation": "تُستخدم must للتعبير عن القواعد والقوانين الإلزامية."}, {"topic": "Comparative Structures", "q": "The harder you study for your Al-Azhar exams, the ______ marks you will get.", "en": "قاعدة كلما... كلما (The + comparative ... the + comparative):", "options": ["higher", "highest", "high", "more high"], "answer": 0, "explanation": "تتطلب صيغة المقارنة المزدوجة (The + صفة مقارنة) في الطرفين."}, {"topic": "Conditionals", "q": "If metals ______ heated, they expand.", "en": "الحالة الشرطية الصفرية (Zero Conditional) للحقائق العلمية:", "options": ["are", "were", "will be", "had been"], "answer": 0, "explanation": "في الحقائق العلمية الثابتة نستخدم المضارع البسيط في فعل الشرط وجوابه (are heated)."}, {"topic": "Second Conditional", "q": "If I ______ enough time today, I would visit the Islamic Museum.", "en": "الحالة الشرطية الثانية للتمني أو الافتراض غير المتحقق حالياً:", "options": ["had", "have", "will have", "had had"], "answer": 0, "explanation": "جواب الشرط (would + infinitive) يتطلب ماضياً بسيطاً (had) في جملة If."}, {"topic": "Vocabulary — Health & Science", "q": "The immune system helps the body ______ against infections and diseases.", "en": "المفردات العلمية: الجهاز المناعي يساعد الجسم على...", "options": ["defend", "destroy", "delay", "depend"], "answer": 0, "explanation": "defend against تعني يدافع ضد العدوى والأمراض."}, {"topic": "Future Forms", "q": "Look at those dark clouds! It ______ rain soon.", "en": "التنبؤ المبني على دليل مرئي حاضر:", "options": ["is going to", "will", "shall", "would"], "answer": 0, "explanation": "نستخدم be going to للتنبؤ القائم على دليل واضح في الحاضر."}, {"topic": "Passive Voice", "q": "Many historic mosques in Cairo ______ restored by the government every year.", "en": "المبني للمجهول في المضارع البسيط:", "options": ["are", "is", "was", "has"], "answer": 0, "explanation": "الفاعل النحوي جمع والمضارع البسيط المجهول يأخذ are + P.P."}, {"topic": "Prepositions", "q": "Al-Azhar scholars have always been famous ______ their moderation and deep knowledge.", "en": "حروف الجر المصاحبة للصفات:", "options": ["for", "with", "at", "from"], "answer": 0, "explanation": "التعبير الصحيح هو famous for (مشهور بـ)."}, {"topic": "Al-Azhar Translation", "q": "Choose the best Arabic translation: 'Scientific research is the cornerstone of sustainable development.'", "en": "اختر الترجمة العربية الأدق للجملة الإنجليزية:", "options": ["البحث العلمي هو حجر الزاوية للتنمية المستدامة.", "البحث العلمي هو نهاية التنمية المؤقتة.", "العلماء يبحثون عن الأحجار في التنمية.", "التنمية المستدامة تمنع البحث العلمي."], "answer": 0, "explanation": "cornerstone تعني حجر الزاوية، و sustainable development تعني التنمية المستدامة."}, {"topic": "Reported Speech", "q": "The teacher told us that the Earth ______ around the Sun.", "en": "الكلام غير المباشر مع الحقائق العلمية الثابتة:", "options": ["revolves", "revolved", "had revolved", "was revolving"], "answer": 0, "explanation": "لا يتغير زمن المضارع البسيط إلى الماضي إذا كانت الجملة تعبر عن حقيقة علمية ثابتة."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

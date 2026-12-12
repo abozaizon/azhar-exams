@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>العلوم والدراسات الاجتماعية — الثاني الإعدادي الأزهري 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الإعدادي الأزهري</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>العلوم والدراسات الاجتماعية — الثاني الإعدادي الأزهري 2026</h1>
+  <p>الجدول الدوري الحديث، خواص العناصر، الغلاف الجوي، جغرافية الوطن العربي، والسيرة النبوية.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "العلوم", "q": "رتب العالم موزلي العناصر في جدوله الدوري تصاعدياً حسب:", "options": ["أعدادها الذرية", "أوزانها الذرية", "كثافتها", "درجة انصهارها"], "answer": 0, "explanation": "اكتشف موزلي أن دورية خواص العناصر ترتبط بالعدد الذري وليس الوزن الذري."}, {"topic": "العلوم — عناصر الأقلاء", "q": "تُحفظ عناصر الأقلاء (مثل الصوديوم والبوتاسيوم) تحت سطح الكيروسين:", "options": ["لمنع تفاعلها مع الهواء الرطب لشدة نشاطها الكيميائي", "لزيادة كثافتها", "لتبريدها", "لتغيير لونها"], "answer": 0, "explanation": "تتفاعل فلزات الأقلاء بعنف مع الماء والرطوبة في الجو."}, {"topic": "العلوم — الغلاف الجوي", "q": "تحدث معظم الظواهر الجوية (الأمطار والرياح والسحب) في طبقة:", "options": ["التروبوسفير لاحتوائها على 75% من كتلة الغلاف الجوي", "الستراتوسفير", "الميزوسفير", "الأيونوسفير"], "answer": 0, "explanation": "التروبوسفير هي الطبقة المناخية الملامسة لسطح الأرض."}, {"topic": "الجغرافيا", "q": "تبلغ مساحة الوطن العربي نحو 13 مليون كم² ويطل على محيطين هما:", "options": ["المحيط الأطلنطي والمحيط الهندي", "الهادي والأطلنطي", "القطبي والهادي", "الهندي والقطبي"], "answer": 0, "explanation": "يمتد الوطن العربي بين المحيط الأطلنطي غرباً والخليج العربي شرقاً."}, {"topic": "التاريخ", "q": "أول سفير في الإسلام أرسله النبي ﷺ إلى يثرب ليعلم أهلها القرآن هو:", "options": ["مصعب بن عمير رضي الله عنه", "زيد بن حارثة", "معاذ بن جبل", "أبو موسى الأشعري"], "answer": 0, "explanation": "أرسل النبي ﷺ مصعب بن عمير بعد بيعة العقبة الأولى فأسلم على يديه خلق كثير."}, {"topic": "العلوم — الهالوجينات", "q": "عناصر المجموعة 7A (17) في الجدول الدوري تسمى:", "options": ["الهالوجينات (مكوّنات الأملاح)", "الأقلاء", "الغازات النبيلة", "الأقلاء الأرضية"], "answer": 0, "explanation": "تتفاعل الهالوجينات مع الفلزات مكونة أملاحاً."}, {"topic": "العلوم — الحفريات", "q": "الحفرية المرشدة هي حفرية لكائنات عاشت:", "options": ["مدى زمنياً قصيراً ومدى جغرافياً واسعاً ثم انقرضت", "مدى زمنياً طويلاً", "في مكان واحد فقط", "لا تزال حية"], "answer": 0, "explanation": "تُستخدم الحفرية المرشدة في تحديد العمر النسبي للصخور الرسوبية."}, {"topic": "الجغرافيا — المضايق", "q": "يتحكم الوطن العربي في أربعة ممرات مائية هامة منها مضيق جبل طارق الذي يصل بين:", "options": ["البحر المتوسط والمحيط الأطلنطي", "البحر الأحمر وخليج عدن", "الخليج العربي وخليج عمان", "البحر المتوسط والبحر الأحمر"], "answer": 0, "explanation": "تشرف المغرب وإسبانيا على مضيق جبل طارق."}, {"topic": "التاريخ — غزوة بدر", "q": "انتصر المسلمون في غزوة بدر الكبرى رغم قلة عددهم في السنة:", "options": ["الثانية للهجرة (17 رمضان 2 هـ)", "الأولى للهجرة", "الرابعة للهجرة", "السادسة للهجرة"], "answer": 0, "explanation": "أيد الله المؤمنين بنصره في يوم الفرقان."}, {"topic": "التاريخ — الخلافة الراشدة", "q": "أمر الخليفة عثمان بن عفان رضي الله عنه بـ:", "options": ["نسخ القرآن الكريم في مصاحف موحدة وتوزيعها على الأمصار", "بناء مدينة بغداد", "حفر قناة السويس", "تعريب الدواوين"], "answer": 0, "explanation": "جمع عثمان الناس على مصحف واحد حفظاً لكتاب الله من الاختلاف."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>

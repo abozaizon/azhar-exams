@@ -1,0 +1,58 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>التاريخ الموسع — الصف الثاني الثانوي الأزهري (أدبي) 2026</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet">
+  <link rel="stylesheet" href="../assets/style.css">
+</head>
+<body>
+
+<div class="exam-topbar">
+  <a href="../index.html" class="btn btn-outline">⬅️ العودة للبوابة الرئيسية</a>
+  <div style="font-weight:800; color:#0f5132;">الثاني الثانوي — أدبي</div>
+  <div class="timer-pill" id="timer-display">🟢 وضع التدريب الفوري</div>
+</div>
+
+<header class="hero" style="padding:1.6rem 1rem 2rem;">
+  <span class="hero-badge">محاكاة نماذج الأزهر الشريف 2026</span>
+  <h1>التاريخ الموسع — الصف الثاني الثانوي الأزهري (أدبي) 2026</h1>
+  <p>الحضارة الإسلامية، نظم الحكم والإدارة، الدواوين، والازدهار العلمي في العصرين الأموي والعباسي.</p>
+</header>
+
+<main class="container">
+  <div class="student-bar">
+    <div>
+      <label for="student-name" style="font-weight:700; margin-left:0.5rem;">اسم الطالب/ة (للشهادة):</label>
+      <input type="text" id="student-name" placeholder="اكتب اسمك الثلاثي هنا...">
+    </div>
+    <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
+      <button id="btn-mode-practice" class="mode-chip active" onclick="setExamMode('practice', window.EXAM_QUESTIONS)">🟢 تدريب فوري (شرح مباشر)</button>
+      <button id="btn-mode-exam" class="mode-chip" onclick="setExamMode('exam', window.EXAM_QUESTIONS)">⏱️ محاكاة امتحان رسمي (45 د)</button>
+    </div>
+  </div>
+
+  <div id="questions-container"></div>
+
+  <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+    <button class="btn btn-primary" style="padding:0.85rem 2.2rem; font-size:1.05rem;" onclick="submitExam(window.EXAM_QUESTIONS)">
+      ✅ إنهاء الامتحان وعرض النتيجة وشهادة التقدير
+    </button>
+  </div>
+
+  <div class="result-panel" id="result-panel"></div>
+</main>
+
+<footer>
+  بوابة امتحانات الأزهر الشريف التفاعلية (v3.0 - 2026) | جميع الحقوق محفوظة لخدمة طلاب العلم
+</footer>
+
+<script src="../assets/exam-engine.js"></script>
+<script>
+  window.EXAM_QUESTIONS = [{"topic": "نظم الحكم", "q": "نشأ نظام الخلافة في الإسلام بعد وفاة النبي ﷺ وبدأ بمبايعة:", "options": ["أبي بكر الصديق في سقيفة بني ساعدة", "عمر بن الخطاب", "عثمان بن عفان", "معاوية بن أبي سفيان"], "answer": 0, "explanation": "تمت مبايعة أبي بكر الصديق رضي الله عنه بالخلافة في سقيفة بني ساعدة عام 11 هـ."}, {"topic": "الدواوين", "q": "أول من أنشأ الدواوين في الدولة الإسلامية (ديوان الجند وديوان الخراج) هو الخليفة:", "options": ["عمر بن الخطاب رضي الله عنه", "أبو بكر الصديق", "علي بن أبي طالب", "عبد الملك بن مروان"], "answer": 0, "explanation": "أنشأ عمر بن الخطاب الدواوين لتنظيم شؤون الدولة بعد اتساع الفتوحات."}, {"topic": "تعريب الدواوين", "q": "قام بتعريب الدواوين وسك العملة الإسلامية الخليفة الأموي:", "options": ["عبد الملك بن مروان", "الوليد بن عبد الملك", "عمر بن عبد العزيز", "هشام بن عبد الملك"], "answer": 0, "explanation": "عرّب عبد الملك بن مروان الدواوين وأصدر الدينار الإسلامي الموحد."}, {"topic": "الحياة العلمية", "q": "بلغت حركة الترجمة والتأليف ذروتها في العصر العباسي بإنشاء (بيت الحكمة) في:", "options": ["بغداد", "دمشق", "الفسطاط", "القيروان"], "answer": 0, "explanation": "أسس الخليفة هارون الرشيد ثم المأمون بيت الحكمة في بغداد ليكون مركزاً للبحث والترجمة."}, {"topic": "الأزهر الشريف", "q": "بُني الجامع الأزهر في القاهرة عام 359 هـ / 970 م وأصبح على مر العصور:", "options": ["منارة العلم الوسطي وحافظ التراث الإسلامي واللغة العربية", "قلعة عسكرية فقط", "سوقاً تجارياً", "ميناءً بحرياً"], "answer": 0, "explanation": "يمثل الأزهر الشريف المرجعية العلمية الكبرى للعالم الإسلامي لأكثر من ألف عام."}, {"topic": "القضاء في الإسلام", "q": "من أهم شروط القاضي في الحضارة الإسلامية:", "options": ["العلم بالأحكام الشرعية والعدل والنزاهة والاستقلال", "الثراء المالي", "النسب الملكي", "كبر السن فقط"], "answer": 0, "explanation": "القضاء في الإسلام مستقل لا سلطان لأحد عليه إلا الشرع."}, {"topic": "النظام المالي", "q": "أُنشئ بيت مال المسلمين لتنظيم إيرادات الدولة ومصروفاتها، ومن أهم موارده:", "options": ["الزكاة والخراج والجزية والعشور", "الضرائب الجائرة", "المصادرة بغير حق", "الاحتكار"], "answer": 0, "explanation": "تخضع موارد بيت المال لضوابط الشرع في التحصيل والإنفاق."}, {"topic": "الفتوحات في الأندلس", "q": "عبر القائد المسلم طارق بن زياد المضيق المعروف باسمه وفتح الأندلس عام:", "options": ["92 هـ / 711 م", "21 هـ", "132 هـ", "41 هـ"], "answer": 0, "explanation": "فتح المسلمون الأندلس وأقاموا فيها حضارة علمية وعمرانية أضاءت أوروبا."}, {"topic": "العلوم عند المسلمين", "q": "يُعد العالم المسلم الحسن بن الهيثم مؤسس علم:", "options": ["البصريات (المناظر)", "الجبر", "الكيمياء", "التاريخ"], "answer": 0, "explanation": "صحح ابن الهيثم نظريات الإبصار وشرح تركيب العين ووظيفة العدسة."}, {"topic": "التسامح الحضاري", "q": "كفل الإسلام لأهل الذمة في الدولة الإسلامية:", "options": ["حرية العقيدة وممارسة شعائرهم وحماية أموالهم وكنائسهم", "إجبارهم على تغيير دينهم", "منعهم من التجارة", "إخراجهم من المدن"], "answer": 0, "explanation": "عاش غير المسلمين في كنف الحضارة الإسلامية آمنين مشاركين في البناء."}];
+  initExam(window.EXAM_QUESTIONS, 45);
+</script>
+</body>
+</html>
