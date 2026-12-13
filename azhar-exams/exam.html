@@ -1,0 +1,257 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محرك الاختبارات التفاعلية وبنك الأسئلة | الأزهر 2026–2027</title>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #093621;
+      --accent: #d4af37;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1b2a24;
+      --muted: #5a6e65;
+      --border: #dce5e0;
+      --ok: #15803d;
+      --bad: #b42318;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg); color: var(--text); line-height: 1.65;
+    }
+    .topbar {
+      background: var(--primary-dark); color: #fff; padding: 0.9rem 1rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.6rem;
+      border-bottom: 3px solid var(--accent);
+    }
+    .topbar a { color: #fff; text-decoration: none; font-weight: 700; background: rgba(255,255,255,0.14); padding: 0.4rem 0.85rem; border-radius: 8px; }
+    .container { max-width: 960px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .header-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.2rem; margin-bottom: 1rem;
+    }
+    .header-card h1 { font-size: 1.4rem; color: var(--primary-dark); margin-bottom: 0.3rem; }
+    .meta-pills { display: flex; flex-wrap: wrap; gap: 0.5rem; margin-top: 0.5rem; }
+    .pill { background: #e6f4ec; color: var(--primary-dark); padding: 0.25rem 0.7rem; border-radius: 999px; font-size: 0.84rem; font-weight: 700; }
+    .controls {
+      display: flex; flex-wrap: wrap; gap: 0.6rem; align-items: center;
+      background: #fff; padding: 0.9rem; border-radius: 12px; border: 1px solid var(--border);
+      margin-bottom: 1rem;
+    }
+    .controls select, .controls button {
+      padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border);
+      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+    }
+    .btn-green { background: var(--primary); color: #fff; border: none !important; }
+    .q-card {
+      background: var(--card); border: 1px solid var(--border); border-radius: 14px;
+      padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
+    }
+    .q-head { display: flex; justify-content: space-between; align-items: center; margin-bottom: 0.6rem; font-size: 0.84rem; color: var(--muted); }
+    .q-text { font-size: 1.08rem; font-weight: 700; margin-bottom: 0.9rem; color: var(--text); }
+    .opts-list { display: grid; gap: 0.55rem; }
+    .opt-btn {
+      text-align: right; padding: 0.75rem 1rem; border: 2px solid var(--border);
+      border-radius: 10px; background: #fafdfb; font-size: 0.96rem; cursor: pointer;
+      transition: 0.15s; font-weight: 600;
+    }
+    .opt-btn:hover { border-color: var(--primary); background: #eef6f1; }
+    .opt-btn.correct { border-color: var(--ok); background: #dcfce7; color: #14532d; }
+    .opt-btn.wrong { border-color: var(--bad); background: #fee2e2; color: #7f1d1d; }
+    .rationale {
+      margin-top: 0.85rem; padding: 0.85rem 1rem; border-radius: 10px;
+      background: #f0fdf4; border-right: 4px solid var(--ok); font-size: 0.92rem;
+    }
+    .mistake-note {
+      margin-top: 0.5rem; padding: 0.65rem 0.9rem; border-radius: 8px;
+      background: #fffbeb; border-right: 4px solid #d97706; font-size: 0.88rem; color: #78350f;
+    }
+    .score-banner {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1rem;
+      display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
+    }
+  </style>
+</head>
+<body>
+  <div class="topbar">
+    <div><strong>بوابة الامتحانات الأزهرية 2026–2027</strong></div>
+    <div style="display:flex; gap:0.5rem;">
+      <a href="./index.html">العودة للجدول الرئيسي</a>
+    </div>
+  </div>
+
+  <div class="container">
+    <div class="header-card">
+      <h1 id="subjTitle">جاري تحميل بيانات المادة...</h1>
+      <div class="meta-pills" id="subjMeta"></div>
+    </div>
+
+    <div class="score-banner">
+      <div><strong>النتيجة الفورية:</strong> <span id="scoreText">0 / 0</span></div>
+      <div id="timerBox"><strong>المؤقت:</strong> <span id="timerText">مفتوح (تدريب بالشرح)</span></div>
+    </div>
+
+    <div class="controls">
+      <label><strong>وضع العرض:</strong></label>
+      <select id="viewMode" onchange="renderQuestions()">
+        <option value="bank">بنك الأسئلة الكامل (96 سؤالاً بالشرح والتعليل)</option>
+        <option value="exam">نموذج امتحان رسمي (25 سؤالاً عشوائياً)</option>
+        <option value="mistakes">استعراض الأخطاء الشائعة والتعليل مباشرة</option>
+      </select>
+      <button class="btn-green" onclick="resetQuiz()">إعادة المحاولة وترتيب الأسئلة</button>
+    </div>
+
+    <div id="questionsContainer"></div>
+  </div>
+
+  <script>
+    const params = new URLSearchParams(window.location.search);
+    const gradeId = params.get("grade") || "sec2_sci";
+    const subjectId = params.get("subject") || "physics";
+    const initialMode = params.get("mode") || "bank";
+    document.getElementById("viewMode").value = (initialMode === "exam" || initialMode === "mistakes") ? initialMode : "bank";
+
+    let subjectData = null;
+    let answeredCount = 0;
+    let correctCount = 0;
+    let timerInterval = null;
+
+    function loadGradeScript(gId) {
+      return new Promise((resolve, reject) => {
+        const s = document.createElement("script");
+        s.src = `./data/${gId}.js`;
+        s.onload = resolve;
+        s.onerror = reject;
+        document.body.appendChild(s);
+      });
+    }
+
+    function updateScore() {
+      document.getElementById("scoreText").textContent = `${correctCount} إجابة صحيحة من ${answeredCount} سؤال تمت الإجابة عليه`;
+    }
+
+    function startTimer(seconds) {
+      if (timerInterval) clearInterval(timerInterval);
+      let rem = seconds;
+      timerInterval = setInterval(() => {
+        rem--;
+        const m = Math.floor(rem / 60);
+        const s = rem % 60;
+        document.getElementById("timerText").textContent = `${m}:${s < 10 ? "0" : ""}${s} دقيقة`;
+        if (rem <= 0) {
+          clearInterval(timerInterval);
+          alert("انتهى زمن الامتحان الرسمي! يمكنك مراجعة درجاتك والتعليل أسفل كل سؤال.");
+        }
+      }, 1000);
+    }
+
+    function renderQuestions() {
+      if (!subjectData) return;
+      const mode = document.getElementById("viewMode").value;
+      const container = document.getElementById("questionsContainer");
+      container.innerHTML = "";
+      answeredCount = 0;
+      correctCount = 0;
+      updateScore();
+
+      let list = [...subjectData.questions];
+      if (mode === "exam") {
+        list.sort(() => Math.random() - 0.5);
+        list = list.slice(0, 25);
+        startTimer(45 * 60);
+      } else {
+        if (timerInterval) clearInterval(timerInterval);
+        document.getElementById("timerText").textContent = "مفتوح (تدريب تفاعلي بالشرح)";
+      }
+
+      const isEnglish = subjectData.track === "لغات" || subjectData.subjectId.includes("english");
+      container.dir = isEnglish ? "ltr" : "rtl";
+
+      list.forEach((item, idx) => {
+        const card = document.createElement("div");
+        card.className = "q-card";
+        card.innerHTML = `
+          <div class="q-head">
+            <span><strong>${isEnglish ? "Question" : "سؤال"} ${idx + 1} / ${list.length}</strong> • ${item.type}</span>
+            <span>${item.unit}</span>
+          </div>
+          <div class="q-text">${item.q}</div>
+          <div class="opts-list" id="opts-${idx}"></div>
+          <div id="exp-${idx}" class="${mode === 'mistakes' ? '' : 'hidden'}"></div>
+        `;
+        container.appendChild(card);
+
+        const optsDiv = card.querySelector(`#opts-${idx}`);
+        const expDiv = card.querySelector(`#exp-${idx}`);
+
+        const showExplanation = () => {
+          expDiv.style.display = "block";
+          expDiv.innerHTML = `
+            <div class="rationale">
+              <strong>${isEnglish ? "Correct Answer & Explanation:" : "الإجابة الصحيحة والتعليل:"}</strong> ${item.opts[item.ans]}<br/>
+              ${item.exp}
+            </div>
+            <div class="mistake-note">
+              <strong>${isEnglish ? "Common Mistake to Avoid:" : "خطأ شائع يجب تجنبه:"}</strong> ${item.mistake}
+            </div>
+          `;
+        };
+
+        if (mode === "mistakes") {
+          showExplanation();
+        } else {
+          expDiv.style.display = "none";
+        }
+
+        let solved = false;
+        item.opts.forEach((optText, optIdx) => {
+          const btn = document.createElement("button");
+          btn.className = "opt-btn";
+          btn.style.textAlign = isEnglish ? "left" : "right";
+          btn.textContent = optText;
+          if (mode === "mistakes" && optIdx === item.ans) {
+            btn.classList.add("correct");
+          }
+          btn.onclick = () => {
+            if (solved) return;
+            solved = true;
+            answeredCount++;
+            const allBtns = optsDiv.querySelectorAll(".opt-btn");
+            allBtns.forEach((b, bi) => {
+              if (bi === item.ans) b.classList.add("correct");
+              else if (bi === optIdx) b.classList.add("wrong");
+            });
+            if (optIdx === item.ans) correctCount++;
+            updateScore();
+            showExplanation();
+          };
+          optsDiv.appendChild(btn);
+        });
+      });
+    }
+
+    function resetQuiz() {
+      renderQuestions();
+      window.scrollTo({ top: 0, behavior: "smooth" });
+    }
+
+    loadGradeScript(gradeId).then(() => {
+      const gBank = window.AZHAR_GRADE_DATA[gradeId];
+      subjectData = gBank[subjectId] || Object.values(gBank)[0];
+      document.title = `${subjectData.subjectName} — ${subjectData.gradeTitle}`;
+      document.getElementById("subjTitle").textContent = `${subjectData.subjectName} (${subjectData.gradeTitle})`;
+      document.getElementById("subjMeta").innerHTML = `
+        <span class="pill">موعد الامتحان الرسمي: ${subjectData.day} (${subjectData.time})</span>
+        <span class="pill">التصنيف: ${subjectData.category}</span>
+        <span class="pill">المسار: ${subjectData.track}</span>
+        <span class="pill">عدد الأسئلة: ${subjectData.questions.length} سؤالاً بالشرح والتعليل</span>
+      `;
+      renderQuestions();
+    });
+  </script>
+</body>
+</html>
