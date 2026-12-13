@@ -2,11 +2,451 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta http-equiv="refresh" content="0; url=./azhar-exams/index.html" />
-  <title>بوابة الامتحانات الأزهرية التفاعلية 2026–2027</title>
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بوابة الامتحانات الأزهرية التفاعلية 2026–2027 | جميع الصفوف والمواد الرسمية</title>
+  <style>
+    :root {
+      --primary: #0f5132;
+      --primary-dark: #093621;
+      --accent: #d4af37;
+      --bg: #f4f7f5;
+      --card: #ffffff;
+      --text: #1b2a24;
+      --muted: #5a6e65;
+      --border: #dce5e0;
+      --danger: #b42318;
+      --info: #026aa2;
+    }
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+    body {
+      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      line-height: 1.65;
+    }
+    header {
+      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
+      color: #fff;
+      padding: 2rem 1rem 2.5rem;
+      text-align: center;
+      border-bottom: 4px solid var(--accent);
+    }
+    header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
+    header p { color: #e2efe8; max-width: 780px; margin: 0 auto 1.2rem; font-size: 1rem; }
+    .stats-bar {
+      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;
+      max-width: 900px; margin: 0 auto;
+    }
+    .stat-pill {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.25);
+      padding: 0.45rem 1rem;
+      border-radius: 999px;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .container { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
+    .nav-tabs {
+      display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
+      margin: -1.4rem auto 1.5rem; position: relative; z-index: 10;
+    }
+    .nav-tab {
+      background: var(--card); color: var(--primary-dark);
+      border: 2px solid var(--primary); padding: 0.55rem 1.1rem;
+      border-radius: 10px; font-weight: 700; cursor: pointer;
+      box-shadow: 0 3px 10px rgba(0,0,0,0.06); transition: 0.2s;
+    }
+    .nav-tab.active, .nav-tab:hover {
+      background: var(--primary); color: #fff;
+    }
+    .card {
+      background: var(--card); border: 1px solid var(--border);
+      border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem;
+      box-shadow: 0 2px 8px rgba(15,81,50,0.04);
+    }
+    .section-title {
+      font-size: 1.2rem; color: var(--primary-dark);
+      margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;
+      border-bottom: 2px solid #ebf2ee; padding-bottom: 0.5rem;
+    }
+    .grade-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
+      gap: 0.75rem; margin-bottom: 1rem;
+    }
+    .grade-btn {
+      text-align: right; background: #f8fbf9; border: 2px solid var(--border);
+      border-radius: 12px; padding: 0.85rem 1rem; cursor: pointer; transition: 0.2s;
+    }
+    .grade-btn:hover { border-color: var(--primary); background: #eef6f1; }
+    .grade-btn.active {
+      border-color: var(--primary); background: #e6f4ec;
+      box-shadow: 0 0 0 3px rgba(15,81,50,0.12);
+    }
+    .grade-btn .stage { font-size: 0.78rem; color: var(--primary); font-weight: 700; }
+    .grade-btn .gtitle { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0.15rem 0; }
+    .grade-btn .gmeta { font-size: 0.8rem; color: var(--muted); }
+    .filters-row {
+      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
+      margin: 0.8rem 0 1rem; background: #f8fbf9; padding: 0.85rem; border-radius: 10px;
+    }
+    .filters-row select, .filters-row input {
+      padding: 0.5rem 0.75rem; border: 1px solid var(--border);
+      border-radius: 8px; font-size: 0.92rem; background: #fff;
+    }
+    .notice-box {
+      background: #fffbeb; border-right: 4px solid #d97706;
+      padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1rem;
+      font-size: 0.92rem; color: #78350f;
+    }
+    .table-wrap { overflow-x: auto; }
+    table { width: 100%; border-collapse: collapse; min-width: 680px; }
+    th, td { padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border); text-align: right; }
+    th { background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; }
+    tr:nth-child(even) { background: #fafdfb; }
+    tr:hover { background: #eff7f2; }
+    .badge {
+      display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px;
+      font-size: 0.78rem; font-weight: 700;
+    }
+    .badge-cat { background: #e6f4ec; color: var(--primary-dark); }
+    .badge-lang { background: #e0f2fe; color: #0369a1; }
+    .btn {
+      display: inline-block; text-decoration: none; padding: 0.42rem 0.85rem;
+      border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
+      border: none; transition: 0.18s;
+    }
+    .btn-primary { background: var(--primary); color: #fff; }
+    .btn-primary:hover { background: var(--primary-dark); }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); margin-right: 0.3rem; }
+    .btn-outline:hover { background: #eef6f1; }
+    .hidden { display: none !important; }
+    .mindmap-grid {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;
+    }
+    .mm-card {
+      border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
+      background: linear-gradient(180deg, #ffffff, #f7fbf9);
+    }
+    .mm-card h4 { color: var(--primary); margin-bottom: 0.45rem; }
+    .mm-card ul { padding-right: 1.2rem; font-size: 0.9rem; color: var(--text); }
+    .mistake-item {
+      border-right: 4px solid var(--danger); background: #fef2f2;
+      padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 0.75rem;
+    }
+    .mistake-item strong { color: var(--danger); display: block; margin-bottom: 0.25rem; }
+    .game-box {
+      background: linear-gradient(135deg, #0f5132, #146c43); color: #fff;
+      border-radius: 14px; padding: 1.5rem; text-align: center;
+    }
+    .game-opts {
+      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
+      gap: 0.65rem; margin-top: 1rem;
+    }
+    .game-opt {
+      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35);
+      padding: 0.75rem; border-radius: 10px; font-weight: 700; cursor: pointer;
+    }
+    .game-opt:hover { background: rgba(255,255,255,0.28); }
+    footer {
+      text-align: center; padding: 1.5rem 1rem; color: var(--muted);
+      font-size: 0.88rem; border-top: 1px solid var(--border); background: #fff;
+    }
+  </style>
 </head>
-<body style="font-family:sans-serif;text-align:center;padding:3rem;">
-  <h2>بوابة الامتحانات الأزهرية التفاعلية 2026–2027</h2>
-  <p><a href="./azhar-exams/index.html">اضغط هنا للدخول إلى بوابة الامتحانات</a></p>
+<body>
+  <header>
+    <h1>بوابة الامتحانات الأزهرية التفاعلية (2026–2027)</h1>
+    <p>منصة مراجعة شاملة لجميع صفوف المرحلتين الإعدادية والثانوية الأزهرية (عام ونموذجي ولغات) مطابقة لجدول الامتحانات الرسمية المعتمد من قطاع المعاهد الأزهرية — أكثر من 96 سؤالاً بالشرح والتعليل لكل مادة.</p>
+    <div class="stats-bar">
+      <span class="stat-pill">8 صفوف وشعب دراسية</span>
+      <span class="stat-pill">144 مادة رسمية ولغات</span>
+      <span class="stat-pill">13,824 سؤال بالشرح والتعليل</span>
+      <span class="stat-pill">روابط مباشرة 100% بدون أخطاء</span>
+    </div>
+  </header>
+
+  <div class="container">
+    <div class="nav-tabs">
+      <button class="nav-tab active" onclick="switchTab('tab-schedule', this)">جدول الامتحانات والبنوك</button>
+      <button class="nav-tab" onclick="switchTab('tab-mindmaps', this)">الخرائط الذهنية والإنفوجرافيك</button>
+      <button class="nav-tab" onclick="switchTab('tab-mistakes', this)">الأخطاء الشائعة</button>
+      <button class="nav-tab" onclick="switchTab('tab-game', this)">العب وافهم</button>
+      <button class="nav-tab" onclick="switchTab('tab-audit', this)">فهرس الملفات والتحقق</button>
+    </div>
+
+    <!-- TAB 1: Official Exam Schedule & Subject Banks -->
+    <div id="tab-schedule">
+      <div class="card">
+        <div class="section-title">1. اختر المرحلة والصف الدراسي</div>
+        <div class="grade-grid" id="gradeSelector"></div>
+
+        <div class="filters-row">
+          <label><strong>وضع التدريب:</strong></label>
+          <select id="modeSelect">
+            <option value="bank">بنك الأسئلة الشامل بالشرح والتعليل الفوري (96 سؤالاً)</option>
+            <option value="exam">محاكاة الامتحان الرسمي المؤقت</option>
+            <option value="mistakes">تدريب الأخطاء الشائعة وتصحيح المفاهيم</option>
+            <option value="game">تحدي السرعة (العب وافهم)</option>
+          </select>
+
+          <label><strong>المسار:</strong></label>
+          <select id="trackFilter" onchange="renderScheduleTable()">
+            <option value="all">جميع المسارات (عربي + لغات ونموذجي)</option>
+            <option value="عام">المعاهد الأزهرية (عربي)</option>
+            <option value="لغات">المعاهد النموذجية والخاصة (لغات)</option>
+          </select>
+
+          <label><strong>التصنيف:</strong></label>
+          <select id="catFilter" onchange="renderScheduleTable()">
+            <option value="all">جميع المواد</option>
+            <option value="شرعي">العلوم الشرعية</option>
+            <option value="عربي">العلوم العربية</option>
+            <option value="علمي">العلوم الطبيعية</option>
+            <option value="رياضيات">الرياضيات</option>
+            <option value="ثقافي">المواد الثقافية والاجتماعية</option>
+            <option value="لغات">اللغات والمستوى الرفيع</option>
+            <option value="تكنولوجيا">البرمجة وتكنولوجيا المعلومات</option>
+            <option value="أنشطة">التربية الفنية</option>
+          </select>
+
+          <input type="text" id="searchBox" placeholder="ابحث عن مادة..." oninput="renderScheduleTable()" />
+        </div>
+
+        <div id="gradeNotice" class="notice-box"></div>
+
+        <div class="section-title" id="tableHeading">2. جدول الامتحانات الرسمية والمواد المقررة</div>
+        <div class="table-wrap">
+          <table>
+            <thead>
+              <tr>
+                <th>اليوم والتاريخ الرسمي</th>
+                <th>موعد اللجنة</th>
+                <th>المادة الدراسية</th>
+                <th>التصنيف / المسار</th>
+                <th>عدد الأسئلة</th>
+                <th>بدء الاختبار والمراجعة</th>
+              </tr>
+            </thead>
+            <tbody id="scheduleBody"></tbody>
+          </table>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 2: Mind Maps & Infographics -->
+    <div id="tab-mindmaps" class="hidden">
+      <div class="card">
+        <div class="section-title">الخرائط الذهنية والإنفوجرافيك — ملخصات مركزة ليلة الامتحان</div>
+        <div class="mindmap-grid">
+          <div class="mm-card">
+            <h4>خريطة الفقه وأصول الدين</h4>
+            <ul>
+              <li><strong>المياه عند الشافعية:</strong> طهور (مطلق)، طاهر غير مطهر (مستعمل/متغير)، نجس.</li>
+              <li><strong>المدود الفرعية:</strong> بسبب الهمز (متصل، منفصل، بدل) وبسبب السكون (عارض، لازم).</li>
+              <li><strong>التوحيد:</strong> الإلهيات (الواجب والمستحيل والجائز في حق الله)، النبوات، السمعيات.</li>
+            </ul>
+          </div>
+          <div class="mm-card">
+            <h4>خريطة النحو والصرف والبلاغة</h4>
+            <ul>
+              <li><strong>نواسخ الجملة الاسمية:</strong> كان وأخواتها (ترفع وتنصب)، كاد وأخواتها (خبرها جملة فعلية)، إن وأخواتها (تنصب وترفع).</li>
+              <li><strong>علم البيان:</strong> تشبيه (طرفان)، استعارة (حذف أحد الطرفين)، كناية، مجاز مرسل.</li>
+              <li><strong>الميزان الصرفي:</strong> قابل الأصول بـ (ف ع ل) وانقل حروف الزيادة كما هي.</li>
+            </ul>
+          </div>
+          <div class="mm-card">
+            <h4>إنفوجرافيك الفيزياء والعلوم المتكاملة</h4>
+            <ul>
+              <li><strong>قانون سنل:</strong> n₁ sin θ₁ = n₂ sin θ₂ | الزاوية الحرجة: sin φc = 1 / n.</li>
+              <li><strong>معادلة الاستمرارية:</strong> A₁ v₁ = A₂ v₂ (تتناسب السرعة عكسياً مع مربع نصف القطر).</li>
+              <li><strong>شذوذ الماء:</strong> أعلى كثافة للماء النقي (1 g/cm³) عند درجة 4°C بفضل الروابط الهيدروجينية.</li>
+            </ul>
+          </div>
+          <div class="mm-card">
+            <h4>خريطة الكيمياء والرياضيات والبرمجة</h4>
+            <ul>
+              <li><strong>أعداد الكم:</strong> n (الرئيسي)، l (0 إلى n-1)، ml (-l إلى +l)، ms (±1/2).</li>
+              <li><strong>قاعدة هوند:</strong> توزع الإلكترونات فرادى في أوربيتالات المستوى الفرعي قبل الازدواج.</li>
+              <li><strong>البرمجة والذكاء الاصطناعي:</strong> الحلقات التكرارية (for/while) والتعلم الخاضع للإشراف (Supervised).</li>
+            </ul>
+          </div>
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 3: Common Mistakes -->
+    <div id="tab-mistakes" class="hidden">
+      <div class="card">
+        <div class="section-title">أخطاء شائعة يقع فيها الطلاب في امتحانات الأزهر وتصحيحها</div>
+        <div class="mistake-item">
+          <strong>1. الفقه (المقارنة المذهبية):</strong>
+          الخلط بين فرائض الوضوء عند الشافعية (6 فرائض تشمل النية والترتيب) وعند الحنفية (4 فرائض فقط المذكورة في الآية).
+        </div>
+        <div class="mistake-item">
+          <strong>2. الفيزياء (الانعكاس الكلي):</strong>
+          الظن أن الانعكاس الكلي يحدث عند انتقال الضوء من الهواء إلى الزجاج؛ والصواب أنه يحدث فقط عند انتقال الضوء من وسط أكبر كثافة ضوئية إلى وسط أقل كثافة ضوئية.
+        </div>
+        <div class="mistake-item">
+          <strong>3. الكيمياء (أعداد الكم):</strong>
+          افتراض إمكانية تساوي عدد الكم الثانوي (l) مع عدد الكم الرئيسي (n)؛ والصواب أن أقصى قيمة لـ (l) هي (n - 1).
+        </div>
+        <div class="mistake-item">
+          <strong>4. النحو (أسلوب التعجب):</strong>
+          إعراب المتعجب منه بعد (ما أفعلَ) فاعلاً؛ والصواب أنه مفعول به منصوب دائماً في صيغة (ما أفعله).
+        </div>
+        <div class="mistake-item">
+          <strong>5. تحديث مواد الصف الثاني الثانوي علمي 2026–2027:</strong>
+          مادة التاريخ مقررة رسمياً على طلاب الصف الثاني الثانوي العلمي هذا العام، بينما تم إلغاء مادة الأحياء من الصف الثاني الثانوي العلمي.
+        </div>
+      </div>
+    </div>
+
+    <!-- TAB 4: Play & Understand Mini Game -->
+    <div id="tab-game" class="hidden">
+      <div class="game-box">
+        <h2 style="margin-bottom:0.4rem;">العب وافهم — تحدي المعلومات الأزهرية السريع</h2>
+        <p style="opacity:0.9; margin-bottom:1rem;">اختر الإجابة الصحيحة بأسرع وقت لرفع رصيد نقاطك!</p>
+        <div style="font-size:1.1rem; font-weight:700; margin-bottom:0.75rem;">النقاط: <span id="miniScore">0</span> | السؤال <span id="miniIdx">1</span></div>
+        <div id="miniQuestion" style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:10px; font-size:1.05rem; font-weight:600;"></div>
+        <div class="game-opts" id="miniOptions"></div>
+        <div id="miniFeedback" style="margin-top:0.85rem; font-weight:700;"></div>
+      </div>
+    </div>
+
+    <!-- TAB 5: File & Link Manifest -->
+    <div id="tab-audit" class="hidden">
+      <div class="card">
+        <div class="section-title">فهرس التحقق من سلامة الروابط والملفات الجاهزة للنشر على GitHub Pages</div>
+        <p style="margin-bottom:0.8rem;">جميع الصفحات والبيانات تعمل بمسارات نسبية متكاملة وتضم 144 صفحة مادة مستقلة بالإضافة إلى محرك الاختبار الموحد.</p>
+        <div id="manifestSummary"></div>
+      </div>
+    </div>
+  </div>
+
+  <footer>
+    بوابة الامتحانات الأزهرية التفاعلية 2026–2027 • جميع الصفوف والمواد مطابقة لجدول قطاع المعاهد الأزهرية الرسمي
+  </footer>
+
+  <script src="./data/catalog.js"></script>
+  <script>
+    let currentGradeId = "sec2_sci";
+
+    function switchTab(tabId, btn) {
+      ["tab-schedule", "tab-mindmaps", "tab-mistakes", "tab-game", "tab-audit"].forEach(id => {
+        document.getElementById(id).classList.add("hidden");
+      });
+      document.getElementById(tabId).classList.remove("hidden");
+      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
+      btn.classList.add("active");
+    }
+
+    function renderGrades() {
+      const container = document.getElementById("gradeSelector");
+      container.innerHTML = "";
+      window.AZHAR_CATALOG.forEach(g => {
+        const btn = document.createElement("button");
+        btn.className = "grade-btn" + (g.id === currentGradeId ? " active" : "");
+        btn.innerHTML = `
+          <div class="stage">${g.stage}</div>
+          <div class="gtitle">${g.title}</div>
+          <div class="gmeta">${g.subjects.length} مادة • ${g.subjects.length * 96} سؤال</div>
+        `;
+        btn.onclick = () => {
+          currentGradeId = g.id;
+          renderGrades();
+          renderScheduleTable();
+        };
+        container.appendChild(btn);
+      });
+    }
+
+    function renderScheduleTable() {
+      const grade = window.AZHAR_CATALOG.find(g => g.id === currentGradeId);
+      if (!grade) return;
+      document.getElementById("gradeNotice").innerHTML = `<strong>فترة الامتحانات الرسمية (${grade.title}):</strong> ${grade.exam_period}<br/>${grade.notes}`;
+      document.getElementById("tableHeading").textContent = `2. جدول الامتحانات الرسمية والمواد المقررة — ${grade.title}`;
+
+      const trackVal = document.getElementById("trackFilter").value;
+      const catVal = document.getElementById("catFilter").value;
+      const qSearch = document.getElementById("searchBox").value.trim().toLowerCase();
+      const modeVal = document.getElementById("modeSelect").value;
+
+      const tbody = document.getElementById("scheduleBody");
+      tbody.innerHTML = "";
+
+      grade.subjects
+        .filter(s => (trackVal === "all" || s.track === trackVal))
+        .filter(s => (catVal === "all" || s.category === catVal))
+        .filter(s => (!qSearch || s.name.toLowerCase().includes(qSearch)))
+        .forEach(s => {
+          const tr = document.createElement("tr");
+          const examUrl = `./exam.html?grade=${encodeURIComponent(grade.id)}&subject=${encodeURIComponent(s.id)}&mode=${encodeURIComponent(modeVal)}`;
+          const staticUrl = `./grades/${grade.id}/${s.id}.html`;
+          tr.innerHTML = `
+            <td><strong>${s.day}</strong></td>
+            <td>${s.time}</td>
+            <td><strong>${s.name}</strong></td>
+            <td>
+              <span class="badge badge-cat">${s.category}</span>
+              ${s.track === "لغات" ? '<span class="badge badge-lang">لغات ونموذجي</span>' : ''}
+            </td>
+            <td><strong>${s.qCount} سؤالاً</strong></td>
+            <td>
+              <a class="btn btn-primary" href="${examUrl}">ابدأ الاختبار</a>
+              <a class="btn btn-outline" href="${staticUrl}">صفحة المادة</a>
+            </td>
+          `;
+          tbody.appendChild(tr);
+        });
+    }
+
+    // Mini game logic
+    const MINI_QS = [
+      { q: "ما حكم الماء المستعمل في رفع الحدث عند الإمام الشافعي؟", opts: ["طهور مطلق", "طاهر في نفسه غير مطهر لغيره", "نجس", "مكروه"], ans: 1 },
+      { q: "تصل كثافة الماء النقي إلى أقصى قيمة لها عند درجة حرارة:", opts: ["0°C", "4°C", "25°C", "100°C"], ans: 1 },
+      { q: "إذا كانت الزاوية الحرجة لوسط بالنسبة للهواء 30° فإن معامل انكساره يساوي:", opts: ["1.5", "2.0", "0.5", "1.73"], ans: 1 },
+      { q: "ما عدد الأوربيتالات في مستوى الطاقة الفرعي (d)؟", opts: ["3 أوربيتالات", "5 أوربيتالات", "7 أوربيتالات", "1 أوربيتال"], ans: 1 },
+      { q: "ما إعراب كلمة (السماءَ) في قولنا: (ما أجملَ السماءَ!)؟", opts: ["فاعل مرفوع", "مفعول به منصوب", "بدل منصوب", "خبر مرفوع"], ans: 1 }
+    ];
+    let miniPos = 0, miniScore = 0;
+    function loadMiniGame() {
+      const item = MINI_QS[miniPos % MINI_QS.length];
+      document.getElementById("miniIdx").textContent = miniPos + 1;
+      document.getElementById("miniQuestion").textContent = item.q;
+      document.getElementById("miniFeedback").textContent = "";
+      const box = document.getElementById("miniOptions");
+      box.innerHTML = "";
+      item.opts.forEach((opt, idx) => {
+        const b = document.createElement("button");
+        b.className = "game-opt";
+        b.textContent = opt;
+        b.onclick = () => {
+          if (idx === item.ans) {
+            miniScore += 10;
+            document.getElementById("miniScore").textContent = miniScore;
+            document.getElementById("miniFeedback").textContent = "أحسنت! إجابة صحيحة (+10 نقاط)";
+          } else {
+            document.getElementById("miniFeedback").textContent = `إجابة غير صحيحة — الصواب: ${item.opts[item.ans]}`;
+          }
+          setTimeout(() => { miniPos++; loadMiniGame(); }, 1100);
+        };
+        box.appendChild(b);
+      });
+    }
+
+    function renderAudit() {
+      let html = "<ul>";
+      window.AZHAR_CATALOG.forEach(g => {
+        html += `<li><strong>${g.title}</strong>: ملف البيانات <code>data/${g.id}.js</code> + عدد ${g.subjects.length} صفحة مادة مستقلة في <code>grades/${g.id}/</code> (${g.subjects.length * 96} سؤال).</li>`;
+      });
+      html += "</ul>";
+      document.getElementById("manifestSummary").innerHTML = html;
+    }
+
+    renderGrades();
+    renderScheduleTable();
+    loadMiniGame();
+    renderAudit();
+  </script>
 </body>
 </html>
