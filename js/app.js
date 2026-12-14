@@ -160,21 +160,43 @@
   document.getElementById('spotGameBox').innerHTML = DB.games.spotMistake.map((s, idx) => `<div class="q-card"><p><strong>${s.statement}</strong></p><div class="options-list">${s.options.map((o,oi)=>`<button class="option-btn" onclick="this.classList.add(${oi===s.ans}?'correct':'wrong');document.getElementById('sw-${idx}').style.display='block'">${o}</button>`).join('')}</div><div class="rationale-box" id="sw-${idx}" style="display:none;">💡 ${s.why}</div></div>`).join('');
 
   // Suggestions
+  const SHEETS_URL = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
+  let remoteSuggestions = [];
+  async function loadRemoteSug() {
+    try {
+      const res = await fetch(SHEETS_URL);
+      const data = await res.json();
+      if (Array.isArray(data)) { remoteSuggestions = data; renderSug(); }
+    } catch (e) {}
+  }
   function renderSug() {
-    const all = [...state.customSuggestions, ...DB.initialSuggestions];
-    document.getElementById('suggestionsList').innerHTML = all.map(s => {
+    const all = [...state.customSuggestions, ...remoteSuggestions, ...DB.initialSuggestions];
+    document.getElementById("suggestionsList").innerHTML = all.map(s => {
       const v = state.votedIds.includes(s.id);
-      return `<div class="vote-item"><div><span class="badge">${s.grade}</span> <span class="badge badge-warn">${s.status}</span><h4 style="margin:6px 0 0;">${s.title}</h4></div><button class="vote-btn ${v?'voted':''}" onclick="window.tglVote('${s.id}')">👍 ${s.votes+(v?1:0)}</button></div>`;
-    }).join('');
+      return `<div class="vote-item"><div><span class="badge">${s.grade}</span> <span class="badge badge-warn">${s.status}</span><h4 style="margin:6px 0 0;">${s.title}</h4></div><button class="vote-btn ${v?"voted":""}" onclick="window.tglVote('${s.id}')">👍 ${s.votes+(v?1:0)}</button></div>`;
+    }).join("");
   }
   window.tglVote = function(id) { const idx = state.votedIds.indexOf(id); if (idx>=0) state.votedIds.splice(idx,1); else state.votedIds.push(id); saveState(); renderSug(); };
-  document.getElementById('addSuggestionForm')?.addEventListener('submit', e => {
+  document.getElementById("addSuggestionForm")?.addEventListener("submit", async e => {
     e.preventDefault();
-    const inp = document.getElementById('sugTitleInput');
-    if (!inp.value.trim()) return;
-    state.customSuggestions.unshift({ id: 'u-'+Date.now(), title: inp.value.trim(), grade: document.getElementById('sugGradeInput').value, status: 'مقترح جديد', votes: 1 });
-    inp.value = ''; saveState(); renderSug();
+    const inp = document.getElementById("sugTitleInput");
+    const btn = e.target.querySelector("button[type=submit]");
+    const title = inp.value.trim();
+    const grade = document.getElementById("sugGradeInput").value;
+    if (!title) return;
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري الإرسال..."; }
+    try {
+      await fetch(SHEETS_URL, {
+        method: "POST",
+        mode: "no-cors",
+        headers: { "Content-Type": "application/x-www-form-urlencoded" },
+        body: new URLSearchParams({ date: new Date().toLocaleString("ar-EG"), grade, title })
+      });
+    } catch (err) {}
+    state.customSuggestions.unshift({ id: "u-"+Date.now(), title, grade, status: "تم الإرسال للمراجعة ✅", votes: 1 });
+    inp.value = ""; saveState(); renderSug();
+    if (btn) { btn.disabled = false; btn.textContent = "✅ تم إرسال مقترحك للإدارة"; setTimeout(() => btn.textContent = "إرسال المقترح", 3000); }
   });
 
-  updateHeaderStats(); updateSubjectOptions(); startExamSession(); renderSug();
+  updateHeaderStats(); updateSubjectOptions(); startExamSession(); renderSug(); loadRemoteSug();
 })();
