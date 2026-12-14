@@ -1,0 +1,12 @@
+{
+  "name": "بوابة امتحانات الأزهر",
+  "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
+  "forwardPorts": [8000],
+  "portsAttributes": {
+    "8000": {
+      "label": "بوابة امتحانات الأزهر",
+      "onAutoForward": "openBrowser"
+    }
+  },
+  "postStartCommand": "nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/http.log 2>&1 &"
+}
