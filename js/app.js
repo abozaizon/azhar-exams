@@ -6,30 +6,6 @@
   let state = Object.assign({ solvedTotal: 0, correctTotal: 0, points: 0, darkMode: false, votedIds: [], customSuggestions: [] }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
   
   function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderStats();
-
-  async function syncVisitorsCounter() {
-    const el = document.getElementById('visitorCount');
-    if (!el) return;
-    const isNewSession = !sessionStorage.getItem('azhar_v4_real_counted');
-    try {
-      const res = await fetch(`${SHEETS_URL}?action=visit&inc=${isNewSession ? '1' : '0'}`);
-      const data = await res.json();
-      if (data && typeof data.visitors === 'number') {
-        if (isNewSession) sessionStorage.setItem('azhar_v4_real_counted', '1');
-        localStorage.setItem('azhar_last_visitors', String(data.visitors));
-        el.textContent = data.visitors.toLocaleString('ar-EG');
-        return;
-      }
-    } catch (e) {}
-    let fallback = Number(localStorage.getItem('azhar_last_visitors') || 0);
-    if (isNewSession) {
-      fallback += 1;
-      sessionStorage.setItem('azhar_v4_real_counted', '1');
-      localStorage.setItem('azhar_last_visitors', String(fallback));
-    }
-    el.textContent = (fallback || 1).toLocaleString('ar-EG');
-  }
-  syncVisitorsCounter();
  }
   function updateHeaderStats() {
     
@@ -224,4 +200,30 @@ let remoteSuggestions = [];
   });
 
   updateHeaderStats(); updateSubjectOptions(); startExamSession(); renderSug(); loadRemoteSug();
+
+  async function syncVisitorsCounter() {
+    const el = document.getElementById('visitorCount');
+    if (!el) return;
+    const cached = Number(localStorage.getItem('azhar_last_visitors') || 0);
+    if (cached > 0) el.textContent = cached.toLocaleString('ar-EG');
+    const isNewSession = !sessionStorage.getItem('azhar_v4_real_counted');
+    try {
+      const res = await fetch(`${SHEETS_URL}?action=visit&inc=${isNewSession ? '1' : '0'}`, { redirect: 'follow' });
+      const data = await res.json();
+      if (data && typeof data.visitors === 'number') {
+        if (isNewSession) sessionStorage.setItem('azhar_v4_real_counted', '1');
+        localStorage.setItem('azhar_last_visitors', String(data.visitors));
+        el.textContent = data.visitors.toLocaleString('ar-EG');
+        return;
+      }
+    } catch (e) {}
+    let fallback = cached;
+    if (isNewSession) {
+      fallback += 1;
+      sessionStorage.setItem('azhar_v4_real_counted', '1');
+      localStorage.setItem('azhar_last_visitors', String(fallback));
+    }
+    el.textContent = (fallback || 1).toLocaleString('ar-EG');
+  }
+  syncVisitorsCounter();
 })();
