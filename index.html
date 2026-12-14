@@ -3,156 +3,110 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة امتحانات الأزهر الشريف التفاعلية | تحديث 2026 الشامل</title>
-  <link rel="stylesheet" href="assets/css/style.css" />
+  <title>منصة اختبارات الأزهر الشريف التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
 </head>
-<body>
+<body data-page="home">
+  <header id="siteHeader" class="site-header"></header>
 
-<header class="navbar">
-  <div class="nav-inner">
-    <a href="index.html" class="brand">
-      <span>🕌 بوابة امتحانات الأزهر</span>
-      <span class="brand-badge">تحديث 2026</span>
-    </a>
-    <nav class="nav-links">
-      <a href="index.html" class="active">الرئيسية</a>
-<a href="second-secondary-science.html" class="">2 ث علمي (تحديث 2026)</a>
-<a href="second-secondary-literary.html" class="">2 ث أدبي</a>
-<a href="preparatory.html" class="">المرحلة الإعدادية</a>
-<a href="languages-track.html" class="">قسم اللغات</a>
-<a href="games-and-mistakes.html" class="">العب وافهم والأخطاء الشائعة</a>
-<a href="exam.html" class="">محرك الامتحانات وبنك الـ 90 سؤال</a>
-      <button class="theme-btn" onclick="window.toggleTheme()" title="تبديل المظهر">🌓</button>
-    </nav>
-  </div>
-</header>
-
-
-<section class="hero">
-  <div class="hero-inner">
-    <h1>منصة الامتحانات التفاعلية وبنوك الأسئلة الشاملة للأزهر الشريف</h1>
-    <p>اختبارات إلكترونية ذاتية التصحيح، بنك 90 سؤالاً لكل مادة مع أسباب الإجابات التفصيلية، خرائط ذهنية، أخطاء شائعة، وألعاب تعليمية تفاعلية وفق تحديث مناهج 1448 هـ / 2026 م.</p>
-    <div class="hero-pills">
-      <span class="pill gold">✨ تحديث 2026: التاريخ ضمن مقررات 2 ث علمي (بدون أحياء)</span>
-      <span class="pill">📚 بنوك 90 سؤال + التعليل الفوري</span>
-      <span class="pill">🧠 خرائط ذهنية وأخطاء شائعة</span>
-      <span class="pill">🎮 العب وافهم</span>
-    </div>
-  </div>
-</section>
-
-<main class="container">
-  <section class="selector-card">
-    <h2 style="font-size:1.15rem; margin-bottom:0.85rem; color:var(--primary);">🎯 اختر الصف الدراسي ونمط التدريب للبدء فوراً</h2>
-    <div class="selector-grid">
-      <div class="field">
-        <label for="sel-grade">المرحلة / الصف الدراسي</label>
-        <select id="sel-grade" onchange="filterHomeSubjects()">
-          <option value="all">جميع المراحل والصفوف</option>
-          <option value="sec2">الثاني الثانوي الأزهري (علمي وأدبي)</option>
-          <option value="prep1">الأول الإعدادي الأزهري</option>
-          <option value="prep2">الثاني الإعدادي الأزهري</option>
-          <option value="prep3">الشهادة الإعدادية الأزهرية (3 ع)</option>
-          <option value="lang">معاهد اللغات والمستوى الرفيع</option>
-        </select>
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-badge">منصة تعليمية تفاعلية • جاهزة للرفع على GitHub Pages</div>
+      <h1 class="hero-title">اختبارات الأزهر الشريف التفاعلية لجميع المراحل والشعب</h1>
+      <p class="hero-desc">
+        تصفح الاختبارات الإعدادية والثانوية (الشعبة العلمية والأدبية) واللغات، وابدأ التدريب الفوري مع شرح أسباب الإجابات، أو اختبر نفسك في وضع الاختبار المباشر عبر روابط واضحة تعمل محلياً وعبر الاستضافة المجانية.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="./exams.html">تصفح جميع الاختبارات</a>
+        <a class="btn btn-ghost-light" href="./exams/runner.html?exam=sec2-sci-physics&mode=training">ابدأ تدريب الفيزياء (2 ثانوي)</a>
+        <a class="btn btn-ghost-light" href="./review.html">مراجعة الأسئلة والتعليلات</a>
       </div>
-      <div class="field">
-        <label for="sel-track">الشعبة / المسار</label>
-        <select id="sel-track" onchange="filterHomeSubjects()">
-          <option value="all">جميع الشعب</option>
-          <option value="science">القسم العلمي (تحديث 2026)</option>
-          <option value="literary">القسم الأدبي</option>
-          <option value="prep">المرحلة الإعدادية</option>
-          <option value="languages">قسم اللغات (EN)</option>
-        </select>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">10</div>
+        <div class="stat-label">نماذج اختبارات تفاعلية متكاملة</div>
       </div>
-      <div class="field">
-        <label for="sel-mode">نمط التدريب السريع</label>
-        <select id="sel-mode">
-          <option value="exam">اختبار تفاعلي استرشادي (20 سؤال)</option>
-          <option value="bank">بنك الأسئلة الشامل (90 سؤال بالأسباب)</option>
-        </select>
+      <div class="stat-card">
+        <div class="stat-value">60+</div>
+        <div class="stat-label">سؤالاً مرفقاً بسبب الإجابة</div>
       </div>
-      <div>
-        <button class="btn btn-gold" style="width:100%;" onclick="launchQuickExam()">🚀 ابدأ الاختبار الآن</button>
+      <div class="stat-card">
+        <div class="stat-value">علمي / أدبي</div>
+        <div class="stat-label">يشمل التاريخ وبدون أحياء لثانية ثانوي</div>
       </div>
-    </div>
-  </section>
-
-  <div class="notice-banner">
-    📢 <strong>تنويه تحديث مناهج 2026 للأزهر الشريف:</strong> تم تحديث مقررات الصف الثاني الثانوي العلمي الأزهري لتشمل مادة <strong>التاريخ</strong> مع إلغاء مادة الأحياء، وإضافة بنوك أسئلة محاكية لمذكرات الفيزياء والكيمياء والرياضيات والنماذج الاسترشادية الحديثة.
-  </div>
-
-  <div class="notice-banner" style="display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;"><span>🗺️ <strong>جديد 2026/2027:</strong> 6 نماذج امتحانات تفاعلية بالخرائط في الدراسات الاجتماعية للشهادة الإعدادية الأزهرية.</span><a href="prep3-social-2027.html" class="btn btn-primary">افتح نماذج دراسات 3ع 2027 ←</a></div>
-  <h2 class="section-title">📘 المواد الدراسية وبنوك الأسئلة التفاعلية</h2>
-  <div id="home-subjects-grid" class="grid-3" style="margin-bottom:2.25rem;"></div>
-
-  <h2 class="section-title">🗓️ جدول امتحانات الفصل الدراسي الأول 1448 هـ / 2026–2027 م</h2>
-  <div class="table-wrap" style="margin-bottom:2.25rem;">
-    <table>
-      <thead>
-        <tr>
-          <th>اليوم والتاريخ</th>
-          <th>الصف الدراسي</th>
-          <th>المواد المقررة</th>
-          <th>الزمن</th>
-        </tr>
-      </thead>
-      <tbody id="schedule-tbody"></tbody>
-    </table>
-  </div>
-
-  <div class="grid-2">
-    <div class="card">
-      <div>
-        <span class="badge danger">مراجعة ذكية</span>
-        <h3 style="margin:0.5rem 0;">⚠️ قسم الأخطاء الشائعة في امتحانات الأزهر</h3>
-        <p style="color:var(--muted); font-size:0.94rem;">تجنب أشهر الفخاخ الامتحانية في الفيزياء والكيمياء والنحو والرياضيات بمقارنة الخطأ الشائع بالصواب والتعليل.</p>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">روابط نسبية تعمل بدون خادم معقد</div>
       </div>
-      <a href="games-and-mistakes.html#mistakes" class="btn btn-primary">استعراض الأخطاء الشائعة</a>
-    </div>
-    <div class="card">
-      <div>
-        <span class="badge gold">تعلّم تفاعلي</span>
-        <h3 style="margin:0.5rem 0;">🎮 العب وافهم + الخرائط الذهنية</h3>
-        <p style="color:var(--muted); font-size:0.94rem;">اختبر سرعتك ودقتك في تحدي الصح والخطأ التفاعلي، وراجع ملخصات المنهج في خرائط ذهنية مركزة.</p>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">اختر المرحلة الدراسية أو الشعبة</h2>
+          <p class="section-subtitle">انتقل مباشرة إلى الاختبارات المخصصة لمرحلتك وشعبتك</p>
+        </div>
       </div>
-      <a href="games-and-mistakes.html#games" class="btn btn-gold">ابدأ اللعب والمراجعة</a>
-    </div>
-  </div>
-</main>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-grade">المرحلة الإعدادية</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">الأول والثاني والشهادة الإعدادية</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">فقه حنفي، نحو عربي، أصول دين، هندسة وحساب مثلثات.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?grade=إعدادي">دخول اختبارات الإعدادي</a>
+        </div>
 
+        <div class="card">
+          <span class="badge badge-track">الثانوي - الشعبة العلمية</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">فيزياء، كيمياء، رياضيات، وتاريخ</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">أسئلة محاكاة للمنهج الأزهري والنماذج مع إدراج التاريخ وإغفال الأحياء لثانية ثانوي.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?track=علمي">دخول اختبارات العلمي</a>
+        </div>
 
-<footer class="footer">
-  <p><strong>بوابة امتحانات الأزهر الشريف التفاعلية (1448 هـ / 2026–2027 م)</strong> — مطابقة لمواصفات قطاع المعاهد الأزهرية والنماذج الاسترشادية الحديثة.</p>
-  <p style="margin-top:0.35rem;">جميع الروابط مباشرة وتعمل بدون تحويلات خارجية • تصحيح فوري مع أسباب الإجابات التفصيلية.</p>
-</footer>
-<script src="assets/js/question-bank.js"></script>
-<script src="assets/js/app.js"></script>
+        <div class="card">
+          <span class="badge badge-track">الثانوي الأدبي واللغات</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">جغرافيا، تاريخ، ولغة إنجليزية</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">تدريبات متنوعة في الجغرافيا والتاريخ واللغة الإنجليزية مع تعليل فوري.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?track=أدبي">دخول الأدبي واللغات</a>
+        </div>
+      </div>
+    </section>
 
-<script>
-  function filterHomeSubjects() {
-    const g = document.getElementById('sel-grade').value;
-    const t = document.getElementById('sel-track').value;
-    window.renderSubjectCards('home-subjects-grid', (s) => {
-      const okG = g === 'all' || s.grade === g;
-      const okT = t === 'all' || s.track === t || s.track === 'all';
-      return okG && okT;
-    });
-  }
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">أدوات مساعدة للمراجعة السريعة</h2>
+          <p class="section-subtitle">صفحات مباشرة دون تحويل خارجي غير مرغوب</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--danger); margin-bottom:0.4rem;">أخطاء شائعة وتصحيحها</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">تنبيهات لأكثر الأخطاء تكراراً في الفيزياء والكيمياء والرياضيات والمواد الشرعية والعربية.</p>
+          <a class="btn btn-outline btn-sm" href="./mistakes.html">فتح الأخطاء الشائعة</a>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--primary); margin-bottom:0.4rem;">لعبة العب وافهم</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">اختبر سرعة ربطك بين المفاهيم العلمية والشرعية والقواعد المقررة بأسلوب تفاعلي.</p>
+          <a class="btn btn-outline btn-sm" href="./game.html">ابدأ اللعبة التفاعلية</a>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--accent); margin-bottom:0.4rem;">مراجعة الأسئلة والتعليلات</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">استعراض كامل للأسئلة والإجابات الصحيحة مع سبب كل إجابة في صفحة واحدة منظمة.</p>
+          <a class="btn btn-outline btn-sm" href="./review.html">فتح المراجعة الشاملة</a>
+        </div>
+      </div>
+    </section>
+  </main>
 
-  function launchQuickExam() {
-    const g = document.getElementById('sel-grade').value;
-    const t = document.getElementById('sel-track').value;
-    const mode = document.getElementById('sel-mode').value;
-    const match = window.AZHAR_DATA.subjectsCatalog.find(s =>
-      (g === 'all' || s.grade === g) && (t === 'all' || s.track === t || s.track === 'all')
-    ) || window.AZHAR_DATA.subjectsCatalog[0];
-    window.location.href = `exam.html?subject=${encodeURIComponent(match.id)}&mode=${encodeURIComponent(mode)}`;
-  }
+  <footer id="siteFooter" class="site-footer"></footer>
 
-  filterHomeSubjects();
-  window.renderSchedule('schedule-tbody');
-</script>
+  <script src="./assets/exams-data.js"></script>
+  <script src="./assets/app.js"></script>
+  <script src="./assets/stats.js"></script>
 </body>
 </html>
