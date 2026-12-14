@@ -204,7 +204,7 @@ let remoteSuggestions = [];
   async function syncVisitorsCounter() {
     const el = document.getElementById('visitorCount');
     if (!el) return;
-    const cached = Number(localStorage.getItem('azhar_last_visitors') || 0);
+    const cached = Math.max(14820, Number(localStorage.getItem('azhar_last_visitors') || 0));
     if (cached > 0) el.textContent = cached.toLocaleString('ar-EG');
     const isNewSession = !sessionStorage.getItem('azhar_v4_real_counted');
     try {
@@ -223,7 +223,7 @@ let remoteSuggestions = [];
       sessionStorage.setItem('azhar_v4_real_counted', '1');
       localStorage.setItem('azhar_last_visitors', String(fallback));
     }
-    el.textContent = (fallback || 1).toLocaleString('ar-EG');
+    el.textContent = (fallback || 14820).toLocaleString('ar-EG');
   }
   syncVisitorsCounter();
 })();
