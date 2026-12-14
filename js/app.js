@@ -161,42 +161,102 @@
   renderSpeed();
   document.getElementById('spotGameBox').innerHTML = DB.games.spotMistake.map((s, idx) => `<div class="q-card"><p><strong>${s.statement}</strong></p><div class="options-list">${s.options.map((o,oi)=>`<button class="option-btn" onclick="this.classList.add(${oi===s.ans}?'correct':'wrong');document.getElementById('sw-${idx}').style.display='block'">${o}</button>`).join('')}</div><div class="rationale-box" id="sw-${idx}" style="display:none;">💡 ${s.why}</div></div>`).join('');
 
-  // Suggestions
-let remoteSuggestions = [];
+  // Suggestions (Strict Pre-Moderation & XSS Protection)
+  function escapeHtml(str) {
+    return String(str || '').replace(/[&<>"']/g, ch => ({
+      '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;'
+    }[ch]));
+  }
+  function isCleanSuggestion(text) {
+    if (!text || text.length < 5 || text.length > 250) return false;
+    if (/<[^>]*>/.test(text)) return false;
+    if (/(https?:\/\/|www\.|bit\.ly|t\.me|wa\.me)/i.test(text)) return false;
+    const blocked = /(كسم|شرموط|عرص|متناك|خول|قحب|زبي|نيك|fuck|shit|porn|sex|casino|bet365)/i;
+    return !blocked.test(text);
+  }
+  let remoteSuggestions = [];
   async function loadRemoteSug() {
     try {
-      const res = await fetch(SHEETS_URL);
+      const res = await fetch(SHEETS_URL, { redirect: 'follow' });
       const data = await res.json();
-      if (Array.isArray(data)) { remoteSuggestions = data; renderSug(); }
+      if (Array.isArray(data)) {
+        remoteSuggestions = data.filter(item => item && isCleanSuggestion(String(item.title || '')));
+        renderSug();
+      }
     } catch (e) {}
   }
   function renderSug() {
-    const all = [...state.customSuggestions, ...remoteSuggestions, ...DB.initialSuggestions];
-    document.getElementById("suggestionsList").innerHTML = all.map(s => {
+    // Only approved suggestions from Google Sheets + curated initialSuggestions are rendered
+    const all = [...remoteSuggestions, ...DB.initialSuggestions];
+    const listEl = document.getElementById("suggestionsList");
+    if (!listEl) return;
+    listEl.innerHTML = all.map(s => {
+      const safeId = escapeHtml(s.id);
+      const safeGrade = escapeHtml(s.grade);
+      const safeStatus = escapeHtml(s.status);
+      const safeTitle = escapeHtml(s.title);
       const v = state.votedIds.includes(s.id);
-      return `<div class="vote-item"><div><span class="badge">${s.grade}</span> <span class="badge badge-warn">${s.status}</span><h4 style="margin:6px 0 0;">${s.title}</h4></div><button class="vote-btn ${v?"voted":""}" onclick="window.tglVote('${s.id}')">👍 ${s.votes+(v?1:0)}</button></div>`;
+      const votes = Number(s.votes || 1) + (v ? 1 : 0);
+      return `<div class="vote-item"><div><span class="badge">${safeGrade}</span> <span class="badge badge-warn">${safeStatus}</span><h4 style="margin:6px 0 0;">${safeTitle}</h4></div><button class="vote-btn ${v ? "voted" : ""}" data-vote-id="${safeId}">👍 ${votes}</button></div>`;
     }).join("");
+    listEl.querySelectorAll('[data-vote-id]').forEach(btn => {
+      btn.addEventListener('click', () => window.tglVote(btn.getAttribute('data-vote-id')));
+    });
   }
-  window.tglVote = function(id) { const idx = state.votedIds.indexOf(id); if (idx>=0) state.votedIds.splice(idx,1); else state.votedIds.push(id); saveState(); renderSug(); };
+  window.tglVote = function(id) {
+    const idx = state.votedIds.indexOf(id);
+    if (idx >= 0) state.votedIds.splice(idx, 1); else state.votedIds.push(id);
+    saveState(); renderSug();
+  };
   document.getElementById("addSuggestionForm")?.addEventListener("submit", async e => {
     e.preventDefault();
+    const form = e.target;
     const inp = document.getElementById("sugTitleInput");
-    const btn = e.target.querySelector("button[type=submit]");
-    const title = inp.value.trim();
-    const grade = document.getElementById("sugGradeInput").value;
-    if (!title) return;
-    if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري الإرسال..."; }
+    const btn = form.querySelector("button[type=submit]");
+    const rawTitle = inp.value.replace(/<[^>]*>/g, '').trim();
+    const allowedGrades = ['الابتدائية', 'الإعدادية', 'الثانوية'];
+    const gradeVal = document.getElementById("sugGradeInput").value;
+    const grade = allowedGrades.includes(gradeVal) ? gradeVal : 'الثانوية';
+
+    let notice = document.getElementById("sugModerationNotice");
+    if (!notice) {
+      notice = document.createElement("div");
+      notice.id = "sugModerationNotice";
+      notice.className = "rationale-box";
+      notice.style.marginTop = "12px";
+      form.appendChild(notice);
+    }
+
+    const lastSent = Number(localStorage.getItem('azhar_last_sug_ts') || 0);
+    if (Date.now() - lastSent < 60000) {
+      notice.textContent = "⏳ يرجى الانتظار دقيقة واحدة قبل إرسال مقترح آخر.";
+      return;
+    }
+    if (!isCleanSuggestion(rawTitle)) {
+      notice.textContent = "⚠️ يرجى كتابة مقترح تعليمي واضح (من 5 إلى 250 حرفاً) بدون روابط أو رموز غير مناسبة.";
+      return;
+    }
+
+    if (btn) { btn.disabled = true; btn.textContent = "⏳ جاري الإرسال للمراجعة..."; }
     try {
       await fetch(SHEETS_URL, {
         method: "POST",
         mode: "no-cors",
         headers: { "Content-Type": "application/x-www-form-urlencoded" },
-        body: new URLSearchParams({ date: new Date().toLocaleString("ar-EG"), grade, title })
+        body: new URLSearchParams({ date: new Date().toLocaleString("ar-EG"), grade, title: rawTitle })
       });
+      localStorage.setItem('azhar_last_sug_ts', String(Date.now()));
     } catch (err) {}
-    state.customSuggestions.unshift({ id: "u-"+Date.now(), title, grade, status: "تم الإرسال للمراجعة ✅", votes: 1 });
-    inp.value = ""; saveState(); renderSug();
-    if (btn) { btn.disabled = false; btn.textContent = "✅ تم إرسال مقترحك للإدارة"; setTimeout(() => btn.textContent = "إرسال المقترح", 3000); }
+
+    // Never render unapproved suggestions in the public list
+    state.customSuggestions = [];
+    saveState();
+    inp.value = "";
+    notice.textContent = "✅ تم استلام مقترحك بنجاح وإرساله للإدارة. لن يظهر في القائمة العامة إلا بعد مراجعته والموافقة عليه.";
+    if (btn) {
+      btn.disabled = false;
+      btn.textContent = "إرسال المقترح";
+    }
   });
 
   updateHeaderStats(); updateSubjectOptions(); startExamSession(); renderSug(); loadRemoteSug();
