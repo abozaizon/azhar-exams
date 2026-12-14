@@ -1,5 +1,103 @@
 <!DOCTYPE html>
-<html lang="ar" dir="rtl"><head><meta charset="utf-8">
-<meta http-equiv="refresh" content="0;url=exams/runner.html">
-<script>var q=window.location.search;var t="exams/runner.html";window.location.replace(q?(t.indexOf("?")!==-1?t+"&"+q.slice(1):t+q):t);</script>
-</head><body></body></html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>محرك الاختبارات التفاعلية وبنك الـ 90 سؤال | بوابة الأزهر</title>
+  <link rel="stylesheet" href="assets/css/style.css" />
+</head>
+<body>
+
+<header class="navbar">
+  <div class="nav-inner">
+    <a href="index.html" class="brand">
+      <span>🕌 بوابة امتحانات الأزهر</span>
+      <span class="brand-badge">تحديث 2026</span>
+    </a>
+    <nav class="nav-links">
+      <a href="index.html" class="">الرئيسية</a>
+<a href="second-secondary-science.html" class="">2 ث علمي (تحديث 2026)</a>
+<a href="second-secondary-literary.html" class="">2 ث أدبي</a>
+<a href="preparatory.html" class="">المرحلة الإعدادية</a>
+<a href="languages-track.html" class="">قسم اللغات</a>
+<a href="games-and-mistakes.html" class="">العب وافهم والأخطاء الشائعة</a>
+<a href="exam.html" class="active">محرك الامتحانات وبنك الـ 90 سؤال</a>
+      <button class="theme-btn" onclick="window.toggleTheme()" title="تبديل المظهر">🌓</button>
+    </nav>
+  </div>
+</header>
+
+
+<section class="hero">
+  <div class="hero-inner">
+    <h1 id="exam-title">محرك الاختبارات التفاعلية وبنك الأسئلة</h1>
+    <p id="exam-subtitle">اختر الإجابة الصحيحة ليظهر لك التصحيح الفوري مع سبب الإجابة والشرح التفصيلي.</p>
+    <div class="hero-pills">
+      <span class="pill gold" id="score-display">النتيجة: 0 / 20</span>
+      <button class="pill" style="cursor:pointer; color:#fff;" onclick="window.print()">🖨️ طباعة الورقة</button>
+    </div>
+  </div>
+</section>
+
+<main class="container">
+  <div class="selector-card" style="margin-top:-1.25rem;">
+    <div class="selector-grid">
+      <div class="field">
+        <label for="subject-switcher">تغيير المادة الدراسية</label>
+        <select id="subject-switcher" onchange="switchExamSubject()"></select>
+      </div>
+      <div class="field">
+        <label for="mode-switcher">وضع العرض</label>
+        <select id="mode-switcher" onchange="switchExamSubject()">
+          <option value="exam">نموذج اختبار استرشادي (20 سؤالاً)</option>
+          <option value="simulation">محاكاة امتحان رسمي بمؤقت (20 سؤالاً وتسليم نهائي)</option>
+          <option value="bank">بنك الأسئلة الكامل (90 سؤالاً مع التعليل)</option>
+        </select>
+      </div>
+      <div>
+        <div style="display:flex; gap:0.5rem;"><button class="btn btn-primary" style="flex:1;" onclick="switchExamSubject(false)">🔄 إعادة</button><button class="btn btn-gold" style="flex:1;" onclick="switchExamSubject(true)">🔀 عشوائي</button></div>
+      </div>
+    </div>
+  </div>
+
+  <div id="quiz-container"></div>
+</main>
+
+
+<footer class="footer">
+  <p><strong>بوابة امتحانات الأزهر الشريف التفاعلية (1448 هـ / 2026–2027 م)</strong> — مطابقة لمواصفات قطاع المعاهد الأزهرية والنماذج الاسترشادية الحديثة.</p>
+  <p style="margin-top:0.35rem;">جميع الروابط مباشرة وتعمل بدون تحويلات خارجية • تصحيح فوري مع أسباب الإجابات التفصيلية.</p>
+</footer>
+<script src="assets/js/question-bank.js"></script>
+<script src="assets/js/app.js"></script>
+
+<script>
+  (function () {
+    const params = new URLSearchParams(window.location.search);
+    const currentSubj = params.get('subject') || 'sec2-sci-physics';
+    const currentMode = params.get('mode') || 'exam';
+
+    const switcher = document.getElementById('subject-switcher');
+    const modeSwitcher = document.getElementById('mode-switcher');
+    if (switcher && window.AZHAR_DATA) {
+      switcher.innerHTML = window.AZHAR_DATA.subjectsCatalog.map(s =>
+        `<option value="${s.id}" ${s.id === currentSubj ? 'selected' : ''}>${s.gradeName} — ${s.subject}</option>`
+      ).join('');
+    }
+    if (modeSwitcher) modeSwitcher.value = currentMode;
+
+    window.switchExamSubject = function (shuffle = false) {
+      const s = switcher.value;
+      const m = modeSwitcher.value;
+      const url = new URL(window.location.href);
+      url.searchParams.set('subject', s);
+      url.searchParams.set('mode', m);
+      window.history.replaceState({}, '', url);
+      window.initQuizEngine({ subjectId: s, mode: m, shuffle: shuffle });
+    };
+
+    window.initQuizEngine({ subjectId: currentSubj, mode: currentMode });
+  })();
+</script>
+</body>
+</html>
