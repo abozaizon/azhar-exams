@@ -1,0 +1,304 @@
+/* Grade-First Navigation Hub */
+.gh-topbar {
+  position: sticky;
+  top: 0;
+  z-index: 990;
+  background: linear-gradient(135deg, #064e3b 0%, #0f766e 100%);
+  color: #fff;
+  padding: 10px 14px;
+  box-shadow: 0 4px 14px rgba(0, 0, 0, 0.14);
+  direction: rtl;
+  font-family: inherit;
+}
+.gh-topbar-inner {
+  max-width: 1200px;
+  margin: 0 auto;
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gh-brand-link {
+  color: #fff;
+  text-decoration: none;
+  font-weight: 800;
+  font-size: 0.98rem;
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+}
+.gh-grade-select {
+  background: #ffffff;
+  color: #064e3b;
+  border: 2px solid #a7f3d0;
+  border-radius: 10px;
+  padding: 6px 12px;
+  font-weight: 700;
+  font-size: 0.92rem;
+  font-family: inherit;
+  cursor: pointer;
+}
+.gh-nav-pills {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+}
+.gh-pill {
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  text-decoration: none;
+  padding: 5px 10px;
+  border-radius: 8px;
+  font-size: 0.83rem;
+  font-weight: 600;
+  transition: background 0.2s, transform 0.15s;
+}
+.gh-pill:hover, .gh-pill.active {
+  background: #fbbf24;
+  color: #111827;
+}
+#gh-portal-root {
+  max-width: 1200px;
+  margin: 18px auto 28px;
+  padding: 0 14px;
+  direction: rtl;
+}
+.gh-hero-box {
+  background: linear-gradient(135deg, #ecfdf5 0%, #f0fdfa 100%);
+  border: 1px solid #a7f3d0;
+  border-radius: 18px;
+  padding: 20px;
+  margin-bottom: 20px;
+  box-shadow: 0 6px 20px rgba(6, 78, 59, 0.06);
+}
+.gh-hero-title {
+  margin: 0 0 6px;
+  color: #064e3b;
+  font-size: 1.35rem;
+  font-weight: 800;
+}
+.gh-hero-sub {
+  margin: 0 0 16px;
+  color: #374151;
+  font-size: 0.95rem;
+}
+.gh-stage-label {
+  font-weight: 800;
+  color: #0f766e;
+  font-size: 0.9rem;
+  margin: 12px 0 8px;
+}
+.gh-grades-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(210px, 1fr));
+  gap: 10px;
+}
+.gh-grade-btn {
+  background: #ffffff;
+  border: 2px solid #d1fae5;
+  border-radius: 14px;
+  padding: 13px 14px;
+  text-align: right;
+  cursor: pointer;
+  font-family: inherit;
+  transition: all 0.2s ease;
+  display: flex;
+  flex-direction: column;
+  gap: 4px;
+}
+.gh-grade-btn:hover {
+  border-color: #059669;
+  transform: translateY(-2px);
+}
+.gh-grade-btn.active {
+  background: #064e3b;
+  border-color: #064e3b;
+  color: #ffffff;
+  box-shadow: 0 8px 18px rgba(6, 78, 59, 0.24);
+}
+.gh-grade-btn .gh-g-title {
+  font-weight: 800;
+  font-size: 1rem;
+}
+.gh-grade-btn .gh-g-meta {
+  font-size: 0.8rem;
+  opacity: 0.85;
+}
+.gh-workspace {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 18px;
+  padding: 20px;
+  box-shadow: 0 6px 24px rgba(0, 0, 0, 0.05);
+}
+.gh-ws-header {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  border-bottom: 2px solid #f3f4f6;
+  padding-bottom: 14px;
+  margin-bottom: 16px;
+}
+.gh-ws-title {
+  margin: 0;
+  font-size: 1.25rem;
+  color: #111827;
+  font-weight: 800;
+}
+.gh-controls-row {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  align-items: center;
+}
+.gh-track-btn {
+  border: 1px solid #d1d5db;
+  background: #f9fafb;
+  color: #1f2937;
+  padding: 6px 12px;
+  border-radius: 9px;
+  font-weight: 700;
+  font-size: 0.85rem;
+  cursor: pointer;
+  font-family: inherit;
+}
+.gh-track-btn.active {
+  background: #0f766e;
+  color: #fff;
+  border-color: #0f766e;
+}
+.gh-search-input {
+  border: 1px solid #d1d5db;
+  border-radius: 9px;
+  padding: 7px 12px;
+  font-size: 0.9rem;
+  font-family: inherit;
+  min-width: 220px;
+}
+.gh-quick-grade-tools {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 8px;
+  margin-bottom: 18px;
+}
+.gh-tool-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 6px;
+  background: #f0fdf4;
+  border: 1px solid #bbf7d0;
+  color: #166534;
+  text-decoration: none;
+  padding: 7px 13px;
+  border-radius: 10px;
+  font-weight: 700;
+  font-size: 0.86rem;
+}
+.gh-tool-chip:hover {
+  background: #dcfce7;
+}
+.gh-subjects-grid {
+  display: grid;
+  grid-template-columns: repeat(auto-fill, minmax(310px, 1fr));
+  gap: 14px;
+}
+.gh-subj-card {
+  border: 1px solid #e5e7eb;
+  border-radius: 15px;
+  background: #fafafa;
+  padding: 15px;
+  display: flex;
+  flex-direction: column;
+  gap: 10px;
+}
+.gh-subj-head {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 8px;
+}
+.gh-subj-name {
+  margin: 0;
+  font-size: 1.08rem;
+  font-weight: 800;
+  color: #064e3b;
+}
+.gh-badge {
+  background: #e0f2fe;
+  color: #0369a1;
+  font-size: 0.76rem;
+  font-weight: 700;
+  padding: 3px 8px;
+  border-radius: 999px;
+}
+.gh-badge.lang {
+  background: #fef3c7;
+  color: #92400e;
+}
+.gh-lessons-list {
+  list-style: none;
+  margin: 0;
+  padding: 0;
+  display: flex;
+  flex-direction: column;
+  gap: 7px;
+  max-height: 280px;
+  overflow-y: auto;
+}
+.gh-lesson-item {
+  background: #ffffff;
+  border: 1px solid #e5e7eb;
+  border-radius: 10px;
+  padding: 8px 10px;
+  display: flex;
+  flex-direction: column;
+  gap: 6px;
+}
+.gh-lesson-title {
+  font-weight: 700;
+  font-size: 0.88rem;
+  color: #1f2937;
+}
+.gh-lesson-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 5px;
+}
+.gh-mini-link {
+  font-size: 0.77rem;
+  font-weight: 700;
+  text-decoration: none;
+  padding: 3px 8px;
+  border-radius: 6px;
+  background: #ecfdf5;
+  color: #065f46;
+  border: 1px solid #a7f3d0;
+}
+.gh-mini-link.rev {
+  background: #eff6ff;
+  color: #1d4ed8;
+  border-color: #bfdbfe;
+}
+.gh-mini-link.lab {
+  background: #f5f3ff;
+  color: #6d28d9;
+  border-color: #ddd6fe;
+}
+.gh-subj-footer {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 6px;
+  padding-top: 8px;
+  border-top: 1px dashed #d1d5db;
+}
+@media (max-width: 600px) {
+  .gh-grades-grid {
+    grid-template-columns: repeat(2, 1fr);
+  }
+  .gh-subjects-grid {
+    grid-template-columns: 1fr;
+  }
+}
