@@ -1,0 +1,76 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>بنك الاختبارات - منصة اختبارات الأزهر التفاعلية</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/style.css" />
+<!-- GRADE-HUB-HEAD-START -->
+<link rel="stylesheet" href="assets/grade-hub.css">
+<!-- GRADE-HUB-HEAD-END -->
+</head>
+<body data-page="exams">
+  <header id="siteHeader" class="site-header"></header>
+
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">بنك الاختبارات التفاعلية</h1>
+        <p class="section-subtitle">عدد الاختبارات المتاحة حالياً: <strong id="filteredCount">0</strong></p>
+      </div>
+      <a class="btn btn-outline btn-sm" href="./index.html">العودة للرئيسية</a>
+    </div>
+
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="filterStage">المرحلة الدراسية</label>
+        <select id="filterStage" class="form-control">
+          <option value="all">جميع المراحل</option>
+          <option value="إعدادي">المرحلة الإعدادية</option>
+    <option value="ابتدائي">المرحلة الابتدائية</option>
+          <option value="ثانوي">المرحلة الثانوية</option>
+          <option value="لغات">اللغات والمستوى الرفيع</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterTrack">الشعبة أو التخصص</label>
+        <select id="filterTrack" class="form-control">
+          <option value="all">جميع الشعب والمواد</option>
+          <option value="علمي">الشعبة العلمية</option>
+          <option value="أدبي">الشعبة الأدبية</option>
+          <option value="عربي أزهري">المواد الشرعية والعربية</option>
+    <option value="عربي / لغات">الشعبة العربية واللغات</option>
+    <option value="المواد الثقافية">المواد الثقافية (الدراسات الاجتماعية)</option>
+          <option value="عام">المواد العامة للصفوف الإعدادية والأولى ثانوي</option>
+          <option value="لغات / مستوى رفيع">مسار اللغات والمستوى الرفيع</option>
+          <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
+        </select>
+      </div>
+
+      <div class="filter-group">
+        <label for="filterSearch">بحث باسم المادة أو الموضوع</label>
+        <input type="text" id="filterSearch" class="form-control" placeholder="مثال: فيزياء، نحو، فقه، تاريخ..." />
+      </div>
+
+      <div class="filter-group">
+        <button type="button" id="resetFiltersBtn" class="btn btn-outline" style="width:100%;">إعادة ضبط الفلاتر</button>
+      </div>
+    </div>
+
+    <div id="examsGrid" class="grid-3"></div>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script src="./assets/exams-data.js"></script>
+  <script src="./assets/app.js"></script>
+  <script src="./assets/stats.js"></script>
+<!-- GRADE-HUB-BODY-START -->
+<script src="assets/grade-hub.js"></script>
+<!-- GRADE-HUB-BODY-END -->
+</body>
+</html>
