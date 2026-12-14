@@ -1,6 +1,7 @@
 (function () {
   const DB = window.AZHAR_DB;
   if (!DB) return;
+  const SHEETS_URL = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
   const STORAGE_KEY = 'azhar_portal_v4_state';
   let state = Object.assign({ solvedTotal: 0, correctTotal: 0, points: 0, darkMode: false, votedIds: [], customSuggestions: [] }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
   
@@ -9,12 +10,9 @@
   async function syncVisitorsCounter() {
     const el = document.getElementById('visitorCount');
     if (!el) return;
-    const url = (typeof SHEETS_URL !== 'undefined')
-      ? SHEETS_URL
-      : "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
     const isNewSession = !sessionStorage.getItem('azhar_v4_real_counted');
     try {
-      const res = await fetch(`${url}?action=visit&inc=${isNewSession ? '1' : '0'}`);
+      const res = await fetch(`${SHEETS_URL}?action=visit&inc=${isNewSession ? '1' : '0'}`);
       const data = await res.json();
       if (data && typeof data.visitors === 'number') {
         if (isNewSession) sessionStorage.setItem('azhar_v4_real_counted', '1');
@@ -23,8 +21,13 @@
         return;
       }
     } catch (e) {}
-    const cached = Number(localStorage.getItem('azhar_last_visitors') || 0);
-    el.textContent = cached > 0 ? cached.toLocaleString('ar-EG') : '1';
+    let fallback = Number(localStorage.getItem('azhar_last_visitors') || 0);
+    if (isNewSession) {
+      fallback += 1;
+      sessionStorage.setItem('azhar_v4_real_counted', '1');
+      localStorage.setItem('azhar_last_visitors', String(fallback));
+    }
+    el.textContent = (fallback || 1).toLocaleString('ar-EG');
   }
   syncVisitorsCounter();
  }
@@ -183,8 +186,7 @@
   document.getElementById('spotGameBox').innerHTML = DB.games.spotMistake.map((s, idx) => `<div class="q-card"><p><strong>${s.statement}</strong></p><div class="options-list">${s.options.map((o,oi)=>`<button class="option-btn" onclick="this.classList.add(${oi===s.ans}?'correct':'wrong');document.getElementById('sw-${idx}').style.display='block'">${o}</button>`).join('')}</div><div class="rationale-box" id="sw-${idx}" style="display:none;">💡 ${s.why}</div></div>`).join('');
 
   // Suggestions
-  const SHEETS_URL = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
-  let remoteSuggestions = [];
+let remoteSuggestions = [];
   async function loadRemoteSug() {
     try {
       const res = await fetch(SHEETS_URL);
