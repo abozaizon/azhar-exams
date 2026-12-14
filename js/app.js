@@ -2,11 +2,34 @@
   const DB = window.AZHAR_DB;
   if (!DB) return;
   const STORAGE_KEY = 'azhar_portal_v4_state';
-  let state = Object.assign({ visitors: 14820, solvedTotal: 0, correctTotal: 0, points: 0, darkMode: false, votedIds: [], customSuggestions: [] }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
-  if (!sessionStorage.getItem('azhar_v4_counted')) { state.visitors += 1; sessionStorage.setItem('azhar_v4_counted', '1'); saveState(); }
-  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderStats(); }
+  let state = Object.assign({ solvedTotal: 0, correctTotal: 0, points: 0, darkMode: false, votedIds: [], customSuggestions: [] }, JSON.parse(localStorage.getItem(STORAGE_KEY) || '{}'));
+  
+  function saveState() { localStorage.setItem(STORAGE_KEY, JSON.stringify(state)); updateHeaderStats();
+
+  async function syncVisitorsCounter() {
+    const el = document.getElementById('visitorCount');
+    if (!el) return;
+    const url = (typeof SHEETS_URL !== 'undefined')
+      ? SHEETS_URL
+      : "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
+    const isNewSession = !sessionStorage.getItem('azhar_v4_real_counted');
+    try {
+      const res = await fetch(`${url}?action=visit&inc=${isNewSession ? '1' : '0'}`);
+      const data = await res.json();
+      if (data && typeof data.visitors === 'number') {
+        if (isNewSession) sessionStorage.setItem('azhar_v4_real_counted', '1');
+        localStorage.setItem('azhar_last_visitors', String(data.visitors));
+        el.textContent = data.visitors.toLocaleString('ar-EG');
+        return;
+      }
+    } catch (e) {}
+    const cached = Number(localStorage.getItem('azhar_last_visitors') || 0);
+    el.textContent = cached > 0 ? cached.toLocaleString('ar-EG') : '1';
+  }
+  syncVisitorsCounter();
+ }
   function updateHeaderStats() {
-    document.getElementById('visitorCount').textContent = state.visitors.toLocaleString('ar-EG');
+    
     document.getElementById('solvedCount').textContent = state.solvedTotal.toLocaleString('ar-EG');
     const acc = state.solvedTotal > 0 ? Math.round((state.correctTotal / state.solvedTotal) * 100) : 100;
     document.getElementById('accuracyRate').textContent = acc + '%';
