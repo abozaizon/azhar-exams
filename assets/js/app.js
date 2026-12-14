@@ -1,6 +1,5 @@
-// Azhar Exams Interactive Engine
+// Azhar Exams Interactive Engine v2.0 (Error-Free + Simulation Timer + Shuffle + Audio)
 (function () {
-  // Theme persistence
   const savedTheme = localStorage.getItem('azhar_theme');
   if (savedTheme === 'dark') document.body.classList.add('dark');
 
@@ -9,11 +8,24 @@
     localStorage.setItem('azhar_theme', document.body.classList.contains('dark') ? 'dark' : 'light');
   };
 
-  // Render Subject Cards on Home or Track Pages
+  window.speakText = function (text, lang) {
+    if (!('speechSynthesis' in window)) return;
+    window.speechSynthesis.cancel();
+    const u = new SpeechSynthesisUtterance(text);
+    u.lang = lang || 'ar-SA';
+    u.rate = 0.95;
+    window.speechSynthesis.speak(u);
+  };
+
   window.renderSubjectCards = function (containerId, filterFn) {
     const container = document.getElementById(containerId);
     if (!container || !window.AZHAR_DATA) return;
     const list = filterFn ? window.AZHAR_DATA.subjectsCatalog.filter(filterFn) : window.AZHAR_DATA.subjectsCatalog;
+
+    if (!list.length) {
+      container.innerHTML = '<div class="card"><p>لا توجد مواد مطابقة للتصفية الحالية. اختر "جميع المراحل" لعرض كل المواد.</p></div>';
+      return;
+    }
 
     container.innerHTML = list.map(s => `
       <article class="card ${s.lang === 'en' ? 'ltr-block' : ''}">
@@ -27,75 +39,131 @@
         </div>
         <div style="display:flex; flex-wrap:wrap; gap:0.5rem; margin-top:0.5rem;">
           <a class="btn btn-primary" href="exam.html?subject=${encodeURIComponent(s.id)}&mode=exam">
-            ${s.lang === 'en' ? 'Start Interactive Exam (20 Qs)' : 'ابدأ الاختبار التفاعلي (20 سؤال)'}
+            ${s.lang === 'en' ? 'Interactive Exam (20 Qs)' : 'اختبار تفاعلي (20 سؤال)'}
+          </a>
+          <a class="btn btn-gold" href="exam.html?subject=${encodeURIComponent(s.id)}&mode=simulation">
+            ${s.lang === 'en' ? 'Timed Simulation' : 'محاكاة بمؤقت'}
           </a>
           <a class="btn btn-outline" href="exam.html?subject=${encodeURIComponent(s.id)}&mode=bank">
-            ${s.lang === 'en' ? 'Full 90-Question Bank' : 'بنك الـ 90 سؤال بالأسباب'}
+            ${s.lang === 'en' ? 'Full 90-Q Bank' : 'بنك الـ 90 سؤال'}
           </a>
         </div>
       </article>
     `).join('');
   };
 
-  // Render Quiz Engine on exam.html or embedded sections
+  let examTimer = null;
+
   window.initQuizEngine = function (opts = {}) {
+    clearInterval(examTimer);
     const container = document.getElementById(opts.containerId || 'quiz-container');
-    if (!container || !window.AZHAR_DATA) return;
+    if (!container || !window.AZHAR_DATA || !Array.isArray(window.AZHAR_DATA.allQuestions)) {
+      if (container) container.innerHTML = '<div class="card"><p>⚠️ تعذر تحميل بنك الأسئلة. يرجى تحديث الصفحة.</p></div>';
+      return;
+    }
 
     const params = new URLSearchParams(window.location.search);
     const subjectId = opts.subjectId || params.get('subject') || 'sec2-sci-physics';
     const mode = opts.mode || params.get('mode') || 'exam';
+    const doShuffle = Boolean(opts.shuffle);
 
     const subjMeta = window.AZHAR_DATA.subjectsCatalog.find(s => s.id === subjectId) || window.AZHAR_DATA.subjectsCatalog[0];
     let pool = window.AZHAR_DATA.allQuestions.filter(q => q.subjectId === subjMeta.id);
-    if (mode === 'exam') {
+
+    if (doShuffle) {
+      pool = [...pool].sort(() => Math.random() - 0.5);
+    }
+    if (mode === 'exam' || mode === 'simulation') {
       pool = pool.slice(0, 20);
     }
 
     const titleEl = document.getElementById('exam-title');
     const subEl = document.getElementById('exam-subtitle');
     if (titleEl) titleEl.textContent = `${subjMeta.subject} — ${subjMeta.gradeName}`;
-    if (subEl) subEl.textContent = `${subjMeta.trackName} | ${mode === 'bank' ? 'بنك الأسئلة الكامل (90 سؤالاً مع أسباب الإجابات)' : 'نموذج اختبار تفاعلي (20 سؤالاً مع التصحيح الفوري)'}`;
+    const modeLabel = mode === 'bank'
+      ? 'بنك الأسئلة الكامل (90 سؤالاً مع التعليل)'
+      : (mode === 'simulation' ? 'محاكاة امتحان الترم الرسمي (20 سؤالاً بمؤقت وتسليم نهائي)' : 'نموذج اختبار تفاعلي (20 سؤالاً بالتصحيح الفوري)');
+    if (subEl) subEl.textContent = `${subjMeta.trackName} | ${modeLabel}`;
 
     let score = 0;
     let answered = 0;
+    const chosenMap = {};
     const isEn = subjMeta.lang === 'en';
 
-    function updateScoreBar() {
+    function updateScoreBar(extraText = '') {
       const scoreEl = document.getElementById('score-display');
       if (scoreEl) {
-        scoreEl.textContent = isEn
+        const baseTxt = isEn
           ? `Score: ${score} / ${pool.length} (Answered: ${answered}/${pool.length})`
-          : `النتيجة: ${score} من ${pool.length} (تمت الإجابة على ${answered} من ${pool.length})`;
+          : `النتيجة: ${score} من ${pool.length} (تم حل ${answered} من ${pool.length})`;
+        scoreEl.textContent = extraText ? `${baseTxt} | ${extraText}` : baseTxt;
       }
     }
 
-    updateScoreBar();
+    if (mode === 'simulation') {
+      let secondsLeft = 90 * 60;
+      const fmt = s => `${String(Math.floor(s / 60)).padStart(2, '0')}:${String(s % 60).padStart(2, '0')}`;
+      updateScoreBar(`⏱️ المتبقي: ${fmt(secondsLeft)}`);
+      examTimer = setInterval(() => {
+        secondsLeft--;
+        if (secondsLeft <= 0) {
+          clearInterval(examTimer);
+          window.gradeSimulationNow();
+        } else {
+          updateScoreBar(`⏱️ المتبقي: ${fmt(secondsLeft)}`);
+        }
+      }, 1000);
+    } else {
+      updateScoreBar();
+    }
 
-    container.innerHTML = pool.map((q, idx) => `
-      <div class="quiz-box ${isEn ? 'ltr-block' : ''}" id="qbox-${idx}">
-        <div class="q-meta">
-          <span><strong>#${idx + 1}</strong> • ${q.unit}</span>
-          <span class="badge">${q.type}</span>
+    const lettersAr = ['أ', 'ب', 'ج', 'د'];
+    const lettersEn = ['A', 'B', 'C', 'D'];
+
+    container.innerHTML = `<div id="final-result-banner" style="display:none; margin-bottom:1.25rem;"></div>` +
+      pool.map((q, idx) => `
+        <div class="quiz-box ${isEn ? 'ltr-block' : ''}" id="qbox-${idx}">
+          <div class="q-meta">
+            <span><strong>#${idx + 1}</strong> • ${q.unit}</span>
+            <div style="display:flex; gap:0.4rem; align-items:center;">
+              <button type="button" class="badge" style="cursor:pointer; border:none;" onclick="window.speakText(${JSON.stringify(q.question)}, '${isEn ? 'en-US' : 'ar-SA'}')">🔊 استمع</button>
+              <span class="badge">${q.type}</span>
+            </div>
+          </div>
+          <div class="q-text">${q.question}</div>
+          <div class="options-list">
+            ${q.options.map((opt, optIdx) => `
+              <button type="button" class="option-btn" data-q="${idx}" data-opt="${optIdx}" onclick="window.handleAnswer(${idx}, ${optIdx}, ${q.answer})">
+                <strong>(${(isEn ? lettersEn : lettersAr)[optIdx] || (optIdx + 1)})</strong> ${opt}
+              </button>
+            `).join('')}
+          </div>
+          <div class="rationale-box" id="rat-${idx}" style="display:none;">
+            <strong>${isEn ? '💡 Answer Rationale:' : '💡 سبب الإجابة والشرح التفصيلي:'}</strong>
+            <p style="margin-top:0.35rem;">${q.rationale}</p>
+          </div>
         </div>
-        <div class="q-text">${q.question}</div>
-        <div class="options-list">
-          ${q.options.map((opt, optIdx) => `
-            <button class="option-btn" data-q="${idx}" data-opt="${optIdx}" onclick="window.handleAnswer(${idx}, ${optIdx}, ${q.answer})">
-              ${opt}
-            </button>
-          `).join('')}
-        </div>
-        <div class="rationale-box" id="rat-${idx}" style="display:none;">
-          <strong>${isEn ? '💡 Answer Rationale:' : '💡 سبب الإجابة والشرح التفصيلي:'}</strong>
-          <p style="margin-top:0.35rem;">${q.rationale}</p>
-        </div>
-      </div>
-    `).join('');
+      `).join('') +
+      (mode === 'simulation'
+        ? `<div style="margin:1.5rem 0; text-align:center;"><button type="button" class="btn btn-gold" style="font-size:1.1rem; padding:0.9rem 2rem;" onclick="window.gradeSimulationNow()">📋 تسليم الامتحان وعرض النتيجة النهائية</button></div>`
+        : '');
 
     window.handleAnswer = function (qIdx, chosenIdx, correctIdx) {
       const box = document.getElementById(`qbox-${qIdx}`);
-      if (!box || box.dataset.done === '1') return;
+      if (!box) return;
+
+      if (mode === 'simulation') {
+        if (box.dataset.locked === '1') return;
+        if (chosenMap[qIdx] === undefined) answered++;
+        chosenMap[qIdx] = chosenIdx;
+        box.querySelectorAll('.option-btn').forEach((btn, i) => {
+          btn.style.borderColor = (i === chosenIdx) ? 'var(--gold)' : 'var(--border)';
+          btn.style.background = (i === chosenIdx) ? 'var(--gold-soft)' : 'var(--bg)';
+        });
+        return;
+      }
+
+      if (box.dataset.done === '1') return;
       box.dataset.done = '1';
       answered++;
 
@@ -112,9 +180,42 @@
       const rat = document.getElementById(`rat-${qIdx}`);
       if (rat) rat.style.display = 'block';
     };
+
+    window.gradeSimulationNow = function () {
+      clearInterval(examTimer);
+      score = 0;
+      pool.forEach((q, idx) => {
+        const box = document.getElementById(`qbox-${idx}`);
+        if (!box) return;
+        box.dataset.locked = '1';
+        const chosenIdx = chosenMap[idx];
+        if (chosenIdx === q.answer) score++;
+        box.querySelectorAll('.option-btn').forEach((btn, i) => {
+          btn.disabled = true;
+          btn.style.borderColor = '';
+          btn.style.background = '';
+          if (i === q.answer) btn.classList.add('correct');
+          if (chosenIdx !== undefined && i === chosenIdx && chosenIdx !== q.answer) btn.classList.add('wrong');
+        });
+        const rat = document.getElementById(`rat-${idx}`);
+        if (rat) rat.style.display = 'block';
+      });
+      const pct = Math.round((score / pool.length) * 100);
+      updateScoreBar(`النسبة: ${pct}%`);
+      const banner = document.getElementById('final-result-banner');
+      if (banner) {
+        banner.style.display = 'block';
+        banner.innerHTML = `
+          <div class="card" style="border:2px solid var(--gold); background:var(--primary-soft);">
+            <h3>🏆 النتيجة النهائية في محاكاة الامتحان: ${score} من ${pool.length} (${pct}%)</h3>
+            <p>تم إظهار الإجابات الصحيحة والتعليلات التفصيلية أسفل كل سؤال للمراجعة.</p>
+          </div>
+        `;
+        banner.scrollIntoView({ behavior: 'smooth', block: 'center' });
+      }
+    };
   };
 
-  // Render Common Mistakes
   window.renderMistakes = function (containerId) {
     const el = document.getElementById(containerId);
     if (!el || !window.AZHAR_DATA) return;
@@ -138,7 +239,6 @@
     `).join('');
   };
 
-  // Render Mind Maps
   window.renderMindMaps = function (containerId) {
     const el = document.getElementById(containerId);
     if (!el || !window.AZHAR_DATA) return;
@@ -153,7 +253,6 @@
     `).join('');
   };
 
-  // Render 1448 AH / 2026-2027 Schedule
   window.renderSchedule = function (tbodyId) {
     const tbody = document.getElementById(tbodyId);
     if (!tbody || !window.AZHAR_DATA) return;
@@ -167,13 +266,11 @@
     `).join('');
   };
 
-  // Mini-Game: Quick True/False Challenge
   window.initMiniGame = function (containerId) {
     const el = document.getElementById(containerId);
     if (!el || !window.AZHAR_DATA) return;
     const items = window.AZHAR_DATA.miniGames;
-    let idx = 0;
-    let pts = 0;
+    let idx = 0, pts = 0;
 
     function renderStep() {
       if (idx >= items.length) {
@@ -217,12 +314,8 @@
         `;
       };
 
-      window.nextGameStep = function () {
-        idx++;
-        renderStep();
-      };
+      window.nextGameStep = function () { idx++; renderStep(); };
     }
-
     renderStep();
   };
 })();

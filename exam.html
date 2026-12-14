@@ -50,11 +50,12 @@
         <label for="mode-switcher">وضع العرض</label>
         <select id="mode-switcher" onchange="switchExamSubject()">
           <option value="exam">نموذج اختبار استرشادي (20 سؤالاً)</option>
+          <option value="simulation">محاكاة امتحان رسمي بمؤقت (20 سؤالاً وتسليم نهائي)</option>
           <option value="bank">بنك الأسئلة الكامل (90 سؤالاً مع التعليل)</option>
         </select>
       </div>
       <div>
-        <button class="btn btn-primary" style="width:100%;" onclick="switchExamSubject()">🔄 تحديث الأسئلة</button>
+        <div style="display:flex; gap:0.5rem;"><button class="btn btn-primary" style="flex:1;" onclick="switchExamSubject(false)">🔄 إعادة</button><button class="btn btn-gold" style="flex:1;" onclick="switchExamSubject(true)">🔀 عشوائي</button></div>
       </div>
     </div>
   </div>
@@ -85,14 +86,14 @@
     }
     if (modeSwitcher) modeSwitcher.value = currentMode;
 
-    window.switchExamSubject = function () {
+    window.switchExamSubject = function (shuffle = false) {
       const s = switcher.value;
       const m = modeSwitcher.value;
       const url = new URL(window.location.href);
       url.searchParams.set('subject', s);
       url.searchParams.set('mode', m);
       window.history.replaceState({}, '', url);
-      window.initQuizEngine({ subjectId: s, mode: m });
+      window.initQuizEngine({ subjectId: s, mode: m, shuffle: shuffle });
     };
 
     window.initQuizEngine({ subjectId: currentSubj, mode: currentMode });
