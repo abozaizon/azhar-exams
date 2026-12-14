@@ -40,57 +40,229 @@
       </div>
     </div>
   </header>
+
   <nav class="nav-bar">
     <div class="container nav-tabs">
-      <button class="nav-tab active" data-target="panel-exams">📝 الامتحانات وبنك الأسئلة</button>
-      <button class="nav-tab" data-target="panel-mindmaps">🌳 الخرائط الذهنية الشجرية</button>
-      <button class="nav-tab" data-target="panel-labs">🔬 المختبرات الافتراضية</button>
-      <button class="nav-tab" data-target="panel-audio">🔊 الناطق الصوتي للمطالعة</button>
-      <button class="nav-tab" data-target="panel-mistakes">💡 الأخطاء الشائعة والانفوجرافيك</button>
-      <button class="nav-tab" data-target="panel-games">🎮 العب وافهم</button>
+      <button class="nav-tab active" data-target="panel-exams">📝 الامتحانات وبنك الأسئلة <span class="tab-count" id="cnt-exams">0</span></button>
+      <button class="nav-tab" data-target="panel-mindmaps">🌳 الخرائط الذهنية <span class="tab-count" id="cnt-mindmaps">0</span></button>
+      <button class="nav-tab" data-target="panel-labs">🔬 المختبرات الافتراضية <span class="tab-count" id="cnt-labs">0</span></button>
+      <button class="nav-tab" data-target="panel-audio">🔊 الناطق الصوتي <span class="tab-count" id="cnt-audio">0</span></button>
+      <button class="nav-tab" data-target="panel-mistakes">💡 الأخطاء الشائعة والانفوجرافيك <span class="tab-count" id="cnt-mistakes">0</span></button>
+      <button class="nav-tab" data-target="panel-games">🎮 العب وافهم <span class="tab-count" id="cnt-games">0</span></button>
       <button class="nav-tab" data-target="panel-suggestions">🗳️ اقتراحات الطلاب</button>
     </div>
   </nav>
+
+  <div class="global-grade-bar" id="globalGradeBar">
+    <div class="container grade-bar-inner">
+      <div class="grade-selector-wrap">
+        <label for="gradeSelect">🎓 الصف الدراسي المفعّل:</label>
+        <select id="gradeSelect"></select>
+      </div>
+      <div class="grade-summary-pills" id="gradeSummaryPills"></div>
+    </div>
+  </div>
+
   <main class="container">
+    <!-- Panel 1: Exams & Question Bank -->
     <section class="section-panel active" id="panel-exams">
       <div class="card">
-        <h2 class="card-title">🎯 اختر الصف الدراسي والمادة ووضع التدريب</h2>
+        <h2 class="card-title">🎯 إعداد جلسة التدريب أو محاكاة الامتحان</h2>
         <div id="curriculumBanner" class="curriculum-alert" style="display:none;"></div>
         <div class="filter-bar">
-          <div class="form-group"><label>الصف الدراسي:</label><select id="gradeSelect"></select></div>
-          <div class="form-group"><label>المادة الدراسية:</label><select id="subjectSelect"></select></div>
-          <div class="form-group"><label>وضع الاختبار:</label><select id="modeSelect"><option value="training">وضع التدريب التفاعلي (يظهر سبب الإجابة فوراً)</option><option value="simulation">وضع محاكاة الامتحان الرسمي (بمؤقت)</option></select></div>
+          <div class="form-group">
+            <label for="subjectSelect">المادة الدراسية:</label>
+            <select id="subjectSelect"></select>
+          </div>
+          <div class="form-group">
+            <label for="modeSelect">وضع الاختبار:</label>
+            <select id="modeSelect">
+              <option value="training">وضع التدريب التفاعلي (يظهر سبب الإجابة فوراً)</option>
+              <option value="simulation">وضع محاكاة الامتحان الرسمي (بمؤقت)</option>
+            </select>
+          </div>
         </div>
         <button class="btn btn-primary" id="startExamBtn">🔄 تحديث الأسئلة وبدء الجلسة</button>
       </div>
-      <div class="card"><h3 class="card-title">📌 روابط المراجعة المباشرة ونماذج الامتحانات</h3><div class="grid-3" id="directModelsGrid"></div></div>
-      <div id="examTimerBox" class="card" style="display:none; justify-content:space-between; align-items:center; background:var(--accent-light);"><strong>⏱️ الوقت المتبقي:</strong><span id="timerText" style="font-size:1.3rem; font-weight:800; color:var(--danger);">00:00</span></div>
+
+      <div class="card">
+        <h3 class="card-title">📌 روابط المراجعة المباشرة ونماذج الامتحانات</h3>
+        <div class="grid-3" id="directModelsGrid"></div>
+      </div>
+
+      <div id="examTimerBox" class="card" style="display:none; justify-content:space-between; align-items:center; background:var(--accent-light);">
+        <strong>⏱️ الوقت المتبقي:</strong>
+        <span id="timerText" style="font-size:1.3rem; font-weight:800; color:var(--danger);">00:00</span>
+      </div>
+
+      <div id="examProgressWrap" class="progress-wrap">
+        <div class="progress-meta">
+          <span id="progressLabel">التقدم في الجلسة: 0 من 0</span>
+          <span id="progressPercent">0%</span>
+        </div>
+        <div class="progress-track"><div class="progress-fill" id="progressFill"></div></div>
+      </div>
+
       <div id="examSummaryBox" class="card" style="display:none; border:2px solid var(--primary);"></div>
       <div id="examWorkspace"></div>
     </section>
-    <section class="section-panel" id="panel-mindmaps"><div class="card"><h2 class="card-title">🌳 الخرائط الذهنية الشجرية التفاعلية</h2><div id="mindMapContainer"></div></div></section>
+
+    <!-- Panel 2: Mind Maps -->
+    <section class="section-panel" id="panel-mindmaps">
+      <div class="card">
+        <div class="card-header-flex">
+          <h2 class="card-title">🌳 الخرائط الذهنية الشجرية التفاعلية</h2>
+          <div style="display:flex; gap:8px;">
+            <button class="btn btn-outline btn-sm" id="expandAllMapsBtn">➕ توسيع الكل</button>
+            <button class="btn btn-outline btn-sm" id="collapseAllMapsBtn">➖ طي الكل</button>
+          </div>
+        </div>
+        <div id="mindMapGradeNote" class="info-banner"></div>
+        <div id="mindMapContainer"></div>
+      </div>
+    </section>
+
+    <!-- Panel 3: Virtual Labs -->
     <section class="section-panel" id="panel-labs">
       <div class="card">
-        <h2 class="card-title">🔦 مختبر الفيزياء الافتراضي: انكسار الضوء وقانون سنل</h2>
-        <canvas id="snellCanvas" class="lab-canvas" width="480" height="260"></canvas>
-        <div id="snellReadout" class="rationale-box" style="margin-top:10px; font-weight:700;"></div>
-        <div class="filter-bar" style="margin-top:12px;">
-          <div class="form-group"><label>زاوية السقوط θ₁:</label><input type="range" id="incAngleSlider" min="0" max="85" value="45" /></div>
-          <div class="form-group"><label>معامل الانكسار n₁:</label><input type="range" id="n1Slider" min="1.0" max="2.4" step="0.1" value="1.0" /></div>
-          <div class="form-group"><label>معامل الانكسار n₂:</label><input type="range" id="n2Slider" min="1.0" max="2.4" step="0.1" value="1.5" /></div>
+        <div class="card-header-flex">
+          <h2 class="card-title">🔬 المختبرات الافتراضية التفاعلية</h2>
+          <button class="btn btn-outline btn-sm" id="toggleAllLabsBtn">عرض جميع المختبرات</button>
+        </div>
+        <div id="labsGradeNote" class="info-banner"></div>
+
+        <div class="grid-2" id="labsContainer">
+          <!-- Lab 1: Snell's Law Optics -->
+          <div class="lab-card" data-lab-grades="sec-2-sci,sec-1,lang-track">
+            <div class="q-header">
+              <h3 style="margin:0; font-size:1.05rem;">🔦 مختبر البصريات: قانون سنل وانكسار الضوء</h3>
+              <span class="badge">الفيزياء / اللغات</span>
+            </div>
+            <canvas id="snellCanvas" class="lab-canvas" width="480" height="240"></canvas>
+            <div id="snellReadout" class="rationale-box" style="margin-top:10px; font-weight:700;"></div>
+            <div class="filter-bar" style="margin-top:12px;">
+              <div class="form-group"><label>زاوية السقوط θ₁:</label><input type="range" id="incAngleSlider" min="0" max="85" value="45" /></div>
+              <div class="form-group"><label>معامل الانكسار n₁:</label><input type="range" id="n1Slider" min="1.0" max="2.4" step="0.1" value="1.0" /></div>
+              <div class="form-group"><label>معامل الانكسار n₂:</label><input type="range" id="n2Slider" min="1.0" max="2.4" step="0.1" value="1.5" /></div>
+            </div>
+          </div>
+
+          <!-- Lab 2: Ohm's Law & Electric Circuits -->
+          <div class="lab-card" data-lab-grades="prim-3-6,prep-1,prep-2,prep-3,sec-1,lang-track">
+            <div class="q-header">
+              <h3 style="margin:0; font-size:1.05rem;">⚡ مختبر الكهرباء: قانون أوم والدائرة البسيطة</h3>
+              <span class="badge badge-info">العلوم / الإعدادية</span>
+            </div>
+            <canvas id="ohmCanvas" class="lab-canvas" width="480" height="240"></canvas>
+            <div id="ohmReadout" class="rationale-box" style="margin-top:10px; font-weight:700;"></div>
+            <div class="filter-bar" style="margin-top:12px;">
+              <div class="form-group"><label>فرق الجهد V (فولت):</label><input type="range" id="voltSlider" min="2" max="24" step="1" value="12" /></div>
+              <div class="form-group"><label>المقاومة R (أوم):</label><input type="range" id="resSlider" min="2" max="20" step="1" value="4" /></div>
+            </div>
+          </div>
+
+          <!-- Lab 3: Geography Time Zones & Longitude -->
+          <div class="lab-card" data-lab-grades="sec-2-lit,prep-1,prep-2,prep-3,prim-3-6">
+            <div class="q-header">
+              <h3 style="margin:0; font-size:1.05rem;">🌍 المختبر الجغرافي: خطوط الطول وفروق التوقيت</h3>
+              <span class="badge badge-warn">الجغرافيا / الأدبي</span>
+            </div>
+            <canvas id="geoCanvas" class="lab-canvas" width="480" height="240"></canvas>
+            <div id="geoReadout" class="rationale-box" style="margin-top:10px; font-weight:700;"></div>
+            <div class="filter-bar" style="margin-top:12px;">
+              <div class="form-group"><label>خط الطول (شرقاً + / غرباً -):</label><input type="range" id="lonSlider" min="-120" max="120" step="15" value="30" /></div>
+            </div>
+          </div>
         </div>
       </div>
     </section>
+
+    <!-- Panel 4: Audio Studio -->
     <section class="section-panel" id="panel-audio">
-      <div class="card"><h2 class="card-title">🔊 الناطق الصوتي للمطالعة والنصوص واللغات</h2><div id="readingPassagesList"></div>
-      <div class="card" style="background:var(--surface-alt);"><select id="customTtsLang" style="margin-bottom:8px;"><option value="ar-SA">العربية</option><option value="en-US">English</option><option value="fr-FR">Français</option></select><textarea id="customTtsInput" rows="3" placeholder="اكتب أي فقرة للاستماع إليها..."></textarea><button class="btn btn-primary btn-sm" style="margin-top:8px;" id="speakCustomBtn">▶️ استمع للنص</button></div></div>
+      <div class="card">
+        <h2 class="card-title">🔊 الناطق الصوتي للمطالعة والنصوص واللغات</h2>
+        <div id="audioGradeNote" class="info-banner"></div>
+        <div id="readingPassagesList"></div>
+        <div class="card" style="background:var(--surface-alt); margin-top:14px;">
+          <h3 class="card-title" style="font-size:1rem;">🎙️ استمع لأي نص تكتبه بنفسك</h3>
+          <select id="customTtsLang" style="margin-bottom:8px;">
+            <option value="ar-SA">العربية</option>
+            <option value="en-US">English</option>
+            <option value="fr-FR">Français</option>
+          </select>
+          <textarea id="customTtsInput" rows="3" placeholder="اكتب أي فقرة للاستماع إليها بالنطق الصحيح..."></textarea>
+          <button class="btn btn-primary btn-sm" style="margin-top:8px;" id="speakCustomBtn">▶️ استمع للنص</button>
+        </div>
+      </div>
     </section>
-    <section class="section-panel" id="panel-mistakes"><div class="card"><h2 class="card-title">⚠️ الأخطاء الشائعة</h2><div class="grid-2" id="commonMistakesGrid"></div></div><div class="card"><h2 class="card-title">📊 انفوجرافيك القواعد الذهبية</h2><div class="grid-2" id="infographicsGrid"></div></div></section>
-    <section class="section-panel" id="panel-games"><div class="grid-2"><div class="card"><h2 class="card-title">⚡ تحدي السرعة</h2><div id="speedGameBox"></div></div><div class="card"><h2 class="card-title">🕵️ صائد الأخطاء</h2><div id="spotGameBox"></div></div></div></section>
-    <section class="section-panel" id="panel-suggestions"><div class="grid-2"><div class="card"><h2 class="card-title">🗳️ صوّت للميزات القادمة</h2><div id="suggestionsList"></div></div><div class="card"><h2 class="card-title">✍️ أضف مقترحك</h2><form id="addSuggestionForm"><div class="form-group" style="margin-bottom:10px;"><select id="sugGradeInput"><option value="الابتدائية">الابتدائية</option><option value="الإعدادية">الإعدادية</option><option value="الثانوية">الثانوية</option></select></div><div class="form-group" style="margin-bottom:10px;"><textarea id="sugTitleInput" rows="3" required placeholder="اكتب مقترحك هنا..."></textarea></div><button type="submit" class="btn btn-primary">إرسال المقترح</button></form></div></div></section>
+
+    <!-- Panel 5: Common Mistakes & Infographics -->
+    <section class="section-panel" id="panel-mistakes">
+      <div class="card">
+        <h2 class="card-title">⚠️ الأخطاء الشائعة وتصويبها</h2>
+        <div id="mistakesGradeNote" class="info-banner"></div>
+        <div class="grid-2" id="commonMistakesGrid"></div>
+      </div>
+      <div class="card">
+        <h2 class="card-title">📊 انفوجرافيك القواعد الذهبية</h2>
+        <div class="grid-2" id="infographicsGrid"></div>
+      </div>
+    </section>
+
+    <!-- Panel 6: Educational Games -->
+    <section class="section-panel" id="panel-games">
+      <div id="gamesGradeNote" class="info-banner"></div>
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">⚡ تحدي السرعة</h2>
+          <div id="speedGameBox"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">🕵️ صائد الأخطاء</h2>
+          <div id="spotGameBox"></div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Panel 7: Student Suggestions (Pre-Moderated) -->
+    <section class="section-panel" id="panel-suggestions">
+      <div class="grid-2">
+        <div class="card">
+          <h2 class="card-title">🗳️ صوّت للميزات القادمة (المعتمدة)</h2>
+          <div id="suggestionsList"></div>
+        </div>
+        <div class="card">
+          <h2 class="card-title">✍️ أضف مقترحك لتطوير البوابة</h2>
+          <form id="addSuggestionForm">
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="sugGradeInput">الصف / المرحلة الدراسية:</label>
+              <select id="sugGradeInput">
+                <option value="المرحلة الابتدائية">المرحلة الابتدائية الأزهرية</option>
+                <option value="الأول الإعدادي">الأول الإعدادي الأزهري</option>
+                <option value="الثاني الإعدادي">الثاني الإعدادي الأزهري</option>
+                <option value="الشهادة الإعدادية">الشهادة الإعدادية الأزهرية</option>
+                <option value="الأول الثانوي">الأول الثانوي الأزهري</option>
+                <option value="الثاني الثانوي علمي">الثاني الثانوي الأزهري - علمي</option>
+                <option value="الثاني الثانوي أدبي">الثاني الثانوي الأزهري - أدبي</option>
+                <option value="مسار اللغات">مسار اللغات (Languages)</option>
+              </select>
+            </div>
+            <div class="form-group" style="margin-bottom:10px;">
+              <label for="sugTitleInput">نص المقترح التعليمي:</label>
+              <textarea id="sugTitleInput" rows="3" required placeholder="اكتب مقترحك هنا (سيُراجع من الإدارة قبل النشر)..."></textarea>
+            </div>
+            <button type="submit" class="btn btn-primary">إرسال المقترح للمراجعة</button>
+          </form>
+        </div>
+      </div>
+    </section>
   </main>
-  <footer class="site-footer"><div class="container">بوابة امتحانات الأزهر الشريف التفاعلية — الإصدار الرابع المتكامل (2026–2027)</div></footer>
+
+  <footer class="site-footer">
+    <div class="container">بوابة امتحانات الأزهر الشريف التفاعلية — الإصدار المتكامل المربوط بالصفوف الدراسية (2026–2027)</div>
+  </footer>
+
   <script src="./data/curriculum-db.js"></script>
-  <script src="./js/app.js?v=7"></script>
+  <script src="./js/app.js?v=8"></script>
 </body>
 </html>
