@@ -3,592 +3,77 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بوابة الامتحانات الأزهرية التفاعلية 2026–2027 | جميع الصفوف والمواد الرسمية</title>
-  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
-  <style>
-    :root {
-      --primary: #0f5132;
-      --primary-dark: #093621;
-      --accent: #d4af37;
-      --bg: #f4f7f5;
-      --card: #ffffff;
-      --text: #1b2a24;
-      --muted: #5a6e65;
-      --border: #dce5e0;
-      --danger: #b42318;
-      --info: #026aa2;
-    }
-    * { box-sizing: border-box; margin: 0; padding: 0; }
-    body {
-      font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif;
-      background: var(--bg);
-      color: var(--text);
-      line-height: 1.65;
-    }
-    header {
-      background: linear-gradient(135deg, var(--primary-dark), var(--primary));
-      color: #fff;
-      padding: 2rem 1rem 2.5rem;
-      text-align: center;
-      border-bottom: 4px solid var(--accent);
-    }
-    header h1 { font-size: 1.85rem; margin-bottom: 0.4rem; }
-    header p { color: #e2efe8; max-width: 780px; margin: 0 auto 1.2rem; font-size: 1rem; }
-    .stats-bar {
-      display: flex; flex-wrap: wrap; justify-content: center; gap: 0.8rem;
-      max-width: 980px; margin: 0 auto;
-    }
-    .stat-pill {
-      background: rgba(255,255,255,0.12);
-      border: 1px solid rgba(255,255,255,0.25);
-      padding: 0.45rem 1rem;
-      border-radius: 999px;
-      font-size: 0.9rem;
-      font-weight: 600;
-    }
-    .stat-pill.visitor-pill {
-      background: rgba(212, 175, 55, 0.22);
-      border-color: var(--accent);
-      color: #fff8dc;
-    }
-    .container { max-width: 1180px; margin: 0 auto; padding: 1.25rem 1rem 3rem; }
-    .nav-tabs {
-      display: flex; flex-wrap: wrap; gap: 0.5rem; justify-content: center;
-      margin: -1.4rem auto 1.5rem; position: relative; z-index: 10;
-    }
-    .nav-tab {
-      background: var(--card); color: var(--primary-dark);
-      border: 2px solid var(--primary); padding: 0.55rem 1rem;
-      border-radius: 10px; font-weight: 700; cursor: pointer;
-      box-shadow: 0 3px 10px rgba(0,0,0,0.06); transition: 0.2s;
-      font-size: 0.9rem;
-    }
-    .nav-tab.active, .nav-tab:hover {
-      background: var(--primary); color: #fff;
-    }
-    .card {
-      background: var(--card); border: 1px solid var(--border);
-      border-radius: 14px; padding: 1.25rem; margin-bottom: 1.25rem;
-      box-shadow: 0 2px 8px rgba(15,81,50,0.04);
-    }
-    .section-title {
-      font-size: 1.2rem; color: var(--primary-dark);
-      margin-bottom: 0.8rem; display: flex; align-items: center; gap: 0.5rem;
-      border-bottom: 2px solid #ebf2ee; padding-bottom: 0.5rem;
-    }
-    .grade-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr));
-      gap: 0.75rem; margin-bottom: 1rem;
-    }
-    .grade-btn {
-      text-align: right; background: #f8fbf9; border: 2px solid var(--border);
-      border-radius: 12px; padding: 0.85rem 1rem; cursor: pointer; transition: 0.2s;
-    }
-    .grade-btn:hover { border-color: var(--primary); background: #eef6f1; }
-    .grade-btn.active {
-      border-color: var(--primary); background: #e6f4ec;
-      box-shadow: 0 0 0 3px rgba(15,81,50,0.12);
-    }
-    .grade-btn .stage { font-size: 0.78rem; color: var(--primary); font-weight: 700; }
-    .grade-btn .gtitle { font-size: 1rem; font-weight: 700; color: var(--text); margin: 0.15rem 0; }
-    .grade-btn .gmeta { font-size: 0.8rem; color: var(--muted); }
-    .filters-row {
-      display: flex; flex-wrap: wrap; gap: 0.75rem; align-items: center;
-      margin: 0.8rem 0 1rem; background: #f8fbf9; padding: 0.85rem; border-radius: 10px;
-    }
-    .filters-row select, .filters-row input {
-      padding: 0.5rem 0.75rem; border: 1px solid var(--border);
-      border-radius: 8px; font-size: 0.92rem; background: #fff;
-    }
-    .notice-box {
-      background: #fffbeb; border-right: 4px solid #d97706;
-      padding: 0.8rem 1rem; border-radius: 8px; margin-bottom: 1rem;
-      font-size: 0.92rem; color: #78350f;
-    }
-    .table-wrap { overflow-x: auto; }
-    table { width: 100%; border-collapse: collapse; min-width: 680px; }
-    th, td { padding: 0.75rem 0.85rem; border-bottom: 1px solid var(--border); text-align: right; }
-    th { background: var(--primary); color: #fff; font-weight: 700; font-size: 0.9rem; }
-    tr:nth-child(even) { background: #fafdfb; }
-    tr:hover { background: #eff7f2; }
-    .badge {
-      display: inline-block; padding: 0.2rem 0.55rem; border-radius: 6px;
-      font-size: 0.78rem; font-weight: 700;
-    }
-    .badge-cat { background: #e6f4ec; color: var(--primary-dark); }
-    .badge-lang { background: #e0f2fe; color: #0369a1; }
-    .btn {
-      display: inline-block; text-decoration: none; padding: 0.42rem 0.85rem;
-      border-radius: 8px; font-size: 0.85rem; font-weight: 700; cursor: pointer;
-      border: none; transition: 0.18s;
-    }
-    .btn-primary { background: var(--primary); color: #fff; }
-    .btn-primary:hover { background: var(--primary-dark); }
-    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary); margin-right: 0.3rem; }
-    .btn-outline:hover { background: #eef6f1; }
-    .btn-danger { background: #fee2e2; color: var(--danger); border: 1px solid #fca5a5; }
-    .hidden { display: none !important; }
-    .mindmap-grid {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(260px, 1fr)); gap: 1rem;
-    }
-    .mm-card {
-      border: 1px solid var(--border); border-radius: 12px; padding: 1rem;
-      background: linear-gradient(180deg, #ffffff, #f7fbf9);
-    }
-    .mm-card h4 { color: var(--primary); margin-bottom: 0.45rem; }
-    .mm-card ul { padding-right: 1.2rem; font-size: 0.9rem; color: var(--text); }
-    .mistake-item {
-      border-right: 4px solid var(--danger); background: #fef2f2;
-      padding: 0.85rem 1rem; border-radius: 8px; margin-bottom: 0.75rem;
-    }
-    .mistake-item strong { color: var(--danger); display: block; margin-bottom: 0.25rem; }
-    .game-box {
-      background: linear-gradient(135deg, #0f5132, #146c43); color: #fff;
-      border-radius: 14px; padding: 1.5rem; text-align: center;
-    }
-    .game-opts {
-      display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr));
-      gap: 0.65rem; margin-top: 1rem;
-    }
-    .game-opt {
-      background: rgba(255,255,255,0.14); color: #fff; border: 1px solid rgba(255,255,255,0.35);
-      padding: 0.75rem; border-radius: 10px; font-weight: 700; cursor: pointer;
-    }
-    .game-opt:hover { background: rgba(255,255,255,0.28); }
-    footer {
-      text-align: center; padding: 1.5rem 1rem; color: var(--muted);
-      font-size: 0.88rem; border-top: 1px solid var(--border); background: #fff;
-    }
-  </style>
+  <title>بوابة امتحانات الأزهر الشريف التفاعلية 2026–2027 | الإصدار المتكامل</title>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@500;700;800&display=swap" rel="stylesheet" />
+  <link rel="stylesheet" href="./assets/styles.css" />
 </head>
 <body>
-  <header>
-    <h1>بوابة الامتحانات الأزهرية التفاعلية (2026–2027)</h1>
-    <p>منصة مراجعة شاملة لجميع صفوف المرحلتين الإعدادية والثانوية الأزهرية (عام ونموذجي ولغات) مطابقة لجدول الامتحانات الرسمية المعتمد من قطاع المعاهد الأزهرية — أكثر من 96 سؤالاً بالشرح والتعليل لكل مادة.</p>
-    <div class="stats-bar">
-      <span class="stat-pill">8 صفوف وشعب دراسية</span>
-      <span class="stat-pill">144 مادة رسمية ولغات</span>
-      <span class="stat-pill">86 نموذج امتحان مجمع</span>
-      <span class="stat-pill">13,824 سؤال بالشرح والتعليل</span>
-      <span class="stat-pill visitor-pill">👁️ عداد الزوار: <span id="visitorCount">جاري التحديث...</span></span>
+  <header class="top-header">
+    <div class="container header-flex">
+      <div>
+        <h1 class="brand-title">🕌 بوابة امتحانات الأزهر الشريف التفاعلية (2026–2027)</h1>
+        <p class="brand-sub">بنك الأسئلة الشامل بأسباب الإجابات • الخرائط الشجرية • المختبرات الافتراضية • الناطق الصوتي</p>
+      </div>
+      <div class="header-badges">
+        <span class="stat-pill">👁️ الزيارات: <strong id="visitorCount">14,820</strong></span>
+        <span class="stat-pill">📝 المحلول: <strong id="solvedCount">0</strong></span>
+        <span class="stat-pill">🎯 الدقة: <strong id="accuracyRate">100%</strong></span>
+        <span class="stat-pill">⭐ النقاط: <strong id="studentPoints">0</strong></span>
+        <button class="icon-btn" id="toggleThemeBtn">🌓 المظهر</button>
+      </div>
     </div>
   </header>
-
-  <div class="container">
-    <div class="nav-tabs">
-      <button class="nav-tab active" onclick="switchTab('tab-schedule', this)">جدول الامتحانات والبنوك (144)</button>
-      <button class="nav-tab" onclick="switchTab('tab-models', this)">النماذج المجمعة (86)</button>
-      <button class="nav-tab" onclick="switchTab('tab-results', this); renderSavedResults();">📊 نتائجي وشهاداتي</button>
-      <button class="nav-tab" onclick="switchTab('tab-mindmaps', this)">الخرائط الذهنية</button>
-      <button class="nav-tab" onclick="switchTab('tab-mistakes', this)">الأخطاء الشائعة</button>
-      <button class="nav-tab" onclick="switchTab('tab-game', this)">العب وافهم</button>
-      <button class="nav-tab" onclick="switchTab('tab-audit', this)">فهرس الملفات</button>
+  <nav class="nav-bar">
+    <div class="container nav-tabs">
+      <button class="nav-tab active" data-target="panel-exams">📝 الامتحانات وبنك الأسئلة</button>
+      <button class="nav-tab" data-target="panel-mindmaps">🌳 الخرائط الذهنية الشجرية</button>
+      <button class="nav-tab" data-target="panel-labs">🔬 المختبرات الافتراضية</button>
+      <button class="nav-tab" data-target="panel-audio">🔊 الناطق الصوتي للمطالعة</button>
+      <button class="nav-tab" data-target="panel-mistakes">💡 الأخطاء الشائعة والانفوجرافيك</button>
+      <button class="nav-tab" data-target="panel-games">🎮 العب وافهم</button>
+      <button class="nav-tab" data-target="panel-suggestions">🗳️ اقتراحات الطلاب</button>
     </div>
-
-    <!-- TAB 1: Official Exam Schedule & Subject Banks -->
-    <div id="tab-schedule">
+  </nav>
+  <main class="container">
+    <section class="section-panel active" id="panel-exams">
       <div class="card">
-        <div class="section-title">1. اختر المرحلة والصف الدراسي</div>
-        <div class="grade-grid" id="gradeSelector"></div>
-
-        <div class="filters-row">
-          <label><strong>وضع التدريب:</strong></label>
-          <select id="modeSelect">
-            <option value="bank">بنك الأسئلة الشامل بالشرح والتعليل الفوري (96 سؤالاً)</option>
-            <option value="exam">محاكاة الامتحان الرسمي المؤقت</option>
-            <option value="mistakes">تدريب الأخطاء الشائعة وتصحيح المفاهيم</option>
-            <option value="game">تحدي السرعة (العب وافهم)</option>
-          </select>
-
-          <label><strong>المسار:</strong></label>
-          <select id="trackFilter" onchange="renderScheduleTable()">
-            <option value="all">جميع المسارات (عربي + لغات ونموذجي)</option>
-            <option value="عام">المعاهد الأزهرية (عربي)</option>
-            <option value="لغات">المعاهد النموذجية والخاصة (لغات)</option>
-          </select>
-
-          <label><strong>التصنيف:</strong></label>
-          <select id="catFilter" onchange="renderScheduleTable()">
-            <option value="all">جميع المواد</option>
-            <option value="شرعي">العلوم الشرعية</option>
-            <option value="عربي">العلوم العربية</option>
-            <option value="علمي">العلوم الطبيعية</option>
-            <option value="رياضيات">الرياضيات</option>
-            <option value="ثقافي">المواد الثقافية والاجتماعية</option>
-            <option value="لغات">اللغات والمستوى الرفيع</option>
-            <option value="تكنولوجيا">البرمجة وتكنولوجيا المعلومات</option>
-            <option value="أنشطة">التربية الفنية</option>
-          </select>
-
-          <input type="text" id="searchBox" placeholder="ابحث عن مادة..." oninput="renderScheduleTable()" />
+        <h2 class="card-title">🎯 اختر الصف الدراسي والمادة ووضع التدريب</h2>
+        <div id="curriculumBanner" class="curriculum-alert" style="display:none;"></div>
+        <div class="filter-bar">
+          <div class="form-group"><label>الصف الدراسي:</label><select id="gradeSelect"></select></div>
+          <div class="form-group"><label>المادة الدراسية:</label><select id="subjectSelect"></select></div>
+          <div class="form-group"><label>وضع الاختبار:</label><select id="modeSelect"><option value="training">وضع التدريب التفاعلي (يظهر سبب الإجابة فوراً)</option><option value="simulation">وضع محاكاة الامتحان الرسمي (بمؤقت)</option></select></div>
         </div>
-
-        <div id="gradeNotice" class="notice-box"></div>
-
-        <div class="section-title" id="tableHeading">2. جدول الامتحانات الرسمية والمواد المقررة</div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>اليوم والتاريخ الرسمي</th>
-                <th>موعد اللجنة</th>
-                <th>المادة الدراسية</th>
-                <th>التصنيف / المسار</th>
-                <th>عدد الأسئلة</th>
-                <th>بدء الاختبار والمراجعة</th>
-              </tr>
-            </thead>
-            <tbody id="scheduleBody"></tbody>
-          </table>
-        </div>
+        <button class="btn btn-primary" id="startExamBtn">🔄 تحديث الأسئلة وبدء الجلسة</button>
       </div>
-    </div>
-
-    <!-- TAB 2: Standalone 86 Model Exams -->
-    <div id="tab-models" class="hidden">
+      <div class="card"><h3 class="card-title">📌 روابط المراجعة المباشرة ونماذج الامتحانات</h3><div class="grid-3" id="directModelsGrid"></div></div>
+      <div id="examTimerBox" class="card" style="display:none; justify-content:space-between; align-items:center; background:var(--accent-light);"><strong>⏱️ الوقت المتبقي:</strong><span id="timerText" style="font-size:1.3rem; font-weight:800; color:var(--danger);">00:00</span></div>
+      <div id="examSummaryBox" class="card" style="display:none; border:2px solid var(--primary);"></div>
+      <div id="examWorkspace"></div>
+    </section>
+    <section class="section-panel" id="panel-mindmaps"><div class="card"><h2 class="card-title">🌳 الخرائط الذهنية الشجرية التفاعلية</h2><div id="mindMapContainer"></div></div></section>
+    <section class="section-panel" id="panel-labs">
       <div class="card">
-        <div class="section-title">النماذج الاسترشادية والاختبارات المجمعة (86 نموذجاً مستقلاً)</div>
-        <div class="filters-row">
-          <label><strong>تصفية حسب المرحلة:</strong></label>
-          <select id="modelGroupFilter" onchange="renderModelsTable()">
-            <option value="all">جميع الصفوف والمسارات (86 نموذجاً)</option>
-            <option value="الأول الإعدادي">الصف الأول الإعدادي</option>
-            <option value="الثاني الإعدادي">الصف الثاني الإعدادي</option>
-            <option value="الشهادة الإعدادية">الشهادة الإعدادية</option>
-            <option value="الأول الثانوي">الصف الأول الثانوي</option>
-            <option value="الثاني الثانوي علمي">الثاني الثانوي (علمي)</option>
-            <option value="الثاني الثانوي أدبي">الثاني الثانوي (أدبي)</option>
-            <option value="لغات ونموذجي">مسار اللغات والمعاهد النموذجية</option>
-          </select>
-          <input type="text" id="modelSearchBox" placeholder="ابحث في النماذج المجمعة..." oninput="renderModelsTable()" />
-        </div>
-        <div class="table-wrap">
-          <table>
-            <thead>
-              <tr>
-                <th>#</th>
-                <th>اسم النموذج والمادة</th>
-                <th>الصف / المسار</th>
-                <th>فتح النموذج</th>
-              </tr>
-            </thead>
-            <tbody id="modelsBody"></tbody>
-          </table>
+        <h2 class="card-title">🔦 مختبر الفيزياء الافتراضي: انكسار الضوء وقانون سنل</h2>
+        <canvas id="snellCanvas" class="lab-canvas" width="480" height="260"></canvas>
+        <div id="snellReadout" class="rationale-box" style="margin-top:10px; font-weight:700;"></div>
+        <div class="filter-bar" style="margin-top:12px;">
+          <div class="form-group"><label>زاوية السقوط θ₁:</label><input type="range" id="incAngleSlider" min="0" max="85" value="45" /></div>
+          <div class="form-group"><label>معامل الانكسار n₁:</label><input type="range" id="n1Slider" min="1.0" max="2.4" step="0.1" value="1.0" /></div>
+          <div class="form-group"><label>معامل الانكسار n₂:</label><input type="range" id="n2Slider" min="1.0" max="2.4" step="0.1" value="1.5" /></div>
         </div>
       </div>
-    </div>
-
-    <!-- TAB 3: Saved Student Results -->
-    <div id="tab-results" class="hidden">
-      <div class="card">
-        <div class="section-title" style="justify-content:space-between;">
-          <span>📊 سجل نتائجي وشهاداتي المحفوظة على هذا الجهاز</span>
-          <button class="btn btn-danger" onclick="clearSavedResults()">🗑️ مسح السجل</button>
-        </div>
-        <p style="margin-bottom:0.9rem; color:var(--muted); font-size:0.92rem;">يتم تسجيل نتائجك تلقائياً فور إنهاء أي اختبار في البوابة أو في النماذج المجمعة.</p>
-        <div id="savedResultsContainer"></div>
-      </div>
-    </div>
-
-    <!-- TAB 4: Mind Maps & Infographics -->
-    <div id="tab-mindmaps" class="hidden">
-      <div class="card">
-        <div class="section-title">الخرائط الذهنية والإنفوجرافيك — ملخصات مركزة ليلة الامتحان</div>
-        <div class="mindmap-grid">
-          <div class="mm-card">
-            <h4>خريطة الفقه وأصول الدين</h4>
-            <ul>
-              <li><strong>المياه عند الشافعية:</strong> طهور (مطلق)، طاهر غير مطهر (مستعمل/متغير)، نجس.</li>
-              <li><strong>المدود الفرعية:</strong> بسبب الهمز (متصل، منفصل، بدل) وبسبب السكون (عارض، لازم).</li>
-              <li><strong>التوحيد:</strong> الإلهيات (الواجب والمستحيل والجائز في حق الله)، النبوات، السمعيات.</li>
-            </ul>
-          </div>
-          <div class="mm-card">
-            <h4>خريطة النحو والصرف والبلاغة</h4>
-            <ul>
-              <li><strong>نواسخ الجملة الاسمية:</strong> كان وأخواتها (ترفع وتنصب)، كاد وأخواتها (خبرها جملة فعلية)، إن وأخواتها (تنصب وترفع).</li>
-              <li><strong>علم البيان:</strong> تشبيه (طرفان)، استعارة (حذف أحد الطرفين)، كناية، مجاز مرسل.</li>
-              <li><strong>الميزان الصرفي:</strong> قابل الأصول بـ (ف ع ل) وانقل حروف الزيادة كما هي.</li>
-            </ul>
-          </div>
-          <div class="mm-card">
-            <h4>إنفوجرافيك الفيزياء والعلوم المتكاملة</h4>
-            <ul>
-              <li><strong>قانون سنل:</strong> n₁ sin θ₁ = n₂ sin θ₂ | الزاوية الحرجة: sin φc = 1 / n.</li>
-              <li><strong>معادلة الاستمرارية:</strong> A₁ v₁ = A₂ v₂ (تتناسب السرعة عكسياً مع مربع نصف القطر).</li>
-              <li><strong>شذوذ الماء:</strong> أعلى كثافة للماء النقي (1 g/cm³) عند درجة 4°C بفضل الروابط الهيدروجينية.</li>
-            </ul>
-          </div>
-          <div class="mm-card">
-            <h4>خريطة الكيمياء والرياضيات والبرمجة</h4>
-            <ul>
-              <li><strong>أعداد الكم:</strong> n (الرئيسي)، l (0 إلى n-1)، ml (-l إلى +l)، ms (±1/2).</li>
-              <li><strong>قاعدة هوند:</strong> توزع الإلكترونات فرادى في أوربيتالات المستوى الفرعي قبل الازدواج.</li>
-              <li><strong>البرمجة والذكاء الاصطناعي:</strong> الحلقات التكرارية (for/while) والتعلم الخاضع للإشراف (Supervised).</li>
-            </ul>
-          </div>
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 5: Common Mistakes -->
-    <div id="tab-mistakes" class="hidden">
-      <div class="card">
-        <div class="section-title">أخطاء شائعة يقع فيها الطلاب في امتحانات الأزهر وتصحيحها</div>
-        <div class="mistake-item">
-          <strong>1. الفقه (المقارنة المذهبية):</strong>
-          الخلط بين فرائض الوضوء عند الشافعية (6 فرائض تشمل النية والترتيب) وعند الحنفية (4 فرائض فقط المذكورة في الآية).
-        </div>
-        <div class="mistake-item">
-          <strong>2. الفيزياء (الانعكاس الكلي):</strong>
-          الظن أن الانعكاس الكلي يحدث عند انتقال الضوء من الهواء إلى الزجاج؛ والصواب أنه يحدث فقط عند انتقال الضوء من وسط أكبر كثافة ضوئية إلى وسط أقل كثافة ضوئية.
-        </div>
-        <div class="mistake-item">
-          <strong>3. الكيمياء (أعداد الكم):</strong>
-          افتراض إمكانية تساوي عدد الكم الثانوي (l) مع عدد الكم الرئيسي (n)؛ والصواب أن أقصى قيمة لـ (l) هي (n - 1).
-        </div>
-        <div class="mistake-item">
-          <strong>4. النحو (أسلوب التعجب):</strong>
-          إعراب المتعجب منه بعد (ما أفعلَ) فاعلاً؛ والصواب أنه مفعول به منصوب دائماً في صيغة (ما أفعله).
-        </div>
-        <div class="mistake-item">
-          <strong>5. تحديث مواد الصف الثاني الثانوي علمي 2026–2027:</strong>
-          مادة التاريخ مقررة رسمياً على طلاب الصف الثاني الثانوي العلمي هذا العام، بينما تم إلغاء مادة الأحياء من الصف الثاني الثانوي العلمي.
-        </div>
-      </div>
-    </div>
-
-    <!-- TAB 6: Play & Understand Mini Game -->
-    <div id="tab-game" class="hidden">
-      <div class="game-box">
-        <h2 style="margin-bottom:0.4rem;">العب وافهم — تحدي المعلومات الأزهرية السريع</h2>
-        <p style="opacity:0.9; margin-bottom:1rem;">اختر الإجابة الصحيحة بأسرع وقت لرفع رصيد نقاطك!</p>
-        <div style="font-size:1.1rem; font-weight:700; margin-bottom:0.75rem;">النقاط: <span id="miniScore">0</span> | السؤال <span id="miniIdx">1</span></div>
-        <div id="miniQuestion" style="background:rgba(0,0,0,0.2); padding:1rem; border-radius:10px; font-size:1.05rem; font-weight:600;"></div>
-        <div class="game-opts" id="miniOptions"></div>
-        <div id="miniFeedback" style="margin-top:0.85rem; font-weight:700;"></div>
-      </div>
-    </div>
-
-    <!-- TAB 7: File & Link Manifest -->
-    <div id="tab-audit" class="hidden">
-      <div class="card">
-        <div class="section-title">فهرس التحقق من سلامة الروابط والملفات</div>
-        <p style="margin-bottom:0.8rem;">جميع الصفحات والبيانات تعمل بمسارات نسبية داخلية نظيفة 100% بدون أي روابط خارجية غير معتمدة، وتضم 144 صفحة مادة مستقلة + 86 نموذج امتحان مجمع + محرك الاختبار الموحد.</p>
-        <div id="manifestSummary"></div>
-      </div>
-    </div>
-  </div>
-
-  <footer>
-    بوابة الامتحانات الأزهرية التفاعلية 2026–2027 • جميع الصفوف والمواد مطابقة لجدول قطاع المعاهد الأزهرية الرسمي
-  </footer>
-
-  <script src="./data/catalog.js"></script>
-  <script>
-    const STANDALONE_EXAMS = [{"file": "./exams/lang-prep-english-french.html", "title": "اللغة الإنجليزية واللغة الفرنسية — المرحلة الإعدادية الأزهرية 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep1-math-en.html", "title": "Mathematics & Geometry (Prep 1 Language Institutes) — الرياضيات لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep1-science-en.html", "title": "Science (Prep 1 Language Institutes) — العلوم لغات + ترجمة عربية 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep2-math-en.html", "title": "Mathematics (Prep 2 Language Institutes) — الرياضيات لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep2-science-en.html", "title": "Science (Prep 2 Language Institutes) — العلوم لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep3-math-en.html", "title": "Mathematics (Prep 3 Language Institutes) — الرياضيات لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-prep3-science-en.html", "title": "Science (Prep 3 Language Institutes) — العلوم لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-sec1-integrated-sciences-en.html", "title": "Integrated Sciences (Sec 1 Language Institutes) — العلوم المتكاملة لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-sec1-math-en.html", "title": "Mathematics (Sec 1 Language Institutes) — الرياضيات لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-sec2-chemistry-en.html", "title": "Chemistry (Sec 2 Language Institutes) — الكيمياء لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-sec2-english-french-full.html", "title": "اللغة الإنجليزية (والمستوى الرفيع) واللغة الفرنسية — الثاني الثانوي 2026", "group": "لغات ونموذجي"}, {"file": "./exams/lang-sec2-physics-en.html", "title": "Physics (Sec 2 Language Institutes) — الفيزياء لغات 2026", "group": "لغات ونموذجي"}, {"file": "./exams/prep1-arabic.html", "title": "اللغة العربية — الورقة الأولى (النحو) — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-fiqh-shafii-deep.html", "title": "الفقه الشافعي الشامل (كتاب الطهارة) — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-math.html", "title": "الرياضيات (جبر وهندسة) — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-nahw-sarf-texts.html", "title": "اللغة العربية — الورقة الثانية (المطالعة والنصوص والكتابة) — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-science-compass-energy.html", "title": "العلوم المتكاملة (الجدول الدوري والطاقة والمغناطيسية) — الأول الإعدادي 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-science-social-en.html", "title": "العلوم والدراسات واللغة الإنجليزية — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-sharia.html", "title": "أصول الدين والفقه — الأول الإعدادي الأزهري 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-social-africa-pharaohs.html", "title": "الدراسات الاجتماعية (قارة إفريقيا والحضارة المصرية القديمة) — الأول الإعدادي 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep1-usul-din-deep.html", "title": "أصول الدين المتكامل (التوحيد والتفسير والحديث والسيرة) — الأول الإعدادي 2026", "group": "الأول الإعدادي"}, {"file": "./exams/prep2-arabic.html", "title": "اللغة العربية (نحو وصرف ومطالعة ونصوص) — الثاني الإعدادي الأزهري 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-fiqh-fasting-zakat.html", "title": "الفقه (أحكام الصيام والاعتكاف والزكاة) — الثاني الإعدادي الأزهري 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-math.html", "title": "الرياضيات (جبر وهندسة) — الثاني الإعدادي الأزهري 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-nahw-sarf-deep.html", "title": "النحو والصرف المتقدم (المعرب والمبني والتوابع والميزان) — الثاني الإعدادي 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-science-periodic-atmosphere.html", "title": "العلوم (الجدول الدوري والغلاف الجوي والحفريات) — الثاني الإعدادي 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-science-social.html", "title": "العلوم والدراسات الاجتماعية — الثاني الإعدادي الأزهري 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-sharia.html", "title": "أصول الدين والفقه — الثاني الإعدادي الأزهري 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-social-arab-world.html", "title": "الدراسات الاجتماعية (الوطن العربي والسيرة النبوية) — الثاني الإعدادي 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep2-usul-prophethood-sirah.html", "title": "أصول الدين (النبوات والتفسير والحديث والسيرة) — الثاني الإعدادي 2026", "group": "الثاني الإعدادي"}, {"file": "./exams/prep3-arabic.html", "title": "اللغة العربية (نحو وصرف ومطالعة ونصوص) — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-math.html", "title": "الرياضيات (جبر وحساب مثلثات وهندسة) — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-nahw-sarf-full.html", "title": "النحو والصرف الشامل (المنادى والبدل والمدح والممنوع من الصرف) — الشهادة الإعدادية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-science-motion-optics.html", "title": "العلوم (الحركة والمرايا والعدسات والانقسام الخلوي) — الشهادة الإعدادية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-science-social.html", "title": "العلوم والدراسات الاجتماعية — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-sharia.html", "title": "أصول الدين والفقه — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-social-world-modern-egypt.html", "title": "الدراسات الاجتماعية (جغرافية العالم وتاريخ مصر الحديث) — الشهادة الإعدادية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-tafsir-hadith-fiqh.html", "title": "التفسير والحديث والفقه — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/prep3-tawhid-samiyat.html", "title": "التوحيد والسيرة (السمعيات والبعث والحساب) — الشهادة الإعدادية الأزهرية 2026", "group": "الشهادة الإعدادية"}, {"file": "./exams/sec1-arabic.html", "title": "اللغة العربية (نحو وصرف وبلاغة وأدب ونصوص) — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-english.html", "title": "اللغة الإنجليزية — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-fiqh-usul.html", "title": "الفقه وأصول الفقه (العبادات ومبادئ أصول الفقه) — الأول الثانوي 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-history-geo.html", "title": "التاريخ والجغرافيا — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-integrated-sci-env.html", "title": "العلوم المتكاملة والبيئة (Integrated Sciences 2026) — الأول الثانوي الأزهري", "group": "الأول الثانوي"}, {"file": "./exams/sec1-integrated-sciences.html", "title": "العلوم المتكاملة (Integrated Sciences) — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-math-algebra-geo.html", "title": "الرياضيات المتقدمة (الأعداد المركبة والمثلثات والتشابه) — الأول الثانوي 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-math.html", "title": "الرياضيات (جبر وحساب مثلثات وهندسة) — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-nahw-sarf-balagha.html", "title": "النحو والصرف والبلاغة والأدب — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-sharia.html", "title": "العلوم الشرعية (فقه وتفسير وحديث وتوحيد) — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec1-tafsir-hadith-tawhid.html", "title": "التفسير وعلوم القرآن والحديث والتوحيد — الأول الثانوي الأزهري 2026", "group": "الأول الثانوي"}, {"file": "./exams/sec2-lit-adab.html", "title": "الأدب والنصوص — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-arud.html", "title": "العروض والقافية — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-balagha.html", "title": "البلاغة — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-english-paper1.html", "title": "اللغة الإنجليزية — الورقة الأولى — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-english-paper2.html", "title": "اللغة الإنجليزية — الورقة الثانية — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-fiqh.html", "title": "الفقه الشافعي — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-geography.html", "title": "الجغرافيا — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-hadith.html", "title": "الحديث — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-history.html", "title": "التاريخ — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-ict.html", "title": "تكنولوجيا المعلومات والاتصالات — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-logic.html", "title": "المنطق القديم — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-mutalaa.html", "title": "المطالعة والإنشاء — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-nahw.html", "title": "النحو — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-psychology.html", "title": "علم النفس — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-quran.html", "title": "القرآن الكريم — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-sarf.html", "title": "الصرف — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-tafsir.html", "title": "التفسير — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-lit-tawhid.html", "title": "التوحيد — الصف الثاني الثانوي الأزهري (أدبي) 2026", "group": "الثاني الثانوي أدبي"}, {"file": "./exams/sec2-sci-adab.html", "title": "الأدب والنصوص — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-applied-math.html", "title": "تطبيقات الرياضيات — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-balagha.html", "title": "البلاغة — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-chemistry.html", "title": "الكيمياء — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-english.html", "title": "اللغة الإنجليزية — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-fiqh-hanafi.html", "title": "الفقه الحنفي — الصف الثاني الثانوي الأزهري 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-fiqh-shafii.html", "title": "الفقه الشافعي — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-hadith.html", "title": "الحديث — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-ict.html", "title": "تكنولوجيا المعلومات والاتصالات — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-islamic-history-2026.html", "title": "التاريخ — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-mutalaa.html", "title": "المطالعة والإنشاء — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-nahw.html", "title": "النحو — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-physics.html", "title": "الفيزياء — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-pure-math.html", "title": "الرياضيات البحتة — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-quran.html", "title": "القرآن الكريم — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-sarf.html", "title": "الصرف — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-tafsir.html", "title": "التفسير — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}, {"file": "./exams/sec2-sci-tawhid.html", "title": "التوحيد — الصف الثاني الثانوي الأزهري (علمي) 2026", "group": "الثاني الثانوي علمي"}];
-    let currentGradeId = "sec2_sci";
-
-    // Visitor Counter (Cloud + Local Fallback)
-    async function initVisitorCounter() {
-      const el = document.getElementById("visitorCount");
-      const localKey = "azhar-portal-visits-local";
-      const sessionKey = "azhar-portal-visited-session";
-      let localVal = parseInt(localStorage.getItem(localKey) || "1240", 10);
-      const isNewSession = !sessionStorage.getItem(sessionKey);
-      if (isNewSession) {
-        localVal += 1;
-        localStorage.setItem(localKey, String(localVal));
-        sessionStorage.setItem(sessionKey, "1");
-      }
-      try {
-        const endpoint = isNewSession
-          ? "https://api.counterapi.dev/v1/abozaizon-azhar-exams/visits/up"
-          : "https://api.counterapi.dev/v1/abozaizon-azhar-exams/visits";
-        const res = await fetch(endpoint);
-        if (res.ok) {
-          const data = await res.json();
-          if (data && typeof data.count === "number") {
-            el.textContent = data.count.toLocaleString("ar-EG") + " زيارة";
-            return;
-          }
-        }
-      } catch (e) {}
-      el.textContent = localVal.toLocaleString("ar-EG") + " زيارة";
-    }
-
-    function switchTab(tabId, btn) {
-      ["tab-schedule", "tab-models", "tab-results", "tab-mindmaps", "tab-mistakes", "tab-game", "tab-audit"].forEach(id => {
-        document.getElementById(id).classList.add("hidden");
-      });
-      document.getElementById(tabId).classList.remove("hidden");
-      document.querySelectorAll(".nav-tab").forEach(b => b.classList.remove("active"));
-      btn.classList.add("active");
-    }
-
-    function renderGrades() {
-      const container = document.getElementById("gradeSelector");
-      container.innerHTML = "";
-      window.AZHAR_CATALOG.forEach(g => {
-        const btn = document.createElement("button");
-        btn.className = "grade-btn" + (g.id === currentGradeId ? " active" : "");
-        btn.innerHTML = `
-          <div class="stage">${g.stage}</div>
-          <div class="gtitle">${g.title}</div>
-          <div class="gmeta">${g.subjects.length} مادة • ${g.subjects.length * 96} سؤال</div>
-        `;
-        btn.onclick = () => {
-          currentGradeId = g.id;
-          renderGrades();
-          renderScheduleTable();
-        };
-        container.appendChild(btn);
-      });
-    }
-
-    function renderScheduleTable() {
-      const grade = window.AZHAR_CATALOG.find(g => g.id === currentGradeId);
-      if (!grade) return;
-      document.getElementById("gradeNotice").innerHTML = `<strong>فترة الامتحانات الرسمية (${grade.title}):</strong> ${grade.exam_period}<br/>${grade.notes}`;
-      document.getElementById("tableHeading").textContent = `2. جدول الامتحانات الرسمية والمواد المقررة — ${grade.title}`;
-
-      const trackVal = document.getElementById("trackFilter").value;
-      const catVal = document.getElementById("catFilter").value;
-      const qSearch = document.getElementById("searchBox").value.trim().toLowerCase();
-      const modeVal = document.getElementById("modeSelect").value;
-
-      const tbody = document.getElementById("scheduleBody");
-      tbody.innerHTML = "";
-
-      grade.subjects
-        .filter(s => (trackVal === "all" || s.track === trackVal))
-        .filter(s => (catVal === "all" || s.category === catVal))
-        .filter(s => (!qSearch || s.name.toLowerCase().includes(qSearch)))
-        .forEach(s => {
-          const tr = document.createElement("tr");
-          const examUrl = `./exam.html?grade=${encodeURIComponent(grade.id)}&subject=${encodeURIComponent(s.id)}&mode=${encodeURIComponent(modeVal)}`;
-          const staticUrl = `./grades/${grade.id}/${s.id}.html`;
-          tr.innerHTML = `
-            <td><strong>${s.day}</strong></td>
-            <td>${s.time}</td>
-            <td><strong>${s.name}</strong></td>
-            <td>
-              <span class="badge badge-cat">${s.category}</span>
-              ${s.track === "لغات" ? '<span class="badge badge-lang">لغات ونموذجي</span>' : ''}
-            </td>
-            <td><strong>${s.qCount} سؤالاً</strong></td>
-            <td>
-              <a class="btn btn-primary" href="${examUrl}">ابدأ الاختبار</a>
-              <a class="btn btn-outline" href="${staticUrl}">صفحة المادة</a>
-            </td>
-          `;
-          tbody.appendChild(tr);
-        });
-    }
-
-    function renderModelsTable() {
-      const grp = document.getElementById("modelGroupFilter").value;
-      const q = document.getElementById("modelSearchBox").value.trim().toLowerCase();
-      const tbody = document.getElementById("modelsBody");
-      tbody.innerHTML = "";
-      STANDALONE_EXAMS
-        .filter(item => grp === "all" || item.group === grp)
-        .filter(item => !q || item.title.toLowerCase().includes(q) || item.group.toLowerCase().includes(q))
-        .forEach((item, i) => {
-          const tr = document.createElement("tr");
-          tr.innerHTML = `
-            <td>${i + 1}</td>
-            <td><strong>${item.title}</strong></td>
-            <td><span class="badge badge-cat">${item.group}</span></td>
-            <td><a class="btn btn-primary" href="${item.file}">فتح النموذج</a></td>
-          `;
-          tbody.appendChild(tr);
-        });
-    }
-
-    function renderSavedResults() {
-      const box = document.getElementById("savedResultsContainer");
-      let history = [];
-      try {
-        history = JSON.parse(localStorage.getItem("azhar-exam-results-v1") || "[]");
-      } catch (e) { history = []; }
-      if (!Array.isArray(history) || history.length === 0) {
-        box.innerHTML = '<div class="notice-box">لا توجد نتائج محفوظة بعد. ابدأ أي اختبار واضغط على زر «إنهاء الاختبار وعرض النتيجة» لتسجيل درجتك وشهادتك هنا تلقائياً.</div>';
-        return;
-      }
-      let rows = history.map((r, idx) => {
-        const dt = r.date ? new Date(r.date).toLocaleDateString("ar-EG", { year: "numeric", month: "short", day: "numeric", hour: "2-digit", minute: "2-digit" }) : "-";
-        const gradeBadge = r.pct >= 90 ? "ممتاز 🌟" : r.pct >= 75 ? "جيد جداً 👏" : r.pct >= 60 ? "جيد 👍" : "يحتاج مراجعة 📖";
-        return `<tr>
-          <td>${idx + 1}</td>
-          <td><strong>${r.title || "اختبار أزهري"}</strong></td>
-          <td><strong>${r.score} / ${r.total}</strong></td>
-          <td><span class="badge badge-cat">${r.pct}% — ${gradeBadge}</span></td>
-          <td>${dt}</td>
-        </tr>`;
-      }).join("");
-      box.innerHTML = `<div class="table-wrap"><table>
-        <thead><tr><th>#</th><th>المادة / الاختبار</th><th>الدرجة</th><th>النسبة والتقدير</th><th>التاريخ</th></tr></thead>
-        <tbody>${rows}</tbody>
-      </table></div>`;
-    }
-
-    function clearSavedResults() {
-      localStorage.removeItem("azhar-exam-results-v1");
-      renderSavedResults();
-    }
-
-    // Mini game logic
-    const MINI_QS = [
-      { q: "ما حكم الماء المستعمل في رفع الحدث عند الإمام الشافعي؟", opts: ["طهور مطلق", "طاهر في نفسه غير مطهر لغيره", "نجس", "مكروه"], ans: 1 },
-      { q: "تصل كثافة الماء النقي إلى أقصى قيمة لها عند درجة حرارة:", opts: ["0°C", "4°C", "25°C", "100°C"], ans: 1 },
-      { q: "إذا كانت الزاوية الحرجة لوسط بالنسبة للهواء 30° فإن معامل انكساره يساوي:", opts: ["1.5", "2.0", "0.5", "1.73"], ans: 1 },
-      { q: "ما عدد الأوربيتالات في مستوى الطاقة الفرعي (d)؟", opts: ["3 أوربيتالات", "5 أوربيتالات", "7 أوربيتالات", "1 أوربيتال"], ans: 1 },
-      { q: "ما إعراب كلمة (السماءَ) في قولنا: (ما أجملَ السماءَ!)؟", opts: ["فاعل مرفوع", "مفعول به منصوب", "بدل منصوب", "خبر مرفوع"], ans: 1 }
-    ];
-    let miniPos = 0, miniScore = 0;
-    function loadMiniGame() {
-      const item = MINI_QS[miniPos % MINI_QS.length];
-      document.getElementById("miniIdx").textContent = miniPos + 1;
-      document.getElementById("miniQuestion").textContent = item.q;
-      document.getElementById("miniFeedback").textContent = "";
-      const box = document.getElementById("miniOptions");
-      box.innerHTML = "";
-      item.opts.forEach((opt, idx) => {
-        const b = document.createElement("button");
-        b.className = "game-opt";
-        b.textContent = opt;
-        b.onclick = () => {
-          if (idx === item.ans) {
-            miniScore += 10;
-            document.getElementById("miniScore").textContent = miniScore;
-            document.getElementById("miniFeedback").textContent = "أحسنت! إجابة صحيحة (+10 نقاط)";
-          } else {
-            document.getElementById("miniFeedback").textContent = `إجابة غير صحيحة — الصواب: ${item.opts[item.ans]}`;
-          }
-          setTimeout(() => { miniPos++; loadMiniGame(); }, 1100);
-        };
-        box.appendChild(b);
-      });
-    }
-
-    function renderAudit() {
-      let html = "<ul>";
-      window.AZHAR_CATALOG.forEach(g => {
-        html += `<li><strong>${g.title}</strong>: ملف البيانات <code>data/${g.id}.js</code> + عدد ${g.subjects.length} صفحة مادة مستقلة في <code>grades/${g.id}/</code> (${g.subjects.length * 96} سؤال).</li>`;
-      });
-      html += `<li><strong>النماذج الاسترشادية المجمعة:</strong> عدد ${STANDALONE_EXAMS.length} نموذج اختبار مستقل في مجلد <code>exams/</code>.</li>`;
-      html += "</ul>";
-      document.getElementById("manifestSummary").innerHTML = html;
-    }
-
-    initVisitorCounter();
-    renderGrades();
-    renderScheduleTable();
-    renderModelsTable();
-    renderSavedResults();
-    loadMiniGame();
-    renderAudit();
-  </script>
+    </section>
+    <section class="section-panel" id="panel-audio">
+      <div class="card"><h2 class="card-title">🔊 الناطق الصوتي للمطالعة والنصوص واللغات</h2><div id="readingPassagesList"></div>
+      <div class="card" style="background:var(--surface-alt);"><select id="customTtsLang" style="margin-bottom:8px;"><option value="ar-SA">العربية</option><option value="en-US">English</option><option value="fr-FR">Français</option></select><textarea id="customTtsInput" rows="3" placeholder="اكتب أي فقرة للاستماع إليها..."></textarea><button class="btn btn-primary btn-sm" style="margin-top:8px;" id="speakCustomBtn">▶️ استمع للنص</button></div></div>
+    </section>
+    <section class="section-panel" id="panel-mistakes"><div class="card"><h2 class="card-title">⚠️ الأخطاء الشائعة</h2><div class="grid-2" id="commonMistakesGrid"></div></div><div class="card"><h2 class="card-title">📊 انفوجرافيك القواعد الذهبية</h2><div class="grid-2" id="infographicsGrid"></div></div></section>
+    <section class="section-panel" id="panel-games"><div class="grid-2"><div class="card"><h2 class="card-title">⚡ تحدي السرعة</h2><div id="speedGameBox"></div></div><div class="card"><h2 class="card-title">🕵️ صائد الأخطاء</h2><div id="spotGameBox"></div></div></div></section>
+    <section class="section-panel" id="panel-suggestions"><div class="grid-2"><div class="card"><h2 class="card-title">🗳️ صوّت للميزات القادمة</h2><div id="suggestionsList"></div></div><div class="card"><h2 class="card-title">✍️ أضف مقترحك</h2><form id="addSuggestionForm"><div class="form-group" style="margin-bottom:10px;"><select id="sugGradeInput"><option value="الابتدائية">الابتدائية</option><option value="الإعدادية">الإعدادية</option><option value="الثانوية">الثانوية</option></select></div><div class="form-group" style="margin-bottom:10px;"><textarea id="sugTitleInput" rows="3" required placeholder="اكتب مقترحك هنا..."></textarea></div><button type="submit" class="btn btn-primary">إرسال المقترح</button></form></div></div></section>
+  </main>
+  <footer class="site-footer"><div class="container">بوابة امتحانات الأزهر الشريف التفاعلية — الإصدار الرابع المتكامل (2026–2027)</div></footer>
+  <script src="./data/curriculum-db.js"></script>
+  <script src="./js/app.js"></script>
 </body>
 </html>
