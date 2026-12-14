@@ -4,6 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>محرك الاختبارات التفاعلية وبنك الأسئلة | الأزهر 2026–2027</title>
+  <link rel="icon" href="./favicon.svg" type="image/svg+xml" />
   <style>
     :root {
       --primary: #0f5132;
@@ -41,11 +42,13 @@
       background: #fff; padding: 0.9rem; border-radius: 12px; border: 1px solid var(--border);
       margin-bottom: 1rem;
     }
-    .controls select, .controls button {
+    .controls select, .controls input, .controls button {
       padding: 0.5rem 0.9rem; border-radius: 8px; border: 1px solid var(--border);
-      font-size: 0.9rem; font-weight: 700; cursor: pointer;
+      font-size: 0.9rem; font-weight: 700;
     }
+    .controls select, .controls button { cursor: pointer; }
     .btn-green { background: var(--primary); color: #fff; border: none !important; }
+    .btn-outline { background: #fff; color: var(--primary); border: 1px solid var(--primary) !important; }
     .q-card {
       background: var(--card); border: 1px solid var(--border); border-radius: 14px;
       padding: 1.2rem; margin-bottom: 1rem; box-shadow: 0 2px 6px rgba(0,0,0,0.03);
@@ -74,10 +77,23 @@
       color: #fff; padding: 1rem 1.25rem; border-radius: 12px; margin-bottom: 1rem;
       display: flex; flex-wrap: wrap; justify-content: space-between; align-items: center; gap: 0.75rem;
     }
+    .result-panel {
+      display: none; background: #fff; border: 2px solid var(--primary);
+      border-radius: 14px; padding: 1.4rem; margin-top: 1.5rem; text-align: center;
+    }
+    .certificate {
+      margin-top: 1rem; padding: 1.4rem; border: 3px double var(--accent);
+      border-radius: 12px; background: #fafdfb;
+    }
+    .cert-name { font-size: 1.35rem; font-weight: 800; color: var(--primary-dark); margin: 0.5rem 0; }
+    @media print {
+      .no-print, .topbar, .controls, #questions-container { display: none !important; }
+      .result-panel { border: none; display: block !important; }
+    }
   </style>
 </head>
 <body>
-  <div class="topbar">
+  <div class="topbar no-print">
     <div><strong>بوابة الامتحانات الأزهرية 2026–2027</strong></div>
     <div style="display:flex; gap:0.5rem;">
       <a href="./index.html">العودة للجدول الرئيسي</a>
@@ -85,27 +101,36 @@
   </div>
 
   <div class="container">
-    <div class="header-card">
+    <div class="header-card no-print">
       <h1 id="subjTitle">جاري تحميل بيانات المادة...</h1>
       <div class="meta-pills" id="subjMeta"></div>
     </div>
 
-    <div class="score-banner">
+    <div class="score-banner no-print">
       <div><strong>النتيجة الفورية:</strong> <span id="scoreText">0 / 0</span></div>
       <div id="timerBox"><strong>المؤقت:</strong> <span id="timerText">مفتوح (تدريب بالشرح)</span></div>
     </div>
 
-    <div class="controls">
+    <div class="controls no-print">
+      <input type="text" id="studentName" placeholder="اسم الطالب/ة للشهادة..." />
       <label><strong>وضع العرض:</strong></label>
       <select id="viewMode" onchange="renderQuestions()">
         <option value="bank">بنك الأسئلة الكامل (96 سؤالاً بالشرح والتعليل)</option>
         <option value="exam">نموذج امتحان رسمي (25 سؤالاً عشوائياً)</option>
         <option value="mistakes">استعراض الأخطاء الشائعة والتعليل مباشرة</option>
       </select>
-      <button class="btn-green" onclick="resetQuiz()">إعادة المحاولة وترتيب الأسئلة</button>
+      <button class="btn-green" onclick="resetQuiz()">إعادة المحاولة</button>
     </div>
 
     <div id="questionsContainer"></div>
+
+    <div style="text-align:center; margin-top:1.5rem;" class="no-print">
+      <button class="btn-green" style="padding:0.85rem 2rem; font-size:1.05rem; border-radius:10px; cursor:pointer;" onclick="finishAndSaveResult()">
+        ✅ إنهاء الاختبار وحفظ النتيجة وعرض الشهادة
+      </button>
+    </div>
+
+    <div class="result-panel" id="resultPanel"></div>
   </div>
 
   <script>
@@ -116,6 +141,7 @@
     document.getElementById("viewMode").value = (initialMode === "exam" || initialMode === "mistakes") ? initialMode : "bank";
 
     let subjectData = null;
+    let currentList = [];
     let answeredCount = 0;
     let correctCount = 0;
     let timerInterval = null;
@@ -144,7 +170,7 @@
         document.getElementById("timerText").textContent = `${m}:${s < 10 ? "0" : ""}${s} دقيقة`;
         if (rem <= 0) {
           clearInterval(timerInterval);
-          alert("انتهى زمن الامتحان الرسمي! يمكنك مراجعة درجاتك والتعليل أسفل كل سؤال.");
+          finishAndSaveResult();
         }
       }, 1000);
     }
@@ -154,6 +180,7 @@
       const mode = document.getElementById("viewMode").value;
       const container = document.getElementById("questionsContainer");
       container.innerHTML = "";
+      document.getElementById("resultPanel").style.display = "none";
       answeredCount = 0;
       correctCount = 0;
       updateScore();
@@ -167,6 +194,7 @@
         if (timerInterval) clearInterval(timerInterval);
         document.getElementById("timerText").textContent = "مفتوح (تدريب تفاعلي بالشرح)";
       }
+      currentList = list;
 
       const isEnglish = subjectData.track === "لغات" || subjectData.subjectId.includes("english");
       container.dir = isEnglish ? "ltr" : "rtl";
@@ -232,6 +260,49 @@
           optsDiv.appendChild(btn);
         });
       });
+    }
+
+    function finishAndSaveResult() {
+      if (!subjectData || currentList.length === 0) return;
+      if (timerInterval) clearInterval(timerInterval);
+      const total = answeredCount > 0 ? answeredCount : currentList.length;
+      const pct = Math.round((correctCount / total) * 100);
+      const gradeText = pct >= 90 ? "ممتاز مع مرتبة الشرف 🌟" :
+                        pct >= 75 ? "جيد جداً 👏" :
+                        pct >= 60 ? "جيد 👍" : "يحتاج إلى مراجعة إضافية 📖";
+      const studentName = (document.getElementById("studentName").value || "").trim() || "طالب/ة الأزهر الشريف";
+      const examTitle = `${subjectData.subjectName} — ${subjectData.gradeTitle}`;
+      const today = new Date().toLocaleDateString("ar-EG", { year: "numeric", month: "long", day: "numeric" });
+
+      try {
+        const history = JSON.parse(localStorage.getItem("azhar-exam-results-v1") || "[]");
+        if (Array.isArray(history)) {
+          history.unshift({ title: examTitle, score: correctCount, total, pct, date: new Date().toISOString() });
+          localStorage.setItem("azhar-exam-results-v1", JSON.stringify(history.slice(0, 100)));
+        }
+      } catch (e) {}
+
+      const panel = document.getElementById("resultPanel");
+      panel.style.display = "block";
+      panel.innerHTML = `
+        <h3>📊 نتيجة التقييم النهائي</h3>
+        <p style="font-size:1.15rem; margin:0.5rem 0;">حصلت على <strong>${correctCount}</strong> من <strong>${total}</strong> (${pct}%) — التقدير: <strong>${gradeText}</strong></p>
+        <p style="color:#15803d; font-size:0.9rem;">✅ تم حفظ النتيجة في سجل «نتائجي وشهاداتي» بالصفحة الرئيسية.</p>
+        <div class="certificate">
+          <div style="color:#0f5132; font-weight:800; font-size:1.05rem;">الأزهر الشريف — بوابة الامتحانات التفاعلية 2026–2027</div>
+          <h2 style="margin:0.4rem 0;">شهادة تقدير وتفوق</h2>
+          <p>تُمنح هذه الشهادة للطالب / الطالبة:</p>
+          <div class="cert-name">${studentName.replace(/</g, "&lt;")}</div>
+          <p>لاجتياز اختبار: <strong>${examTitle}</strong></p>
+          <p>بدرجة <strong>${correctCount} / ${total} (${pct}%)</strong> — بتقدير عام: <strong>${gradeText}</strong></p>
+          <p style="font-size:0.85rem; color:#64748b; margin-top:0.8rem;">تاريخ الإصدار: ${today}</p>
+        </div>
+        <div style="margin-top:1rem; display:flex; gap:0.7rem; justify-content:center; flex-wrap:wrap;" class="no-print">
+          <button class="btn-green" style="padding:0.6rem 1.2rem; border-radius:8px;" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+          <button class="btn-outline" style="padding:0.6rem 1.2rem; border-radius:8px;" onclick="resetQuiz()">🔄 إعادة الاختبار</button>
+        </div>
+      `;
+      panel.scrollIntoView({ behavior: "smooth" });
     }
 
     function resetQuiz() {

@@ -14,5 +14,5 @@
 
 ## خطوات النشر على GitHub Pages (`abozaizon.github.io`)
 1. فك الضغط عن الملف المرفق.
-2. ارفع مجلد `azhar-exams` إلى المستودع `https://github.com/abozaizon/abozaizon.github.io`.
+2. ارفع محتويات مجلد `azhar-exams` إلى المسار الرئيسي للموقع.
 3. افتح الرابط المباشر: `https://abozaizon.github.io/azhar-exams/index.html`.
