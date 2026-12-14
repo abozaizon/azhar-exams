@@ -8,17 +8,111 @@
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
+<!-- GRADE-HUB-HEAD-START -->
 <link rel="stylesheet" href="assets/grade-hub.css">
+<!-- GRADE-HUB-HEAD-END -->
 </head>
-<body>
-<main id="gh-portal-root"></main>
+<body data-page="home">
+  <header id="siteHeader" class="site-header"></header>
 
-<footer id="siteFooter" class="site-footer"></footer>
-<script src="assets/exams-data.js"></script>
-<script src="assets/extra-data.js"></script>
-<script src="assets/labs.js"></script>
-<script src="assets/stats.js"></script>
-<script src="assets/suggestions.js"></script>
+  <main class="container">
+    <section class="hero-banner">
+      <div class="hero-badge">منصة تعليمية تفاعلية • جاهزة للرفع على GitHub Pages</div>
+      <h1 class="hero-title">اختبارات الأزهر الشريف التفاعلية لجميع المراحل والشعب</h1>
+      <p class="hero-desc">
+        تصفح الاختبارات الإعدادية والثانوية (الشعبة العلمية والأدبية) واللغات، وابدأ التدريب الفوري مع شرح أسباب الإجابات، أو اختبر نفسك في وضع الاختبار المباشر عبر روابط واضحة تعمل محلياً وعبر الاستضافة المجانية.
+      </p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="./exams.html">تصفح جميع الاختبارات</a>
+        <a class="btn btn-ghost-light" href="./exams/runner.html?exam=sec2-sci-physics&mode=training">ابدأ تدريب الفيزياء (2 ثانوي)</a>
+        <a class="btn btn-ghost-light" href="./review.html">مراجعة الأسئلة والتعليلات</a>
+      </div>
+    </section>
+
+    <section class="stats-row">
+      <div class="stat-card">
+        <div class="stat-value">10</div>
+        <div class="stat-label">نماذج اختبارات تفاعلية متكاملة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">60+</div>
+        <div class="stat-label">سؤالاً مرفقاً بسبب الإجابة</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">علمي / أدبي</div>
+        <div class="stat-label">يشمل التاريخ وبدون أحياء لثانية ثانوي</div>
+      </div>
+      <div class="stat-card">
+        <div class="stat-value">100%</div>
+        <div class="stat-label">روابط نسبية تعمل بدون خادم معقد</div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">اختر المرحلة الدراسية أو الشعبة</h2>
+          <p class="section-subtitle">انتقل مباشرة إلى الاختبارات المخصصة لمرحلتك وشعبتك</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <span class="badge badge-grade">المرحلة الإعدادية</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">الأول والثاني والشهادة الإعدادية</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">فقه حنفي، نحو عربي، أصول دين، هندسة وحساب مثلثات.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?grade=إعدادي">دخول اختبارات الإعدادي</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-track">الثانوي - الشعبة العلمية</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">فيزياء، كيمياء، رياضيات، وتاريخ</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">أسئلة محاكاة للمنهج الأزهري والنماذج مع إدراج التاريخ وإغفال الأحياء لثانية ثانوي.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?track=علمي">دخول اختبارات العلمي</a>
+        </div>
+
+        <div class="card">
+          <span class="badge badge-track">الثانوي الأدبي واللغات</span>
+          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">جغرافيا، تاريخ، ولغة إنجليزية</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">تدريبات متنوعة في الجغرافيا والتاريخ واللغة الإنجليزية مع تعليل فوري.</p>
+          <a class="btn btn-primary btn-sm" href="./exams.html?track=أدبي">دخول الأدبي واللغات</a>
+        </div>
+      </div>
+    </section>
+
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">أدوات مساعدة للمراجعة السريعة</h2>
+          <p class="section-subtitle">صفحات مباشرة دون تحويل خارجي غير مرغوب</p>
+        </div>
+      </div>
+      <div class="grid-3">
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--danger); margin-bottom:0.4rem;">أخطاء شائعة وتصحيحها</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">تنبيهات لأكثر الأخطاء تكراراً في الفيزياء والكيمياء والرياضيات والمواد الشرعية والعربية.</p>
+          <a class="btn btn-outline btn-sm" href="./mistakes.html">فتح الأخطاء الشائعة</a>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--primary); margin-bottom:0.4rem;">لعبة العب وافهم</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">اختبر سرعة ربطك بين المفاهيم العلمية والشرعية والقواعد المقررة بأسلوب تفاعلي.</p>
+          <a class="btn btn-outline btn-sm" href="./game.html">ابدأ اللعبة التفاعلية</a>
+        </div>
+        <div class="card">
+          <h3 style="font-size:1.08rem; font-weight:800; color:var(--accent); margin-bottom:0.4rem;">مراجعة الأسئلة والتعليلات</h3>
+          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">استعراض كامل للأسئلة والإجابات الصحيحة مع سبب كل إجابة في صفحة واحدة منظمة.</p>
+          <a class="btn btn-outline btn-sm" href="./review.html">فتح المراجعة الشاملة</a>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer id="siteFooter" class="site-footer"></footer>
+
+  <script src="./assets/exams-data.js"></script>
+  <script src="./assets/app.js"></script>
+  <script src="./assets/stats.js"></script>
+<!-- GRADE-HUB-BODY-START -->
 <script src="assets/grade-hub.js"></script>
+<!-- GRADE-HUB-BODY-END -->
 </body>
 </html>
