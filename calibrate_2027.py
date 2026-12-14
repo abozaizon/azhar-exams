@@ -78,14 +78,12 @@ for html_file in sorted(ROOT.rglob("*.html")):
     content = html_file.read_text(encoding="utf-8", errors="ignore")
     if html_file.name.lower() == "index.html":
         if "AZHAR_2027_INDEX_BANNER" not in content and "<body" in content:
-            content = re.sub(r"(<body[^>]*>)", r"\1
-" + INDEX_BANNER, content, count=1, flags=re.IGNORECASE)
+            content = re.sub(r"(<body[^>]*>)", r"\1\n" + INDEX_BANNER, content, count=1, flags=re.IGNORECASE)
             html_file.write_text(content, encoding="utf-8")
             updated += 1
     else:
         if MARKER not in content and "<body" in content:
-            content = re.sub(r"(<body[^>]*>)", r"\1
-" + INJECTED_WIDGET, content, count=1, flags=re.IGNORECASE)
+            content = re.sub(r"(<body[^>]*>)", r"\1\n" + INJECTED_WIDGET, content, count=1, flags=re.IGNORECASE)
             html_file.write_text(content, encoding="utf-8")
             updated += 1
 
