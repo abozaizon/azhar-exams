@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-v2027-visits-fix";
+const CACHE_NAME = "azhar-exams-pwa-2027-v7-21ac422803e1";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -14,7 +14,7 @@ const CORE_ASSETS = [
   "./assets/modern-enhancements.css",
   "./assets/app.js",
   "./assets/exams-data.js",
-  "./assets/azhar-relational-db.js?v=9a313776fea5",
+  "./assets/azhar-relational-db.js?v=21ac422803e1",
   "./assets/stats.js",
   "./assets/suggestions.js",
   "./assets/modern-core.js",
