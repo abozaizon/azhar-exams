@@ -1,0 +1,21 @@
+{
+  "name": "بوابة اختبارات الأزهر الشريف التفاعلية",
+  "short_name": "اختبارات الأزهر",
+  "description": "منصة تعليمية تفاعلية شاملة لجميع مراحل المعاهد الأزهرية واللغات تضم 165 نموذجًا ومادة و13,972 سؤالًا بالتعليل العلمي وتعمل بدون إنترنت.",
+  "start_url": "./index.html",
+  "scope": "./",
+  "display": "standalone",
+  "orientation": "any",
+  "dir": "rtl",
+  "lang": "ar",
+  "background_color": "#f6f8f7",
+  "theme_color": "#0f5132",
+  "icons": [
+    {
+      "src": "./assets/og-banner-v2.png",
+      "sizes": "1200x630",
+      "type": "image/png",
+      "purpose": "any"
+    }
+  ]
+}

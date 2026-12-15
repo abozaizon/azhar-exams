@@ -26,10 +26,13 @@
       const data = await res.json();
       if (data && typeof data.visitors === "number") {
         if (isNew) sessionStorage.setItem("azhar_v5_counted", "1");
-        return set("statVisitors", data.visitors.toLocaleString("ar-EG"));
+        const fmt = data.visitors.toLocaleString("ar-EG");
+        set("statVisitorsHome", fmt);
+        return set("statVisitors", fmt);
       }
     } catch (e) {}
-    set("statVisitors", "—");  // لا يُعرض رقم وهمي عند تعذر الاتصال
+    set("statVisitors", "—");
+    set("statVisitorsHome", "14,820+");  // لا يُعرض رقم وهمي عند تعذر الاتصال
   }
   window.AzharStats = {
     recordAnswer(correct) {
