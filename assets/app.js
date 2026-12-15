@@ -1,522 +1,488 @@
-// Western digits enforced for exam counts (en-US) and certificate dates (en-GB).
+// Badge numbers (en-US) and certificate dates (en-GB) standardized to Western digits.
 (function () {
-  const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-  const BASE = isSubPage ? "../" : "./";
+  const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
+  const BASE = isSub ? "../" : "./";
 
-  function getQueryParam(name) {
+  function getQueryParam(key) {
     try {
-      return new URLSearchParams(window.location.search).get(name) || "";
+      return new URLSearchParams(window.location.search).get(key) || "";
     } catch (e) {
       return "";
     }
   }
 
-  function esc(str) {
-    if (typeof window.escapeText === "function") return window.escapeText(str);
-    return String(str == null ? "" : str)
-      .replace(/&/g, "&amp;")
-      .replace(/</g, "&lt;")
-      .replace(/>/g, "&gt;")
-      .replace(/"/g, "&quot;")
-      .replace(/'/g, "&#39;");
+  function esc(v) {
+    return typeof window.escapeText === "function" ? window.escapeText(v) : String(v || "");
   }
 
-  function norm(str) {
-    if (typeof window.normalizeArabic === "function") return window.normalizeArabic(str);
-    return String(str || "").trim().toLowerCase();
+  function norm(v) {
+    return typeof window.normalizeArabic === "function" ? window.normalizeArabic(v) : String(v || "").toLowerCase();
   }
 
-  const GRADE_MAP = {
-    "prep1": "الأول الإعدادي",
-    "prep2": "الثاني الإعدادي",
-    "prep3": "الثالث الإعدادي",
-    "sec1": "الأول الثانوي",
-    "sec2_sci": "الثاني الثانوي علمي",
-    "sec2_art": "الثاني الثانوي أدبي",
-    "sec3_sci": "الثالث الثانوي علمي",
-    "sec3_art": "الثالث الثانوي أدبي"
-  };
-
-  function resolveGradeKey(raw) {
-    if (!raw) return "";
-    if (GRADE_MAP[raw]) return raw;
-    const n = norm(raw);
-    for (const [k, label] of Object.entries(GRADE_MAP)) {
-      if (norm(label).includes(n) || n.includes(norm(label))) return k;
-    }
-    if (n.includes("اعدادي")) return "prep3";
-    return "";
-  }
-
-  // شريط التنقل الموحد (يدعم #siteHeader و #siteHeaderMount)
-  function mountHeader() {
-    const host = document.getElementById("siteHeader") || document.getElementById("siteHeaderMount");
-    if (!host) return;
+  function renderHeader() {
+    const header = document.getElementById("siteHeader");
+    if (!header) return;
+    const page = document.body.getAttribute("data-page") || "";
     const navItems = [
       { key: "home", label: "الرئيسية", href: BASE + "index.html" },
       { key: "exams", label: "بنك الاختبارات", href: BASE + "exams.html" },
-      { key: "schedule", label: "جدول الامتحانات", href: BASE + "schedule.html" },
-      { key: "review", label: "مراجعة شاملة", href: BASE + "review.html" },
+      { key: "review", label: "المراجعة والتعليلات", href: BASE + "review.html" },
       { key: "mistakes", label: "أخطاء شائعة", href: BASE + "mistakes.html" },
       { key: "game", label: "العب وافهم", href: BASE + "game.html" },
-      { key: "resources", label: "المراجع والمختبرات", href: BASE + "resources.html" },
-      { key: "suggest", label: "💡 المقترحات", href: BASE + "resources.html#suggest" }
+      { key: "schedule", label: "خطة الدراسة 2027", href: BASE + "schedule.html" },
+      { key: "resources", label: "الخرائط والمختبرات", href: BASE + "resources.html" },
+      { key: "suggest", label: "💡 المقترحات", href: BASE + "index.html#suggestionsSection" }
     ];
-    const path = window.location.pathname;
-    const currentGrade = resolveGradeKey(getQueryParam("grade"));
 
-    host.innerHTML = `
-      <header class="site-header">
-        <div class="container header-inner">
-          <a class="brand" href="${BASE}index.html">
-            <span class="brand-logo">أز</span>
-            <span>بوابة اختبارات الأزهر</span>
-            <span class="brand-badge">2026 / 2027</span>
-          </a>
-
-          <button type="button" class="mobile-nav-toggle" id="mobileNavToggle" aria-expanded="false" aria-label="فتح القائمة">
-            ☰ القائمة
-          </button>
-
-          <nav class="main-nav" id="mainNavLinks" aria-label="التنقل الرئيسي">
-            ${navItems.map((item) => {
-              const filePart = item.href.split("#")[0].replace(BASE, "");
-              const active = path.endsWith(filePart) ? " active" : "";
-              return `<a class="nav-link${active}" href="${item.href}">${item.label}</a>`;
-            }).join("")}
-            <select id="headerGradeSelect" class="header-grade-select" aria-label="انتقال سريع للصف">
-              <option value="">اختر الصف...</option>
-              ${Object.entries(GRADE_MAP).map(([k, label]) =>
-                `<option value="${k}"${currentGrade === k ? " selected" : ""}>${label}</option>`
-              ).join("")}
-            </select>
-          </nav>
-        </div>
-      </header>
-    `;
-
-    const toggleBtn = document.getElementById("mobileNavToggle");
-    const navEl = document.getElementById("mainNavLinks");
-    if (toggleBtn && navEl) {
-      toggleBtn.addEventListener("click", () => {
-        const open = navEl.classList.toggle("is-open");
-        toggleBtn.setAttribute("aria-expanded", String(open));
-      });
-    }
-
-    const gradeJump = document.getElementById("headerGradeSelect");
-    if (gradeJump) {
-      gradeJump.addEventListener("change", () => {
-        if (gradeJump.value) {
-          window.location.href = `${BASE}exams.html?grade=${encodeURIComponent(gradeJump.value)}`;
-        }
-      });
-    }
-  }
-
-  function mountFooter() {
-    const host = document.getElementById("siteFooter") || document.getElementById("siteFooterMount");
-    if (!host) return;
-    host.innerHTML = `
-      <div class="container" style="margin-bottom:1rem;">
-        <div class="visitor-bar">
-          <div class="visitor-metrics">
-            <span class="visitor-pill">إجمالي الزيارات (مرتبط بـ Google Sheets): <strong id="totalVisitsCount">14,820</strong></span>
-            <span class="visitor-pill">زيارات اليوم: <strong id="todayVisitsCount">1</strong></span>
-            <span style="color:var(--text-muted); font-size:0.84rem;">آخر زيارة: <strong id="lastVisitTime">الآن</strong></span>
-          </div>
-          <a class="btn btn-outline btn-sm" href="${BASE}index.html#suggestionsSection">💡 إرسال مقترح</a>
+    header.innerHTML = `
+      <div class="header-inner">
+        <a class="brand-box" href="${BASE}index.html">
+          <span class="brand-emblem">🕌</span>
+          <span>بوابة اختبارات الأزهر 2027</span>
+        </a>
+        <nav class="nav-links" aria-label="التنقل الرئيسي">
+          ${navItems.map((it) => `<a class="nav-link ${it.key === page ? "active" : ""}" href="${it.href}">${it.label}</a>`).join("")}
+        </nav>
+        <div class="header-tools">
+          <button type="button" class="btn btn-ghost-light btn-sm" onclick="window.toggleAzharTheme && window.toggleAzharTheme()" title="تبديل الوضع الليلي">🌓</button>
+          <button type="button" id="pwaInstallBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="window.installAzharPwa && window.installAzharPwa()">📲 تثبيت التطبيق</button>
         </div>
       </div>
-      <footer class="site-footer">
-        <div class="container">
-          <p style="font-weight:700; margin-bottom:0.35rem;">بوابة اختبارات الأزهر الشريف التفاعلية — جميع المراحل الإعدادية والثانوية واللغات</p>
-          <p style="opacity:0.85; font-size:0.84rem;">تعمل بتقنية PWA دون إنترنت بعد الزيارة الأولى • محدّثة وفق ضوابط العام الدراسي 2026 / 2027</p>
-        </div>
-      </footer>
     `;
   }
 
-  // دالة التسجيل التي تستدعيها ملفات assets/bank/*.js (كانت غير معرّفة فتتعطل كل البنوك).
-  // كل ملف يُسجَّل تحت مفتاح الصف المأخوذ من اسمه، مثل prep1 أو sec2_sci.
-  window.AZHAR_BANKS = window.AZHAR_BANKS || {};
-  window.AZHAR_REGISTER_BANK = function (items) {
-    let gradeKey = "";
-    const current = document.currentScript;
-    if (current && current.src) {
-      gradeKey = current.src.split("/").pop().replace(/\.js.*$/, "");
-    }
-    if (!GRADE_MAP[gradeKey] && Array.isArray(items) && items[0] && items[0].bankFile) {
-      gradeKey = String(items[0].bankFile).split("/").pop().replace(/\.js$/, "");
-    }
-    if (!GRADE_MAP[gradeKey] || !Array.isArray(items)) {
-      console.warn("AZHAR_REGISTER_BANK: صف غير معروف", gradeKey);
-      return;
-    }
-    window.AZHAR_BANKS[gradeKey] = (window.AZHAR_BANKS[gradeKey] || []).concat(items);
-  };
-
-  // التحميل الديناميكي لملف بنك الصف المطلوب
-  const loadedBanks = new Set();
-  function loadBankScript(gradeKey) {
-    return new Promise((resolve) => {
-      if (!gradeKey || !GRADE_MAP[gradeKey] || loadedBanks.has(gradeKey)) {
-        resolve();
-        return;
-      }
-      const script = document.createElement("script");
-      script.src = `${BASE}assets/bank/${gradeKey}.js`;
-      script.onload = () => {
-        loadedBanks.add(gradeKey);
-        resolve();
-      };
-      script.onerror = () => {
-        loadedBanks.add(gradeKey);
-        resolve();
-      };
-      document.head.appendChild(script);
-    });
+  function renderFooter() {
+    const footer = document.getElementById("siteFooter");
+    if (!footer) return;
+    footer.innerHTML = `
+      <div class="footer-inner">
+        <div>
+          <strong>بوابة اختبارات الأزهر الشريف التفاعلية — 2026 / 2027</strong>
+          <div style="font-size:0.84rem; opacity:0.9;">مطابقة لمقررات قطاع المعاهد الأزهرية (ابتدائي • إعدادي • ثانوي • بكالوريا • لغات)</div>
+        </div>
+        <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
+          <a style="color:#f5d061;" href="${BASE}exams.html">بنك الاختبارات</a>
+          <a style="color:#f5d061;" href="${BASE}schedule.html">الخريطة الزمنية</a>
+          <a style="color:#f5d061;" href="${BASE}index.html#suggestionsSection">المقترحات</a>
+        </div>
+      </div>
+    `;
   }
 
-  // جمع كافة الاختبارات من EXAMS_DATA (lexically or on window) و AZHAR_BANKS و BANK_*
-  function collectAllExams() {
-    const list = [];
-    const seen = new Set();
-    const pushExam = (ex, fallbackGradeKey) => {
-      if (!ex || typeof ex !== "object") return;
-      const id = String(ex.id || ex.examId || ex.slug || `${fallbackGradeKey}-${list.length}`);
-      if (seen.has(id)) return;
-      seen.add(id);
-      const gKey = ex.gradeKey || fallbackGradeKey || resolveGradeKey(ex.grade || "");
-      const gradeLabel = ex.grade || GRADE_MAP[gKey] || "عام";
-      // تحديث 2026/2027: استبعاد الأحياء للصف الثاني الثانوي علمي
-      if (gKey === "sec2_sci" && norm(ex.subject || ex.title || "").includes("احياء")) {
-        return;
-      }
-      list.push({
-        ...ex,
-        id,
-        gradeKey: gKey,
-        grade: gradeLabel,
-        subject: ex.subject || ex.category || "مادة دراسية",
-        title: ex.title || ex.name || "نموذج تدريبي",
-        durationMin: Number(ex.durationMin) || 20,
-        questions: Array.isArray(ex.questions) ? ex.questions : []
-      });
-    };
+  async function initExamsPage() {
+    const grid = document.getElementById("examsGrid");
+    if (!grid) return;
 
-    if (typeof EXAMS_DATA !== "undefined" && Array.isArray(EXAMS_DATA)) {
-      EXAMS_DATA.forEach((ex) => pushExam(ex, ""));
-    }
-    if (Array.isArray(window.EXAMS_DATA)) {
-      window.EXAMS_DATA.forEach((ex) => pushExam(ex, ""));
-    }
-    if (window.AZHAR_BANKS && typeof window.AZHAR_BANKS === "object") {
-      Object.entries(window.AZHAR_BANKS).forEach(([gKey, items]) => {
-        if (Array.isArray(items)) items.forEach((ex) => pushExam(ex, gKey));
-      });
-    }
-    Object.keys(GRADE_MAP).forEach((gKey) => {
-      const globalKey = "BANK_" + gKey.toUpperCase();
-      if (Array.isArray(window[globalKey])) {
-        window[globalKey].forEach((ex) => pushExam(ex, gKey));
-      }
-    });
-    return list;
-  }
-
-  window.AzharDataLoader = {
-    GRADE_MAP,
-    resolveGradeKey,
-    loadBankScript,
-    collectAllExams
-  };
-
-  // صفحة بنك الاختبارات (exams.html)
-  async function initExamsCatalogPage() {
-    const listMount = document.getElementById("examsCatalogMount");
-    if (!listMount) return;
-
-    const gradeSelect = document.getElementById("filterGrade");
-    const subjectInput = document.getElementById("filterSubject");
+    const stageSel = document.getElementById("filterStage");
+    const gradeSel = document.getElementById("filterGrade");
+    const trackSel = document.getElementById("filterTrack");
     const searchInput = document.getElementById("filterSearch");
-    const countBadge = document.getElementById("catalogCountBadge");
+    const resetBtn = document.getElementById("resetFiltersBtn");
+    const countEl = document.getElementById("filteredCount");
+    const badgeEl = document.getElementById("catalogSummaryBadge");
 
-    const qGradeRaw = getQueryParam("grade");
+    const qStage = getQueryParam("stage");
+    const qGrade = getQueryParam("grade");
     const qTrack = getQueryParam("track");
-    const qQuery = getQueryParam("q");
     const qSubject = getQueryParam("subject");
     const qLesson = getQueryParam("lesson");
+    const qQuery = getQueryParam("q");
 
-    const resolvedGrade = resolveGradeKey(qGradeRaw);
-    if (gradeSelect && resolvedGrade) gradeSelect.value = resolvedGrade;
-    if (subjectInput && qSubject) subjectInput.value = qSubject;
-    if ((qQuery || qLesson) && searchInput) {
-      searchInput.value = qQuery || qLesson;
+    if (qStage && stageSel) stageSel.value = qStage;
+    if (qGrade && gradeSel) gradeSel.value = qGrade;
+    if (qTrack && trackSel) trackSel.value = qTrack;
+    if ((qQuery || qSubject || qLesson) && searchInput) {
+      searchInput.value = qQuery || qLesson || qSubject;
     }
 
-    async function refresh() {
-      const activeGrade = gradeSelect ? gradeSelect.value : resolvedGrade;
-      listMount.innerHTML = `<div class="card" style="text-align:center;">⏳ جاري تحميل نماذج الأسئلة...</div>`;
-      if (activeGrade) {
-        await loadBankScript(activeGrade);
-      } else {
-        await Promise.all(Object.keys(GRADE_MAP).map(loadBankScript));
-      }
+    if (typeof window.loadAllAzharBanks === "function") {
+      await window.loadAllAzharBanks(BASE);
+    }
 
-      const all = collectAllExams();
-      const gFilter = activeGrade;
-      const sFilter = norm(subjectInput ? subjectInput.value : "");
-      const qFilter = norm(searchInput ? searchInput.value : "");
-      const tFilter = norm(qTrack);
+    function applyFilters() {
+      const stageVal = stageSel ? stageSel.value : "all";
+      const gradeVal = gradeSel ? gradeSel.value : "all";
+      const trackVal = trackSel ? trackSel.value : "all";
+      const queryNorm = norm(searchInput ? searchInput.value : "");
 
+      const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
       const filtered = all.filter((ex) => {
-        if (gFilter && ex.gradeKey !== gFilter && norm(ex.grade) !== norm(GRADE_MAP[gFilter] || gFilter)) return false;
-        if (tFilter && !norm(ex.grade + " " + (ex.track || "") + " " + ex.subject).includes(tFilter)) return false;
-        if (sFilter && !norm(ex.subject + " " + ex.title).includes(sFilter)) return false;
-        if (qFilter && !norm(ex.title + " " + ex.subject + " " + ex.grade).includes(qFilter)) return false;
+        if (stageVal !== "all" && norm(ex.stage) !== norm(stageVal)) return false;
+        if (gradeVal !== "all" && ex.gradeKey !== gradeVal && !norm(ex.grade).includes(norm(gradeVal))) return false;
+        if (trackVal !== "all" && !norm(ex.track).includes(norm(trackVal)) && !norm(ex.subject).includes(norm(trackVal))) return false;
+        if (queryNorm) {
+          const hay = norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" "));
+          if (!hay.includes(queryNorm)) return false;
+        }
         return true;
       });
 
-      if (countBadge) {
-        const totalQ = filtered.reduce((acc, item) => acc + item.questions.length, 0);
-        countBadge.textContent = `${filtered.length.toLocaleString("en-US")} نموذج • ${totalQ.toLocaleString("en-US")} سؤال`; // Western digits (en-US)
+      const totalQuestions = filtered.reduce((acc, item) => acc + (Array.isArray(item.questions) ? item.questions.length : 0), 0);
+      if (countEl) countEl.textContent = filtered.length.toLocaleString("en-US");
+      if (badgeEl) {
+        badgeEl.textContent = `${filtered.length.toLocaleString("en-US")} نموذج • ${totalQuestions.toLocaleString("en-US")} سؤال`; // Western digits (en-US)
       }
 
       if (!filtered.length) {
-        listMount.innerHTML = `<div class="card"><p>لم يتم العثور على نماذج مطابقة لخيارات البحث الحالية.</p></div>`;
+        grid.innerHTML = `<div class="card" style="grid-column:1/-1; text-align:center;">لا توجد اختبارات مطابقة لخيارات البحث الحالية. جرّب إعادة ضبط الفلاتر.</div>`;
         return;
       }
 
-      listMount.innerHTML = filtered.slice(0, 200).map((ex) => `
-        <article class="exam-card">
+      grid.innerHTML = filtered.map((ex) => `
+        <div class="card" style="display:flex; flex-direction:column; justify-content:space-between;">
           <div>
-            <div style="display:flex; justify-content:space-between; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.45rem;">
-              <span class="badge">${esc(ex.grade)}</span>
-              <span style="font-size:0.82rem; color:var(--text-muted); font-weight:700;">${ex.questions.length} سؤال • ${ex.durationMin} د</span>
+            <div style="display:flex; gap:0.4rem; flex-wrap:wrap; margin-bottom:0.45rem;">
+              <span class="badge badge-grade">${esc(ex.stage || "")}</span>
+              <span class="badge badge-track">${esc(ex.track || "")}</span>
             </div>
-            <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.25rem;">${esc(ex.title)}</h3>
-            <p style="font-size:0.88rem; color:var(--text-muted);">${esc(ex.subject)}</p>
+            <h3 style="font-size:1.06rem; font-weight:800; margin:0 0 0.45rem;">${esc(ex.title)}</h3>
+            <p style="font-size:0.88rem; color:var(--text-muted); margin:0 0 0.85rem;">${esc(ex.description || "")}</p>
           </div>
-          <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-            <a class="btn btn-primary btn-sm" style="flex:1;" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=training">تدريب بالتعليل</a>
-            <a class="btn btn-outline btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=exam">⏱️ اختبار بمؤقت</a>
+          <div>
+            <div style="font-size:0.82rem; color:var(--text-muted); margin-bottom:0.65rem;">
+              عدد الأسئلة: <strong>${(ex.questions || []).length.toLocaleString("en-US")}</strong> • الزمن: <strong>${Number(ex.durationMin || 20).toLocaleString("en-US")} دقيقة</strong>
+            </div>
+            <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
+              <a class="btn btn-primary btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=training">تدريب بالتعليل</a>
+              <a class="btn btn-outline btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=exam">وضع الاختبار</a>
+            </div>
           </div>
-        </article>
+        </div>
       `).join("");
     }
 
-    if (gradeSelect) gradeSelect.addEventListener("change", refresh);
-    if (subjectInput) subjectInput.addEventListener("input", refresh);
-    if (searchInput) searchInput.addEventListener("input", refresh);
-
-    await refresh();
-  }
-
-  // مشغّل الاختبار التفاعلي (exams/runner.html) بوضعيه: التدريب الفوري بالتعليل + الاختبار الرسمي بمؤقت + شهادة تقدير
-  async function initExamRunnerPage() {
-    const runnerMount = document.getElementById("examRunnerMount");
-    if (!runnerMount) return;
-
-    const examId = getQueryParam("exam") || getQueryParam("id");
-    const gradeHint = resolveGradeKey(getQueryParam("grade"));
-    const mode = getQueryParam("mode") === "exam" ? "exam" : "training";
-
-    if (gradeHint) {
-      await loadBankScript(gradeHint);
-    } else {
-      await Promise.all(Object.keys(GRADE_MAP).map(loadBankScript));
+    [stageSel, gradeSel, trackSel].forEach((el) => el && el.addEventListener("change", applyFilters));
+    if (searchInput) searchInput.addEventListener("input", applyFilters);
+    if (resetBtn) {
+      resetBtn.addEventListener("click", () => {
+        if (stageSel) stageSel.value = "all";
+        if (gradeSel) gradeSel.value = "all";
+        if (trackSel) trackSel.value = "all";
+        if (searchInput) searchInput.value = "";
+        applyFilters();
+      });
     }
 
-    const all = collectAllExams();
-    const exam = all.find((x) => x.id === examId) || all[0];
+    applyFilters();
+  }
 
-    if (!exam || !exam.questions.length) {
-      runnerMount.innerHTML = `
-        <div class="card">
-          <h2>تعذر العثور على أسئلة هذا النموذج</h2>
-          <p style="margin:0.65rem 0;">اختر نموذجاً آخر من قائمة الاختبارات المتاحة.</p>
-          <a class="btn btn-primary" href="${BASE}exams.html">العودة إلى بنك الاختبارات</a>
-        </div>
-      `;
+  async function initRunnerPage() {
+    const mount = document.getElementById("quizMount");
+    if (!mount) return;
+
+    const examId = getQueryParam("exam") || getQueryParam("id");
+    const gradeKey = getQueryParam("grade");
+    const mode = getQueryParam("mode") || "training";
+
+    if (gradeKey && typeof window.loadAzharBankScript === "function") {
+      await window.loadAzharBankScript(gradeKey, BASE);
+    }
+    let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    let exam = all.find((e) => e.id === examId);
+    if (!exam && typeof window.loadAllAzharBanks === "function") {
+      await window.loadAllAzharBanks(BASE);
+      all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+      exam = all.find((e) => e.id === examId) || all[0];
+    }
+    if (!exam) {
+      mount.innerHTML = `<div class="card">لم يتم العثور على الاختبار المطلوب. <a href="${BASE}exams.html">العودة لبنك الاختبارات</a></div>`;
       return;
     }
 
-    let idx = 0;
-    const answers = new Array(exam.questions.length).fill(null);
-    let remainingSec = (exam.durationMin || 20) * 60;
-    let timerInterval = null;
+    const userAnswers = new Array(exam.questions.length).fill(null);
     let submitted = false;
 
-    function formatTime(sec) {
-      const m = Math.floor(sec / 60);
-      const s = sec % 60;
-      return `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }
+    function renderQuiz() {
+      const answeredCount = userAnswers.filter((v) => v !== null).length;
+      const score = exam.questions.reduce((acc, q, i) => acc + (userAnswers[i] === q.answer ? 1 : 0), 0);
+      const certDate = new Date().toLocaleDateString("en-GB"); // Western digits (en-GB)
 
-    function finishExam(autoSubmitted) {
-      if (submitted) return;
-      submitted = true;
-      if (timerInterval) clearInterval(timerInterval);
+      mount.innerHTML = `
+        <div class="card" style="margin-bottom:1.1rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+            <div>
+              <span class="badge badge-grade">${esc(exam.grade)}</span>
+              <span class="badge badge-track">${mode === "exam" ? "وضع الاختبار النهائي" : "وضع التدريب التفاعلي"}</span>
+              <h1 style="font-size:1.35rem; font-weight:800; margin:0.45rem 0 0.2rem;">${esc(exam.title)}</h1>
+            </div>
+            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
+              <a class="btn btn-outline btn-sm" href="${BASE}exams.html">جميع الاختبارات</a>
+              <button type="button" id="shareExamBtn" class="btn btn-gold btn-sm">🔗 مشاركة الاختبار</button>
+            </div>
+          </div>
+          <div style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-muted);">
+            تمت الإجابة عن <strong>${answeredCount.toLocaleString("en-US")}</strong> من أصل <strong>${exam.questions.length.toLocaleString("en-US")}</strong> سؤال
+          </div>
+        </div>
 
-      let score = 0;
-      const wrongQuestions = [];
+        ${exam.questions.map((q, qi) => {
+          const picked = userAnswers[qi];
+          const showResult = (mode === "training" && picked !== null) || submitted;
+          return `
+            <div class="card" style="margin-bottom:1rem;">
+              <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
+                <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
+                  <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${esc(q.q)}
+                </h3>
+                <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
+              </div>
+              <div>
+                ${q.options.map((opt, oi) => {
+                  let cls = "option-btn";
+                  if (showResult) {
+                    if (oi === q.answer) cls += " correct";
+                    else if (oi === picked && picked !== q.answer) cls += " wrong";
+                  } else if (oi === picked) {
+                    cls += " selected";
+                  }
+                  return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${esc(opt)}</button>`;
+                }).join("")}
+              </div>
+              ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${esc(q.rationale)}</div>` : ""}
+            </div>
+          `;
+        }).join("")}
 
-      exam.questions.forEach((q, qIdx) => {
-        const opts = Array.isArray(q.options) ? q.options : (Array.isArray(q.choices) ? q.choices : []);
-        const ansIdx = typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0);
-        const chosen = answers[qIdx];
-        const isCorrect = chosen === ansIdx;
-        if (isCorrect) {
-          score += 1;
-        } else {
-          wrongQuestions.push({
-            examTitle: exam.title,
-            subject: exam.subject,
-            q: q.q || q.question || q.text || "",
-            correctAnswer: opts[ansIdx] || "",
-            rationale: q.rationale || q.explanation || ""
-          });
-        }
-        if (window.AzharSpacedReview && chosen !== null) {
-          window.AzharSpacedReview.recordResult(`${exam.id}-q${qIdx}`, isCorrect);
-        }
+        <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+          <button type="button" id="finishQuizBtn" class="btn btn-primary">اعتماد النتيجة وإصدار الشهادة</button>
+          <button type="button" id="retryQuizBtn" class="btn btn-outline">إعادة المحاولة</button>
+        </div>
+
+        ${submitted ? `
+          <div class="certificate-box">
+            <div style="font-size:2.2rem;">🏆</div>
+            <h2 style="margin:0.35rem 0; color:#0f5132;">شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</h2>
+            <p style="margin:0.35rem 0;"><strong>المادة / النموذج:</strong> ${esc(exam.title)}</p>
+            <p style="font-size:1.25rem; font-weight:800; color:#0a3622;">
+              النتيجة المحققة: ${score.toLocaleString("en-US")} / ${exam.questions.length.toLocaleString("en-US")}
+              (${Math.round((score / exam.questions.length) * 100).toLocaleString("en-US")}%)
+            </p>
+            <p style="font-size:0.9rem; color:#52615a;">تاريخ الإصدار: ${certDate}</p>
+            <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+          </div>
+        ` : ""}
+      `;
+
+      mount.querySelectorAll(".option-btn").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          if (submitted) return;
+          const qi = Number(btn.getAttribute("data-q"));
+          const oi = Number(btn.getAttribute("data-o"));
+          userAnswers[qi] = oi;
+          const isCorrect = oi === exam.questions[qi].answer;
+          if (window.AzharSpacedReview) {
+            window.AzharSpacedReview.recordResult(exam.questions[qi].id, isCorrect);
+          }
+          renderQuiz();
+        });
       });
 
-      try {
-        const prevMistakes = JSON.parse(localStorage.getItem("azhar_saved_mistakes_v1") || "[]");
-        localStorage.setItem("azhar_saved_mistakes_v1", JSON.stringify([...wrongQuestions, ...prevMistakes].slice(0, 150)));
-      } catch (e) {}
+      mount.querySelectorAll("[data-speak]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const qi = Number(btn.getAttribute("data-speak"));
+          if (window.speakQuestion) window.speakQuestion(exam.questions[qi].q);
+        });
+      });
 
-      const pct = Math.round((score / exam.questions.length) * 100);
-      const gradeWord = pct >= 85 ? "ممتاز مع مرتبة الشرف" : pct >= 75 ? "جيد جداً" : pct >= 60 ? "جيد" : "يحتاج لمزيد من المراجعة";
-
-      runnerMount.innerHTML = `
-        <div class="card" style="text-align:center;">
-          ${autoSubmitted ? `<p style="color:var(--danger); font-weight:700; margin-bottom:0.5rem;">⏱️ انتهى وقت الاختبار وتم تسليم إجاباتك تلقائياً.</p>` : ""}
-          <h2 style="color:var(--primary); font-size:1.55rem; margin-bottom:0.45rem;">🎉 نتيجة الاختبار التفاعلي</h2>
-          <p style="font-size:1.25rem; font-weight:800; margin-bottom:0.35rem;">الدرجة: ${score} من ${exam.questions.length} (${pct}%)</p>
-          <p style="color:var(--primary); font-weight:700; margin-bottom:0.85rem;">التقدير: ${gradeWord}</p>
-
-          <div style="border:3px double var(--accent); border-radius:16px; padding:1.35rem; margin:1rem auto; max-width:640px; background:var(--bg-soft);">
-            <p style="font-size:0.85rem; color:var(--text-muted);">بوابة اختبارات الأزهر الشريف التفاعلية (2026 / 2027)</p>
-            <h3 style="color:var(--primary); font-size:1.25rem; margin:0.35rem 0;">🏅 شهادة اجتياز وتفوق</h3>
-            <p>تشهد البوابة باجتياز اختبار: <strong>${esc(exam.title)}</strong></p>
-            <p style="margin-top:0.3rem;">بنسبة نجاح <strong>${pct}%</strong> • بتاريخ ${new Date().toLocaleDateString("en-GB")}</p> // Western digits (en-GB)
-          </div>
-
-          <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;" class="no-print">
-            <button type="button" class="btn btn-gold" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
-            <button type="button" class="btn btn-primary" onclick="window.location.reload()">إعادة الاختبار</button>
-            <a class="btn btn-outline" href="${BASE}review.html">مراجعة الأخطاء</a>
-            <a class="btn btn-outline" href="${BASE}exams.html">اختيار نموذج آخر</a>
-          </div>
-        </div>
-      `;
-    }
-
-    if (mode === "exam") {
-      timerInterval = setInterval(() => {
-        remainingSec -= 1;
-        const tEl = document.getElementById("examTimerBadge");
-        if (tEl) tEl.textContent = "⏱️ المتبقي: " + formatTime(Math.max(0, remainingSec));
-        if (remainingSec <= 0) {
-          finishExam(true);
-        }
-      }, 1000);
-    }
-
-    function renderQuestion() {
-      const q = exam.questions[idx];
-      const opts = Array.isArray(q.options) ? q.options : (Array.isArray(q.choices) ? q.choices : []);
-      const ansIdx = typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0);
-      const qText = q.q || q.question || q.text || "";
-      const chosen = answers[idx];
-      const isAnswered = chosen !== null;
-
-      runnerMount.innerHTML = `
-        <div class="card">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-            <div>
-              <span class="badge">${esc(exam.grade)} — ${esc(exam.subject)}</span>
-              <span class="badge">${mode === "exam" ? "وضع الاختبار الرسمي" : "وضع التدريب بالتعليل"}</span>
-              <h2 style="font-size:1.15rem; font-weight:800; margin-top:0.35rem;">${esc(exam.title)}</h2>
-            </div>
-            <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
-              ${mode === "exam" ? `<span class="badge" id="examTimerBadge" style="background:#fef3f2; color:#912018;">⏱️ المتبقي: ${formatTime(remainingSec)}</span>` : ""}
-              <button type="button" class="btn btn-outline btn-sm" id="ttsBtn">🔊 استماع</button>
-              <span class="badge">السؤال ${idx + 1} من ${exam.questions.length}</span>
-            </div>
-          </div>
-
-          <p style="font-size:1.12rem; font-weight:700; margin:1rem 0;">${esc(qText)}</p>
-
-          <div id="optionsWrap">
-            ${opts.map((opt, i) => {
-              let cls = "option-btn";
-              if (isAnswered) {
-                if (mode === "training") {
-                  if (i === ansIdx) cls += " correct";
-                  else if (i === chosen) cls += " wrong";
-                } else if (i === chosen) {
-                  cls += " selected";
-                }
-              }
-              const dis = (mode === "training" && isAnswered) ? " disabled" : "";
-              return `<button type="button" class="${cls}" data-idx="${i}"${dis}>${esc(opt)}</button>`;
-            }).join("")}
-          </div>
-
-          ${(mode === "training" && isAnswered) ? `
-            <div class="rationale-box">
-              <strong>${chosen === ansIdx ? "✅ إجابة صحيحة!" : "❌ إجابة غير صحيحة."}</strong>
-              ${(q.rationale || q.explanation) ? `<p style="margin-top:0.35rem;"><strong>التعليل:</strong> ${esc(q.rationale || q.explanation)}</p>` : ""}
-            </div>
-          ` : ""}
-
-          <div style="margin-top:1rem; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem;">
-            <div style="display:flex; gap:0.45rem;">
-              <button type="button" class="btn btn-outline btn-sm" id="prevQBtn"${idx === 0 ? " disabled" : ""}>➡ السابق</button>
-              ${idx + 1 < exam.questions.length
-                ? `<button type="button" class="btn btn-primary btn-sm" id="nextQBtn">التالي ⬅</button>`
-                : `<button type="button" class="btn btn-gold btn-sm" id="finishExamBtn">إنهاء وعرض النتيجة 🏆</button>`}
-            </div>
-            <span style="font-size:0.85rem; color:var(--text-muted);">تمت الإجابة عن ${answers.filter((a) => a !== null).length} من ${exam.questions.length}</span>
-          </div>
-        </div>
-      `;
-
-      const ttsBtn = document.getElementById("ttsBtn");
-      if (ttsBtn) {
-        ttsBtn.addEventListener("click", () => {
-          if (typeof window.speakQuestion === "function") window.speakQuestion(qText);
+      const finishBtn = document.getElementById("finishQuizBtn");
+      if (finishBtn) {
+        finishBtn.addEventListener("click", () => {
+          submitted = true;
+          renderQuiz();
         });
       }
+      const retryBtn = document.getElementById("retryQuizBtn");
+      if (retryBtn) {
+        retryBtn.addEventListener("click", () => {
+          userAnswers.fill(null);
+          submitted = false;
+          renderQuiz();
+        });
+      }
+      const shareBtn = document.getElementById("shareExamBtn");
+      if (shareBtn) {
+        shareBtn.addEventListener("click", () => {
+          if (navigator.share) {
+            navigator.share({ title: exam.title, url: window.location.href }).catch(() => {});
+          } else if (navigator.clipboard) {
+            navigator.clipboard.writeText(window.location.href).catch(() => {});
+            shareBtn.textContent = "✅ تم نسخ الرابط";
+          }
+        });
+      }
+    }
 
-      runnerMount.querySelectorAll(".option-btn").forEach((btn) => {
+    renderQuiz();
+  }
+
+  async function initReviewPage() {
+    const mount = document.getElementById("reviewMount");
+    if (!mount) return;
+    const gradeFilter = document.getElementById("reviewGradeFilter");
+    const searchInput = document.getElementById("reviewSearchInput");
+
+    if (typeof window.loadAllAzharBanks === "function") {
+      await window.loadAllAzharBanks(BASE);
+    }
+
+    function render() {
+      const gVal = gradeFilter ? gradeFilter.value : "all";
+      const qVal = norm(searchInput ? searchInput.value : "");
+      const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+      const filtered = all.filter((ex) => {
+        if (gVal !== "all" && ex.gradeKey !== gVal) return false;
+        if (qVal) {
+          const block = norm(ex.title + " " + ex.questions.map((x) => x.q + " " + x.rationale).join(" "));
+          if (!block.includes(qVal)) return false;
+        }
+        return true;
+      });
+
+      mount.innerHTML = filtered.map((ex) => `
+        <div class="card" style="margin-bottom:1.1rem;">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+            <h2 style="font-size:1.12rem; font-weight:800; margin:0; color:var(--primary);">${esc(ex.title)}</h2>
+            <span class="badge">${esc(ex.grade)}</span>
+          </div>
+          ${ex.questions.map((q, i) => `
+            <div style="padding:0.75rem 0; border-top:1px solid var(--border);">
+              <div style="font-weight:700; margin-bottom:0.35rem;">${(i + 1).toLocaleString("en-US")}. ${esc(q.q)}</div>
+              <div style="color:#198754; font-weight:800; font-size:0.92rem;">✅ الإجابة الصحيحة: ${esc(q.options[q.answer])}</div>
+              <div style="color:var(--text-muted); font-size:0.88rem; margin-top:0.2rem;">💡 التعليل: ${esc(q.rationale)}</div>
+            </div>
+          `).join("")}
+        </div>
+      `).join("") || `<div class="card">لا توجد نتائج مطابقة.</div>`;
+    }
+
+    if (gradeFilter) gradeFilter.addEventListener("change", render);
+    if (searchInput) searchInput.addEventListener("input", render);
+    render();
+  }
+
+  function initMistakesPage() {
+    const mount = document.getElementById("mistakesMount");
+    if (!mount) return;
+    const list = (window.EXTRA_DATA && window.EXTRA_DATA.commonMistakes) || [];
+    mount.innerHTML = `
+      <div class="grid-2">
+        ${list.map((m) => `
+          <div class="card">
+            <span class="badge badge-track">${esc(m.subject)}</span>
+            <p style="color:var(--danger); font-weight:700; margin:0.6rem 0 0.35rem;">❌ الخطأ الشائع: ${esc(m.mistake)}</p>
+            <p style="color:var(--primary); font-weight:700; margin:0;">✅ التصحيح المعتمد: ${esc(m.correction)}</p>
+          </div>
+        `).join("")}
+      </div>
+    `;
+  }
+
+  function initGamePage() {
+    const mount = document.getElementById("gameMount");
+    if (!mount) return;
+    const pairs = (window.EXTRA_DATA && window.EXTRA_DATA.matchingPairs) || [];
+    let selectedLeft = null;
+    const matched = new Set();
+    const rightShuffled = pairs.map((p, i) => ({ idx: i, text: p.right })).sort(() => Math.random() - 0.5);
+
+    function render() {
+      mount.innerHTML = `
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; margin-bottom:1rem;">
+            <h2 class="section-title" style="margin:0;">🎮 لعبة التوصيل والمطابقة التفاعلية</h2>
+            <span class="badge">المطابق: ${matched.size.toLocaleString("en-US")} / ${pairs.length.toLocaleString("en-US")}</span>
+          </div>
+          <div class="grid-2">
+            <div>
+              <h3 style="font-size:1rem; margin-bottom:0.5rem;">المفهوم أو القاعدة</h3>
+              ${pairs.map((p, i) => `
+                <button type="button" class="option-btn ${matched.has(i) ? "correct" : (selectedLeft === i ? "selected" : "")}" data-left="${i}" ${matched.has(i) ? "disabled" : ""}>
+                  ${esc(p.left)}
+                </button>
+              `).join("")}
+            </div>
+            <div>
+              <h3 style="font-size:1rem; margin-bottom:0.5rem;">التعريف أو الحكم المطابق</h3>
+              ${rightShuffled.map((r) => `
+                <button type="button" class="option-btn ${matched.has(r.idx) ? "correct" : ""}" data-right="${r.idx}" ${matched.has(r.idx) ? "disabled" : ""}>
+                  ${esc(r.text)}
+                </button>
+              `).join("")}
+            </div>
+          </div>
+        </div>
+      `;
+
+      mount.querySelectorAll("[data-left]").forEach((btn) => {
         btn.addEventListener("click", () => {
-          answers[idx] = parseInt(btn.getAttribute("data-idx"), 10);
-          renderQuestion();
+          selectedLeft = Number(btn.getAttribute("data-left"));
+          render();
         });
       });
 
-      const prevBtn = document.getElementById("prevQBtn");
-      if (prevBtn) prevBtn.addEventListener("click", () => { if (idx > 0) { idx -= 1; renderQuestion(); } });
-
-      const nextBtn = document.getElementById("nextQBtn");
-      if (nextBtn) nextBtn.addEventListener("click", () => { if (idx + 1 < exam.questions.length) { idx += 1; renderQuestion(); } });
-
-      const finBtn = document.getElementById("finishExamBtn");
-      if (finBtn) finBtn.addEventListener("click", () => finishExam(false));
+      mount.querySelectorAll("[data-right]").forEach((btn) => {
+        btn.addEventListener("click", () => {
+          const rightIdx = Number(btn.getAttribute("data-right"));
+          if (selectedLeft !== null && selectedLeft === rightIdx) {
+            matched.add(rightIdx);
+            selectedLeft = null;
+            render();
+          }
+        });
+      });
     }
+    render();
+  }
 
-    renderQuestion();
+  function initSchedulePage() {
+    const mount = document.getElementById("scheduleMount");
+    if (!mount || !window.AZHAR_SCHEDULE_PLAN) return;
+    const plan = window.AZHAR_SCHEDULE_PLAN;
+    mount.innerHTML = `
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h1 class="section-title">${esc(plan.title)}</h1>
+        <p class="section-subtitle">${esc(plan.subtitle)} — آخر تحديث: ${esc(plan.updatedAt)}</p>
+        <h3 style="margin-top:1.1rem; color:var(--primary);">📅 الخريطة الزمنية المعتمدة</h3>
+        <div class="grid-2">
+          ${plan.timeline.map((t) => `
+            <div style="padding:0.75rem; border:1px solid var(--border); border-radius:10px; background:var(--bg-soft);">
+              <strong style="color:var(--primary);">${esc(t.date)}</strong>
+              <div>${esc(t.label)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card" style="margin-bottom:1.25rem;">
+        <h3 style="margin-top:0; color:var(--primary);">🗓️ فترات امتحانات الفصل الدراسي الأول</h3>
+        <div class="grid-2">
+          ${plan.examWindows.map((w) => `
+            <div style="padding:0.75rem; border:1px solid var(--border); border-radius:10px;">
+              <strong>${esc(w.stageGroup)}</strong>
+              <div style="color:var(--primary); font-weight:700;">${esc(w.period)}</div>
+            </div>
+          `).join("")}
+        </div>
+      </div>
+
+      <div class="card">
+        <h3 style="margin-top:0; color:var(--primary);">📌 ضوابط المناهج 2026/2027</h3>
+        <ul style="padding-right:1.2rem;">
+          ${plan.curriculumNotes.map((n) => `<li style="margin-bottom:0.45rem;">${esc(n)}</li>`).join("")}
+        </ul>
+      </div>
+    `;
   }
 
   document.addEventListener("DOMContentLoaded", () => {
-    mountHeader();
-    mountFooter();
-    initExamsCatalogPage();
-    initExamRunnerPage();
+    renderHeader();
+    renderFooter();
+    const page = document.body.getAttribute("data-page");
+    if (page === "exams") initExamsPage();
+    if (page === "runner") initRunnerPage();
+    if (page === "review") initReviewPage();
+    if (page === "mistakes") initMistakesPage();
+    if (page === "game") initGamePage();
+    if (page === "schedule") initSchedulePage();
   });
 })();

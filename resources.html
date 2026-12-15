@@ -3,49 +3,56 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المراجع والخرائط الذهنية والمختبرات وصندوق المقترحات - بوابة الأزهر</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>الخرائط الذهنية والمختبرات — بوابة الأزهر 2027</title>
+  <meta property="og:title" content="الخرائط الذهنية والمختبرات — بوابة الأزهر 2027" />
+  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block">
-    <div id="resourcesLabsMount" style="margin-bottom:1.25rem;"></div>
+<body data-page="resources">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h1 class="section-title">🧠 الخرائط الذهنية والمختبرات التعليمية</h1>
+          <p class="section-subtitle">ملخصات مركزة لجميع المراحل ومختبرات تدريب تفاعلية</p>
+        </div>
+      </div>
+      <div id="mindMapsMount"></div>
+    </section>
 
-    <div class="card" style="margin-bottom:1.25rem;">
-      <h2 class="section-title">🗺️ الخرائط الذهنية وملخصات المناهج (2026 / 2027)</h2>
-      <div id="mindMapsMount" class="grid-cards"></div>
-    </div>
+    <section class="section-block">
+      <div class="section-header">
+        <div>
+          <h2 class="section-title">🔬 المختبرات التفاعلية</h2>
+        </div>
+      </div>
+      <div id="labsMount"></div>
+    </section>
 
-    <div id="resourcesSuggestionsMount"></div>
+    <section class="section-block" id="suggest">
+      <div id="resourcesSuggestionsMount"></div>
+    </section>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/azhar-relational-db.js"></script>
   <script src="./assets/extra-data.js"></script>
-  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
-  
-  <script src="./assets/labs.js"></script>
   <script src="./assets/stats.js"></script>
+  <script src="./assets/extra.js"></script>
+  <script src="./assets/labs.js"></script>
   <script src="./assets/suggestions.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      if (typeof renderStudyTools === "function") renderStudyTools("resourcesLabsMount");
-      var mmMount = document.getElementById("mindMapsMount");
-      if (mmMount && typeof EXTRA_DATA !== "undefined" && Array.isArray(EXTRA_DATA.mindMaps)) {
-        mmMount.innerHTML = EXTRA_DATA.mindMaps.map(function (m) {
-          return "<div class='exam-card'><div><h3 style='color:var(--primary); margin-bottom:0.5rem;'>" + escapeText(m.branch) + "</h3>" +
-            "<ul style='padding-right:1.1rem; display:grid; gap:0.35rem; font-size:0.9rem;'>" +
-            m.items.map(function (it) { return "<li>" + escapeText(it) + "</li>"; }).join("") +
-            "</ul></div></div>";
-        }).join("");
-      }
       var mount = document.getElementById("resourcesSuggestionsMount");
       if (mount && typeof suggestMarkup === "function") {
         mount.innerHTML = suggestMarkup();
@@ -53,6 +60,5 @@
       }
     });
   </script>
-
 </body>
 </html>

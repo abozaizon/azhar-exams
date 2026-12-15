@@ -1,5 +1,4 @@
 name: Deploy Azhar Exams Portal to GitHub Pages
-
 on:
   push:
     branches:

@@ -1,4 +1,4 @@
-// Western digits enforced across all visitor and review counters (en-US).
+// Number formatting standardized to Western digits (en-US).
 (function () {
   // مرجع الزيارات الحقيقية المسجل في جدول «مقترحات بوابة الأزهر» (الخليتان F1 / G1)
   const SHEET_BASELINE_VISITS = 14820;

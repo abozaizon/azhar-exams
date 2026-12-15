@@ -1,6 +1,5 @@
-// Service Worker — بوابة اختبارات الأزهر
-// ملاحظة: غيّر رقم CACHE_NAME عند أي تعديل على الملفات حتى يحصل الزوار على النسخة الجديدة.
-const CACHE_NAME = "azhar-exams-pwa-v2027-4-western-v2";
+// Service Worker — بوابة اختبارات الأزهر الشريف 2026/2027
+const CACHE_NAME = "azhar-exams-pwa-v2027-7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -22,11 +21,13 @@ const CORE_ASSETS = [
   "./manifest.webmanifest",
   "./exam-specs-2027.json",
   "./assets/style.css",
-  "./assets/modern-enhancements.css",
   "./assets/grade-hub.css",
+  "./assets/modern-enhancements.css",
   "./assets/app.js",
   "./assets/modern-core.js",
   "./assets/exams-data.js",
+  "./assets/azhar-relational-db.js",
+  "./assets/schedule-data.js",
   "./assets/extra-data.js",
   "./assets/extra.js",
   "./assets/grade-hub.js",
@@ -35,10 +36,23 @@ const CORE_ASSETS = [
   "./assets/suggestions.js",
   "./assets/icon-192.png",
   "./assets/icon-512.png",
-  "./assets/og-banner-v2.png"
+  "./assets/og-banner-v2.png",
+  "./assets/bank/prim1.js",
+  "./assets/bank/prim2.js",
+  "./assets/bank/prim3.js",
+  "./assets/bank/prim4.js",
+  "./assets/bank/prim5.js",
+  "./assets/bank/prim6.js",
+  "./assets/bank/prep1.js",
+  "./assets/bank/prep2.js",
+  "./assets/bank/prep3.js",
+  "./assets/bank/sec1.js",
+  "./assets/bank/sec2_sci.js",
+  "./assets/bank/sec2_art.js",
+  "./assets/bank/sec3_sci.js",
+  "./assets/bank/sec3_art.js"
 ];
 
-// التثبيت: نخزّن كل ملف على حدة، فلا يُفشل ملف واحد مفقود تثبيتَ بقية الملفات.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
@@ -60,7 +74,6 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // لا نتدخل في طلبات خدمات Google (المقترحات وعداد الزيارات)
   if (
     url.hostname.includes("script.google.com") ||
     url.hostname.includes("googleusercontent.com") ||
@@ -69,7 +82,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // من الكاش أولاً مع تحديث الكاش في الخلفية (stale-while-revalidate)
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
