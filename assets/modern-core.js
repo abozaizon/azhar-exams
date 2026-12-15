@@ -137,7 +137,7 @@
       shareBtn.addEventListener("click", async () => {
         const shareData = {
           title: document.title || "بوابة اختبارات الأزهر الشريف",
-          text: "تدرب على 165 نموذجًا ومادة بإجمالي 13,972 سؤالًا تفاعليًا بالتعليل لجميع صفوف المعاهد الأزهرية واللغات:",
+          text: "تدرب على 153 نموذجًا ومادة بإجمالي 2,678 سؤالًا تفاعليًا بالتعليل لجميع صفوف المعاهد الأزهرية واللغات:",
           url: window.location.href
         };
         if (navigator.share) {
