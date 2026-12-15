@@ -1,11 +1,9 @@
 (function () {
   const STORAGE_KEY = "azhar_platform_suggestions_v3";
   const URL_STORAGE_KEY = "azhar_apps_script_url_v1";
-
-  // ضع رابط Google Apps Script Web App الخاص بجدول «مقترحات بوابة الأزهر» هنا بعد النشر (Deploy -> Web App -> Anyone)
   const DEFAULT_APPS_SCRIPT_URL = window.AZHAR_APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
 
-  // المقترحات المعتمدة افتراضياً من جدول «مقترحات بوابة الأزهر» (الأعمدة: A التاريخ | B المرحلة الدراسية | C نص المقترح | D الحالة)
+  // المقترحات المعتمدة افتراضياً من جدول «مقترحات بوابة الأزهر» (A: التاريخ | B: المرحلة الدراسية | C: نص المقترح | D: الحالة)
   const SHEETS_APPROVED_SEED = [
     {
       id: "sug_sheet_approved_2026_12_14",
@@ -61,7 +59,7 @@
           <div>
             <h2 class="section-title" style="margin:0;">💡 صندوق المقترحات وتطوير البوابة</h2>
             <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.2rem;">
-              متزامن مع جدول «مقترحات بوابة الأزهر» (التاريخ • المرحلة الدراسية • نص المقترح • الحالة) — تُعرض المقترحات المعتمدة فقط.
+              متزامن مباشرة مع جدول «مقترحات بوابة الأزهر» (التاريخ • المرحلة الدراسية • نص المقترح • الحالة) — تُعرض المقترحات المعتمدة فقط.
             </p>
           </div>
           <span class="badge">المعتمد المعروض: <strong id="suggestionsCount">1</strong></span>
@@ -72,12 +70,12 @@
             <div>
               <label for="sugGrade" style="display:block; font-weight:700; margin-bottom:0.25rem;">المرحلة الدراسية *</label>
               <select id="sugGrade" required>
-                <option value="الابتدائية">الابتدائية</option>
+                <option value="الابتدائية">الابتدائية (الصفوف 1–6)</option>
                 <option value="الأول الإعدادي">الأول الإعدادي</option>
                 <option value="الثاني الإعدادي">الثاني الإعدادي</option>
                 <option value="الثالث الإعدادي">الثالث الإعدادي</option>
                 <option value="المرحلة الثانوية">المرحلة الثانوية</option>
-                <option value="الأول الثانوي">الأول الثانوي</option>
+                <option value="الأول الثانوي">الأول الثانوي (بكالوريا / عام)</option>
                 <option value="الثاني الثانوي علمي" selected>الثاني الثانوي علمي</option>
                 <option value="الثاني الثانوي أدبي">الثاني الثانوي أدبي</option>
                 <option value="الثالث الثانوي علمي">الثالث الثانوي علمي</option>
@@ -87,7 +85,7 @@
             </div>
             <div>
               <label for="sugSubject" style="display:block; font-weight:700; margin-bottom:0.25rem;">المادة الدراسية (اختياري)</label>
-              <input type="text" id="sugSubject" placeholder="مثال: التاريخ، الفقه، النحو..." maxlength="80" />
+              <input type="text" id="sugSubject" placeholder="مثال: القرآن، التاريخ، الفقه، النحو..." maxlength="80" />
             </div>
           </div>
           <div>
@@ -120,7 +118,7 @@
     function renderApproved() {
       const all = loadAllLocal();
       const approved = all.filter((item) => item && String(item.status).trim() === "معتمد");
-      if (countEl) countEl.textContent = String(approved.length);
+      if (countEl) countEl.textContent = approved.length.toLocaleString("en-US");
       if (!listEl) return;
 
       if (!approved.length) {
@@ -187,8 +185,6 @@
         const rawText = (document.getElementById("sugText")?.value || "").trim();
         if (!rawText) return;
 
-        // دمج اسم المادة داخل نص المقترح ليتطابق تماماً مع الأعمدة الأربعة للشيت:
-        // A: التاريخ | B: المرحلة الدراسية | C: نص المقترح | D: الحالة
         const text = subject ? `[${subject}] ${rawText}` : rawText;
         const dateStr = new Date().toISOString().slice(0, 10);
         const status = "قيد المراجعة";
@@ -233,10 +229,6 @@
             }
           } finally {
             if (submitBtn) submitBtn.disabled = false;
-          }
-        } else {
-          if (feedback) {
-            feedback.textContent = "تم حفظ المقترح محلياً بحالة (قيد المراجعة). فعّل رابط Web App في assets/suggestions.js للحفظ المباشر في الشيت.";
           }
         }
 

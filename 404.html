@@ -3,34 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الصفحة غير موجودة (404) - بوابة اختبارات الأزهر</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>الصفحة غير موجودة — بوابة الأزهر</title>
+  <meta property="og:title" content="الصفحة غير موجودة — بوابة الأزهر" />
+  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block" style="text-align:center;">
-    <div class="card">
-      <h1 style="font-size:2.2rem; color:var(--primary); margin-bottom:0.5rem;">404 — الصفحة غير موجودة</h1>
-      <p style="margin-bottom:1rem;">الرابط المطلوب غير متوفر أو تم تحديث مساره في الإصدار الجديد من البوابة.</p>
+<body data-page="home">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <div class="card" style="text-align:center; padding:2.5rem 1.5rem;">
+      <div style="font-size:3rem;">🧭</div>
+      <h1 class="section-title">الصفحة المطلوبة غير متوفرة</h1>
+      <p style="color:var(--text-muted); margin-bottom:1.25rem;">يمكنك العودة إلى الصفحة الرئيسية أو تصفح بنك الاختبارات الشامل لجميع الصفوف.</p>
       <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;">
         <a class="btn btn-primary" href="./index.html">العودة للرئيسية</a>
-        <a class="btn btn-outline" href="./exams.html">تصفح بنك الاختبارات</a>
+        <a class="btn btn-outline" href="./exams.html">بنك الاختبارات</a>
       </div>
     </div>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/azhar-relational-db.js"></script>
   <script src="./assets/extra-data.js"></script>
-  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
-    <script src="./assets/stats.js"></script>
+  <script src="./assets/stats.js"></script>
 
 </body>
 </html>

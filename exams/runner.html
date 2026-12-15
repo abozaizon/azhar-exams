@@ -3,27 +3,30 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>مشغّل الاختبار التفاعلي - بوابة الأزهر</title>
-  <link rel="manifest" href="../manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>تشغيل الاختبار التفاعلي — بوابة الأزهر</title>
+  <meta property="og:title" content="تشغيل الاختبار التفاعلي — بوابة الأزهر" />
+  <meta property="og:image" content="../assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="../assets/style.css" />
   <link rel="stylesheet" href="../assets/grade-hub.css" />
   <link rel="stylesheet" href="../assets/modern-enhancements.css" />
+  <link rel="manifest" href="../manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block">
-    <div id="examRunnerMount"></div>
+<body data-page="runner">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <div id="quizMount"></div>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="../assets/exams-data.js"></script>
+  <script src="../assets/azhar-relational-db.js"></script>
   <script src="../assets/extra-data.js"></script>
-  <script src="../assets/extra.js"></script>
   <script src="../assets/app.js"></script>
   <script src="../assets/modern-core.js"></script>
-    <script src="../assets/stats.js"></script>
-
+  <script src="../assets/stats.js"></script>
+  <script src="../assets/grade-hub.js"></script>
 </body>
 </html>

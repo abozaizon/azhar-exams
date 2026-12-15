@@ -3,99 +3,62 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>المراجعة الشاملة والأخطاء المحفوظة - بوابة الأزهر</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>المراجعة الشاملة والتعليلات — بوابة الأزهر 2027</title>
+  <meta property="og:title" content="المراجعة الشاملة والتعليلات — بوابة الأزهر 2027" />
+  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block">
-    <div class="card" style="margin-bottom:1.25rem;">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-        <h1 class="section-title" style="margin:0;">🔁 سجل أخطائك الشخصية (التكرار المتباعد)</h1>
-        <button type="button" class="btn btn-outline btn-sm" id="clearMistakesBtn">مسح السجل</button>
+<body data-page="review">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">📖 المراجعة الشاملة بالأسئلة والتعليلات العلمية</h1>
+        <p class="section-subtitle">استعرض الأسئلة مع الإجابة النموذجية وسبب الإجابة ومستوى بلوم</p>
       </div>
-      <div id="mistakesListMount" style="display:grid; gap:0.75rem;"></div>
     </div>
-
-    <div class="card">
-      <h2 class="section-title">📖 بنك المراجعة الشاملة بالإجابات والتعليلات</h2>
-      <div id="fullReviewMount" style="display:grid; gap:0.85rem;"></div>
+    <div class="filter-bar">
+      <div class="filter-group">
+        <label for="reviewGradeFilter">تصفية حسب الصف الدراسي</label>
+        <select id="reviewGradeFilter">
+          <option value="all">جميع الصفوف (ابتدائي • إعدادي • ثانوي)</option>
+          <option value="prim1">الصف الأول الابتدائي الأزهري</option>
+          <option value="prim2">الصف الثاني الابتدائي الأزهري</option>
+          <option value="prim3">الصف الثالث الابتدائي الأزهري</option>
+          <option value="prim4">الصف الرابع الابتدائي الأزهري</option>
+          <option value="prim5">الصف الخامس الابتدائي الأزهري</option>
+          <option value="prim6">الصف السادس الابتدائي الأزهري</option>
+          <option value="prep1">الصف الأول الإعدادي الأزهري</option>
+          <option value="prep2">الصف الثاني الإعدادي الأزهري</option>
+          <option value="prep3">الشهادة الإعدادية الأزهرية</option>
+          <option value="sec1">الصف الأول الثانوي (بكالوريا / عام)</option>
+          <option value="sec2_sci">الصف الثاني الثانوي — علمي</option>
+          <option value="sec2_art">الصف الثاني الثانوي — أدبي</option>
+          <option value="sec3_sci">الشهادة الثانوية — علمي</option>
+          <option value="sec3_art">الشهادة الثانوية — أدبي</option>
+        </select>
+      </div>
+      <div class="filter-group">
+        <label for="reviewSearchInput">بحث في الأسئلة والتعليلات</label>
+        <input type="text" id="reviewSearchInput" placeholder="ابحث عن حكم شرعي أو قاعدة أو مصطلح..." />
+      </div>
     </div>
+    <div id="reviewMount"></div>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/azhar-relational-db.js"></script>
   <script src="./assets/extra-data.js"></script>
-  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
-  
   <script src="./assets/stats.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", async function () {
-      var mount = document.getElementById("mistakesListMount");
-      var clearBtn = document.getElementById("clearMistakesBtn");
-      var fullMount = document.getElementById("fullReviewMount");
-
-      function renderPersonalMistakes() {
-        var list = [];
-        try { list = JSON.parse(localStorage.getItem("azhar_saved_mistakes_v1") || "[]"); } catch (e) {}
-        if (!list.length) {
-          mount.innerHTML = "<p style='color:var(--text-muted);'>لا توجد أخطاء مسجلة حالياً. عند حل أي اختبار ستُحفظ الأسئلة التي أخطأت فيها هنا تلقائياً لمراجعتها.</p>";
-          return;
-        }
-        mount.innerHTML = list.map(function (m) {
-          return "<div style='padding:0.9rem; border:1px solid var(--border); border-radius:10px; background:var(--bg-soft);'>" +
-            "<span class='badge'>" + escapeText(m.subject || "") + " — " + escapeText(m.examTitle || "") + "</span>" +
-            "<p style='font-weight:700; margin:0.45rem 0;'>" + escapeText(m.q || "") + "</p>" +
-            "<p style='color:var(--success); font-weight:700;'>الإجابة الصحيحة: " + escapeText(m.correctAnswer || "") + "</p>" +
-            (m.rationale ? "<p style='font-size:0.9rem; margin-top:0.25rem;'>التعليل: " + escapeText(m.rationale) + "</p>" : "") +
-          "</div>";
-        }).join("");
-      }
-
-      if (clearBtn) {
-        clearBtn.addEventListener("click", function () {
-          localStorage.removeItem("azhar_saved_mistakes_v1");
-          renderPersonalMistakes();
-        });
-      }
-      renderPersonalMistakes();
-
-      if (window.AzharDataLoader && fullMount) {
-        var params = new URLSearchParams(window.location.search);
-        var gKey = window.AzharDataLoader.resolveGradeKey(params.get("grade") || "");
-        if (gKey) await window.AzharDataLoader.loadBankScript(gKey);
-        var exams = window.AzharDataLoader.collectAllExams();
-        var sub = normalizeArabic(params.get("lesson") || params.get("subject") || "");
-        if (sub) {
-          var filtered = exams.filter(function (e) { return normalizeArabic(e.title + " " + e.subject).includes(sub); });
-          if (filtered.length) exams = filtered;
-        }
-        fullMount.innerHTML = exams.slice(0, 25).map(function (ex) {
-          return "<details style='border:1px solid var(--border); border-radius:10px; padding:0.85rem; background:var(--bg-soft);'>" +
-            "<summary style='font-weight:800; cursor:pointer;'>" + escapeText(ex.grade + " — " + ex.title) + " (" + ex.questions.length + " سؤال)</summary>" +
-            "<div style='margin-top:0.75rem; display:grid; gap:0.65rem;'>" +
-              ex.questions.slice(0, 15).map(function (q, i) {
-                var opts = q.options || q.choices || [];
-                var ans = opts[q.answer || 0] || "";
-                return "<div style='padding:0.7rem; background:var(--bg-card); border-radius:8px; border:1px solid var(--border);'>" +
-                  "<p style='font-weight:700;'>" + (i + 1) + ". " + escapeText(q.q || q.question || "") + "</p>" +
-                  "<p style='color:var(--success); font-weight:700; margin-top:0.25rem;'>✔ " + escapeText(ans) + "</p>" +
-                  (q.rationale ? "<p style='font-size:0.88rem; color:var(--text-muted); margin-top:0.2rem;'>التعليل: " + escapeText(q.rationale) + "</p>" : "") +
-                "</div>";
-              }).join("") +
-            "</div>" +
-          "</details>";
-        }).join("");
-      }
-    });
-  </script>
-
+  <script src="./assets/grade-hub.js"></script>
 </body>
 </html>

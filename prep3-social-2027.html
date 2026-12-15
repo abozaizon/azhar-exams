@@ -3,35 +3,38 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>ملحق الدراسات الاجتماعية الموحدة - الشهادة الإعدادية الأزهرية 2027</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>الدراسات الاجتماعية الموحدة للشهادة الإعدادية 2027</title>
+  <meta property="og:title" content="الدراسات الاجتماعية الموحدة للشهادة الإعدادية 2027" />
+  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block">
-    <div class="card">
-      <span class="badge">تحديثات الشهادة الإعدادية الأزهرية 2027</span>
-      <h1 class="section-title" style="margin-top:0.5rem;">🌍 الدراسات الاجتماعية الموحدة (جغرافيا وتاريخ)</h1>
-      <p style="margin-bottom:1rem;">تم توحيد فرعي الجغرافيا والتاريخ في ورقة امتحانية واحدة للشهادة الإعدادية الأزهرية (13 – 20 يناير 2027).</p>
-      <div style="display:flex; gap:0.65rem; flex-wrap:wrap;">
-        <a class="btn btn-primary" href="./exams/runner.html?exam=prep3-social-studies-2027&grade=prep3">ابدأ اختبار الدراسات الموحدة الآن</a>
-        <a class="btn btn-outline" href="./exams.html?grade=prep3">جميع نماذج الثالث الإعدادي</a>
+<body data-page="exams">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <div class="hero-banner">
+      <div class="hero-badge">الشهادة الإعدادية الأزهرية • 13–20 يناير 2027</div>
+      <h1 class="hero-title">الدراسات الاجتماعية الموحدة (جغرافيا وتاريخ) 2026 / 2027</h1>
+      <p class="hero-desc">تدريب مباشر على الورقة الموحدة لمادة الدراسات الاجتماعية للشهادة الإعدادية الأزهرية مع التعليل.</p>
+      <div class="hero-actions">
+        <a class="btn btn-gold" href="./exams/runner.html?exam=prep3-social-studies-2027&grade=prep3&mode=training">ابدأ الاختبار التفاعلي الآن</a>
+        <a class="btn btn-ghost-light" href="./exams.html?grade=prep3">جميع مواد الشهادة الإعدادية</a>
       </div>
     </div>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/azhar-relational-db.js"></script>
   <script src="./assets/extra-data.js"></script>
-  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
-    <script src="./assets/stats.js"></script>
+  <script src="./assets/stats.js"></script>
 
 </body>
 </html>

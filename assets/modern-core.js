@@ -33,16 +33,10 @@
   const SR_KEY = "azhar_spaced_repetition_v1";
   window.AzharSpacedReview = {
     load() {
-      try {
-        return JSON.parse(localStorage.getItem(SR_KEY) || "{}");
-      } catch (e) {
-        return {};
-      }
+      try { return JSON.parse(localStorage.getItem(SR_KEY) || "{}"); } catch (e) { return {}; }
     },
     save(data) {
-      try {
-        localStorage.setItem(SR_KEY, JSON.stringify(data));
-      } catch (e) {}
+      try { localStorage.setItem(SR_KEY, JSON.stringify(data)); } catch (e) {}
     },
     recordResult(questionId, isCorrect) {
       if (!questionId) return;
@@ -52,17 +46,9 @@
       if (isCorrect) {
         const nextStreak = prev.streak + 1;
         const nextDays = nextStreak === 1 ? 1 : nextStreak === 2 ? 3 : 7;
-        db[questionId] = {
-          streak: nextStreak,
-          intervalDays: nextDays,
-          nextReviewAt: now + nextDays * 86400000
-        };
+        db[questionId] = { streak: nextStreak, intervalDays: nextDays, nextReviewAt: now + nextDays * 86400000 };
       } else {
-        db[questionId] = {
-          streak: 0,
-          intervalDays: 0,
-          nextReviewAt: now
-        };
+        db[questionId] = { streak: 0, intervalDays: 0, nextReviewAt: now };
       }
       this.save(db);
     },
@@ -82,19 +68,22 @@
     } else {
       document.documentElement.removeAttribute("data-theme");
     }
-    try {
-      localStorage.setItem(THEME_KEY, theme);
-    } catch (e) {}
+    try { localStorage.setItem(THEME_KEY, theme); } catch (e) {}
   }
 
-  const savedTheme = (() => {
-    try {
-      return localStorage.getItem(THEME_KEY);
-    } catch (e) {
-      return null;
-    }
-  })();
+  window.toggleAzharTheme = function () {
+    const isDark = document.documentElement.getAttribute("data-theme") === "dark";
+    applyTheme(isDark ? "light" : "dark");
+  };
 
+  window.installAzharPwa = async function () {
+    if (!deferredInstallPrompt) return;
+    deferredInstallPrompt.prompt();
+    await deferredInstallPrompt.userChoice;
+    deferredInstallPrompt = null;
+  };
+
+  const savedTheme = (() => { try { return localStorage.getItem(THEME_KEY); } catch (e) { return null; } })();
   if (savedTheme) {
     applyTheme(savedTheme);
   } else if (window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches) {
@@ -113,54 +102,6 @@
       const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
       const swPath = isSubPage ? "../sw.js" : "./sw.js";
       navigator.serviceWorker.register(swPath).catch(() => {});
-    }
-
-    const fab = document.createElement("div");
-    fab.className = "modern-fab-bar no-print";
-    fab.innerHTML = `
-      <button type="button" class="modern-fab-btn" id="themeToggleBtn" aria-label="تبديل المظهر">🌓 المظهر</button>
-      <button type="button" class="modern-fab-btn" id="sharePortalBtn" aria-label="مشاركة المنصة">📤 مشاركة</button>
-      <button type="button" class="modern-fab-btn" id="pwaInstallBtn" style="display:none;" aria-label="تثبيت التطبيق">📲 تثبيت التطبيق</button>
-    `;
-    document.body.appendChild(fab);
-
-    const themeBtn = document.getElementById("themeToggleBtn");
-    if (themeBtn) {
-      themeBtn.addEventListener("click", () => {
-        const isDark = document.documentElement.getAttribute("data-theme") === "dark";
-        applyTheme(isDark ? "light" : "dark");
-      });
-    }
-
-    const shareBtn = document.getElementById("sharePortalBtn");
-    if (shareBtn) {
-      shareBtn.addEventListener("click", async () => {
-        const shareData = {
-          title: document.title || "بوابة اختبارات الأزهر الشريف",
-          text: "تدرب على 153 نموذجًا ومادة بإجمالي 2,678 سؤالًا تفاعليًا بالتعليل لجميع صفوف المعاهد الأزهرية واللغات:",
-          url: window.location.href
-        };
-        if (navigator.share) {
-          try { await navigator.share(shareData); } catch (e) {}
-        } else if (navigator.clipboard) {
-          try {
-            await navigator.clipboard.writeText(window.location.href);
-            shareBtn.textContent = "✅ تم نسخ الرابط";
-            setTimeout(() => { shareBtn.textContent = "📤 مشاركة"; }, 2000);
-          } catch (e) {}
-        }
-      });
-    }
-
-    const installBtn = document.getElementById("pwaInstallBtn");
-    if (installBtn) {
-      installBtn.addEventListener("click", async () => {
-        if (!deferredInstallPrompt) return;
-        deferredInstallPrompt.prompt();
-        await deferredInstallPrompt.userChoice;
-        deferredInstallPrompt = null;
-        installBtn.style.display = "none";
-      });
     }
   });
 })();

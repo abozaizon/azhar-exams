@@ -3,123 +3,36 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>لعبة العب وافهم (ربط المفاهيم التفاعلية) - بوابة الأزهر</title>
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
+  <title>العب وافهم — بوابة الأزهر 2027</title>
+  <meta property="og:title" content="العب وافهم — بوابة الأزهر 2027" />
+  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
 </head>
-<body>
-  <div id="siteHeader"></div>
-  
-  <main class="container section-block">
-    <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-        <div>
-          <h1 class="section-title" style="margin:0;">🎮 العب وافهم — لعبة ربط المفاهيم الأزهرية</h1>
-          <p style="color:var(--text-muted); font-size:0.92rem;">اختر المصطلح من العمود الأيمن ثم اضغط على الحكم أو التعريف المطابق له من العمود الأيسر.</p>
-        </div>
-        <div style="display:flex; gap:0.5rem; align-items:center;">
-          <span class="badge" id="gameScoreBadge">النقاط: 0</span>
-          <button type="button" class="btn btn-outline btn-sm" id="resetGameBtn">إعادة اللعبة</button>
-        </div>
+<body data-page="game">
+  <header id="siteHeader" class="site-header"></header>
+  <main class="container">
+    <div class="section-header">
+      <div>
+        <h1 class="section-title">🎮 العب وافهم — التحدي التفاعلي</h1>
+        <p class="section-subtitle">طابق بين القاعدة الشرعية أو العلمية والمفهوم الصحيح</p>
       </div>
-
-      <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;" id="matchingBoard">
-        <div>
-          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">1️⃣ المصطلح / القاعدة</h3>
-          <div id="termsCol"></div>
-        </div>
-        <div>
-          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">2️⃣ الحكم / التعريف الصحيح</h3>
-          <div id="matchesCol"></div>
-        </div>
-      </div>
-      <p id="gameFeedback" style="margin-top:0.85rem; font-weight:800; color:var(--primary);"></p>
     </div>
+    <div id="gameMount"></div>
   </main>
-
-  <div id="siteFooter"></div>
+  <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/azhar-relational-db.js"></script>
   <script src="./assets/extra-data.js"></script>
-  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
-  
   <script src="./assets/stats.js"></script>
-  <script>
-    document.addEventListener("DOMContentLoaded", function () {
-      var pairs = (window.AzharExtraHelpers && window.AzharExtraHelpers.getMatchingPairs()) || [];
-      var termsCol = document.getElementById("termsCol");
-      var matchesCol = document.getElementById("matchesCol");
-      var scoreBadge = document.getElementById("gameScoreBadge");
-      var feedback = document.getElementById("gameFeedback");
-      var resetBtn = document.getElementById("resetGameBtn");
-
-      var selectedTerm = null;
-      var matchedCount = 0;
-      var score = 0;
-
-      function shuffle(arr) {
-        return arr.slice().sort(function () { return Math.random() - 0.5; });
-      }
-
-      function initGame() {
-        selectedTerm = null;
-        matchedCount = 0;
-        score = 0;
-        scoreBadge.textContent = "النقاط: 0";
-        feedback.textContent = "";
-
-        var shuffledMatches = shuffle(pairs);
-        termsCol.innerHTML = pairs.map(function (p, idx) {
-          return "<button type='button' class='option-btn term-btn' data-idx='" + idx + "'>" + escapeText(p.term) + "</button>";
-        }).join("");
-
-        matchesCol.innerHTML = shuffledMatches.map(function (p) {
-          var origIdx = pairs.indexOf(p);
-          return "<button type='button' class='option-btn match-btn' data-idx='" + origIdx + "'>" + escapeText(p.match) + "</button>";
-        }).join("");
-
-        termsCol.querySelectorAll(".term-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (btn.disabled) return;
-            termsCol.querySelectorAll(".term-btn").forEach(function (b) { b.classList.remove("selected"); });
-            btn.classList.add("selected");
-            selectedTerm = btn;
-          });
-        });
-
-        matchesCol.querySelectorAll(".match-btn").forEach(function (btn) {
-          btn.addEventListener("click", function () {
-            if (!selectedTerm || btn.disabled) return;
-            var tIdx = selectedTerm.getAttribute("data-idx");
-            var mIdx = btn.getAttribute("data-idx");
-            if (tIdx === mIdx) {
-              selectedTerm.classList.remove("selected");
-              selectedTerm.classList.add("correct");
-              btn.classList.add("correct");
-              selectedTerm.disabled = true;
-              btn.disabled = true;
-              selectedTerm = null;
-              matchedCount += 1;
-              score += 10;
-              scoreBadge.textContent = "النقاط: " + score;
-              feedback.textContent = matchedCount === pairs.length ? "🎉 أحسنت! أكملت جميع المطابقات بنجاح!" : "✅ إجابة صحيحة! واصل.";
-            } else {
-              btn.classList.add("wrong");
-              feedback.textContent = "❌ ليست مطابقة، حاول مرة أخرى.";
-              setTimeout(function () { btn.classList.remove("wrong"); }, 600);
-            }
-          });
-        });
-      }
-
-      if (resetBtn) resetBtn.addEventListener("click", initGame);
-      initGame();
-    });
-  </script>
 
 </body>
 </html>

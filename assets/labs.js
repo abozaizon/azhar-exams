@@ -1,37 +1,18 @@
 (function () {
-  window.renderStudyTools = function (mountId) {
-    const el = document.getElementById(mountId);
-    if (!el) return;
-    el.innerHTML = `
-      <div class="card">
-        <h2 class="section-title">🧪 أدوات المذاكرة التفاعلية والمختبرات الافتراضية</h2>
-        <div class="grid-cards">
-          <div class="exam-card">
-            <div>
-              <span class="badge">التكرار المتباعد</span>
-              <h3 style="margin:0.45rem 0;">المراجعة الشاملة والأخطاء</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem;">مراجعة الأسئلة بالتعليل العلمي وجدولة أخطائك تلقائياً قبل الامتحان.</p>
-            </div>
-            <a class="btn btn-primary" href="./review.html">بدء المراجعة الشاملة</a>
+  document.addEventListener("DOMContentLoaded", () => {
+    const mount = document.getElementById("labsMount");
+    if (!mount || !window.EXTRA_DATA || !Array.isArray(window.EXTRA_DATA.labs)) return;
+    mount.innerHTML = `
+      <div class="grid-3">
+        ${window.EXTRA_DATA.labs.map((lab) => `
+          <div class="card">
+            <span class="badge badge-grade">${lab.stage}</span>
+            <h3 style="font-size:1.06rem; font-weight:800; margin:0.5rem 0;">${lab.title}</h3>
+            <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.85rem;">${lab.desc}</p>
+            <a class="btn btn-primary btn-sm" href="${lab.link}">فتح التدريب العملي</a>
           </div>
-          <div class="exam-card">
-            <div>
-              <span class="badge">العب وافهم</span>
-              <h3 style="margin:0.45rem 0;">لعبة ربط المفاهيم</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem;">طابق المصطلحات الشرعية والعربية والعلمية بأحكامها وتعريفاتها.</p>
-            </div>
-            <a class="btn btn-primary" href="./game.html">ابدأ اللعبة التفاعلية</a>
-          </div>
-          <div class="exam-card">
-            <div>
-              <span class="badge">جداول 2026 / 2027</span>
-              <h3 style="margin:0.45rem 0;">جدول الامتحانات والعدّ التنازلي</h3>
-              <p style="color:var(--text-muted); font-size:0.9rem;">مواعيد امتحانات الفصل الدراسي الأول وتحديثات مناهج 2026/2027.</p>
-            </div>
-            <a class="btn btn-primary" href="./schedule.html">عرض الجدول والمواصفات</a>
-          </div>
-        </div>
+        `).join("")}
       </div>
     `;
-  };
+  });
 })();
