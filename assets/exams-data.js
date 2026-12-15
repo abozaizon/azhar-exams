@@ -1,251 +1,51 @@
-// Azhar Exams Portal – Core Question Bank & Registry (2026/2027)
-const EXAMS_DATA = [
-  {
-    "id": "prim3-quran-t1-2027",
-    "gradeKey": "prim3",
-    "title": "القرآن الكريم وتجويده — الصف الثالث الابتدائي الأزهري (2026/2027)",
-    "grade": "الصف الثالث الابتدائي الأزهري",
-    "stage": "ابتدائي",
-    "track": "عربي أزهري",
-    "subject": "القرآن الكريم وتجويده",
-    "term": "الترم الأول",
-    "durationMin": 20,
-    "description": "مقرر القرآن الكريم (سورتا ق والحجرات) وأحكام الإظهار الحلقي للصف الثالث الابتدائي 2026/2027.",
-    "questions": [
-      {
-        "id": "core-p3-1",
-        "q": "أكمل قوله تعالى من سورة ق: ﴿وَالنَّخْلَ بَاسِقَاتٍ لَّهَا طَلْعٌ ...﴾",
-        "options": [
-          "نَّضِيدٌ",
-          "كَرِيمٌ",
-          "مَّكِينٌ",
-          "شَدِيدٌ"
-        ],
-        "answer": 0,
-        "rationale": "الآية العاشرة من سورة ق: ﴿وَالنَّخْلَ بَاسِقَاتٍ لَّهَا طَلْعٌ نَّضِيدٌ﴾."
-      },
-      {
-        "id": "core-p3-2",
-        "q": "حكم النون الساكنة والتنوين إذا جاء بعدهما أحد حروف (ء - هـ - ع - ح - غ - خ) هو:",
-        "options": [
-          "الإدغام بغنة",
-          "الإظهار الحلقي",
-          "الإقلاب",
-          "الإخفاء الحقيقي"
-        ],
-        "answer": 1,
-        "rationale": "حروف الإظهار الحلقي ستة مجموعة في أوائل كلمات: (أخي هاك علماً حازه غير خاسر)."
-      }
-    ]
-  },
-  {
-    "id": "prep1-fiqh-hanafi",
-    "gradeKey": "prep1",
-    "title": "الفقه الحنفي — الصف الأول الإعدادي الأزهري (2026/2027)",
-    "grade": "الصف الأول الإعدادي الأزهري",
-    "stage": "إعدادي",
-    "track": "عربي أزهري",
-    "subject": "الفقه الحنفي",
-    "term": "الترم الأول",
-    "durationMin": 25,
-    "description": "اختبار تفاعلي في أحكام الطهارة والوضوء وسننه ونواقضه عند السادة الحنفية.",
-    "questions": [
-      {
-        "id": "core-pr1-1",
-        "q": "ما حكم الوضوء للصلاة عند الحنفية؟",
-        "options": [
-          "فرض واجب لصحة الصلاة",
-          "سنة مؤكدة",
-          "مستحب",
-          "مباح"
-        ],
-        "answer": 0,
-        "rationale": "الوضوء شرط لصحة الصلاة عند الحنفية لقوله تعالى: ﴿فَاغْسِلُوا وُجُوهَكُمْ وَأَيْدِيَكُمْ إِلَى الْمَرَافِقِ﴾."
-      },
-      {
-        "id": "core-pr1-2",
-        "q": "ما أقل قدر يجزئ في مسح الرأس في الوضوء عند الحنفية؟",
-        "options": [
-          "ربع الرأس",
-          "نصف الرأس",
-          "جميع الرأس",
-          "مقدمة الرأس فقط"
-        ],
-        "answer": 0,
-        "rationale": "يشترط عند الحنفية مسح ما يبلغ قدر ربع الرأس."
-      }
-    ]
-  },
-  {
-    "id": "prep3-social-studies-2027",
-    "gradeKey": "prep3",
-    "title": "الدراسات الاجتماعية الموحدة — الشهادة الإعدادية الأزهرية (2026/2027)",
-    "grade": "الشهادة الإعدادية الأزهرية (الصف الثالث الإعدادي)",
-    "stage": "إعدادي",
-    "track": "عربي أزهري",
-    "subject": "الدراسات الاجتماعية",
-    "term": "الترم الأول",
-    "durationMin": 30,
-    "description": "الورقة الموحدة للجغرافيا والتاريخ للشهادة الإعدادية الأزهرية (13–20 يناير 2027).",
-    "questions": [
-      {
-        "id": "core-pr3-1",
-        "q": "تحولت مصر إلى ولاية عثمانية عقب موقعة:",
-        "options": [
-          "الريدانية 1517م",
-          "مرج دابق 1516م",
-          "حطين 1187م",
-          "عين جالوت 1260م"
-        ],
-        "answer": 0,
-        "rationale": "انتصر العثمانيون في موقعة الريدانية يناير 1517م فأصبحت مصر ولاية عثمانية."
-      },
-      {
-        "id": "core-pr3-2",
-        "q": "أكبر قارات العالم مساحةً هي قارة:",
-        "options": [
-          "آسيا",
-          "أفريقيا",
-          "أوروبا",
-          "أستراليا"
-        ],
-        "answer": 0,
-        "rationale": "تبلغ مساحة قارة آسيا نحو 44.2 مليون كم² وهي أكبر قارات العالم."
-      }
-    ]
-  },
-  {
-    "id": "sec2-sci-history-physics-2027",
-    "gradeKey": "sec2_sci",
-    "title": "التاريخ المصري والفيزياء — الثاني الثانوي علمي (2026/2027)",
-    "grade": "الصف الثاني الثانوي الأزهري — القسم العلمي",
-    "stage": "ثانوي",
-    "track": "علمي",
-    "subject": "التاريخ والفيزياء",
-    "term": "الترم الأول",
-    "durationMin": 30,
-    "description": "نموذج شامل مطابق لخطة 2026/2027 (يشمل التاريخ المصري وإلغاء كتاب الأحياء للصف الثاني الثانوي).",
-    "questions": [
-      {
-        "id": "core-s2s-1",
-        "q": "أعظم إسهام ثقافي قدمته حضارة فينيقيا للإنسانية هو:",
-        "options": [
-          "ابتكار الأبجدية الفينيقية الصوتية",
-          "بناء الأهرامات المدرجة",
-          "اختراع البوصلة",
-          "نحت المسلات الجرانيتية"
-        ],
-        "answer": 0,
-        "rationale": "ابتكر الفينيقيون أبجدية مبسطة من 22 حرفاً سهّلت الكتابة وانتقلت إلى اليونان ثم العالم."
-      },
-      {
-        "id": "core-s2s-2",
-        "q": "وفق قرار قطاع المعاهد الأزهرية 2026/2027 للصف الثاني الثانوي القسم العلمي:",
-        "options": [
-          "أُلغي كتاب الأحياء وأُدرج التاريخ ضمن المقررات",
-          "تُدرّس مادة الأحياء وتُلغى الفيزياء",
-          "لا توجد مواد شرعية",
-          "تُلغى الرياضيات البحتة"
-        ],
-        "answer": 0,
-        "rationale": "أُلغي كتاب الأحياء للصف الثاني الثانوي 2026/2027 ويُمتحن طلاب العلمي في مادة التاريخ."
-      }
-    ]
-  },
-  {
-    "id": "sec1-baccalaureate-integrated-2027",
-    "gradeKey": "sec1",
-    "title": "العلوم المتكاملة والبرمجة — الأول الثانوي (نظام البكالوريا 2026/2027)",
-    "grade": "الصف الأول الثانوي الأزهري",
-    "stage": "ثانوي",
-    "track": "بكالوريا / عام",
-    "subject": "العلوم المتكاملة والذكاء الاصطناعي",
-    "term": "الترم الأول",
-    "durationMin": 30,
-    "description": "تدريبات الصف الأول الثانوي الأزهري (نظام البكالوريا / عام) في العلوم المتكاملة والبرمجة.",
-    "questions": [
-      {
-        "id": "core-s1-1",
-        "q": "ترجع قدرة الماء على إذابة كثير من الأملاح إلى كونه:",
-        "options": [
-          "مذيباً قطبياً قوياً",
-          "مركباً غير قطبي",
-          "غازاً خاملاً",
-          "مادة عضوية صلبة"
-        ],
-        "answer": 0,
-        "rationale": "جزيء الماء قطبي يحمل شحنة جزئية موجبة على الهيدروجين وسالبة على الأكسجين مما يمكّنه من تفكيك الروابط الأيونية."
-      },
-      {
-        "id": "core-s1-2",
-        "q": "الأداة البصرية التي تمثل خطوات حل المشكلة البرمجية بأشكال هندسية قياسية هي:",
-        "options": [
-          "خرائط التدفق (Flowcharts)",
-          "جداول البيانات",
-          "لوحة المفاتيح",
-          "ذاكرة القراءة فقط"
-        ],
-        "answer": 0,
-        "rationale": "خرائط التدفق توضح تسلسل العمليات والقرارات المنطقية بصرياً قبل كتابة الشفرة."
-      }
-    ]
-  },
-  {
-    "id": "languages-track-refie-2027",
-    "gradeKey": "sec3_sci",
-    "title": "اللغة الإنجليزية والمستوى الرفيع — معاهد اللغات والنموذجي (2026/2027)",
-    "grade": "الشهادة الثانوية الأزهرية — القسم العلمي",
-    "stage": "ثانوي",
-    "track": "لغات / مستوى رفيع",
-    "subject": "اللغة الإنجليزية",
-    "term": "الترم الأول",
-    "durationMin": 25,
-    "description": "اختبار تفاعلي في اللغة الإنجليزية والمستوى الرفيع للمعاهد النموذجية والخاصة واللغات.",
-    "questions": [
-      {
-        "id": "core-lg-1",
-        "q": "Choose the correct answer: The new Azhar institute _______ last year.",
-        "options": [
-          "was built",
-          "built",
-          "is built",
-          "has built"
-        ],
-        "answer": 0,
-        "rationale": "Passive voice in the past simple ('last year') with a singular subject requires 'was built'."
-      },
-      {
-        "id": "core-lg-2",
-        "q": "Choose the closest synonym to 'sustainable':",
-        "options": [
-          "Eco-friendly and long-lasting",
-          "Temporary and wasteful",
-          "Rare and hidden",
-          "Uncertain"
-        ],
-        "answer": 0,
-        "rationale": "'Sustainable' means able to continue over time without depleting natural resources."
-      }
-    ]
-  }
-];
-window.EXAMS_DATA = EXAMS_DATA;
+// سجل الاختبارات الموحد — يتغذى تلقائياً من assets/azhar-relational-db.js
+window.EXAMS_DATA = window.EXAMS_DATA || [];
 
 window.AZHAR_REGISTER_BANK = function (list) {
   if (!Array.isArray(list)) return;
   list.forEach((ex) => {
     if (!ex || !ex.id) return;
-    if (Array.isArray(ex.questions)) {
-      ex.questions = ex.questions.map((q, idx) => ({
-        id: q.id || (ex.id + "-q" + (idx + 1)),
-        q: q.q || q["نص_السؤال"] || "",
-        options: q.options || q["الاختيارات"] || [],
-        answer: typeof q.answer === "number" ? q.answer : (typeof q.correct === "number" ? q.correct : 0),
-        rationale: q.rationale || q["سبب_الإجابة"] || ""
-      }));
+    const gKey = String(ex.gradeKey || "");
+    const subjName = String(ex.subject || "").trim();
+    // ضابط 2026/2027: استبعاد الأحياء للصف الثاني الثانوي العلمي
+    if (gKey === "sec2_sci" && subjName.includes("أحياء")) return;
+
+    const normalizedQs = Array.isArray(ex.questions)
+      ? ex.questions.map((q, idx) => ({
+          id: q.id || `${ex.id}-q${idx + 1}`,
+          type: q.type || q["نوع_السؤال"] || "mcq",
+          q: q.q || q["نص_السؤال"] || "",
+          options: q.options || q["الاختيارات"] || [],
+          answer: q.answer !== undefined ? q.answer : (q.correct !== undefined ? q.correct : (q["فهرس_الصحيح"] ?? 0)),
+          acceptedAnswers: q.acceptedAnswers || [],
+          modelAnswer: q.modelAnswer || q["الإجابة_النموذجية"] || "",
+          pairs: q.pairs || [],
+          bloom: q.bloom || q["مستوى_بلوم"] || "",
+          difficulty: q.difficulty || q["الصعوبة"] || "",
+          marks: q.marks || q["الدرجة"] || 1,
+          rationale: q.rationale || q["سبب_الإجابة"] || ""
+        }))
+      : [];
+
+    const existingIdx = window.EXAMS_DATA.findIndex(
+      (e) =>
+        e.id === ex.id ||
+        (e.gradeKey && e.gradeKey === gKey && e.subject && subjName && e.subject.trim() === subjName)
+    );
+
+    if (existingIdx >= 0) {
+      const target = window.EXAMS_DATA[existingIdx];
+      const seen = new Set(target.questions.map((item) => String(item.q || "").trim()));
+      normalizedQs.forEach((nq) => {
+        const key = String(nq.q || "").trim();
+        if (key && !seen.has(key)) {
+          target.questions.push(nq);
+          seen.add(key);
+        }
+      });
+    } else {
+      ex.questions = normalizedQs;
+      window.EXAMS_DATA.push(ex);
     }
-    const i = EXAMS_DATA.findIndex((e) => e.id === ex.id);
-    if (i >= 0) EXAMS_DATA[i] = ex;
-    else EXAMS_DATA.push(ex);
   });
 };

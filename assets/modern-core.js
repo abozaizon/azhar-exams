@@ -105,3 +105,29 @@
     }
   });
 })();
+
+// تحديث عدادات النماذج والأسئلة تلقائياً من قاعدة البيانات دون تعديل HTML يدوياً
+(function syncDynamicDbCounters() {
+  function applyCounts(subjCount, quesCount) {
+    if (!subjCount && !quesCount) return;
+    document.querySelectorAll("strong").forEach((el) => {
+      const label = el.nextElementSibling ? el.nextElementSibling.textContent : "";
+      if (subjCount && label.includes("نموذج")) el.textContent = subjCount.toLocaleString("en-US");
+      if (quesCount && label.includes("سؤال")) el.textContent = quesCount.toLocaleString("en-US") + "+";
+    });
+  }
+  document.addEventListener("DOMContentLoaded", () => {
+    const db = window.AZHAR_RELATIONAL_DB;
+    if (db && Array.isArray(db.questions) && db.questions.length) {
+      applyCounts((db.subjects || []).length, db.questions.length);
+    } else if (Array.isArray(window.EXAMS_DATA) && window.EXAMS_DATA.length) {
+      const totalQ = window.EXAMS_DATA.reduce((acc, ex) => acc + (ex.questions ? ex.questions.length : 0), 0);
+      applyCounts(window.EXAMS_DATA.length, totalQ);
+    } else {
+      fetch("./database/db-manifest.json", { cache: "no-store" })
+        .then((r) => (r.ok ? r.json() : null))
+        .then((m) => m && applyCounts(m.subjectsCount, m.questionsCount))
+        .catch(() => {});
+    }
+  });
+})();
