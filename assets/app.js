@@ -136,6 +136,25 @@
     `;
   }
 
+  // دالة التسجيل التي تستدعيها ملفات assets/bank/*.js (كانت غير معرّفة فتتعطل كل البنوك).
+  // كل ملف يُسجَّل تحت مفتاح الصف المأخوذ من اسمه، مثل prep1 أو sec2_sci.
+  window.AZHAR_BANKS = window.AZHAR_BANKS || {};
+  window.AZHAR_REGISTER_BANK = function (items) {
+    let gradeKey = "";
+    const current = document.currentScript;
+    if (current && current.src) {
+      gradeKey = current.src.split("/").pop().replace(/\.js.*$/, "");
+    }
+    if (!GRADE_MAP[gradeKey] && Array.isArray(items) && items[0] && items[0].bankFile) {
+      gradeKey = String(items[0].bankFile).split("/").pop().replace(/\.js$/, "");
+    }
+    if (!GRADE_MAP[gradeKey] || !Array.isArray(items)) {
+      console.warn("AZHAR_REGISTER_BANK: صف غير معروف", gradeKey);
+      return;
+    }
+    window.AZHAR_BANKS[gradeKey] = (window.AZHAR_BANKS[gradeKey] || []).concat(items);
+  };
+
   // التحميل الديناميكي لملف بنك الصف المطلوب
   const loadedBanks = new Set();
   function loadBankScript(gradeKey) {

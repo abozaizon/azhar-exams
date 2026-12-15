@@ -1,14 +1,22 @@
-const CACHE_NAME = "azhar-exams-pwa-v2027-3";
+// Service Worker — بوابة اختبارات الأزهر
+// ملاحظة: غيّر رقم CACHE_NAME عند أي تعديل على الملفات حتى يحصل الزوار على النسخة الجديدة.
+const CACHE_NAME = "azhar-exams-pwa-20261215095223";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./exams.html",
   "./exams/runner.html",
+  "./exam.html",
   "./game.html",
+  "./games-and-mistakes.html",
   "./mistakes.html",
   "./review.html",
   "./schedule.html",
   "./resources.html",
+  "./preparatory.html",
+  "./second-secondary-science.html",
+  "./second-secondary-literary.html",
+  "./languages-track.html",
   "./prep3-social-2027.html",
   "./404.html",
   "./manifest.webmanifest",
@@ -25,14 +33,16 @@ const CORE_ASSETS = [
   "./assets/labs.js",
   "./assets/stats.js",
   "./assets/suggestions.js",
+  "./assets/icon-192.png",
   "./assets/icon-512.png",
   "./assets/og-banner-v2.png"
 ];
 
+// التثبيت: نخزّن كل ملف على حدة، فلا يُفشل ملف واحد مفقود تثبيتَ بقية الملفات.
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -50,6 +60,7 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
+  // لا نتدخل في طلبات خدمات Google (المقترحات وعداد الزيارات)
   if (
     url.hostname.includes("script.google.com") ||
     url.hostname.includes("googleusercontent.com") ||
@@ -58,6 +69,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // من الكاش أولاً مع تحديث الكاش في الخلفية (stale-while-revalidate)
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)
@@ -68,7 +80,7 @@ self.addEventListener("fetch", (event) => {
           }
           return res;
         })
-        .catch(() => cached);
+        .catch(() => cached || Response.error());
       return cached || networkFetch;
     })
   );
