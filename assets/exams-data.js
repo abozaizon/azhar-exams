@@ -1,3 +1,22 @@
+// Global Bank Registration Hook (for assets/bank/*.js)
+window.AZHAR_REGISTERED_MODELS = window.AZHAR_REGISTERED_MODELS || [];
+window.AZHAR_REGISTER_BANK = function (items) {
+  if (!Array.isArray(items)) return;
+  const seen = new Set(window.AZHAR_REGISTERED_MODELS.map(function (x) { return x && x.id; }));
+  items.forEach(function (item) {
+    if (!item || typeof item !== "object") return;
+    if (!item.gradeKey) {
+      var bf = String(item.bankFile || item.id || "");
+      var m = bf.match(/(prep[1-3]|sec1|sec2_sci|sec2_art|sec3_sci|sec3_art)/);
+      if (m) item.gradeKey = m[1];
+    }
+    if (!item.id || !seen.has(item.id)) {
+      if (item.id) seen.add(item.id);
+      window.AZHAR_REGISTERED_MODELS.push(item);
+    }
+  });
+};
+
 // Azhar Exams Portal - Verified Curriculum Dataset (2026 / 2027)
 // Note: If full per-grade bank scripts (assets/bank/*.js) are present, they extend EXAMS_DATA seamlessly.
 const EXAMS_DATA = [

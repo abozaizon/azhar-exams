@@ -1,7 +1,7 @@
 (function () {
+  const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
   const STORAGE_KEY = "azhar_platform_suggestions_v2";
 
-  // المقترحات المعتمدة فقط من جدول «مقترحات بوابة الأزهر» (تُعرض المقترحات المعتمدة فقط افتراضياً)
   const SHEETS_APPROVED_SEED = [
     {
       id: "sug_sheet_approved_2026_12_14",
@@ -110,7 +110,6 @@
 
     function renderApproved() {
       const all = loadAllLocal();
-      // تصفية وعرض المقترحات المعتمدة فقط
       const approved = all.filter((item) => item && item.status === "معتمد");
       if (countEl) countEl.textContent = String(approved.length);
       if (!listEl) return;
@@ -131,12 +130,40 @@
       `).join("");
     }
 
+    function syncRemoteSuggestions() {
+      if (!navigator.onLine) return;
+      fetch(`${SHEET_ENDPOINT}?action=getSuggestions&t=${Date.now()}`)
+        .then((res) => res.ok ? res.json() : null)
+        .then((data) => {
+          const rows = Array.isArray(data) ? data : (data && Array.isArray(data.suggestions) ? data.suggestions : null);
+          if (!rows) return;
+          const approvedRemote = rows
+            .filter((r) => r && String(r.status || "").trim() === "معتمد" && (r.text || r.suggestion))
+            .map((r, i) => ({
+              id: r.id || "sug_remote_" + i,
+              name: r.name || "",
+              grade: r.grade || "عام",
+              subject: r.subject || "",
+              text: r.text || r.suggestion || "",
+              status: "معتمد",
+              date: r.date || ""
+            }));
+          if (approvedRemote.length) {
+            saveAllLocal(approvedRemote);
+            renderApproved();
+          }
+        })
+        .catch(() => {});
+    }
+
     renderApproved();
+    syncRemoteSuggestions();
 
     if (restoreBtn) {
       restoreBtn.addEventListener("click", () => {
         saveAllLocal(SHEETS_APPROVED_SEED.slice());
         renderApproved();
+        syncRemoteSuggestions();
         if (feedback) feedback.textContent = "تمت مزامنة المقترحات المعتمدة من الجدول.";
       });
     }
@@ -150,8 +177,7 @@
         const text = (document.getElementById("sugText")?.value || "").trim();
         if (!text) return;
 
-        const current = loadAllLocal();
-        current.unshift({
+        const payload = {
           id: "sug_pending_" + Date.now(),
           name,
           grade,
@@ -159,8 +185,21 @@
           text,
           status: "قيد المراجعة",
           date: new Date().toISOString().slice(0, 10)
-        });
+        };
+
+        const current = loadAllLocal();
+        current.unshift(payload);
         saveAllLocal(current);
+
+        if (navigator.onLine) {
+          fetch(SHEET_ENDPOINT, {
+            method: "POST",
+            mode: "no-cors",
+            headers: { "Content-Type": "application/json" },
+            body: JSON.stringify(payload)
+          }).catch(() => {});
+        }
+
         form.reset();
         if (feedback) {
           feedback.textContent = "تم استلام مقترحك وحفظه بحالة (قيد المراجعة) ولن يُعرض للعامة إلا بعد اعتماده.";
