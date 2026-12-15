@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-v2027-4";
+const CACHE_NAME = "azhar-exams-pwa-v2027-3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -55,23 +55,6 @@ self.addEventListener("fetch", (event) => {
     url.hostname.includes("googleusercontent.com") ||
     url.hostname.includes("docs.google.com")
   ) {
-    return;
-  }
-
-  const isHtmlNav = req.mode === "navigate" || url.pathname.endsWith(".html") || url.pathname.endsWith("/");
-
-  if (isHtmlNav) {
-    event.respondWith(
-      fetch(req)
-        .then((res) => {
-          if (res && res.status === 200 && url.origin === self.location.origin) {
-            const copy = res.clone();
-            caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
-          }
-          return res;
-        })
-        .catch(() => caches.match(req).then((cached) => cached || caches.match("./index.html")))
-    );
     return;
   }
 

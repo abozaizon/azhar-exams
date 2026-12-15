@@ -23,29 +23,7 @@
     </div>
 
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
-        <h2 class="section-title" style="margin:0;">📖 بنك المراجعة الشاملة بالإجابات والتعليلات</h2>
-        <span class="badge" id="reviewCountBadge">اختر صفاً لعرض جميع المواد</span>
-      </div>
-      <div class="filter-bar" style="margin-bottom:1rem;">
-        <div>
-          <label for="reviewGradeSelect" style="display:block; font-weight:700; margin-bottom:0.25rem;">الصف الدراسي</label>
-          <select id="reviewGradeSelect">
-            <option value="prep1">الأول الإعدادي</option>
-            <option value="prep2">الثاني الإعدادي</option>
-            <option value="prep3" selected>الثالث الإعدادي</option>
-            <option value="sec1">الأول الثانوي</option>
-            <option value="sec2_sci">الثاني الثانوي علمي</option>
-            <option value="sec2_art">الثاني الثانوي أدبي</option>
-            <option value="sec3_sci">الثالث الثانوي علمي</option>
-            <option value="sec3_art">الثالث الثانوي أدبي</option>
-          </select>
-        </div>
-        <div>
-          <label for="reviewSearchInput" style="display:block; font-weight:700; margin-bottom:0.25rem;">تصفية بالمادة أو الدرس</label>
-          <input type="search" id="reviewSearchInput" placeholder="اكتب اسم المادة (مثل: الفقه، التاريخ، النحو)..." />
-        </div>
-      </div>
+      <h2 class="section-title">📖 بنك المراجعة الشاملة بالإجابات والتعليلات</h2>
       <div id="fullReviewMount" style="display:grid; gap:0.85rem;"></div>
     </div>
   </main>
@@ -56,15 +34,13 @@
   <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
+  
   <script src="./assets/stats.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", async function () {
       var mount = document.getElementById("mistakesListMount");
       var clearBtn = document.getElementById("clearMistakesBtn");
       var fullMount = document.getElementById("fullReviewMount");
-      var gradeSelect = document.getElementById("reviewGradeSelect");
-      var searchInput = document.getElementById("reviewSearchInput");
-      var countBadge = document.getElementById("reviewCountBadge");
 
       function renderPersonalMistakes() {
         var list = [];
@@ -91,39 +67,21 @@
       }
       renderPersonalMistakes();
 
-      var params = new URLSearchParams(window.location.search);
-      var urlGrade = window.AzharDataLoader ? window.AzharDataLoader.resolveGradeKey(params.get("grade") || "") : "";
-      if (urlGrade && gradeSelect) gradeSelect.value = urlGrade;
-      var urlLesson = params.get("lesson") || params.get("subject") || "";
-      if (urlLesson && searchInput) searchInput.value = urlLesson;
-
-      async function renderReviewBank() {
-        if (!window.AzharDataLoader || !fullMount) return;
-        var gKey = gradeSelect ? gradeSelect.value : "prep3";
-        fullMount.innerHTML = "<p style='text-align:center; padding:1rem;'>⏳ جاري تحميل أسئلة المراجعة...</p>";
-        await window.AzharDataLoader.loadBankScript(gKey);
-        var exams = window.AzharDataLoader.collectAllExams().filter(function (e) {
-          return e.gradeKey === gKey;
-        });
-        var sub = normalizeArabic(searchInput ? searchInput.value : "");
+      if (window.AzharDataLoader && fullMount) {
+        var params = new URLSearchParams(window.location.search);
+        var gKey = window.AzharDataLoader.resolveGradeKey(params.get("grade") || "");
+        if (gKey) await window.AzharDataLoader.loadBankScript(gKey);
+        var exams = window.AzharDataLoader.collectAllExams();
+        var sub = normalizeArabic(params.get("lesson") || params.get("subject") || "");
         if (sub) {
-          exams = exams.filter(function (e) {
-            return normalizeArabic(e.title + " " + e.subject).includes(sub);
-          });
+          var filtered = exams.filter(function (e) { return normalizeArabic(e.title + " " + e.subject).includes(sub); });
+          if (filtered.length) exams = filtered;
         }
-        var totalQ = exams.reduce(function (s, e) { return s + e.questions.length; }, 0);
-        if (countBadge) countBadge.textContent = exams.length + " مادة • " + totalQ.toLocaleString("ar-EG") + " سؤال";
-
-        if (!exams.length) {
-          fullMount.innerHTML = "<p style='color:var(--text-muted);'>لا توجد مواد مطابقة لعبارة البحث في هذا الصف.</p>";
-          return;
-        }
-
-        fullMount.innerHTML = exams.map(function (ex) {
+        fullMount.innerHTML = exams.slice(0, 25).map(function (ex) {
           return "<details style='border:1px solid var(--border); border-radius:10px; padding:0.85rem; background:var(--bg-soft);'>" +
-            "<summary style='font-weight:800; cursor:pointer;'>" + escapeText(ex.title) + " (" + ex.questions.length + " سؤال)</summary>" +
+            "<summary style='font-weight:800; cursor:pointer;'>" + escapeText(ex.grade + " — " + ex.title) + " (" + ex.questions.length + " سؤال)</summary>" +
             "<div style='margin-top:0.75rem; display:grid; gap:0.65rem;'>" +
-              ex.questions.map(function (q, i) {
+              ex.questions.slice(0, 15).map(function (q, i) {
                 var opts = q.options || q.choices || [];
                 var ans = opts[q.answer || 0] || "";
                 return "<div style='padding:0.7rem; background:var(--bg-card); border-radius:8px; border:1px solid var(--border);'>" +
@@ -136,11 +94,8 @@
           "</details>";
         }).join("");
       }
-
-      if (gradeSelect) gradeSelect.addEventListener("change", renderReviewBank);
-      if (searchInput) searchInput.addEventListener("input", renderReviewBank);
-      await renderReviewBank();
     });
   </script>
+
 </body>
 </html>

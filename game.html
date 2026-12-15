@@ -15,35 +15,24 @@
   
   <main class="container section-block">
     <div class="card">
-      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.95rem;">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
         <div>
           <h1 class="section-title" style="margin:0;">🎮 العب وافهم — لعبة ربط المفاهيم الأزهرية</h1>
-          <p style="color:var(--text-muted); font-size:0.92rem;">اختر السؤال أو المصطلح من العمود الأيمن ثم اضغط على الإجابة أو الحكم المطابق له من العمود الأيسر.</p>
+          <p style="color:var(--text-muted); font-size:0.92rem;">اختر المصطلح من العمود الأيمن ثم اضغط على الحكم أو التعريف المطابق له من العمود الأيسر.</p>
         </div>
-        <div style="display:flex; gap:0.45rem; align-items:center; flex-wrap:wrap;">
-          <select id="gameGradeSelect" aria-label="اختر الصف للجولة" style="width:auto; padding:0.4rem 0.65rem; font-size:0.85rem; font-weight:700;">
-            <option value="curated">جولة القواعد المختارة</option>
-            <option value="prep1">الأول الإعدادي</option>
-            <option value="prep2">الثاني الإعدادي</option>
-            <option value="prep3">الثالث الإعدادي</option>
-            <option value="sec1">الأول الثانوي</option>
-            <option value="sec2_sci">الثاني الثانوي علمي</option>
-            <option value="sec2_art">الثاني الثانوي أدبي</option>
-            <option value="sec3_sci">الثالث الثانوي علمي</option>
-            <option value="sec3_art">الثالث الثانوي أدبي</option>
-          </select>
+        <div style="display:flex; gap:0.5rem; align-items:center;">
           <span class="badge" id="gameScoreBadge">النقاط: 0</span>
-          <button type="button" class="btn btn-primary btn-sm" id="resetGameBtn">🎲 جولة جديدة</button>
+          <button type="button" class="btn btn-outline btn-sm" id="resetGameBtn">إعادة اللعبة</button>
         </div>
       </div>
 
       <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(260px, 1fr)); gap:1rem;" id="matchingBoard">
         <div>
-          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">1️⃣ السؤال / المصطلح</h3>
+          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">1️⃣ المصطلح / القاعدة</h3>
           <div id="termsCol"></div>
         </div>
         <div>
-          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">2️⃣ الإجابة / الحكم الصحيح</h3>
+          <h3 style="font-size:1rem; margin-bottom:0.5rem; color:var(--primary);">2️⃣ الحكم / التعريف الصحيح</h3>
           <div id="matchesCol"></div>
         </div>
       </div>
@@ -57,73 +46,39 @@
   <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
   <script src="./assets/modern-core.js"></script>
+  
   <script src="./assets/stats.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var curatedPairs = (window.AzharExtraHelpers && window.AzharExtraHelpers.getMatchingPairs()) || [];
+      var pairs = (window.AzharExtraHelpers && window.AzharExtraHelpers.getMatchingPairs()) || [];
       var termsCol = document.getElementById("termsCol");
       var matchesCol = document.getElementById("matchesCol");
       var scoreBadge = document.getElementById("gameScoreBadge");
       var feedback = document.getElementById("gameFeedback");
       var resetBtn = document.getElementById("resetGameBtn");
-      var gradeSel = document.getElementById("gameGradeSelect");
 
       var selectedTerm = null;
       var matchedCount = 0;
       var score = 0;
-      var activePairs = curatedPairs.slice();
 
       function shuffle(arr) {
         return arr.slice().sort(function () { return Math.random() - 0.5; });
       }
 
-      async function buildRoundPairs() {
-        var gVal = gradeSel ? gradeSel.value : "curated";
-        if (gVal === "curated" || !window.AzharDataLoader) {
-          return curatedPairs.slice();
-        }
-        await window.AzharDataLoader.loadBankScript(gVal);
-        var exams = window.AzharDataLoader.collectAllExams().filter(function (e) { return e.gradeKey === gVal; });
-        var pool = [];
-        exams.forEach(function (ex) {
-          ex.questions.forEach(function (q) {
-            var opts = q.options || [];
-            var ans = opts[q.answer || 0];
-            if (q.q && ans && q.q.length <= 120 && ans.length <= 95) {
-              pool.push({ term: q.q, match: ans });
-            }
-          });
-        });
-        if (pool.length < 6) return curatedPairs.slice();
-        var picked = [];
-        var usedMatches = new Set();
-        for (var item of shuffle(pool)) {
-          if (!usedMatches.has(item.match)) {
-            usedMatches.add(item.match);
-            picked.push(item);
-          }
-          if (picked.length === 6) break;
-        }
-        return picked.length >= 4 ? picked : curatedPairs.slice();
-      }
-
-      async function initGame() {
+      function initGame() {
         selectedTerm = null;
         matchedCount = 0;
         score = 0;
         scoreBadge.textContent = "النقاط: 0";
-        feedback.textContent = "⏳ جاري تجهيز الجولة...";
-
-        activePairs = await buildRoundPairs();
         feedback.textContent = "";
 
-        var shuffledMatches = shuffle(activePairs);
-        termsCol.innerHTML = activePairs.map(function (p, idx) {
+        var shuffledMatches = shuffle(pairs);
+        termsCol.innerHTML = pairs.map(function (p, idx) {
           return "<button type='button' class='option-btn term-btn' data-idx='" + idx + "'>" + escapeText(p.term) + "</button>";
         }).join("");
 
         matchesCol.innerHTML = shuffledMatches.map(function (p) {
-          var origIdx = activePairs.indexOf(p);
+          var origIdx = pairs.indexOf(p);
           return "<button type='button' class='option-btn match-btn' data-idx='" + origIdx + "'>" + escapeText(p.match) + "</button>";
         }).join("");
 
@@ -151,7 +106,7 @@
               matchedCount += 1;
               score += 10;
               scoreBadge.textContent = "النقاط: " + score;
-              feedback.textContent = matchedCount === activePairs.length ? "🎉 أحسنت! أكملت جميع المطابقات بنجاح!" : "✅ إجابة صحيحة! واصل.";
+              feedback.textContent = matchedCount === pairs.length ? "🎉 أحسنت! أكملت جميع المطابقات بنجاح!" : "✅ إجابة صحيحة! واصل.";
             } else {
               btn.classList.add("wrong");
               feedback.textContent = "❌ ليست مطابقة، حاول مرة أخرى.";
@@ -162,9 +117,9 @@
       }
 
       if (resetBtn) resetBtn.addEventListener("click", initGame);
-      if (gradeSel) gradeSel.addEventListener("change", initGame);
       initGame();
     });
   </script>
+
 </body>
 </html>
