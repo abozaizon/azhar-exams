@@ -1,5 +1,5 @@
 // Service Worker — بوابة اختبارات الأزهر الشريف 2026/2027
-const CACHE_NAME = "azhar-exams-pwa-v2027-7";
+const CACHE_NAME = "azhar-portal-v2027-fix2";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -26,7 +26,7 @@ const CORE_ASSETS = [
   "./assets/app.js",
   "./assets/modern-core.js",
   "./assets/exams-data.js",
-  "./assets/azhar-relational-db.js",
+  "./assets/azhar-portal-v2027-fix2.js",
   "./assets/schedule-data.js",
   "./assets/extra-data.js",
   "./assets/extra.js",

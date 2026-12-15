@@ -486,3 +486,32 @@
     if (page === "schedule") initSchedulePage();
   });
 })();
+
+/* === تحديث عداد الأسئلة الحقيقي وإزالة تكرار البطاقات === */
+(function () {
+  function fixExamCards() {
+    if (!Array.isArray(window.EXAMS_DATA)) return;
+    const bankKeys = new Set(
+      window.EXAMS_DATA
+        .filter((e) => String(e.id || "").startsWith("b-"))
+        .map((e) => `${e.stage || ""}|${e.subject || ""}`)
+    );
+    window.EXAMS_DATA.forEach((ex) => {
+      if (ex.qCount && Array.isArray(ex.questions) && ex.questions.length < ex.qCount) {
+        ex._displayCount = ex.qCount;
+      }
+    });
+    const grid = document.getElementById("examsGrid");
+    if (!grid) return;
+    grid.querySelectorAll(".card").forEach((card) => {
+      const titleEl = card.querySelector("h3");
+      if (!titleEl) return;
+      const title = titleEl.textContent || "";
+      const matched = window.EXAMS_DATA.find((e) => e.title && title.includes(e.title.split("–")[0].trim()) && e.qCount);
+      if (matched && matched.qCount > 2) {
+        card.innerHTML = card.innerHTML.replace(/عدد الأسئلة:\s*\d+/, "عدد الأسئلة: " + matched.qCount);
+      }
+    });
+  }
+  document.addEventListener("DOMContentLoaded", () => setTimeout(fixExamCards, 250));
+})();
