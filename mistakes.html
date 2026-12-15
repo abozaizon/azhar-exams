@@ -3,41 +3,47 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>الأخطاء الشائعة - منصة اختبارات الأزهر</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css" />
-<!-- GRADE-HUB-HEAD-START -->
-<link rel="stylesheet" href="assets/grade-hub.css">
-<!-- GRADE-HUB-HEAD-END -->
+  <title>الأخطاء الشائعة وتصحيحها - بوابة الأزهر</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f5132" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
 </head>
-<body data-page="mistakes">
-  <header id="siteHeader" class="site-header"></header>
-
-  <main class="container">
-    <div class="section-header">
-      <div>
-        <h1 class="section-title">الأخطاء الشائعة وتصحيحها</h1>
-        <p class="section-subtitle">أبرز المواضع التي يقع فيها الطلاب في الاختبارات وكيفية تجنبها</p>
+<body>
+  <div id="siteHeader"></div>
+  
+  <main class="container section-block">
+    <div class="card">
+      <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.85rem;">
+        <h1 class="section-title" style="margin:0;">⚠️ الأخطاء الشائعة في امتحانات الأزهر وتصحيحها</h1>
+        <a class="btn btn-primary btn-sm" href="./review.html">سجل أخطائك الشخصية</a>
       </div>
-      <a class="btn btn-primary btn-sm" href="./exams.html">ابدأ اختباراً الآن</a>
+      <div id="commonMistakesMount" style="display:grid; gap:0.85rem;"></div>
     </div>
-
-    <div id="mistakesList" class="grid-2"></div>
   </main>
 
-  <footer id="siteFooter" class="site-footer"></footer>
-
+  <div id="siteFooter"></div>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/extra-data.js"></script>
+  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
-  <script src="./assets/stats.js"></script>
-<!-- GRADE-HUB-BODY-START -->
-<script src="assets/grade-hub.js"></script>
-<!-- GRADE-HUB-BODY-END -->
   <script src="./assets/modern-core.js"></script>
+  
+  <script src="./assets/stats.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var mount = document.getElementById("commonMistakesMount");
+      var items = (window.AzharExtraHelpers && window.AzharExtraHelpers.getMistakes()) || [];
+      mount.innerHTML = items.map(function (m) {
+        return "<div style='padding:1rem; border:1px solid var(--border); border-radius:12px; background:var(--bg-soft);'>" +
+          "<span class='badge'>" + escapeText(m.subject) + "</span>" +
+          "<p style='color:var(--danger); font-weight:700; margin:0.45rem 0;'>❌ الخطأ الشائع: " + escapeText(m.mistake) + "</p>" +
+          "<p style='color:var(--success); font-weight:700;'>✅ الصواب: " + escapeText(m.correction) + "</p>" +
+        "</div>";
+      }).join("");
+    });
+  </script>
+
 </body>
 </html>

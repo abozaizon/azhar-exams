@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-v2";
+const CACHE_NAME = "azhar-exams-pwa-v2027-3";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -25,13 +25,14 @@ const CORE_ASSETS = [
   "./assets/labs.js",
   "./assets/stats.js",
   "./assets/suggestions.js",
+  "./assets/icon-512.png",
   "./assets/og-banner-v2.png"
 ];
 
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS))
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -49,12 +50,14 @@ self.addEventListener("fetch", (event) => {
   if (req.method !== "GET") return;
   const url = new URL(req.url);
 
-  // إبقاء طلبات Google Apps Script (عداد الزوار والمقترحات) حية عبر الشبكة دائماً
-  if (url.hostname.includes("script.google.com") || url.hostname.includes("googleusercontent.com")) {
+  if (
+    url.hostname.includes("script.google.com") ||
+    url.hostname.includes("googleusercontent.com") ||
+    url.hostname.includes("docs.google.com")
+  ) {
     return;
   }
 
-  // استراتيجية Stale-While-Revalidate للأصول وبنوك الأسئلة لتسريع الفتح والعمل دون إنترنت
   event.respondWith(
     caches.match(req).then((cached) => {
       const networkFetch = fetch(req)

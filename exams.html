@@ -3,78 +3,55 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>بنك الاختبارات - منصة اختبارات الأزهر التفاعلية</title>
-  <link rel="preconnect" href="https://fonts.googleapis.com" />
-  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css" />
-<!-- GRADE-HUB-HEAD-START -->
-<link rel="stylesheet" href="assets/grade-hub.css">
-<!-- GRADE-HUB-HEAD-END -->
+  <title>بنك الاختبارات والنماذج التدريبية - بوابة الأزهر</title>
   <link rel="manifest" href="./manifest.webmanifest" />
   <meta name="theme-color" content="#0f5132" />
+  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
 </head>
-<body data-page="exams">
-  <header id="siteHeader" class="site-header"></header>
-
-  <main class="container">
-    <div class="section-header">
-      <div>
-        <h1 class="section-title">بنك الاختبارات التفاعلية</h1>
-        <p class="section-subtitle">عدد الاختبارات المتاحة حالياً: <strong id="filteredCount">0</strong></p>
-      </div>
-      <a class="btn btn-outline btn-sm" href="./index.html">العودة للرئيسية</a>
+<body>
+  <div id="siteHeader"></div>
+  
+  <main class="container section-block">
+    <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:1rem;">
+      <h1 class="section-title" style="margin:0;">📝 بنك الاختبارات والنماذج التفاعلية</h1>
+      <span class="badge" id="catalogCountBadge">جاري التحميل...</span>
     </div>
-
     <div class="filter-bar">
-      <div class="filter-group">
-        <label for="filterStage">المرحلة الدراسية</label>
-        <select id="filterStage" class="form-control">
-          <option value="all">جميع المراحل</option>
-          <option value="إعدادي">المرحلة الإعدادية</option>
-    <option value="ابتدائي">المرحلة الابتدائية</option>
-          <option value="ثانوي">المرحلة الثانوية</option>
-          <option value="لغات">اللغات والمستوى الرفيع</option>
+      <div>
+        <label for="filterGrade" style="display:block; font-weight:700; margin-bottom:0.25rem;">الصف الدراسي</label>
+        <select id="filterGrade">
+          <option value="">جميع الصفوف</option>
+          <option value="prep1">الأول الإعدادي</option>
+          <option value="prep2">الثاني الإعدادي</option>
+          <option value="prep3">الثالث الإعدادي</option>
+          <option value="sec1">الأول الثانوي</option>
+          <option value="sec2_sci">الثاني الثانوي علمي</option>
+          <option value="sec2_art">الثاني الثانوي أدبي</option>
+          <option value="sec3_sci">الثالث الثانوي علمي</option>
+          <option value="sec3_art">الثالث الثانوي أدبي</option>
         </select>
       </div>
-
-      <div class="filter-group">
-        <label for="filterTrack">الشعبة أو التخصص</label>
-        <select id="filterTrack" class="form-control">
-          <option value="all">جميع الشعب والمواد</option>
-          <option value="علمي">الشعبة العلمية</option>
-          <option value="أدبي">الشعبة الأدبية</option>
-          <option value="عربي أزهري">المواد الشرعية والعربية</option>
-    <option value="عربي / لغات">الشعبة العربية واللغات</option>
-    <option value="المواد الثقافية">المواد الثقافية (الدراسات الاجتماعية)</option>
-          <option value="عام">المواد العامة للصفوف الإعدادية والأولى ثانوي</option>
-          <option value="لغات / مستوى رفيع">مسار اللغات والمستوى الرفيع</option>
-          <option value="اللغة الإنجليزية">اللغة الإنجليزية</option>
-        </select>
+      <div>
+        <label for="filterSubject" style="display:block; font-weight:700; margin-bottom:0.25rem;">المادة</label>
+        <input type="text" id="filterSubject" placeholder="مثال: فقه، نحو، توحيد، تاريخ..." />
       </div>
-
-      <div class="filter-group">
-        <label for="filterSearch">بحث باسم المادة أو الموضوع</label>
-        <input type="text" id="filterSearch" class="form-control" placeholder="مثال: فيزياء، نحو، فقه، تاريخ..." />
-      </div>
-
-      <div class="filter-group">
-        <button type="button" id="resetFiltersBtn" class="btn btn-outline" style="width:100%;">إعادة ضبط الفلاتر</button>
+      <div>
+        <label for="filterSearch" style="display:block; font-weight:700; margin-bottom:0.25rem;">بحث سريع</label>
+        <input type="search" id="filterSearch" placeholder="ابحث بعنوان النموذج أو الدرس..." />
       </div>
     </div>
-
-    <div id="examsGrid" class="grid-3"></div>
+    <div id="examsCatalogMount" class="grid-cards"></div>
   </main>
 
-  <footer id="siteFooter" class="site-footer"></footer>
-
+  <div id="siteFooter"></div>
   <script src="./assets/exams-data.js"></script>
+  <script src="./assets/extra-data.js"></script>
+  <script src="./assets/extra.js"></script>
   <script src="./assets/app.js"></script>
-  <script src="./assets/stats.js"></script>
-<!-- GRADE-HUB-BODY-START -->
-<script src="assets/grade-hub.js"></script>
-<!-- GRADE-HUB-BODY-END -->
   <script src="./assets/modern-core.js"></script>
+    <script src="./assets/stats.js"></script>
+
 </body>
 </html>
