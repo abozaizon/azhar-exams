@@ -1,18 +1,8 @@
-// Number formatting standardized to Western digits (en-US).
 (function () {
-  // مرجع الزيارات الحقيقية المسجل في جدول «مقترحات بوابة الأزهر» (الخليتان F1 / G1)
   const SHEET_BASELINE_VISITS = 14820;
-  const VISITOR_STORAGE_KEY = "azhar_platform_visitor_stats_v3";
-  const URL_STORAGE_KEY = "azhar_apps_script_url_v1";
-  const DEFAULT_APPS_SCRIPT_URL = window.AZHAR_APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
-
-  function getScriptUrl() {
-    try {
-      const saved = localStorage.getItem(URL_STORAGE_KEY);
-      if (saved && saved.startsWith("https://script.google.com/")) return saved.trim();
-    } catch (e) {}
-    return DEFAULT_APPS_SCRIPT_URL;
-  }
+  const VISITOR_STORAGE_KEY = "azhar_platform_visitor_stats_v4";
+  const DEFAULT_APPS_SCRIPT_URL =
+    "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
 
   function getTodayKey() {
     const now = new Date();
@@ -26,17 +16,17 @@
 
   function renderAllCounts(stats) {
     const total = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || SHEET_BASELINE_VISITS));
-    const formattedAr = total.toLocaleString("en-US") + "+"; // Western digits (en-US)
-    const formattedEn = total.toLocaleString("en-US");
+    const formattedPlus = total.toLocaleString("en-US") + "+";
+    const formattedExact = total.toLocaleString("en-US");
 
-    setStatText("statVisitors", formattedAr);
-    setStatText("statVisitorsHome", formattedAr);
-    setStatText("totalVisitsCount", formattedEn);
+    setStatText("statVisitors", formattedPlus);
+    setStatText("statVisitorsHome", formattedPlus);
+    setStatText("totalVisitsCount", formattedExact);
     setStatText("todayVisitsCount", String(stats.todayVisits || 1));
     setStatText("lastVisitTime", stats.lastVisit || "الآن");
   }
 
-  function recordAndGetStats() {
+  function recordLocalStats() {
     const todayKey = getTodayKey();
     let stats = {
       totalVisits: SHEET_BASELINE_VISITS,
@@ -55,21 +45,9 @@
       stats.todayVisits = 0;
     }
 
-    if (Number(stats.totalVisits || 0) < SHEET_BASELINE_VISITS) {
-      stats.totalVisits = SHEET_BASELINE_VISITS;
-    }
-
-    const sessionFlag = "azhar_session_counted_" + todayKey;
-    let counted = false;
-    try { counted = sessionStorage.getItem(sessionFlag) === "1"; } catch (e) {}
-
-    if (!counted) {
-      stats.totalVisits = Number(stats.totalVisits) + 1;
-      stats.todayVisits = Number(stats.todayVisits) + 1;
-      try { sessionStorage.setItem(sessionFlag, "1"); } catch (e) {}
-    }
-
-    stats.lastVisit = new Date().toLocaleString("en-US", { // Western digits (en-US)
+    stats.totalVisits = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || 0)) + 1;
+    stats.todayVisits = Number(stats.todayVisits || 0) + 1;
+    stats.lastVisit = new Date().toLocaleString("en-US", {
       dateStyle: "medium",
       timeStyle: "short"
     });
@@ -78,36 +56,37 @@
       localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats));
     } catch (e) {}
 
-    return { stats, isNewVisit: !counted };
+    return stats;
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    const { stats, isNewVisit } = recordAndGetStats();
+    const stats = recordLocalStats();
     renderAllCounts(stats);
+    setTimeout(() => renderAllCounts(stats), 200);
 
     if (window.AzharSpacedReview) {
       const due = window.AzharSpacedReview.dueCount();
-      setStatText("statDueReview", due.toLocaleString("en-US")); // Western digits (en-US)
+      setStatText("statDueReview", due.toLocaleString("en-US"));
     }
 
-    const scriptUrl = getScriptUrl();
-    if (scriptUrl) {
-      try {
-        const action = isNewVisit ? "visit" : "getAll";
-        const res = await fetch(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "action=" + action, {
-          method: "GET",
-          cache: "no-store"
-        });
-        if (res.ok) {
-          const data = await res.json();
-          const remoteVisits = Number(data.visitors || data.totalVisits || 0);
-          if (remoteVisits >= SHEET_BASELINE_VISITS) {
-            stats.totalVisits = remoteVisits;
-            try { localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
-            renderAllCounts(stats);
-          }
+    // طلب GET بسيط دون ترويسات تمنع CORS مع كسر الكاش عبر المعامل _t
+    const visitUrl = `${DEFAULT_APPS_SCRIPT_URL}?action=visit&_t=${Date.now()}`;
+    try {
+      const res = await fetch(visitUrl, { method: "GET", redirect: "follow" });
+      if (res.ok) {
+        const data = await res.json();
+        const remoteVisits = Number(data.visitors || data.totalVisits || 0);
+        if (remoteVisits >= SHEET_BASELINE_VISITS) {
+          stats.totalVisits = remoteVisits;
+          try {
+            localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats));
+          } catch (e) {}
+          renderAllCounts(stats);
         }
-      } catch (e) {}
+      }
+    } catch (e) {
+      // مسار احتياطي يضمن تسجيل الزيارة في الشيت حتى لو منع المتصفح قراءة الرد
+      fetch(visitUrl, { method: "GET", mode: "no-cors" }).catch(() => {});
     }
   });
 })();
