@@ -21,7 +21,8 @@
       { key: "resources", label: "المراجع والألعاب", href: BASE + "resources.html" },
       { key: "mistakes", label: "أخطاء شائعة", href: BASE + "mistakes.html" },
       { key: "game", label: "العب وافهم", href: BASE + "game.html" },
-      { key: "review", label: "مراجعة شاملة", href: BASE + "review.html" }
+      { key: "review", label: "مراجعة شاملة", href: BASE + "review.html" },
+      { key: "suggest", label: "💡 المقترحات", href: BASE + "resources.html#suggest" }
     ];
 
     const linksHtml = navItems
@@ -108,47 +109,70 @@
     const searchInput = document.getElementById("filterSearch");
     const resetBtn = document.getElementById("resetFiltersBtn");
 
+    const GRADE_SLUG_MAP = {
+      prep1: { stage: "إعدادي", gradeHint: "الأول الإعدادي" },
+      prep2: { stage: "إعدادي", gradeHint: "الثاني الإعدادي" },
+      prep3: { stage: "إعدادي", gradeHint: "الثالث الإعدادي" },
+      sec1: { stage: "ثانوي", gradeHint: "الأول الثانوي" },
+      sec2_sci: { stage: "ثانوي", track: "علمي", gradeHint: "الثاني الثانوي" },
+      sec2_art: { stage: "ثانوي", track: "أدبي", gradeHint: "الثاني الثانوي" },
+      sec3_sci: { stage: "ثانوي", track: "علمي", gradeHint: "الثالث الثانوي" },
+      sec3_art: { stage: "ثانوي", track: "أدبي", gradeHint: "الثالث الثانوي" }
+    };
+
     const qGrade = getQueryParam("grade");
     const qTrack = getQueryParam("track");
     const qQuery = getQueryParam("q");
+    const qSubject = getQueryParam("subject");
+    const qLesson = getQueryParam("lesson");
+    const slugMeta = GRADE_SLUG_MAP[qGrade] || null;
+    let activeGradeHint = slugMeta ? slugMeta.gradeHint : "";
 
     if (qGrade && stageSelect) {
+      const targetStage = slugMeta ? slugMeta.stage : qGrade;
       for (const opt of stageSelect.options) {
-        if (qGrade.includes(opt.value) && opt.value !== "all") {
+        if (targetStage.includes(opt.value) && opt.value !== "all") {
           stageSelect.value = opt.value;
           break;
         }
       }
     }
-    if (qTrack && trackSelect) {
+    const effectiveTrack = qTrack || (slugMeta && slugMeta.track) || "";
+    if (effectiveTrack && trackSelect) {
       for (const opt of trackSelect.options) {
-        if (opt.value !== "all" && qTrack.includes(opt.value)) {
+        if (opt.value !== "all" && effectiveTrack.includes(opt.value)) {
           trackSelect.value = opt.value;
           break;
         }
       }
     }
-    if (qQuery && searchInput) {
-      searchInput.value = qQuery;
+    if ((qQuery || qSubject || qLesson) && searchInput) {
+      searchInput.value = qQuery || qLesson || qSubject;
     }
+
+    const norm = window.normalizeArabic || ((s) => String(s || "").trim().toLowerCase());
 
     function applyFilters() {
       const stageVal = stageSelect ? stageSelect.value : "all";
       const trackVal = trackSelect ? trackSelect.value : "all";
-      const searchVal = searchInput ? searchInput.value.trim().toLowerCase() : "";
+      const searchVal = searchInput ? norm(searchInput.value) : "";
 
       const filtered = EXAMS_DATA.filter((ex) => {
         const matchStage =
           stageVal === "all" ||
           ex.stage === stageVal ||
           ex.grade.includes(stageVal);
+        const matchGradeHint =
+          !activeGradeHint ||
+          norm(ex.grade).includes(norm(activeGradeHint)) ||
+          norm(ex.title).includes(norm(activeGradeHint));
         const matchTrack =
           trackVal === "all" ||
           ex.track.includes(trackVal) ||
           ex.subject.includes(trackVal);
-        const hay = `${ex.title} ${ex.grade} ${ex.track} ${ex.subject} ${ex.description}`.toLowerCase();
+        const hay = norm(`${ex.title} ${ex.grade} ${ex.track} ${ex.subject} ${ex.description}`);
         const matchSearch = !searchVal || hay.includes(searchVal);
-        return matchStage && matchTrack && matchSearch;
+        return matchStage && matchGradeHint && matchTrack && matchSearch;
       });
 
       const countEl = document.getElementById("filteredCount");
@@ -170,6 +194,7 @@
     }
 
     function resetFilters() {
+      activeGradeHint = "";
       if (stageSelect) stageSelect.value = "all";
       if (trackSelect) trackSelect.value = "all";
       if (searchInput) searchInput.value = "";
@@ -189,7 +214,7 @@
     const mountEl = document.getElementById("quizMount");
     if (!mountEl || typeof EXAMS_DATA === "undefined") return;
 
-    const examId = getQueryParam("exam");
+    const examId = getQueryParam("exam") || getQueryParam("id");
     const initialMode = getQueryParam("mode") === "training" ? "training" : "exam";
     const stub = getExamById(examId);
     if (stub && !stub.questions && stub.bankFile) {
@@ -351,7 +376,7 @@
 
           <div class="question-box">
             <div class="question-num">السؤال (${currentIndex + 1})</div>
-            <div class="question-text">${q.q}</div>
+            <div style="display:flex; justify-content:space-between; align-items:flex-start; gap:0.5rem;"><div class="question-text" style="flex:1;">${q.q}</div><button type="button" class="btn btn-outline btn-sm" id="speakQBtn" title="استماع للسؤال">🔊 استماع</button></div>
             <div class="options-list">${optionsHtml}</div>
             ${feedbackHtml}
           </div>
@@ -382,8 +407,12 @@
           const idx = Number(btn.getAttribute("data-opt-idx"));
           const firstAnswer = userAnswers[currentIndex] === null;
           userAnswers[currentIndex] = idx;
+          const isCorrectAns = idx === exam.questions[currentIndex].answer;
+          if (window.AzharSpacedReview) {
+            window.AzharSpacedReview.recordResult(`${exam.id}_q${currentIndex}`, isCorrectAns);
+          }
           if (mode === "training" && firstAnswer && window.AzharStats) {
-            window.AzharStats.recordAnswer(idx === exam.questions[currentIndex].answer);
+            window.AzharStats.recordAnswer(isCorrectAns);
           }
           render();
         });
@@ -403,6 +432,10 @@
       const modeTrainBtn = document.getElementById("modeTrainBtn");
       const modeExamBtn = document.getElementById("modeExamBtn");
       const retryBtn = document.getElementById("retryQuizBtn");
+      const speakQBtn = document.getElementById("speakQBtn");
+      if (speakQBtn && window.speakAzharText) {
+        speakQBtn.addEventListener("click", () => window.speakAzharText(q.q));
+      }
 
       if (prevBtn) prevBtn.addEventListener("click", () => {
         if (currentIndex > 0) { currentIndex--; render(); }
@@ -592,7 +625,34 @@
     const mountEl = document.getElementById("reviewMount");
     if (!mountEl || typeof EXAMS_DATA === "undefined") return;
 
-    const cardsHtml = EXAMS_DATA.filter((ex) => ex.questions).map((ex) => {
+    const qGrade = getQueryParam("grade");
+    const qSubject = getQueryParam("subject");
+    const qLesson = getQueryParam("lesson");
+    const validBanks = ["prep1", "prep2", "prep3", "sec1", "sec2_sci", "sec2_art", "sec3_sci", "sec3_art"];
+
+    if (validBanks.includes(qGrade) && !window["__azhar_bank_loaded_" + qGrade]) {
+      window["__azhar_bank_loaded_" + qGrade] = true;
+      mountEl.innerHTML = `<div class="empty-state">جارٍ تحميل أسئلة وتعليلات الصف المطلوب...</div>`;
+      const sc = document.createElement("script");
+      sc.src = `${BASE}assets/bank/${qGrade}.js`;
+      sc.onload = () => initReviewPage();
+      sc.onerror = () => initReviewPage();
+      document.body.appendChild(sc);
+      return;
+    }
+
+    const norm = window.normalizeArabic || ((s) => String(s || "").trim().toLowerCase());
+    const subFilter = norm(qLesson || qSubject);
+
+    let loadedExams = EXAMS_DATA.filter((ex) => ex.questions && ex.questions.length);
+    if (subFilter) {
+      const matched = loadedExams.filter((ex) =>
+        norm(`${ex.title} ${ex.subject} ${ex.grade}`).includes(subFilter)
+      );
+      if (matched.length) loadedExams = matched;
+    }
+
+    const cardsHtml = loadedExams.map((ex) => {
       const itemsHtml = ex.questions
         .map(
           (q, idx) => `

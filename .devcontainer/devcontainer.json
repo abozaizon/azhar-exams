@@ -1,12 +1,26 @@
 {
-  "name": "بوابة امتحانات الأزهر",
+  "name": "بوابة امتحانات الأزهر الشريف (2026–2027)",
   "image": "mcr.microsoft.com/devcontainers/base:ubuntu",
-  "forwardPorts": [8000],
+  "customizations": {
+    "vscode": {
+      "settings": {
+        "files.encoding": "utf8",
+        "editor.formatOnSave": true
+      },
+      "extensions": [
+        "ritwickdey.LiveServer",
+        "esbenp.prettier-vscode"
+      ]
+    }
+  },
+  "forwardPorts": [
+    8000
+  ],
   "portsAttributes": {
     "8000": {
       "label": "بوابة امتحانات الأزهر",
       "onAutoForward": "openBrowser"
     }
   },
-  "postStartCommand": "nohup python3 -m http.server 8000 --bind 0.0.0.0 > /tmp/http.log 2>&1 &"
+  "postStartCommand": "nohup bash ./start.sh > /tmp/azhar-http.log 2>&1 &"
 }

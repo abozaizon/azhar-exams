@@ -11,6 +11,9 @@
 <!-- GRADE-HUB-HEAD-START -->
 <link rel="stylesheet" href="assets/grade-hub.css">
 <!-- GRADE-HUB-HEAD-END -->
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="stylesheet" href="./assets/modern-enhancements.css" />
 </head>
 <body data-page="home">
   <header id="siteHeader" class="site-header"></header>
@@ -29,13 +32,33 @@
       </div>
     </section>
 
+    
+    <section class="home-live-stats-strip" aria-label="إحصاءات البوابة المباشرة">
+      <div class="home-live-stat-box">
+        <strong id="statVisitorsHome">14,820+</strong>
+        <span>إجمالي زيارات الطلاب</span>
+      </div>
+      <div class="home-live-stat-box">
+        <strong id="statDueReview">0</strong>
+        <span>أسئلة مستحقة للمراجعة المتباعدة</span>
+      </div>
+      <div class="home-live-stat-box">
+        <strong>8 صفوف</strong>
+        <span>إعدادي وثانوي علمي وأدبي ولغات</span>
+      </div>
+      <div class="home-live-stat-box">
+        <strong>PWA Offline</strong>
+        <span>يعمل بدون إنترنت بعد التثبيت</span>
+      </div>
+    </section>
+
     <section class="stats-row">
       <div class="stat-card">
-        <div class="stat-value">10</div>
+        <div class="stat-value">165</div>
         <div class="stat-label">نماذج اختبارات تفاعلية متكاملة</div>
       </div>
       <div class="stat-card">
-        <div class="stat-value">60+</div>
+        <div class="stat-value">13,972</div>
         <div class="stat-label">سؤالاً مرفقاً بسبب الإجابة</div>
       </div>
       <div class="stat-card">
@@ -104,6 +127,10 @@
         </div>
       </div>
     </section>
+
+    <section class="section-block" id="suggestionsSection">
+      <div id="homeSuggestionsMount"></div>
+    </section>
   </main>
 
   <footer id="siteFooter" class="site-footer"></footer>
@@ -114,5 +141,17 @@
 <!-- GRADE-HUB-BODY-START -->
 <script src="assets/grade-hub.js"></script>
 <!-- GRADE-HUB-BODY-END -->
+  <script src="./assets/modern-core.js"></script>
+  <script src="./assets/extra-data.js"></script>
+  <script src="./assets/suggestions.js"></script>
+  <script>
+    document.addEventListener("DOMContentLoaded", function () {
+      var mount = document.getElementById("homeSuggestionsMount");
+      if (mount && typeof suggestMarkup === "function") {
+        mount.innerHTML = suggestMarkup();
+        if (typeof initSuggestions === "function") initSuggestions();
+      }
+    });
+  </script>
 </body>
 </html>
