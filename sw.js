@@ -1,6 +1,6 @@
 // Service Worker — بوابة اختبارات الأزهر
 // ملاحظة: غيّر رقم CACHE_NAME عند أي تعديل على الملفات حتى يحصل الزوار على النسخة الجديدة.
-const CACHE_NAME = "azhar-exams-pwa-20261215095223";
+const CACHE_NAME = "azhar-exams-pwa-20261215100005";
 const CORE_ASSETS = [
   "./",
   "./index.html",
