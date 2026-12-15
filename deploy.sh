@@ -2,11 +2,8 @@
 set -euo pipefail
 
 # ==============================================================================
-# سكربت النشر الشامل المُصحَّح لمنصة اختبارات الأزهر الشريف (abozaizon/azhar-exams)
-# - يكتشف حزم التحديث أو التنظيف الموضعي بذكاء دون الوقوع في حلقة استخراج ذاتية.
-# - يحافظ تلقائياً على بنوك الأسئلة الأكبر حجماً (assets/bank/*.js و exams-data.js)
-#   الموجودة في المستودع حتى لا يُفقد أي سؤال من الـ 13,972 سؤالاً.
-# - يزيل خطاف Git LFS المعطّل (.git/hooks/pre-push) إن وُجد، وينشر على فرع main.
+# سكربت النشر الشامل الآمن لمنصة اختبارات الأزهر الشريف (abozaizon/azhar-exams)
+# يعمل بـ Bash + unzip فقط (دون الحاجة إلى python3)
 # ==============================================================================
 
 REPO_ROOT="$(pwd)"
@@ -26,7 +23,7 @@ if [[ "$REPO_ROOT" == "/" || ( -n "${HOME:-}" && "$REPO_ROOT" == "${HOME:-}" ) ]
   exit 1
 fi
 
-# البحث عن حزمة خارجية فقط إذا لم تُمرّر وسيطة (مع استبعاد حزم الأدوات وحزم النشر المفكوكة)
+# البحث عن حزمة خارجية فقط إذا لم تُمرّر وسيطة (مع استبعاد حزم النشر المفكوكة مسبقاً)
 if [[ -z "$SOURCE_PATH" ]]; then
   shopt -s nullglob
   for z in "$REPO_ROOT"/*.zip; do
@@ -67,7 +64,7 @@ if [[ -n "$SOURCE_PATH" && -e "$SOURCE_PATH" ]]; then
   ABS_SOURCE="$(cd "$(dirname "$SOURCE_PATH")" && pwd)/$(basename "$SOURCE_PATH")"
   echo "[INFO] استخراج الحزمة الخارجية: $(basename "$ABS_SOURCE")"
   if [[ -f "$ABS_SOURCE" && "$ABS_SOURCE" == *.zip ]]; then
-    python3 -c 'import sys, zipfile; zipfile.ZipFile(sys.argv[1]).extractall(sys.argv[2])' "$ABS_SOURCE" "$STAGING_DIR"
+    unzip -oq "$ABS_SOURCE" -d "$STAGING_DIR"
   elif [[ -d "$ABS_SOURCE" ]]; then
     cp -R "$ABS_SOURCE"/. "$STAGING_DIR"/
   fi

@@ -1,7 +1,7 @@
 (function () {
   window.normalizeArabic = function (text) {
     return String(text || "")
-      .replace(/[ً-ٰٟ]/g, "")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
       .replace(/[أإآٱ]/g, "ا")
       .replace(/ة/g, "ه")
       .replace(/ى/g, "ي")
@@ -24,7 +24,7 @@
     const clean = String(text || "").replace(/<[^>]*>/g, " ").trim();
     if (!clean) return;
     const utter = new SpeechSynthesisUtterance(clean);
-    const hasArabic = /[؀-ۿ]/.test(clean);
+    const hasArabic = /[\u0600-\u06FF]/.test(clean);
     utter.lang = hasArabic ? "ar-EG" : "en-US";
     utter.rate = 0.96;
     window.speechSynthesis.speak(utter);
@@ -112,9 +112,7 @@
     if ("serviceWorker" in navigator) {
       const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
       const swPath = isSubPage ? "../sw.js" : "./sw.js";
-      navigator.serviceWorker.register(swPath).then((reg) => {
-        if (reg && typeof reg.update === "function") reg.update().catch(() => {});
-      }).catch(() => {});
+      navigator.serviceWorker.register(swPath).catch(() => {});
     }
 
     const fab = document.createElement("div");
@@ -122,7 +120,7 @@
     fab.innerHTML = `
       <button type="button" class="modern-fab-btn" id="themeToggleBtn" aria-label="تبديل المظهر">🌓 المظهر</button>
       <button type="button" class="modern-fab-btn" id="sharePortalBtn" aria-label="مشاركة المنصة">📤 مشاركة</button>
-      <button type="button" class="modern-fab-btn" id="pwaInstallBtn" style="display:none;" aria-label="تثبيت التطبيق">📲 تثبيت</button>
+      <button type="button" class="modern-fab-btn" id="pwaInstallBtn" style="display:none;" aria-label="تثبيت التطبيق">📲 تثبيت التطبيق</button>
     `;
     document.body.appendChild(fab);
 
@@ -139,7 +137,7 @@
       shareBtn.addEventListener("click", async () => {
         const shareData = {
           title: document.title || "بوابة اختبارات الأزهر الشريف",
-          text: "تدرب على 153 نموذجًا ومادة بإجمالي 13,842 سؤالًا تفاعليًا بالتعليل لجميع صفوف المعاهد الأزهرية واللغات:",
+          text: "تدرب على 165 نموذجًا ومادة بإجمالي 13,972 سؤالًا تفاعليًا بالتعليل لجميع صفوف المعاهد الأزهرية واللغات:",
           url: window.location.href
         };
         if (navigator.share) {
@@ -147,7 +145,7 @@
         } else if (navigator.clipboard) {
           try {
             await navigator.clipboard.writeText(window.location.href);
-            shareBtn.textContent = "✅ تم النسخ";
+            shareBtn.textContent = "✅ تم نسخ الرابط";
             setTimeout(() => { shareBtn.textContent = "📤 مشاركة"; }, 2000);
           } catch (e) {}
         }

@@ -1,7 +1,17 @@
 (function () {
-  const SHEET_ENDPOINT = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
+  // مرجع الزيارات الحقيقية المسجل في جدول «مقترحات بوابة الأزهر» (الخليتان F1 / G1)
   const SHEET_BASELINE_VISITS = 14820;
-  const VISITOR_STORAGE_KEY = "azhar_platform_visitor_stats_v2";
+  const VISITOR_STORAGE_KEY = "azhar_platform_visitor_stats_v3";
+  const URL_STORAGE_KEY = "azhar_apps_script_url_v1";
+  const DEFAULT_APPS_SCRIPT_URL = window.AZHAR_APPS_SCRIPT_URL || "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
+
+  function getScriptUrl() {
+    try {
+      const saved = localStorage.getItem(URL_STORAGE_KEY);
+      if (saved && saved.startsWith("https://script.google.com/")) return saved.trim();
+    } catch (e) {}
+    return DEFAULT_APPS_SCRIPT_URL;
+  }
 
   function getTodayKey() {
     const now = new Date();
@@ -13,16 +23,16 @@
     if (el) el.textContent = val;
   }
 
-  function renderVisitorNumbers(totalVisits, todayVisits, lastVisit) {
-    const safeTotal = Math.max(SHEET_BASELINE_VISITS, Number(totalVisits) || SHEET_BASELINE_VISITS);
-    const formattedAr = safeTotal.toLocaleString("ar-EG") + "+";
-    const formattedEn = safeTotal.toLocaleString("en-US");
+  function renderAllCounts(stats) {
+    const total = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || SHEET_BASELINE_VISITS));
+    const formattedAr = total.toLocaleString("ar-EG") + "+";
+    const formattedEn = total.toLocaleString("en-US");
 
     setStatText("statVisitors", formattedAr);
     setStatText("statVisitorsHome", formattedAr);
     setStatText("totalVisitsCount", formattedEn);
-    setStatText("todayVisitsCount", String(Math.max(1, Number(todayVisits) || 1)));
-    setStatText("lastVisitTime", lastVisit || "الآن");
+    setStatText("todayVisitsCount", String(stats.todayVisits || 1));
+    setStatText("lastVisitTime", stats.lastVisit || "الآن");
   }
 
   function recordAndGetStats() {
@@ -67,48 +77,36 @@
       localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats));
     } catch (e) {}
 
-    return stats;
+    return { stats, isNewVisit: !counted };
   }
 
-  function syncRemoteStats(localStats) {
-    if (!navigator.onLine) return;
-    const ctrl = typeof AbortController !== "undefined" ? new AbortController() : null;
-    const timer = ctrl ? setTimeout(() => ctrl.abort(), 5000) : null;
-    fetch(`${SHEET_ENDPOINT}?action=visit&t=${Date.now()}`, {
-      method: "GET",
-      signal: ctrl ? ctrl.signal : undefined
-    })
-      .then((res) => res.ok ? res.json() : null)
-      .then((data) => {
-        if (!data || typeof data !== "object") return;
-        const remoteTotal = Number(data.totalVisits || data.visits || data.count || 0);
-        if (remoteTotal >= SHEET_BASELINE_VISITS) {
-          localStats.totalVisits = Math.max(localStats.totalVisits, remoteTotal);
-          try { localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(localStats)); } catch (e) {}
-          renderVisitorNumbers(localStats.totalVisits, localStats.todayVisits, localStats.lastVisit);
-        }
-      })
-      .catch(() => {})
-      .finally(() => { if (timer) clearTimeout(timer); });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    const stats = recordAndGetStats();
-    renderVisitorNumbers(stats.totalVisits, stats.todayVisits, stats.lastVisit);
-    syncRemoteStats(stats);
+  document.addEventListener("DOMContentLoaded", async () => {
+    const { stats, isNewVisit } = recordAndGetStats();
+    renderAllCounts(stats);
 
     if (window.AzharSpacedReview) {
       const due = window.AzharSpacedReview.dueCount();
       setStatText("statDueReview", due.toLocaleString("ar-EG"));
     }
 
-    try {
-      const prog = JSON.parse(localStorage.getItem("azhar_user_progress_v1") || '{"solved":0,"correct":0}');
-      const solved = Number(prog.solved || 0);
-      const correct = Number(prog.correct || 0);
-      const acc = solved > 0 ? Math.round((correct / solved) * 100) + "%" : "0%";
-      setStatText("userSolvedPill", String(solved));
-      setStatText("userAccuracyPill", acc);
-    } catch (e) {}
+    const scriptUrl = getScriptUrl();
+    if (scriptUrl) {
+      try {
+        const action = isNewVisit ? "visit" : "getAll";
+        const res = await fetch(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "action=" + action, {
+          method: "GET",
+          cache: "no-store"
+        });
+        if (res.ok) {
+          const data = await res.json();
+          const remoteVisits = Number(data.visitors || data.totalVisits || 0);
+          if (remoteVisits >= SHEET_BASELINE_VISITS) {
+            stats.totalVisits = remoteVisits;
+            try { localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats)); } catch (e) {}
+            renderAllCounts(stats);
+          }
+        }
+      } catch (e) {}
+    }
   });
 })();
