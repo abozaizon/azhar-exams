@@ -1,8 +1,4 @@
-/* ==========================================================================
-   Modern Core Module: Arabic Search Normalizer, Spaced Repetition, PWA & UX
-   ========================================================================== */
 (function () {
-  // 1) تطبيع النصوص العربية لتسهيل البحث الفوري وتجاوز اختلافات الهمزات والتشكيل
   window.normalizeArabic = function (text) {
     return String(text || "")
       .replace(/[\u064B-\u065F\u0670]/g, "")
@@ -13,7 +9,27 @@
       .toLowerCase();
   };
 
-  // 2) نظام التكرار المتباعد (Spaced Repetition) لجدولة الأسئلة الصعبة تلقائياً
+  window.escapeText = function (value) {
+    return String(value == null ? "" : value)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
+  };
+
+  window.speakQuestion = function (text) {
+    if (!("speechSynthesis" in window)) return;
+    window.speechSynthesis.cancel();
+    const clean = String(text || "").replace(/<[^>]*>/g, " ").trim();
+    if (!clean) return;
+    const utter = new SpeechSynthesisUtterance(clean);
+    const hasArabic = /[\u0600-\u06FF]/.test(clean);
+    utter.lang = hasArabic ? "ar-EG" : "en-US";
+    utter.rate = 0.96;
+    window.speechSynthesis.speak(utter);
+  };
+
   const SR_KEY = "azhar_spaced_repetition_v1";
   window.AzharSpacedReview = {
     load() {
@@ -57,20 +73,6 @@
     }
   };
 
-  // 3) النطق الصوتي الذكي للأسئلة (Web Speech API)
-  window.speakAzharText = function (text) {
-    if (!("speechSynthesis" in window)) return;
-    window.speechSynthesis.cancel();
-    const clean = String(text || "").replace(/<[^>]*>/g, " ").trim();
-    if (!clean) return;
-    const utter = new SpeechSynthesisUtterance(clean);
-    const isEnglish = /^[A-Za-z0-9\s.,?!'"()\-:;]+$/.test(clean.slice(0, 40));
-    utter.lang = isEnglish ? "en-US" : "ar-SA";
-    utter.rate = 0.96;
-    window.speechSynthesis.speak(utter);
-  };
-
-  // 4) إدارة المظهر الليلي (Dark Mode) والمشاركة وتثبيت التطبيق (PWA)
   const THEME_KEY = "azhar_theme_pref";
   let deferredInstallPrompt = null;
 
@@ -107,22 +109,14 @@
   });
 
   document.addEventListener("DOMContentLoaded", () => {
-    // تسجيل Service Worker للعمل دون إنترنت
     if ("serviceWorker" in navigator) {
       const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
       const swPath = isSubPage ? "../sw.js" : "./sw.js";
       navigator.serviceWorker.register(swPath).catch(() => {});
     }
 
-    // تحديث عداد المراجعة المستحقة إن وجد
-    const dueEl = document.getElementById("statDueReview");
-    if (dueEl && window.AzharSpacedReview) {
-      dueEl.textContent = window.AzharSpacedReview.dueCount().toLocaleString("ar-EG");
-    }
-
-    // شريط الأدوات العائم الحديث
     const fab = document.createElement("div");
-    fab.className = "modern-fab-bar";
+    fab.className = "modern-fab-bar no-print";
     fab.innerHTML = `
       <button type="button" class="modern-fab-btn" id="themeToggleBtn" aria-label="تبديل المظهر">🌓 المظهر</button>
       <button type="button" class="modern-fab-btn" id="sharePortalBtn" aria-label="مشاركة المنصة">📤 مشاركة</button>
@@ -152,7 +146,7 @@
           try {
             await navigator.clipboard.writeText(window.location.href);
             shareBtn.textContent = "✅ تم نسخ الرابط";
-            setTimeout(() => { shareBtn.textContent = "📤 مشاركة"; }, 2200);
+            setTimeout(() => { shareBtn.textContent = "📤 مشاركة"; }, 2000);
           } catch (e) {}
         }
       });

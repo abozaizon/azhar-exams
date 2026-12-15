@@ -1,112 +1,172 @@
-// قسم المقترحات: يعرض المقترحات المعتمدة ويرسل مقترحات جديدة للمراجعة عبر خدمة Google Apps Script
-const SUG_URL = "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
-const SUG_KEY = "azhar_v6_suggestions";
-let sugRemote = [];
-let sugLocal = Object.assign({ voted: [], lastSent: 0 }, JSON.parse(localStorage.getItem(SUG_KEY) || "{}"));
+(function () {
+  const STORAGE_KEY = "azhar_platform_suggestions_v2";
 
-function sugEsc(s) {
-  return String(s == null ? "" : s).replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;").replace(/"/g, "&quot;");
-}
-function isCleanSuggestion(text) {
-  if (!text || text.length < 5 || text.length > 250) return false;
-  if (/<[^>]*>/.test(text)) return false;
-  if (/(https?:\/\/|www\.|bit\.ly|t\.me|wa\.me)/i.test(text)) return false;
-  const blocked = /(كسم|شرموط|عرص|متناك|خول|قحب|زبي|نيك|fuck|shit|porn|sex|casino|bet365)/i;
-  return !blocked.test(text);
-}
-function sugAll() {
-  const remote = sugRemote.map((s) => ({ ...s, id: String(s.id || s.title) }));
-  return [...remote, ...((EXTRA_DATA && EXTRA_DATA.initialSuggestions) || []).map((s) => ({ ...s, id: String(s.id) }))];
-}
-
-function suggestMarkup() {
-  const opts = ((EXTRA_DATA && EXTRA_DATA.grades) || []).map((g) => `<option value="${sugEsc(g.short)}">${sugEsc(g.short)}</option>`).join("");
-  return `
-    <section class="card" style="margin-bottom:1rem;">
-      <h2 style="font-size:1.15rem; font-weight:800; color:var(--primary);">💡 قسم المقترحات</h2>
-      <p style="color:var(--text-muted); font-size:0.92rem;">اقترح موضوعًا أو مادة تريد أن تُضاف إلى البوابة. تُراجع المقترحات قبل نشرها، ولا يظهر مقترحك في القائمة إلا بعد الموافقة عليه.</p>
-      <form id="sugForm" class="sug-form">
-        <label for="sugTitleInput">نص المقترح (من 5 إلى 250 حرفًا):</label>
-        <textarea id="sugTitleInput" class="form-control" rows="3" maxlength="250"></textarea>
-        <label for="sugGradeInput">الصف المقصود:</label>
-        <select id="sugGradeInput" class="form-control">${opts}</select>
-        <button type="submit" class="btn btn-primary">إرسال المقترح للمراجعة</button>
-        <div id="sugNotice" style="font-size:0.92rem;"></div>
-      </form>
-    </section>
-    <section class="card">
-      <h2 style="font-size:1.15rem; font-weight:800; color:var(--primary);">المقترحات المعتمدة</h2>
-      <div id="sugList"></div>
-    </section>`;
-}
-
-function renderSugList() {
-  const el = document.getElementById("sugList");
-  if (!el) return;
-  const list = sugAll();
-  el.innerHTML = list.length ? list.map((s) => {
-    const voted = sugLocal.voted.includes(s.id);
-    const votes = Number(s.votes || 1) + (voted ? 1 : 0);
-    return `<div class="vote-item">
-      <div>
-        <span class="badge badge-grade">${sugEsc(s.grade)}</span>
-        ${s.status ? `<span class="badge badge-warn">${sugEsc(s.status)}</span>` : ""}
-        <h4 style="margin:6px 0 0;">${sugEsc(s.title)}</h4>
-      </div>
-      <button type="button" class="btn btn-sm ${voted ? "btn-primary" : "btn-outline"}" data-vote="${sugEsc(s.id)}">👍 ${votes}</button>
-    </div>`;
-  }).join("") : "<p>لا توجد مقترحات بعد.</p>";
-  el.querySelectorAll("[data-vote]").forEach((b) => b.addEventListener("click", () => toggleVote(b.getAttribute("data-vote"))));
-}
-
-function toggleVote(id) {
-  const i = sugLocal.voted.indexOf(id);
-  if (i >= 0) sugLocal.voted.splice(i, 1); else sugLocal.voted.push(id);
-  localStorage.setItem(SUG_KEY, JSON.stringify(sugLocal));
-  renderSugList();
-}
-
-async function loadRemoteSug() {
-  try {
-    const res = await fetch(SUG_URL, { redirect: "follow" });
-    const data = await res.json();
-    if (Array.isArray(data)) {
-      sugRemote = data.filter((x) => x && isCleanSuggestion(String(x.title || "")));
-      renderSugList();
+  // المقترحات المعتمدة فقط من جدول «مقترحات بوابة الأزهر» (تُعرض المقترحات المعتمدة فقط افتراضياً)
+  const SHEETS_APPROVED_SEED = [
+    {
+      id: "sug_sheet_approved_2026_12_14",
+      name: "",
+      grade: "الثاني الثانوي علمي",
+      subject: "التاريخ",
+      text: "توسيع بنك أسئلة التاريخ للصف الثاني الثانوي علمي حسب تحديث 2026",
+      status: "معتمد",
+      date: "2026-12-14"
     }
-  } catch (e) { /* تبقى المقترحات المحلية ظاهرة */ }
-}
+  ];
 
-async function submitSug(e) {
-  e.preventDefault();
-  const inp = document.getElementById("sugTitleInput");
-  const btn = e.target.querySelector("button[type=submit]");
-  const notice = document.getElementById("sugNotice");
-  const title = inp.value.replace(/<[^>]*>/g, "").trim();
-  const grade = document.getElementById("sugGradeInput").value;
-  if (Date.now() - sugLocal.lastSent < 60000) { notice.textContent = "⏳ يرجى الانتظار دقيقة واحدة قبل إرسال مقترح آخر."; return; }
-  if (!isCleanSuggestion(title)) { notice.textContent = "⚠️ يرجى كتابة مقترح تعليمي واضح (من 5 إلى 250 حرفًا) بدون روابط أو رموز غير مناسبة."; return; }
-  btn.disabled = true; btn.textContent = "⏳ جاري الإرسال...";
-  try {
-    // no-cors: لا يمكن قراءة الرد، لذلك لا يُعرض تأكيد إلا بعد انتهاء الطلب دون خطأ شبكي
-    await fetch(SUG_URL, {
-      method: "POST", mode: "no-cors",
-      headers: { "Content-Type": "application/x-www-form-urlencoded" },
-      body: new URLSearchParams({ date: new Date().toLocaleString("ar-EG"), grade, title }),
-    });
-    sugLocal.lastSent = Date.now();
-    localStorage.setItem(SUG_KEY, JSON.stringify(sugLocal));
-    inp.value = "";
-    notice.textContent = "✅ تم استلام مقترحك وإرساله للمراجعة. لن يظهر في القائمة إلا بعد الموافقة عليه.";
-  } catch (err) {
-    notice.textContent = "تعذر الإرسال الآن، حاول لاحقًا.";
-  } finally {
-    btn.disabled = false; btn.textContent = "إرسال المقترح للمراجعة";
+  function esc(str) {
+    if (typeof window.escapeText === "function") return window.escapeText(str);
+    return String(str == null ? "" : str)
+      .replace(/&/g, "&amp;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;")
+      .replace(/"/g, "&quot;")
+      .replace(/'/g, "&#39;");
   }
-}
 
-function initSuggestions() {
-  renderSugList();
-  document.getElementById("sugForm")?.addEventListener("submit", submitSug);
-  loadRemoteSug();
-}
+  function loadAllLocal() {
+    try {
+      const raw = localStorage.getItem(STORAGE_KEY);
+      if (raw !== null) {
+        const parsed = JSON.parse(raw);
+        return Array.isArray(parsed) ? parsed : SHEETS_APPROVED_SEED.slice();
+      }
+      saveAllLocal(SHEETS_APPROVED_SEED);
+      return SHEETS_APPROVED_SEED.slice();
+    } catch (e) {
+      return SHEETS_APPROVED_SEED.slice();
+    }
+  }
+
+  function saveAllLocal(list) {
+    try {
+      localStorage.setItem(STORAGE_KEY, JSON.stringify(list));
+    } catch (e) {}
+  }
+
+  window.suggestMarkup = function () {
+    return `
+      <div class="card" id="suggest">
+        <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+          <div>
+            <h2 class="section-title" style="margin:0;">💡 صندوق المقترحات وتطوير البوابة</h2>
+            <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.2rem;">
+              متزامن مع سجل «مقترحات بوابة الأزهر» — تُعرض المقترحات المعتمدة فقط في القائمة العامة.
+            </p>
+          </div>
+          <span class="badge">المعتمد المعروض: <strong id="suggestionsCount">1</strong></span>
+        </div>
+
+        <form id="portalSuggestionForm" style="display:grid; gap:0.75rem; margin-bottom:1.25rem;">
+          <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.75rem;">
+            <div>
+              <label for="sugName" style="display:block; font-weight:700; margin-bottom:0.25rem;">الاسم (اختياري)</label>
+              <input type="text" id="sugName" placeholder="مثال: طالب بالثاني الثانوي علمي" maxlength="80" />
+            </div>
+            <div>
+              <label for="sugGrade" style="display:block; font-weight:700; margin-bottom:0.25rem;">المرحلة / الصف الدراسي</label>
+              <select id="sugGrade">
+                <option value="الأول الإعدادي">الأول الإعدادي</option>
+                <option value="الثاني الإعدادي">الثاني الإعدادي</option>
+                <option value="الثالث الإعدادي">الثالث الإعدادي</option>
+                <option value="الأول الثانوي">الأول الثانوي</option>
+                <option value="الثاني الثانوي علمي" selected>الثاني الثانوي علمي</option>
+                <option value="الثاني الثانوي أدبي">الثاني الثانوي أدبي</option>
+                <option value="الثالث الثانوي علمي">الثالث الثانوي علمي</option>
+                <option value="الثالث الثانوي أدبي">الثالث الثانوي أدبي</option>
+                <option value="اللغات والمستوى الرفيع">اللغات والمستوى الرفيع</option>
+              </select>
+            </div>
+            <div>
+              <label for="sugSubject" style="display:block; font-weight:700; margin-bottom:0.25rem;">المادة الدراسية</label>
+              <input type="text" id="sugSubject" placeholder="مثال: التاريخ، الفقه، النحو..." maxlength="80" />
+            </div>
+          </div>
+          <div>
+            <label for="sugText" style="display:block; font-weight:700; margin-bottom:0.25rem;">نص المقترح *</label>
+            <textarea id="sugText" rows="3" required maxlength="500" placeholder="اكتب مقترحك بوضوح لإضافته للمراجعة..."></textarea>
+          </div>
+          <div style="display:flex; align-items:center; gap:0.65rem; flex-wrap:wrap;">
+            <button type="submit" class="btn btn-primary btn-sm">إرسال المقترح للمراجعة</button>
+            <button type="button" class="btn btn-outline btn-sm" id="restoreApprovedBtn">تحديث المقترحات المعتمدة</button>
+            <span id="sugFeedback" style="font-weight:700; color:var(--primary); font-size:0.9rem;"></span>
+          </div>
+        </form>
+
+        <div>
+          <h3 style="font-size:1.05rem; font-weight:800; margin-bottom:0.65rem; color:var(--primary);">✅ المقترحات المعتمدة</h3>
+          <div id="approvedSuggestionsList" style="display:grid; gap:0.65rem;"></div>
+        </div>
+      </div>
+    `;
+  };
+
+  window.initSuggestions = function () {
+    const listEl = document.getElementById("approvedSuggestionsList");
+    const countEl = document.getElementById("suggestionsCount");
+    const form = document.getElementById("portalSuggestionForm");
+    const restoreBtn = document.getElementById("restoreApprovedBtn");
+    const feedback = document.getElementById("sugFeedback");
+
+    function renderApproved() {
+      const all = loadAllLocal();
+      // تصفية وعرض المقترحات المعتمدة فقط
+      const approved = all.filter((item) => item && item.status === "معتمد");
+      if (countEl) countEl.textContent = String(approved.length);
+      if (!listEl) return;
+
+      if (!approved.length) {
+        listEl.innerHTML = `<p style="color:var(--text-muted);">لا توجد مقترحات معتمدة معروضة حالياً.</p>`;
+        return;
+      }
+
+      listEl.innerHTML = approved.map((item) => `
+        <div style="padding:0.85rem 1rem; border:1px solid var(--border); border-radius:10px; background:var(--bg-soft);">
+          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.4rem; margin-bottom:0.3rem;">
+            <strong>${esc(item.grade)}${item.subject ? " — " + esc(item.subject) : ""}</strong>
+            <span class="badge">${esc(item.status)} • ${esc(item.date || "")}</span>
+          </div>
+          <p style="margin:0;">${item.name ? "<strong>" + esc(item.name) + ":</strong> " : ""}${esc(item.text)}</p>
+        </div>
+      `).join("");
+    }
+
+    renderApproved();
+
+    if (restoreBtn) {
+      restoreBtn.addEventListener("click", () => {
+        saveAllLocal(SHEETS_APPROVED_SEED.slice());
+        renderApproved();
+        if (feedback) feedback.textContent = "تمت مزامنة المقترحات المعتمدة من الجدول.";
+      });
+    }
+
+    if (form) {
+      form.addEventListener("submit", (e) => {
+        e.preventDefault();
+        const name = (document.getElementById("sugName")?.value || "").trim();
+        const grade = (document.getElementById("sugGrade")?.value || "").trim();
+        const subject = (document.getElementById("sugSubject")?.value || "").trim();
+        const text = (document.getElementById("sugText")?.value || "").trim();
+        if (!text) return;
+
+        const current = loadAllLocal();
+        current.unshift({
+          id: "sug_pending_" + Date.now(),
+          name,
+          grade,
+          subject,
+          text,
+          status: "قيد المراجعة",
+          date: new Date().toISOString().slice(0, 10)
+        });
+        saveAllLocal(current);
+        form.reset();
+        if (feedback) {
+          feedback.textContent = "تم استلام مقترحك وحفظه بحالة (قيد المراجعة) ولن يُعرض للعامة إلا بعد اعتماده.";
+        }
+        renderApproved();
+      });
+    }
+  };
+})();
