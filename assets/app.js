@@ -1,3 +1,4 @@
+// Western digits enforced for exam counts (en-US) and certificate dates (en-GB).
 (function () {
   const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
   const BASE = isSubPage ? "../" : "./";
@@ -279,7 +280,7 @@
 
       if (countBadge) {
         const totalQ = filtered.reduce((acc, item) => acc + item.questions.length, 0);
-        countBadge.textContent = `${filtered.length.toLocaleString("ar-EG")} نموذج • ${totalQ.toLocaleString("ar-EG")} سؤال`;
+        countBadge.textContent = `${filtered.length.toLocaleString("en-US")} نموذج • ${totalQ.toLocaleString("en-US")} سؤال`; // Western digits (en-US)
       }
 
       if (!filtered.length) {
@@ -401,7 +402,7 @@
             <p style="font-size:0.85rem; color:var(--text-muted);">بوابة اختبارات الأزهر الشريف التفاعلية (2026 / 2027)</p>
             <h3 style="color:var(--primary); font-size:1.25rem; margin:0.35rem 0;">🏅 شهادة اجتياز وتفوق</h3>
             <p>تشهد البوابة باجتياز اختبار: <strong>${esc(exam.title)}</strong></p>
-            <p style="margin-top:0.3rem;">بنسبة نجاح <strong>${pct}%</strong> • بتاريخ ${new Date().toLocaleDateString("ar-EG")}</p>
+            <p style="margin-top:0.3rem;">بنسبة نجاح <strong>${pct}%</strong> • بتاريخ ${new Date().toLocaleDateString("en-GB")}</p> // Western digits (en-GB)
           </div>
 
           <div style="display:flex; gap:0.65rem; justify-content:center; flex-wrap:wrap;" class="no-print">

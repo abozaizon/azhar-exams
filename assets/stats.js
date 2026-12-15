@@ -1,3 +1,4 @@
+// Western digits enforced across all visitor and review counters (en-US).
 (function () {
   // مرجع الزيارات الحقيقية المسجل في جدول «مقترحات بوابة الأزهر» (الخليتان F1 / G1)
   const SHEET_BASELINE_VISITS = 14820;
@@ -25,7 +26,7 @@
 
   function renderAllCounts(stats) {
     const total = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || SHEET_BASELINE_VISITS));
-    const formattedAr = total.toLocaleString("ar-EG") + "+";
+    const formattedAr = total.toLocaleString("en-US") + "+"; // Western digits (en-US)
     const formattedEn = total.toLocaleString("en-US");
 
     setStatText("statVisitors", formattedAr);
@@ -68,7 +69,7 @@
       try { sessionStorage.setItem(sessionFlag, "1"); } catch (e) {}
     }
 
-    stats.lastVisit = new Date().toLocaleString("ar-EG", {
+    stats.lastVisit = new Date().toLocaleString("en-US", { // Western digits (en-US)
       dateStyle: "medium",
       timeStyle: "short"
     });
@@ -86,7 +87,7 @@
 
     if (window.AzharSpacedReview) {
       const due = window.AzharSpacedReview.dueCount();
-      setStatText("statDueReview", due.toLocaleString("ar-EG"));
+      setStatText("statDueReview", due.toLocaleString("en-US")); // Western digits (en-US)
     }
 
     const scriptUrl = getScriptUrl();
