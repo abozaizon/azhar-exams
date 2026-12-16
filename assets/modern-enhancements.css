@@ -1406,3 +1406,17 @@ html {
     }
   }
 }
+
+
+/* === AZHAR_TOP_CLEARANCE_V28 === */
+@layer modern-ux {
+  main.container,
+  main {
+    padding-top: 1.15rem !important;
+  }
+
+  main > .card:first-child,
+  main > section:first-child {
+    margin-top: 0.35rem !important;
+  }
+}

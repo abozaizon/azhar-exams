@@ -1236,3 +1236,12 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     window.addEventListener("resize", syncHeaderOffset);
   });
 })();
+
+
+/* === AZHAR_DBLOADED_LISTENER_V28 === */
+window.addEventListener("azhar:dbloaded", function () {
+  ["filterGrade", "reviewGradeFilter", "filterSubject", "filterSearch"].forEach((id) => {
+    const el = document.getElementById(id);
+    if (el) el.dispatchEvent(new Event("change", { bubbles: true }));
+  });
+});
