@@ -658,66 +658,137 @@
 
 
 /* ==========================================================================
-   ترقية منصة الأزهر الشاملة 2026/2027:
-   - مؤقت تنازلي وتسليم تلقائي في وضع الامتحان الرسمي (mode=exam)
-   - حقل إدخال اسم الطالب في شهادة التقدير قبل الطباعة
-   - زر قائمة الهاتف المطوية (☰ القائمة) وتوحيد الأرقام الغربية
+   محرك مواصفات الورقة الامتحانية الأزهرية 2026/2027 (v16):
+   - الفصل بين الورقة الرسمية (15–20 مفردة / 60–120 دقيقة) وبنك التدريب الكامل (60 سؤالاً)
+   - المؤقت التنازلي الرسمي والتسليم التلقائي + اسم الطالب في الشهادة
    ========================================================================== */
 (function () {
-  if (window.__AZHAR_UPGRADE_2027_LOADED__) return;
-  window.__AZHAR_UPGRADE_2027_LOADED__ = true;
+  if (window.__AZHAR_SPECS_2027_V16__) return;
+  window.__AZHAR_SPECS_2027_V16__ = true;
 
-  function initMobileMenuToggle() {
-    const header = document.querySelector("header") || document.getElementById("siteHeader");
-    if (!header) return;
-    const nav = header.querySelector("nav");
-    if (!nav || header.querySelector("#azharMobileNavBtn")) return;
+  function getAzharSpec(ex) {
+    const g = String((ex && ex.gradeKey) || "");
+    const subj = String((ex && ex.subject) || "");
+    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|Math|Physics|Chemistry|Biology|English/i.test(subj);
 
-    const btn = document.createElement("button");
-    btn.id = "azharMobileNavBtn";
-    btn.type = "button";
-    btn.className = "btn btn-outline btn-sm";
-    btn.textContent = "☰ القائمة";
-    btn.setAttribute("aria-expanded", "false");
-    btn.style.cssText = "display:none; font-weight:800; align-items:center; gap:0.35rem;";
+    if (/^prim[1-5]$/.test(g)) {
+      return { officialCount: 15, durationMin: 60 };
+    }
+    if (g === "prim6") {
+      return { officialCount: /قرآن|عربي|نحو/.test(subj) ? 18 : 15, durationMin: 90 };
+    }
+    if (/^prep[1-2]$/.test(g)) {
+      return { officialCount: 18, durationMin: 90 };
+    }
+    if (g === "prep3") {
+      return { officialCount: 20, durationMin: 90 };
+    }
+    if (/^sec[12]/.test(g)) {
+      return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
+    }
+    if (/^sec3/.test(g)) {
+      return { officialCount: 20, durationMin: 120 };
+    }
+    return { officialCount: 18, durationMin: 90 };
+  }
 
-    const style = document.createElement("style");
-    style.textContent = `
-      @media (max-width: 768px) {
-        #azharMobileNavBtn { display: inline-flex !important; }
-        header nav.azhar-nav-collapsed { display: none !important; }
-        header nav.azhar-nav-open { display: flex !important; flex-direction: column; width: 100%; padding-top: 0.65rem; gap: 0.45rem; }
-      }
-    `;
-    document.head.appendChild(style);
-
-    nav.classList.add("azhar-nav-collapsed");
-    btn.addEventListener("click", () => {
-      const open = nav.classList.toggle("azhar-nav-open");
-      nav.classList.toggle("azhar-nav-collapsed", !open);
-      btn.setAttribute("aria-expanded", String(open));
-      btn.textContent = open ? "✕ إغلاق" : "☰ القائمة";
+  function buildOfficialAzharPaper(questions, targetCount) {
+    if (!Array.isArray(questions) || questions.length <= targetCount) {
+      return Array.isArray(questions) ? questions.slice() : [];
+    }
+    // توزيع متوازن لأنماط الأسئلة وفق مواصفات الورقة الامتحانية الأزهرية
+    const buckets = {
+      "اختيار من متعدد": [],
+      "صواب وخطأ": [],
+      "أكمل": [],
+      "توصيل": [],
+      "ترتيب": [],
+      "مقالي": []
+    };
+    questions.forEach((q) => {
+      const t = String((q && (q.type || q["نوع_السؤال"])) || "اختيار من متعدد").trim();
+      if (buckets[t]) buckets[t].push(q);
+      else buckets["اختيار من متعدد"].push(q);
     });
 
-    nav.parentNode.insertBefore(btn, nav);
+    const ratios = targetCount <= 15
+      ? { "اختيار من متعدد": 5, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 1 }
+      : targetCount <= 18
+      ? { "اختيار من متعدد": 6, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 3 }
+      : { "اختيار من متعدد": 8, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 3 };
+
+    const picked = [];
+    const usedIds = new Set();
+
+    Object.keys(ratios).forEach((typeKey) => {
+      const pool = buckets[typeKey] || [];
+      const need = ratios[typeKey];
+      for (let i = 0; i < pool.length && picked.length < targetCount && i < need; i++) {
+        const item = pool[i];
+        const key = item.id || item.q;
+        if (!usedIds.has(key)) {
+          picked.push(item);
+          usedIds.add(key);
+        }
+      }
+    });
+
+    // استكمال أي نقص من بقية الأسئلة المتاحة حتى الوصول إلى العدد الرسمي الدقيق
+    for (let i = 0; i < questions.length && picked.length < targetCount; i++) {
+      const item = questions[i];
+      const key = item.id || item.q;
+      if (!usedIds.has(key)) {
+        picked.push(item);
+        usedIds.add(key);
+      }
+    }
+
+    return picked;
   }
+
+  window.AZHAR_APPLY_EXAM_SPECS = function () {
+    const list = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    const params = new URLSearchParams(window.location.search);
+    const isRunner = /runner\.html/i.test(window.location.pathname);
+    const mode = params.get("mode") || "practice";
+
+    list.forEach((ex) => {
+      if (!ex || !Array.isArray(ex.questions)) return;
+      if (!Array.isArray(ex.fullQuestions)) {
+        ex.fullQuestions = ex.questions.slice();
+      }
+      const spec = getAzharSpec(ex);
+      ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
+      ex.durationMin = spec.durationMin;
+
+      if (isRunner && mode === "exam") {
+        ex.questions = buildOfficialAzharPaper(ex.fullQuestions, ex.officialCount);
+      } else {
+        ex.questions = ex.fullQuestions.slice();
+      }
+    });
+  };
+
+  // تطبيق المواصفات قبل تشغيل واجهة الصفحات
+  window.AZHAR_APPLY_EXAM_SPECS();
 
   function initOfficialExamTimer() {
     const params = new URLSearchParams(window.location.search);
     if (params.get("mode") !== "exam") return;
     if (document.getElementById("azharOfficialTimerBar")) return;
 
-    const examId = params.get("id") || params.get("exam") || "";
-    const allExams = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-    const found = allExams.find((e) => e && e.id === examId);
-    const mins = Math.max(5, Number((found && found.durationMin) || 30));
+    const examId = params.get("exam") || params.get("id") || "";
+    const list = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    const found = list.find((e) => e && e.id === examId);
+    const mins = Number((found && found.durationMin) || 90);
+    const qTotal = (found && found.questions && found.questions.length) || 20;
     let remainingSec = mins * 60;
 
     const bar = document.createElement("div");
     bar.id = "azharOfficialTimerBar";
-    bar.style.cssText = "position:sticky; top:0; z-index:999; background:#0f3d2e; color:#fff; padding:0.55rem 1rem; display:flex; justify-content:space-between; align-items:center; border-bottom:2px solid #c9a227; font-weight:800;";
+    bar.style.cssText = "position:sticky; top:0; z-index:999; background:#0f3d2e; color:#fff; padding:0.55rem 1rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; border-bottom:2px solid #c9a227; font-weight:800;";
     bar.innerHTML = `
-      <span>⏱️ وضع الامتحان الرسمي</span>
+      <span>⏱️ وضع الامتحان الرسمي (${qTotal} مفردة)</span>
       <span id="azharTimerClock" style="font-family:monospace; font-size:1.1rem; background:rgba(255,255,255,0.14); padding:0.2rem 0.65rem; border-radius:8px;">${String(mins).padStart(2, "0")}:00</span>
     `;
     document.body.insertBefore(bar, document.body.firstChild);
@@ -725,9 +796,7 @@
     const clockEl = document.getElementById("azharTimerClock");
     const iv = setInterval(() => {
       remainingSec -= 1;
-      if (remainingSec <= 120 && bar) {
-        bar.style.background = "#8b1e1e";
-      }
+      if (remainingSec <= 300) bar.style.background = "#8b1e1e";
       if (remainingSec <= 0) {
         clearInterval(iv);
         if (clockEl) clockEl.textContent = "00:00";
@@ -769,9 +838,15 @@
     observer.observe(document.body, { childList: true, subtree: true });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    initMobileMenuToggle();
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", () => {
+      window.AZHAR_APPLY_EXAM_SPECS();
+      initOfficialExamTimer();
+      enhanceCertificateWithStudentName();
+    });
+  } else {
+    window.AZHAR_APPLY_EXAM_SPECS();
     initOfficialExamTimer();
     enhanceCertificateWithStudentName();
-  });
+  }
 })();
