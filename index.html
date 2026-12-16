@@ -4,21 +4,28 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
   <title>بوابة امتحانات الأزهر الشريف التفاعلية | 2026 - 2027</title>
-  <meta name="description" content="منصة اختبارات الأزهر الشريف التفاعلية للمراحل الابتدائية والإعدادية والثانوية ومسار اللغات 2026/2027 مع تصحيح فوري وتعليل الإجابات." />
+  <meta name="description" content="المنصة التفاعلية الشاملة لطلاب المعاهد الأزهرية ومعاهد اللغات (2026/2027): اختبارات بالتعليل الفوري، مراجعة ذكية بالتكرار المتباعد، ومختبرات افتراضية تعمل دون إنترنت." />
+  <meta property="og:type" content="website" />
+  <meta property="og:locale" content="ar_AR" />
+  <meta property="og:title" content="بوابة امتحانات الأزهر الشريف التفاعلية | 2026 - 2027" />
+  <meta property="og:description" content="اختبارات تفاعلية بالتعليل الفوري لجميع صفوف الابتدائي والإعدادي والثانوي ومسار اللغات وفق مواصفات الأزهر 2026/2027." />
   <link rel="manifest" href="./manifest.webmanifest" />
   <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
   <meta name="theme-color" content="#0f5132" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=2027ui7" />
-  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027ui7" />
-  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027ui7" />
+  <link rel="stylesheet" href="./assets/style.css?v=2027pro8" />
+  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027pro8" />
+  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027pro8" />
 </head>
 <body data-page="home" class="has-mobile-bottom-nav">
+  <a href="#mainContent" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
+
   <div id="siteHeader"></div>
 
-  <main class="container home-main">
+  <main id="mainContent" class="container home-main">
     <!-- 1. قسم الترحيب والانطلاق السريع -->
     <section class="hero-modern" aria-label="الترحيب والبدء السريع">
       <div class="hero-modern-grid">
@@ -50,7 +57,7 @@
           </div>
         </div>
 
-        <!-- بطاقة الاختيار السريع للصف والشعبة -->
+        <!-- بطاقة الاختيار السريع للصف والشعبة مع معاينة الضوابط -->
         <aside class="hero-jump-card" aria-label="اختر صفك للبدء الفوري">
           <div class="jump-card-head">
             <span class="jump-tag">انطلاق في خطوة واحدة</span>
@@ -82,6 +89,10 @@
               </optgroup>
             </select>
 
+            <div id="heroGradeHint" class="jump-grade-hint" role="status">
+              يشمل مقرر التاريخ الحديث • بدون كتاب الأحياء (تحديث 2026/2027)
+            </div>
+
             <div class="jump-card-actions">
               <button type="button" class="btn btn-primary btn-touch" id="heroGoExamsBtn">فتح الاختبارات</button>
               <button type="button" class="btn btn-outline btn-touch" id="heroGoReviewBtn">المراجعة والتعليل</button>
@@ -104,7 +115,7 @@
       <article class="kpi-bento-card">
         <span class="kpi-bento-icon" aria-hidden="true">👁️</span>
         <div class="kpi-bento-info">
-          <strong class="kpi-bento-val" id="statVisitorsHome">14,820+</strong>
+          <strong class="kpi-bento-val" id="statVisitorsHome">14,972+</strong>
           <span class="kpi-bento-lbl">زيارة طلابية مسجلة</span>
         </div>
       </article>
@@ -112,7 +123,7 @@
       <article class="kpi-bento-card">
         <span class="kpi-bento-icon" aria-hidden="true">📑</span>
         <div class="kpi-bento-info">
-          <strong class="kpi-bento-val" id="statModelsHome">165+</strong>
+          <strong class="kpi-bento-val" id="statModelsHome">192</strong>
           <span class="kpi-bento-lbl">نموذج ومادة معتمدة</span>
         </div>
       </article>
@@ -120,7 +131,7 @@
       <article class="kpi-bento-card">
         <span class="kpi-bento-icon" aria-hidden="true">✅</span>
         <div class="kpi-bento-info">
-          <strong class="kpi-bento-val" id="statQuestionsHome">13,972</strong>
+          <strong class="kpi-bento-val" id="statQuestionsHome">11,520+</strong>
           <span class="kpi-bento-lbl">سؤال مرفق بالتعليل</span>
         </div>
       </article>
@@ -136,7 +147,12 @@
 
     <!-- 4. مستكشف الصفوف والمراحل الدراسية -->
     <section class="section-block" id="gradeHubSection" aria-label="مستكشف الصفوف والمراحل الدراسية">
-      <div id="gradeHubMount"></div>
+      <div id="gradeHubMount" class="gh-compact-mode"></div>
+      <div id="ghExpandBar" class="gh-expand-bar" hidden>
+        <button type="button" id="ghExpandToggleBtn" class="btn btn-outline btn-touch">
+          عرض جميع الصفوف الدراسية (14 صفاً) ▾
+        </button>
+      </div>
     </section>
 
     <!-- 5. شبكة الأدوات التعليمية -->
@@ -231,7 +247,7 @@
         <article class="card update-item-card">
           <span class="badge">معاهد اللغات والنموذجي</span>
           <h3>نماذج مستقلة باللغة الإنجليزية</h3>
-          <p>تغطية شاملة لمواد <bdi dir="ltr">Science، Math، Physics، Chemistry، Pure &amp; Applied Math</bdi> بأسئلة معلّلة.</p>
+          <p>تغطية شاملة لمواد <bdi dir="ltr">Science, Math, Physics, Chemistry, Pure &amp; Applied Math</bdi> بأسئلة معلّلة.</p>
         </article>
       </div>
     </section>
@@ -284,11 +300,41 @@
         if (typeof initSuggestions === "function") initSuggestions();
       }
 
+      var GRADE_HINTS = {
+        prim1: "القرآن الكريم • التربية الإسلامية • اللغة العربية • الرياضيات (بدون اكتشف)",
+        prim2: "القرآن الكريم • التربية الإسلامية • اللغة العربية • الرياضيات • الإنجليزية (بدون اكتشف)",
+        prim3: "القرآن والتجويد • التربية الإسلامية • العربية • الرياضيات • الإنجليزية (بدون اكتشف)",
+        prim4: "المواد الشرعية والعربية • العلوم • الدراسات الاجتماعية • الرياضيات • اللغات",
+        prim5: "المواد الشرعية والعربية • العلوم • الدراسات الاجتماعية • الرياضيات • اللغات",
+        prim6: "الشهادة الابتدائية: القرآن • الشرعي • العربي • الرياضيات • العلوم • الدراسات • اللغات",
+        prep1: "الفقه • أصول الدين • النحو • المطالعة • الدراسات الموحدة • العلوم • الرياضيات • اللغات",
+        prep2: "الفقه • أصول الدين • النحو والصرف • الدراسات الموحدة • العلوم • الرياضيات • اللغات",
+        prep3: "الشهادة الإعدادية: الفقه • أصول الدين • العربي • الدراسات بالخرائط • العلوم • الرياضيات",
+        sec1: "نظام البكالوريا الأزهري: العلوم المتكاملة • الفلسفة والمنطق • الشرعي • العربي • اللغات",
+        sec2_sci: "يشمل مقرر التاريخ الحديث • بدون كتاب الأحياء (تحديث 2026/2027)",
+        sec2_art: "التاريخ • الجغرافيا • الفلسفة والمنطق • علم النفس • العلوم الشرعية والعربية",
+        sec3_sci: "الشهادة الثانوية (علمي): الفيزياء • الكيمياء • الأحياء • الرياضيات • الشرعي والعربي",
+        sec3_art: "الشهادة الثانوية (أدبي): التاريخ • الجغرافيا • الفلسفة • علم النفس • الشرعي والعربي"
+      };
+
       var qsSelect = document.getElementById("heroQuickGradeSelect");
+      var hintBox = document.getElementById("heroGradeHint");
       var savedGrade = "";
       try { savedGrade = localStorage.getItem("azhar_selected_grade_v2") || ""; } catch (e) {}
       if (qsSelect && savedGrade && qsSelect.querySelector('option[value="' + savedGrade + '"]')) {
         qsSelect.value = savedGrade;
+      }
+
+      function updateGradeHint() {
+        if (!qsSelect || !hintBox) return;
+        hintBox.textContent = GRADE_HINTS[qsSelect.value] || "نماذج تدريبية معتمدة ومرفقة بالتعليل لعام 2026/2027";
+      }
+      updateGradeHint();
+      if (qsSelect) {
+        qsSelect.addEventListener("change", function () {
+          updateGradeHint();
+          try { localStorage.setItem("azhar_selected_grade_v2", qsSelect.value); } catch (e) {}
+        });
       }
 
       function saveAndGo(targetPage) {
@@ -320,6 +366,45 @@
               '<a class="btn btn-primary btn-sm" href="./exams.html' + (savedGrade ? '?grade=' + encodeURIComponent(savedGrade) : '') + '">متابعة التدريب ←</a>' +
             '</div>';
         }
+      }
+
+      // طيّ ذكي لقائمة الصفوف الطويلة في الرئيسية مع إبقاء البحث والتصفية فوريين
+      var ghMount = document.getElementById("gradeHubMount");
+      var ghBar = document.getElementById("ghExpandBar");
+      var ghBtn = document.getElementById("ghExpandToggleBtn");
+      if (ghMount && ghBar && ghBtn) {
+        var expanded = false;
+        function syncGradeHubFold() {
+          var cards = ghMount.querySelectorAll('div:has(> div a[href*="exams.html?grade="]):not(:has(> div > div a[href*="exams.html?grade="])), .gh-card, .grade-card');
+          var searchInput = ghMount.querySelector('input');
+          var isSearching = searchInput && searchInput.value.trim().length > 0;
+          if (isSearching || cards.length <= 4) {
+            ghBar.hidden = true;
+            cards.forEach(function (c) { c.classList.remove("gh-folded-hidden"); });
+            return;
+          }
+          ghBar.hidden = false;
+          cards.forEach(function (c, idx) {
+            if (!expanded && idx >= 4) c.classList.add("gh-folded-hidden");
+            else c.classList.remove("gh-folded-hidden");
+          });
+          ghBtn.textContent = expanded
+            ? "طيّ قائمة الصفوف ▲"
+            : "عرض جميع الصفوف الدراسية (" + cards.length + " صفاً) ▾";
+        }
+        ghBtn.addEventListener("click", function () {
+          expanded = !expanded;
+          syncGradeHubFold();
+        });
+        ghMount.addEventListener("click", function (e) {
+          if (e.target && e.target.tagName === "BUTTON") {
+            setTimeout(syncGradeHubFold, 30);
+          }
+        });
+        ghMount.addEventListener("input", function () {
+          setTimeout(syncGradeHubFold, 30);
+        });
+        setTimeout(syncGradeHubFold, 120);
       }
     });
   </script>
