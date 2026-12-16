@@ -1,77 +1,111 @@
 (function () {
   const GRADES = [
-    { key: "prim1", stage: "ابتدائي", title: "الصف الأول الابتدائي", note: "قرآن • عربية • رياضيات (بدون اكتشف)" },
-    { key: "prim2", stage: "ابتدائي", title: "الصف الثاني الابتدائي", note: "تربية إسلامية • عربية • رياضيات" },
-    { key: "prim3", stage: "ابتدائي", title: "الصف الثالث الابتدائي", note: "قرآن وتجويد • عربية • رياضيات • إنجليزية" },
-    { key: "prim4", stage: "ابتدائي", title: "الصف الرابع الابتدائي", note: "علوم • دراسات اجتماعية • لغات" },
-    { key: "prim5", stage: "ابتدائي", title: "الصف الخامس الابتدائي", note: "تكنولوجيا المعلومات • علوم • شرعي" },
-    { key: "prim6", stage: "ابتدائي", title: "الصف السادس الابتدائي", note: "تجويد • رياضيات • شهادة ابتدائية" },
-    { key: "prep1", stage: "إعدادي", title: "الصف الأول الإعدادي", note: "فقه حنفي • نحو • أصول دين" },
-    { key: "prep2", stage: "إعدادي", title: "الصف الثاني الإعدادي", note: "نحو وصرف • أصول دين • فقه" },
-    { key: "prep3", stage: "إعدادي", title: "الشهادة الإعدادية الأزهرية", note: "دراسات موحدة • ثقافة إسلامية • رياضيات" },
-    { key: "sec1", stage: "ثانوي", title: "الأول الثانوي (بكالوريا / عام)", note: "علوم متكاملة • برمجة وذكاء اصطناعي" },
-    { key: "sec2_sci", stage: "ثانوي", title: "الثاني الثانوي — القسم العلمي", note: "فيزياء • تاريخ مصري (بدون أحياء 2027)" },
-    { key: "sec2_art", stage: "ثانوي", title: "الثاني الثانوي — القسم الأدبي", note: "تفسير • جغرافيا GIS • تاريخ" },
-    { key: "sec3_sci", stage: "ثانوي", title: "الشهادة الثانوية — القسم العلمي", note: "كيمياء • فيزياء • لغات ومستوى رفيع" },
-    { key: "sec3_art", stage: "ثانوي", title: "الشهادة الثانوية — القسم الأدبي", note: "بلاغة • علوم شرعية وعربية" }
+    { key: "prim1", stage: "prim", label: "الأول الابتدائي", track: "ابتدائي", note: "القرآن الكريم والتربية الإسلامية واللغة العربية والرياضيات (2027)" },
+    { key: "prim2", stage: "prim", label: "الثاني الابتدائي", track: "ابتدائي", note: "القرآن الكريم واللغة العربية والرياضيات واللغة الإنجليزية (2027)" },
+    { key: "prim3", stage: "prim", label: "الثالث الابتدائي", track: "ابتدائي", note: "القرآن الكريم والعربية والرياضيات والإنجليزية (دون كتاب اكتشف)" },
+    { key: "prim4", stage: "prim", label: "الرابع الابتدائي", track: "ابتدائي", note: "العلوم الشرعية والعربية والعلوم والرياضيات والدراسات واللغات" },
+    { key: "prim5", stage: "prim", label: "الخامس الابتدائي", track: "ابتدائي", note: "العلوم الشرعية والعربية والعلوم والرياضيات والدراسات واللغات" },
+    { key: "prim6", stage: "prim", label: "السادس الابتدائي", track: "ابتدائي", note: "العلوم الشرعية والعربية والعلوم والرياضيات والدراسات واللغات" },
+    { key: "prep1", stage: "prep", label: "الأول الإعدادي", track: "إعدادي", note: "العلوم الشرعية والعربية (النحو) والدراسات والثقافية واللغات" },
+    { key: "prep2", stage: "prep", label: "الثاني الإعدادي", track: "إعدادي", note: "العلوم الشرعية والعربية (النحو والصرف) والدراسات واللغات" },
+    { key: "prep3", stage: "prep", label: "الثالث الإعدادي", track: "إعدادي", note: "الشهادة الإعدادية الأزهرية + الدراسات الاجتماعية الموحدة 2027" },
+    { key: "sec1", stage: "sec", label: "الأول الثانوي", track: "ثانوي", note: "العلوم المتكاملة والشرعية والعربية والرياضيات (نظام 2027)" },
+    { key: "sec2_sci", stage: "sec", label: "الثاني الثانوي علمي", track: "علمي", note: "يشمل التاريخ المحدّث 2026/2027 (دون كتاب الأحياء) واللغات" },
+    { key: "sec2_art", stage: "sec", label: "الثاني الثانوي أدبي", track: "أدبي", note: "المواد الشرعية والعربية والتاريخ والفلسفة والمنطق واللغات" },
+    { key: "sec3_sci", stage: "sec", label: "الثالث الثانوي علمي", track: "علمي", note: "الشهادة الثانوية الأزهرية — القسم العلمي ومعاهد اللغات" },
+    { key: "sec3_art", stage: "sec", label: "الثالث الثانوي أدبي", track: "أدبي", note: "الشهادة الثانوية الأزهرية — القسم الأدبي" }
   ];
 
-  window.AZHAR_GRADES = GRADES;
+  window.GradesCatalog = GRADES;
 
-  window.loadAzharBankScript = function (gradeKey, basePrefix) {
-    return new Promise((resolve) => {
-      if (!gradeKey || gradeKey === "all") return resolve();
-      window.AZHAR_BANKS = window.AZHAR_BANKS || {};
-      if (window.AZHAR_BANKS[gradeKey]) return resolve();
-      const s = document.createElement("script");
-      s.src = (basePrefix || "./") + "assets/bank/" + encodeURIComponent(gradeKey) + ".js";
-      s.onload = () => resolve();
-      s.onerror = () => resolve();
-      document.head.appendChild(s);
-    });
-  };
-
-  window.loadAllAzharBanks = function (basePrefix) {
-    return Promise.all(GRADES.map((g) => window.loadAzharBankScript(g.key, basePrefix)));
-  };
+  function norm(s) {
+    if (typeof window.normalizeArabic === "function") return window.normalizeArabic(s);
+    return String(s || "").trim().toLowerCase();
+  }
 
   document.addEventListener("DOMContentLoaded", () => {
     const mount = document.getElementById("gradeHubMount");
     if (!mount) return;
-    let activeStage = "الكل";
-    const stages = ["الكل", "ابتدائي", "إعدادي", "ثانوي"];
+
+    let activeStage = "all";
+    let query = "";
 
     function render() {
-      const visible = activeStage === "الكل" ? GRADES : GRADES.filter((g) => g.stage === activeStage);
+      const nq = norm(query);
+      const filtered = GRADES.filter((g) => {
+        const matchStage = activeStage === "all" || g.stage === activeStage;
+        const matchQuery = !nq || norm(g.label + " " + g.track + " " + g.note).includes(nq);
+        return matchStage && matchQuery;
+      });
+
+      const tabs = [
+        { id: "all", label: "الكل (14)" },
+        { id: "prim", label: "الابتدائية (6)" },
+        { id: "prep", label: "الإعدادية (3)" },
+        { id: "sec", label: "الثانوية (5)" }
+      ];
+
       mount.innerHTML = `
-        <div class="grade-hub-panel">
-          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
+        <div class="card">
+          <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.65rem; margin-bottom:0.85rem;">
             <div>
-              <h2 class="section-title" style="margin:0;">🧭 بوابة الصفوف الدراسية (14 صفاً ومساراً)</h2>
-              <p class="section-subtitle">اختر المرحلة أو الصف للانتقال المباشر إلى بنك الأسئلة المعتمد لعام 2026/2027</p>
+              <h2 class="section-title" style="margin:0;">📚 اختر صفك الدراسي للدخول المباشر لبنك الأسئلة</h2>
+              <p class="section-sub">تصفية فورية لجميع مراحل المعاهد الأزهرية ومعاهد اللغات (2026 / 2027)</p>
             </div>
-            <a class="btn btn-primary btn-sm" href="./exams.html">عرض كافة الاختبارات</a>
+            <input type="search" id="ghQuickSearch" value="${query.replace(/"/g, "&quot;")}"
+              placeholder="ابحث عن صف أو شعبة (مثال: 2 ثانوي علمي)..."
+              style="min-height:42px; min-width:230px; flex:1; max-width:320px; border-radius:10px; border:1px solid var(--border); padding:0.45rem 0.8rem; font-family:inherit;" />
           </div>
-          <div class="stage-tabs">
-            ${stages.map((st) => `<button type="button" class="stage-tab ${st === activeStage ? "active" : ""}" data-stage="${st}">${st === "الكل" ? "جميع المراحل (14)" : "المرحلة " + st}</button>`).join("")}
+
+          <div class="grade-tabs" role="tablist" aria-label="تصفية حسب المرحلة الدراسية">
+            ${tabs.map((t) => `
+              <button type="button" class="grade-tab-btn${activeStage === t.id ? " active" : ""}" data-stage="${t.id}">
+                ${t.label}
+              </button>
+            `).join("")}
           </div>
-          <div class="grade-pills">
-            ${visible.map((g) => `
-              <a class="grade-pill" href="./exams.html?grade=${encodeURIComponent(g.key)}">
-                <span>${g.title}</span>
-                <small>${g.note}</small>
-              </a>
+
+          <div class="subject-grid">
+            ${filtered.map((g) => `
+              <article class="subject-card">
+                <div style="display:flex; justify-content:space-between; align-items:center; gap:0.4rem;">
+                  <span class="badge">${g.track}</span>
+                  <span style="font-size:0.78rem; color:var(--text-muted); font-weight:700;">محدّث 2027</span>
+                </div>
+                <h3 style="font-size:1.05rem; font-weight:800;">${g.label}</h3>
+                <p style="font-size:0.86rem; color:var(--text-muted); flex:1;">${g.note}</p>
+                <div style="display:grid; grid-template-columns:1fr auto; gap:0.45rem; margin-top:0.25rem;">
+                  <a class="btn btn-primary btn-sm" href="./exams.html?grade=${encodeURIComponent(g.key)}">فتح الاختبارات</a>
+                  <a class="btn btn-outline btn-sm" href="./review.html?grade=${encodeURIComponent(g.key)}">المراجعة</a>
+                </div>
+              </article>
             `).join("")}
           </div>
         </div>
       `;
-      mount.querySelectorAll(".stage-tab").forEach((btn) => {
+
+      mount.querySelectorAll("[data-stage]").forEach((btn) => {
         btn.addEventListener("click", () => {
           activeStage = btn.getAttribute("data-stage");
           render();
         });
       });
+
+      const searchEl = document.getElementById("ghQuickSearch");
+      if (searchEl) {
+        searchEl.addEventListener("input", () => {
+          query = searchEl.value;
+          const pos = searchEl.selectionStart;
+          render();
+          const nextInput = document.getElementById("ghQuickSearch");
+          if (nextInput) {
+            nextInput.focus();
+            try { nextInput.setSelectionRange(pos, pos); } catch (e) {}
+          }
+        });
+      }
     }
+
     render();
   });
 })();

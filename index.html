@@ -2,109 +2,330 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="UTF-8" />
-  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>منصة اختبارات الأزهر الشريف التفاعلية 2026 / 2027</title>
-  <meta property="og:title" content="منصة اختبارات الأزهر الشريف التفاعلية 2026 / 2027" />
-  <meta property="og:image" content="./assets/og-banner-v2.png" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0, viewport-fit=cover" />
+  <title>بوابة امتحانات الأزهر الشريف التفاعلية | 2026 - 2027</title>
+  <meta name="description" content="منصة اختبارات الأزهر الشريف التفاعلية للمراحل الابتدائية والإعدادية والثانوية ومسار اللغات 2026/2027 مع تصحيح فوري وتعليل الإجابات." />
+  <link rel="manifest" href="./manifest.webmanifest" />
+  <meta name="theme-color" content="#0f5132" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
-  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
   <link rel="stylesheet" href="./assets/style.css" />
   <link rel="stylesheet" href="./assets/grade-hub.css" />
   <link rel="stylesheet" href="./assets/modern-enhancements.css" />
-  <link rel="manifest" href="./manifest.webmanifest" />
-  <meta name="theme-color" content="#0f5132" />
 </head>
-<body data-page="home">
-  <header id="siteHeader" class="site-header"></header>
-  <main class="container">
-    <section class="hero-banner">
-      <div class="hero-badge">بوابة الأزهر الشريف التفاعلية • الإصدار المحدّث 2026 / 2027</div>
-      <h1 class="hero-title">منصة اختبارات الأزهر الشريف لجميع المراحل (ابتدائي • إعدادي • ثانوي • بكالوريا)</h1>
-      <p class="hero-desc">
-        تصفح الاختبارات التفاعلية المطابقة لتعديلات مناهج قطاع المعاهد الأزهرية لعام 2026/2027، مع التعليل العلمي الفوري، والمراجعة بالتكرار المتباعد، والعمل دون إنترنت (PWA Offline-First).
-      </p>
-      <div class="hero-actions">
-        <a class="btn btn-gold" href="./exams.html">تصفح جميع الاختبارات</a>
-        <a class="btn btn-ghost-light" href="./exams/runner.html?exam=prim3-quran-t1-2027&grade=prim3&mode=training">تدريب المرحلة الابتدائية</a>
-        <a class="btn btn-ghost-light" href="./exams/runner.html?exam=sec2-sci-history-physics-2027&grade=sec2_sci&mode=training">تدريب الثاني الثانوي العلمي</a>
-        <a class="btn btn-ghost-light" href="./review.html">المراجعة الشاملة بالتعليل</a>
+<body data-page="home" class="has-mobile-bottom-nav">
+  <!-- الشريط العلوي الموحد -->
+  <div id="siteHeader"></div>
+
+  <main class="container home-main">
+    <!-- 1. قسم الترحيب والانطلاق السريع (Mobile-First Split Hero) -->
+    <section class="hero-modern" aria-label="الترحيب والبدء السريع">
+      <div class="hero-modern-grid">
+        <div class="hero-modern-content">
+          <div class="hero-pill-badge">
+            <span class="pulse-dot" aria-hidden="true"></span>
+            <span>مُحدَّث وفق مواصفات الأزهر 2026 / 2027</span>
+          </div>
+          <h1 class="hero-modern-title">بوابة امتحانات الأزهر الشريف التفاعلية</h1>
+          <p class="hero-modern-desc">
+            تدريب ذكي لطلاب المعاهد الأزهرية ومعاهد اللغات؛ يجمع بين الاختبارات التفاعلية بالتعليل الفوري، التكرار المتباعد للأخطاء، والمختبرات الافتراضية، ويعمل دون إنترنت.
+          </p>
+
+          <div class="hero-modern-cta">
+            <a class="btn btn-gold btn-touch" href="./exams.html">
+              <span>🚀 ابدأ التدريب الآن</span>
+            </a>
+            <a class="btn btn-hero-outline btn-touch" href="#gradeHubSection">
+              <span>📚 تصفح صفوف ومواد البوابة</span>
+            </a>
+          </div>
+
+          <div class="hero-quick-chips" aria-label="وصول سريع لأبرز التحديثات">
+            <span class="chips-caption">وصول سريع:</span>
+            <a class="quick-chip" href="./exams.html?grade=sec2_sci&subject=التاريخ">التاريخ (2 ثانوي علمي)</a>
+            <a class="quick-chip" href="./prep3-social-2027.html">الدراسات الموحدة (3 إعدادي)</a>
+            <a class="quick-chip" href="./exams.html?grade=sec1">العلوم المتكاملة (1 ثانوي)</a>
+            <a class="quick-chip" href="./schedule.html">جدول الامتحانات</a>
+          </div>
+        </div>
+
+        <!-- بطاقة الاختيار السريع للصف والشعبة -->
+        <aside class="hero-jump-card" aria-label="اختر صفك للبدء الفوري">
+          <div class="jump-card-head">
+            <span class="jump-tag">انطلاق في خطوة واحدة</span>
+            <h2>حدّد صفك الدراسي</h2>
+          </div>
+
+          <div class="jump-card-body">
+            <label for="heroQuickGradeSelect" class="sr-only">اختر الصف الدراسي</label>
+            <select id="heroQuickGradeSelect" class="jump-select">
+              <optgroup label="المرحلة الابتدائية">
+                <option value="prim1">الأول الابتدائي الأزهري</option>
+                <option value="prim2">الثاني الابتدائي الأزهري</option>
+                <option value="prim3">الثالث الابتدائي الأزهري</option>
+                <option value="prim4">الرابع الابتدائي الأزهري</option>
+                <option value="prim5">الخامس الابتدائي الأزهري</option>
+                <option value="prim6">السادس الابتدائي الأزهري</option>
+              </optgroup>
+              <optgroup label="المرحلة الإعدادية">
+                <option value="prep1">الأول الإعدادي الأزهري</option>
+                <option value="prep2">الثاني الإعدادي الأزهري</option>
+                <option value="prep3">الثالث الإعدادي (الشهادة الإعدادية)</option>
+              </optgroup>
+              <optgroup label="المرحلة الثانوية">
+                <option value="sec1">الأول الثانوي الأزهري</option>
+                <option value="sec2_sci" selected>الثاني الثانوي (علمي)</option>
+                <option value="sec2_art">الثاني الثانوي (أدبي)</option>
+                <option value="sec3_sci">الثالث الثانوي (علمي)</option>
+                <option value="sec3_art">الثالث الثانوي (أدبي)</option>
+              </optgroup>
+            </select>
+
+            <div class="jump-card-actions">
+              <button type="button" class="btn btn-primary btn-touch" id="heroGoExamsBtn">فتح الاختبارات</button>
+              <button type="button" class="btn btn-outline btn-touch" id="heroGoReviewBtn">المراجعة والتعليل</button>
+            </div>
+          </div>
+
+          <div class="jump-card-foot">
+            <span>أسئلة مستحقة للمراجعة الذكية اليوم:</span>
+            <strong id="statDueReview" class="due-pill">0</strong>
+          </div>
+        </aside>
       </div>
     </section>
 
-    <section class="home-live-stats-strip" aria-label="إحصاءات البوابة المباشرة">
-      <div class="home-live-stat-box">
-        <strong id="statVisitorsHome">14,820+</strong>
-        <span>إجمالي زيارات الطلاب</span>
-      </div>
-      <div class="home-live-stat-box">
-        <strong id="statDueReview">0</strong>
-        <span>أسئلة مستحقة للمراجعة المتباعدة</span>
-      </div>
-      <div class="home-live-stat-box">
-        <strong>14 صفاً ومساراً</strong>
-        <span>من الأول الابتدائي حتى الشهادة الثانوية</span>
-      </div>
-      <div class="home-live-stat-box">
-        <strong>PWA Offline</strong>
-        <span>يعمل بدون إنترنت بعد التثبيت</span>
-      </div>
+    <!-- 2. شريط متابعة آخر تدريب (يظهر تلقائياً عند وجود نشاط سابق أو أسئلة مستحقة) -->
+    <div id="resumeStudyBanner" class="resume-banner" hidden></div>
+
+    <!-- 3. مؤشرات البوابة الحية (2×2 على الموبايل و 4×1 على الشاشات الكبيرة) -->
+    <section class="kpi-bento-grid" aria-label="إحصاءات ومؤشرات البوابة">
+      <article class="kpi-bento-card">
+        <span class="kpi-bento-icon" aria-hidden="true">👁️</span>
+        <div class="kpi-bento-info">
+          <strong class="kpi-bento-val" id="statVisitorsHome">14,820+</strong>
+          <span class="kpi-bento-lbl">زيارة طلابية مسجلة</span>
+        </div>
+      </article>
+
+      <article class="kpi-bento-card">
+        <span class="kpi-bento-icon" aria-hidden="true">📑</span>
+        <div class="kpi-bento-info">
+          <strong class="kpi-bento-val" id="statModelsHome">165+</strong>
+          <span class="kpi-bento-lbl">نموذج ومادة معتمدة</span>
+        </div>
+      </article>
+
+      <article class="kpi-bento-card">
+        <span class="kpi-bento-icon" aria-hidden="true">✅</span>
+        <div class="kpi-bento-info">
+          <strong class="kpi-bento-val" id="statQuestionsHome">13,972</strong>
+          <span class="kpi-bento-lbl">سؤال مرفق بالتعليل</span>
+        </div>
+      </article>
+
+      <article class="kpi-bento-card">
+        <span class="kpi-bento-icon" aria-hidden="true">🎓</span>
+        <div class="kpi-bento-info">
+          <strong class="kpi-bento-val">14 صفاً</strong>
+          <span class="kpi-bento-lbl">ابتدائي • إعدادي • ثانوي</span>
+        </div>
+      </article>
     </section>
 
-    <div id="gradeHubMount"></div>
+    <!-- 4. مستكشف الصفوف والمراحل الدراسية التفاعلي -->
+    <section class="section-block" id="gradeHubSection" aria-label="مستكشف الصفوف والمراحل الدراسية">
+      <div id="gradeHubMount"></div>
+    </section>
 
-    <section class="section-block">
-      <div class="section-header">
+    <!-- 5. شبكة الأدوات التعليمية (بطاقتان في الصف على الموبايل لسهولة الوصول) -->
+    <section class="section-block" aria-label="أدوات المراجعة والتفوق الدراسي">
+      <div class="section-head-row">
         <div>
-          <h2 class="section-title">المراحل الدراسية والمسارات المعتمدة (2026 / 2027)</h2>
-          <p class="section-subtitle">اختر المرحلة أو الشعبة للانتقال المباشر إلى الاختبارات المخصصة</p>
+          <h2 class="section-title">أدوات المراجعة والتفوق</h2>
+          <p class="section-sub">تجربة تدريبية متكاملة مصممة للهاتف والحاسوب</p>
         </div>
+        <a class="btn btn-outline btn-sm" href="./exams.html">كل الاختبارات</a>
       </div>
-      <div class="grid-3">
-        <div class="card">
-          <span class="badge badge-grade">المرحلة الابتدائية (1–6)</span>
-          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">الصفوف من الأول إلى السادس الابتدائي</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">القرآن الكريم وتجويده، التربية الإسلامية، اللغة العربية، الرياضيات، الإنجليزية، العلوم، الدراسات وتكنولوجيا المعلومات (وفق إلغاء كتب اكتشف 2027).</p>
-          <a class="btn btn-primary btn-sm" href="./exams.html?stage=ابتدائي">دخول اختبارات الابتدائي</a>
-        </div>
 
-        <div class="card">
-          <span class="badge badge-grade">المرحلة الإعدادية (1–3)</span>
-          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">الأول والثاني والشهادة الإعدادية</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">الفقه الحنفي، النحو، النحو والصرف، أصول الدين، الثقافة الإسلامية، والدراسات الاجتماعية الموحدة.</p>
-          <a class="btn btn-primary btn-sm" href="./exams.html?stage=إعدادي">دخول اختبارات الإعدادي</a>
-        </div>
+      <div class="tools-bento-grid">
+        <a class="tool-bento-card" href="./exams.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">📝</span>
+            <span class="badge">تدريب + مؤقت</span>
+          </div>
+          <h3>بنك الاختبارات الشامل</h3>
+          <p>وضع التدريب بالتعليل الفوري أو وضع الامتحان بمؤقت زمني حقيقي.</p>
+        </a>
 
-        <div class="card">
-          <span class="badge badge-track">المرحلة الثانوية واللغات</span>
-          <h3 style="font-size:1.12rem; font-weight:800; margin:0.5rem 0;">البكالوريا والعلمي والأدبي واللغات</h3>
-          <p style="font-size:0.9rem; color:var(--text-muted); margin-bottom:0.9rem;">العلوم المتكاملة والذكاء الاصطناعي للأول الثانوي، والتاريخ المصري والفيزياء للثاني الثانوي العلمي (بدون أحياء 2027).</p>
-          <a class="btn btn-primary btn-sm" href="./exams.html?stage=ثانوي">دخول اختبارات الثانوي</a>
-        </div>
+        <a class="tool-bento-card" href="./schedule.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">📅</span>
+            <span class="badge">2026 / 2027</span>
+          </div>
+          <h3>جدول الامتحانات</h3>
+          <p>المواعيد الرسمية المعتمدة لجميع المراحل مع العدّ التنازلي الحي.</p>
+        </a>
+
+        <a class="tool-bento-card" href="./review.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">📖</span>
+            <span class="badge">إجابات معلّلة</span>
+          </div>
+          <h3>المراجعة الشاملة</h3>
+          <p>استعراض منظم للأسئلة والإجابات النموذجية والقاعدة لكل سؤال.</p>
+        </a>
+
+        <a class="tool-bento-card" href="./resources.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">🔬</span>
+            <span class="badge">تفاعلي</span>
+          </div>
+          <h3>الخرائط والمختبرات</h3>
+          <p>خرائط ذهنية ومختبرات افتراضية في البصريات والكهرباء والجغرافيا.</p>
+        </a>
+
+        <a class="tool-bento-card" href="./mistakes.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">⚠️</span>
+            <span class="badge">تنبيهات مهمة</span>
+          </div>
+          <h3>الأخطاء الشائعة</h3>
+          <p>أكثر المواضع التي يقع فيها الطلاب أثناء الإجابة وكيفية تجنبها.</p>
+        </a>
+
+        <a class="tool-bento-card" href="./game.html">
+          <div class="tool-bento-top">
+            <span class="tool-bento-icon">🎯</span>
+            <span class="badge">تعلّم بذكاء</span>
+          </div>
+          <h3>العب وافهم</h3>
+          <p>نشاط تفاعلي سريع لربط المفاهيم الشرعية والعلمية بتعريفاتها.</p>
+        </a>
       </div>
     </section>
 
-    <section class="section-block" id="suggestionsSection">
+    <!-- 6. أبرز ضوابط وتحديثات مناهج 2026 / 2027 -->
+    <section class="section-block" aria-label="تحديثات مناهج 2026 و 2027">
+      <div class="section-head-row">
+        <div>
+          <h2 class="section-title">ضوابط وتحديثات مناهج 2026 / 2027</h2>
+          <p class="section-sub">مطابقة لقرارات قطاع المعاهد الأزهرية</p>
+        </div>
+      </div>
+
+      <div class="updates-grid">
+        <article class="card update-item-card">
+          <span class="badge">الثاني الثانوي علمي</span>
+          <h3>إدراج التاريخ واستبعاد الأحياء</h3>
+          <p>تحديث بنك أسئلة الثاني الثانوي علمي ليشمل مقرر <strong>التاريخ</strong> الحديث دون كتاب الأحياء وفق خطة 2026/2027.</p>
+        </article>
+
+        <article class="card update-item-card">
+          <span class="badge">المرحلتان الابتدائية والإعدادية</span>
+          <h3>توحيد الدراسات وتحديث الابتدائي</h3>
+          <p>توحيد الدراسات الاجتماعية للشهادة الإعدادية، وتحديث مقررات الابتدائي (1–6) بإلغاء كتاب «اكتشف» للصفوف الأولى.</p>
+        </article>
+
+        <article class="card update-item-card">
+          <span class="badge">معاهد اللغات والنموذجي</span>
+          <h3>نماذج مستقلة باللغة الإنجليزية</h3>
+          <p>تغطية شاملة لمواد Science و Math و Physics و Chemistry و Pure &amp; Applied Math بأسئلة معلّلة.</p>
+        </article>
+      </div>
+    </section>
+
+    <!-- 7. صندوق المقترحات المتزامن مع Google Sheets -->
+    <section class="section-block" id="suggestionsSection" aria-label="مقترحات تطوير البوابة">
       <div id="homeSuggestionsMount"></div>
     </section>
   </main>
-  <footer id="siteFooter" class="site-footer"></footer>
-  <script src="./assets/exams-data.js"></script>
-  <script src="./assets/azhar-relational-db.js?v=69ac0716fde2"></script>
-  <script src="./assets/extra-data.js"></script>
-  <script src="./assets/app.js"></script>
-  <script src="./assets/modern-core.js"></script>
-  <script src="./assets/stats.js"></script>
-  <script src="./assets/grade-hub.js"></script>
-  <script src="./assets/suggestions.js"></script>
+
+  <!-- شريط تنقل سفلي للموبايل في منطقة الإبهام (Thumb-Zone) -->
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للهاتف">
+    <a class="mbn-item active" href="./index.html" aria-current="page">
+      <span class="mbn-ico" aria-hidden="true">🏠</span>
+      <span>الرئيسية</span>
+    </a>
+    <a class="mbn-item" href="./exams.html">
+      <span class="mbn-ico" aria-hidden="true">📝</span>
+      <span>الاختبارات</span>
+    </a>
+    <a class="mbn-item" href="./review.html">
+      <span class="mbn-ico" aria-hidden="true">📖</span>
+      <span>المراجعة</span>
+    </a>
+    <a class="mbn-item" href="./schedule.html">
+      <span class="mbn-ico" aria-hidden="true">📅</span>
+      <span>الجدول</span>
+    </a>
+    <a class="mbn-item" href="#suggestionsSection">
+      <span class="mbn-ico" aria-hidden="true">💡</span>
+      <span>المقترحات</span>
+    </a>
+  </nav>
+
+  <div id="siteFooter"></div>
+
+  <script defer src="./assets/exams-data.js"></script>
+  <script defer src="./assets/extra-data.js"></script>
+  <script defer src="./assets/extra.js"></script>
+  <script defer src="./assets/app.js"></script>
+  <script defer src="./assets/modern-core.js"></script>
+  <script defer src="./assets/grade-hub.js"></script>
+  <script defer src="./assets/stats.js"></script>
+  <script defer src="./assets/suggestions.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      var mount = document.getElementById("homeSuggestionsMount");
-      if (mount && typeof suggestMarkup === "function") {
-        mount.innerHTML = suggestMarkup();
+      // 1. تهيئة صندوق المقترحات
+      var sugMount = document.getElementById("homeSuggestionsMount");
+      if (sugMount && typeof suggestMarkup === "function") {
+        sugMount.innerHTML = suggestMarkup();
         if (typeof initSuggestions === "function") initSuggestions();
+      }
+
+      // 2. ربط بطاقة الانطلاق السريع مع آخر صف اختاره الطالب
+      var qsSelect = document.getElementById("heroQuickGradeSelect");
+      var savedGrade = "";
+      try { savedGrade = localStorage.getItem("azhar_selected_grade_v2") || ""; } catch (e) {}
+      if (qsSelect && savedGrade && qsSelect.querySelector('option[value="' + savedGrade + '"]')) {
+        qsSelect.value = savedGrade;
+      }
+
+      function saveAndGo(targetPage) {
+        if (!qsSelect) return;
+        try { localStorage.setItem("azhar_selected_grade_v2", qsSelect.value); } catch (e) {}
+        window.location.href = targetPage + "?grade=" + encodeURIComponent(qsSelect.value);
+      }
+
+      var goExams = document.getElementById("heroGoExamsBtn");
+      var goReview = document.getElementById("heroGoReviewBtn");
+      if (goExams) goExams.addEventListener("click", function () { saveAndGo("./exams.html"); });
+      if (goReview) goReview.addEventListener("click", function () { saveAndGo("./review.html"); });
+
+      // 3. إظهار بطاقة "متابعة آخر تدريب" إذا كان لدى الطالب أسئلة مستحقة أو صف محفوظ
+      var resumeEl = document.getElementById("resumeStudyBanner");
+      if (resumeEl) {
+        var dueCount = (window.AzharSpacedReview && typeof window.AzharSpacedReview.dueCount === "function")
+          ? window.AzharSpacedReview.dueCount()
+          : 0;
+        if (dueCount > 0 || savedGrade) {
+          resumeEl.hidden = false;
+          resumeEl.innerHTML =
+            '<div class="resume-banner-inner">' +
+              '<div class="resume-text">' +
+                '<strong>🎯 أكمل رحلة مراجعتك الذكية</strong>' +
+                '<span>' + (dueCount > 0
+                  ? 'لديك <b>' + dueCount.toLocaleString("en-US") + '</b> سؤال مستحق للمراجعة اليوم وفق التكرار المتباعد.'
+                  : 'تم حفظ صفك الدراسي المفضل للوصول السريع لنماذج 2026/2027.') + '</span>' +
+              '</div>' +
+              '<a class="btn btn-primary btn-sm" href="./exams.html' + (savedGrade ? '?grade=' + encodeURIComponent(savedGrade) : '') + '">متابعة التدريب ←</a>' +
+            '</div>';
+        }
       }
     });
   </script>
 </body>
 </html>
+                                                                                                                                                                                                mount.innerHTML = sugons ==
