@@ -716,3 +716,88 @@ body.has-mobile-bottom-nav {
   unicode-bidi: isolate;
   display: inline-block;
 }
+
+/* === 1. إصلاح ألوان روابط الفوتر ومسافة الأمان فوق شريط الهاتف السفلي === */
+#siteFooter {
+  background: #eef3f0 !important;
+  color: #1e293b !important;
+  border-top: 1px solid #d5e0da !important;
+  padding: 1.35rem 1rem 1.6rem !important;
+}
+#siteFooter a {
+  color: #0f5132 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+[data-theme="dark"] #siteFooter {
+  background: #111c18 !important;
+  color: #e2e8f0 !important;
+  border-top-color: #243830 !important;
+}
+[data-theme="dark"] #siteFooter a {
+  color: #6ee7b7 !important;
+}
+
+body.has-mobile-bottom-nav {
+  padding-bottom: 6.2rem !important;
+}
+
+/* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
+#gradeHubMount [class*="filter"],
+#gradeHubMount [class*="tabs"],
+#gradeHubMount [class*="pills"],
+.gh-controls,
+.gh-stage-row {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.5rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+#gradeHubMount [class*="grid"],
+.gh-grid {
+  display: grid !important;
+  grid-template-columns: 1fr !important;
+  gap: 0.9rem !important;
+  margin-top: 0.75rem !important;
+}
+
+#gradeHubMount article,
+#gradeHubMount .gh-card,
+#gradeHubMount [class*="grade-card"] {
+  background: #ffffff !important;
+  border: 1.5px solid #d8e3dd !important;
+  border-radius: 16px !important;
+  padding: 1rem !important;
+  box-shadow: 0 3px 10px rgba(15, 81, 50, 0.06) !important;
+}
+
+[data-theme="dark"] #gradeHubMount article,
+[data-theme="dark"] #gradeHubMount .gh-card,
+[data-theme="dark"] #gradeHubMount [class*="grade-card"] {
+  background: #15221d !important;
+  border-color: #283e35 !important;
+}
+
+/* === 3. ضبط الأرقام وإزاحة التمرير وشبكة الأدوات على الموبايل === */
+.kpi-bento-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+#gradeHubSection,
+#suggestionsSection {
+  scroll-margin-top: 112px !important;
+}
+
+@media (max-width: 560px) {
+  .tools-bento-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+  .tool-bento-card {
+    padding: 0.95rem 1rem !important;
+  }
+}
