@@ -971,3 +971,73 @@ body.has-mobile-bottom-nav {
     padding: 0.95rem 1rem !important;
   }
 }
+
+/* === v7: إصلاح الفوتر، فصل بطاقات الصفوف، وضبط الأرقام والمسافات === */
+#siteFooter,
+footer.site-footer {
+  background: #0a3622 !important;
+  color: #e9f5ef !important;
+  border-top: 3px solid #d4af37 !important;
+  padding: 1.4rem 1rem 5.8rem !important;
+  margin-top: 2rem !important;
+}
+#siteFooter a,
+footer.site-footer a {
+  color: #f5d061 !important;
+  font-weight: 800 !important;
+  text-decoration: underline !important;
+  text-underline-offset: 4px;
+}
+
+body.has-mobile-bottom-nav {
+  padding-bottom: 5.5rem !important;
+}
+
+/* فصل كل بطاقة صف دراسي بإطار مستقل وتباعد واضح */
+#gradeHubMount div:has(> button),
+#gradeHubMount [class*="filter"],
+#gradeHubMount [class*="tabs"] {
+  display: flex !important;
+  flex-wrap: wrap !important;
+  gap: 0.45rem !important;
+  margin-bottom: 0.85rem !important;
+}
+
+#gradeHubMount div:has(> div a[href*="exams.html?grade="]):not(:has(> div > div a[href*="exams.html?grade="])),
+#gradeHubMount .grade-pill,
+#gradeHubMount .gh-card,
+#gradeHubMount .grade-card {
+  background: var(--bg-card, #ffffff) !important;
+  border: 1.5px solid var(--border, #d5e0da) !important;
+  border-radius: 16px !important;
+  padding: 1rem !important;
+  margin-bottom: 0.85rem !important;
+  box-shadow: 0 3px 10px rgba(15, 81, 50, 0.07) !important;
+}
+
+[data-theme="dark"] #gradeHubMount div:has(> div a[href*="exams.html?grade="]):not(:has(> div > div a[href*="exams.html?grade="])),
+[data-theme="dark"] #gradeHubMount .grade-pill,
+[data-theme="dark"] #gradeHubMount .gh-card,
+[data-theme="dark"] #gradeHubMount .grade-card {
+  background: #15221d !important;
+  border-color: #283e35 !important;
+}
+
+/* ضبط موضع علامة + في الأرقام وإزاحة التمرير تحت الهيدر */
+.kpi-bento-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
+
+#gradeHubSection,
+#suggestionsSection {
+  scroll-margin-top: 112px !important;
+}
+
+@media (max-width: 560px) {
+  .tools-bento-grid {
+    grid-template-columns: 1fr !important;
+    gap: 0.75rem !important;
+  }
+}

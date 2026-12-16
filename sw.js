@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-ui-v6";
+const CACHE_NAME = "azhar-exams-pwa-2027-netfirst-v7";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,16 +12,15 @@ const CORE_ASSETS = [
   "./prep3-social-2027.html",
   "./404.html",
   "./manifest.webmanifest",
-  "./assets/style.css",
-  "./assets/grade-hub.css",
-  "./assets/modern-enhancements.css",
+  "./assets/style.css?v=2027ui7",
+  "./assets/grade-hub.css?v=2027ui7",
+  "./assets/modern-enhancements.css?v=2027ui7",
   "./assets/app.js",
   "./assets/modern-core.js",
   "./assets/exams-data.js",
   "./assets/extra-data.js",
   "./assets/extra.js",
   "./assets/grade-hub.js",
-  "./assets/labs.js",
   "./assets/stats.js",
   "./assets/suggestions.js"
 ];
@@ -29,7 +28,7 @@ const CORE_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((u) => cache.add(u))))
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -46,9 +45,15 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
-  if (url.hostname.includes("script.google.com") || url.hostname.includes("googleusercontent.com")) return;
 
-  // Network-First: يجلب التحديثات الجديدة فوراً ويعود للكاش عند انقطاع الإنترنت
+  if (
+    url.hostname.includes("script.google.com") ||
+    url.hostname.includes("googleusercontent.com") ||
+    url.hostname.includes("docs.google.com")
+  ) {
+    return;
+  }
+
   event.respondWith(
     fetch(req)
       .then((res) => {
