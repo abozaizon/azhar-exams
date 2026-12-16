@@ -1245,3 +1245,5 @@ html {
     mask-image: none;
   }
 }
+
+#azharMobileNavBtn, #mobileNavToggle { display: none !important; }
