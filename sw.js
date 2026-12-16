@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-netfirst-v7";
+const CACHE_NAME = "azhar-exams-pwa-2027-pro-v8";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -12,9 +12,9 @@ const CORE_ASSETS = [
   "./prep3-social-2027.html",
   "./404.html",
   "./manifest.webmanifest",
-  "./assets/style.css?v=2027ui7",
-  "./assets/grade-hub.css?v=2027ui7",
-  "./assets/modern-enhancements.css?v=2027ui7",
+  "./assets/style.css?v=2027pro8",
+  "./assets/grade-hub.css?v=2027pro8",
+  "./assets/modern-enhancements.css?v=2027pro8",
   "./assets/app.js",
   "./assets/modern-core.js",
   "./assets/exams-data.js",

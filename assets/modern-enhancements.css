@@ -1041,3 +1041,122 @@ body.has-mobile-bottom-nav {
     gap: 0.75rem !important;
   }
 }
+
+/* === v8: ترقية UI/UX احترافية شاملة === */
+html {
+  scroll-behavior: smooth;
+}
+
+[hidden] {
+  display: none !important;
+}
+
+.skip-link {
+  position: absolute;
+  top: -120px;
+  right: 1rem;
+  background: #d4af37;
+  color: #0f291e;
+  font-weight: 800;
+  padding: 0.55rem 1rem;
+  border-radius: 10px;
+  z-index: 9999;
+  transition: top 0.2s ease;
+}
+.skip-link:focus {
+  top: 0.75rem;
+}
+
+/* تدرّج بصري ناعم عند أطراف القوائم القابلة للتمرير الأفقي لمنع القصّ الحاد */
+@media (max-width: 900px) {
+  #siteHeader .nav-links {
+    padding-inline: 0.15rem 1.25rem !important;
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+  }
+}
+
+.hero-quick-chips {
+  display: flex !important;
+  flex-wrap: nowrap !important;
+  overflow-x: auto !important;
+  -webkit-overflow-scrolling: touch;
+  scrollbar-width: none;
+  padding-inline-end: 1.5rem !important;
+  -webkit-mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+  mask-image: linear-gradient(to left, #000 90%, transparent 100%);
+}
+.hero-quick-chips::-webkit-scrollbar {
+  display: none;
+}
+.hero-quick-chips > * {
+  flex-shrink: 0 !important;
+}
+
+/* شريط معاينة المنهج داخل بطاقة الانطلاق السريع */
+.jump-grade-hint {
+  background: #f0f7f3;
+  color: #0f5132;
+  border: 1px solid #cce3d6;
+  border-radius: 10px;
+  padding: 0.55rem 0.75rem;
+  font-size: 0.8rem;
+  font-weight: 700;
+  line-height: 1.5;
+  margin-bottom: 0.75rem;
+}
+[data-theme="dark"] .jump-grade-hint {
+  background: #1a2d25;
+  color: #a7f3d0;
+  border-color: #2c4a3d;
+}
+
+/* إزالة الفراغ الرأسي الزائد داخل بطاقات أدوات المراجعة والتفوق */
+.tool-bento-card {
+  display: flex !important;
+  flex-direction: column !important;
+  justify-content: flex-start !important;
+  align-items: stretch !important;
+  gap: 0.45rem !important;
+  min-height: auto !important;
+  padding: 1rem 1.05rem !important;
+  transition: transform 0.16s ease, box-shadow 0.2s ease, border-color 0.2s ease !important;
+}
+.tool-bento-card:active,
+.kpi-bento-card:active,
+.btn-touch:active {
+  transform: scale(0.985) !important;
+}
+.tool-bento-card h3 {
+  margin: 0.15rem 0 0 !important;
+  font-size: 1.04rem !important;
+}
+.tool-bento-card p {
+  margin: 0 !important;
+  line-height: 1.55 !important;
+}
+
+/* طيّ قائمة الصفوف الطويلة في الصفحة الرئيسية */
+.gh-folded-hidden {
+  display: none !important;
+}
+.gh-expand-bar {
+  margin-top: 0.85rem;
+  text-align: center;
+}
+.gh-expand-bar .btn {
+  width: 100%;
+  max-width: 380px;
+  font-weight: 800;
+  background: var(--bg-card, #ffffff);
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html {
+    scroll-behavior: auto;
+  }
+  * {
+    transition: none !important;
+    animation: none !important;
+  }
+}
