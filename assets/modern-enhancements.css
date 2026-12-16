@@ -621,3 +621,82 @@
     padding: 0.85rem;
   }
 }
+
+/* === إصلاح القصّ الأفقي على شاشات الموبايل وضغط ارتفاع الهيدر === */
+html, body {
+  max-width: 100%;
+  overflow-x: clip;
+}
+
+.container,
+.home-main,
+.hero-modern,
+.hero-modern-grid,
+.hero-modern-content,
+.hero-jump-card,
+.hero-quick-chips,
+.kpi-bento-grid > *,
+.tools-bento-grid > *,
+.updates-grid > * {
+  min-width: 0 !important;
+  max-width: 100% !important;
+  box-sizing: border-box !important;
+}
+
+.hero-modern {
+  overflow: hidden !important;
+  padding: 1.05rem 0.95rem !important;
+}
+
+.hero-modern-title {
+  font-size: clamp(1.28rem, 5.4vw, 2.05rem) !important;
+  overflow-wrap: break-word;
+}
+
+.hero-modern-desc {
+  font-size: 0.9rem !important;
+  overflow-wrap: break-word;
+}
+
+/* وضع الشعار وأزرار المظهر/التثبيت في سطر واحد، والروابط في السطر الثاني */
+@media (max-width: 900px) {
+  #siteHeader .header-inner {
+    padding: 0.45rem 0 !important;
+    gap: 0.4rem !important;
+  }
+  #siteHeader .brand-box {
+    order: 1;
+    font-size: 0.92rem !important;
+    max-width: calc(100% - 135px);
+  }
+  #siteHeader .brand-emblem {
+    width: 32px !important;
+    height: 32px !important;
+    font-size: 1rem !important;
+    flex-shrink: 0;
+  }
+  #siteHeader .header-tools {
+    order: 2;
+    margin-right: auto;
+    display: inline-flex !important;
+    align-items: center !important;
+    gap: 0.3rem !important;
+  }
+  #siteHeader #pwaInstallBtn {
+    font-size: 0.74rem !important;
+    padding: 0.28rem 0.55rem !important;
+    min-height: 34px !important;
+  }
+  #siteHeader .header-tools button {
+    min-width: 34px !important;
+    min-height: 34px !important;
+    padding: 0.25rem 0.45rem !important;
+  }
+  #siteHeader .nav-links {
+    order: 3;
+    width: 100% !important;
+  }
+  .jump-card-actions {
+    grid-template-columns: 1fr !important;
+  }
+}
