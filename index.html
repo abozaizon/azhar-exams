@@ -6,20 +6,20 @@
   <title>بوابة امتحانات الأزهر الشريف التفاعلية | 2026 - 2027</title>
   <meta name="description" content="منصة اختبارات الأزهر الشريف التفاعلية للمراحل الابتدائية والإعدادية والثانوية ومسار اللغات 2026/2027 مع تصحيح فوري وتعليل الإجابات." />
   <link rel="manifest" href="./manifest.webmanifest" />
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
   <meta name="theme-color" content="#0f5132" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=2027ui2" />
-  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027ui2" />
-  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027ui2" />
+  <link rel="stylesheet" href="./assets/style.css?v=2027ui4" />
+  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027ui4" />
+  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027ui4" />
 </head>
 <body data-page="home" class="has-mobile-bottom-nav">
-  <!-- الشريط العلوي الموحد -->
   <div id="siteHeader"></div>
 
   <main class="container home-main">
-    <!-- 1. قسم الترحيب والانطلاق السريع (Mobile-First Split Hero) -->
+    <!-- 1. قسم الترحيب والانطلاق السريع -->
     <section class="hero-modern" aria-label="الترحيب والبدء السريع">
       <div class="hero-modern-grid">
         <div class="hero-modern-content">
@@ -96,10 +96,10 @@
       </div>
     </section>
 
-    <!-- 2. شريط متابعة آخر تدريب (يظهر تلقائياً عند وجود نشاط سابق أو أسئلة مستحقة) -->
+    <!-- 2. شريط متابعة آخر تدريب -->
     <div id="resumeStudyBanner" class="resume-banner" hidden></div>
 
-    <!-- 3. مؤشرات البوابة الحية (2×2 على الموبايل و 4×1 على الشاشات الكبيرة) -->
+    <!-- 3. مؤشرات البوابة الحية -->
     <section class="kpi-bento-grid" aria-label="إحصاءات ومؤشرات البوابة">
       <article class="kpi-bento-card">
         <span class="kpi-bento-icon" aria-hidden="true">👁️</span>
@@ -134,12 +134,12 @@
       </article>
     </section>
 
-    <!-- 4. مستكشف الصفوف والمراحل الدراسية التفاعلي -->
+    <!-- 4. مستكشف الصفوف والمراحل الدراسية -->
     <section class="section-block" id="gradeHubSection" aria-label="مستكشف الصفوف والمراحل الدراسية">
       <div id="gradeHubMount"></div>
     </section>
 
-    <!-- 5. شبكة الأدوات التعليمية (بطاقتان في الصف على الموبايل لسهولة الوصول) -->
+    <!-- 5. شبكة الأدوات التعليمية -->
     <section class="section-block" aria-label="أدوات المراجعة والتفوق الدراسي">
       <div class="section-head-row">
         <div>
@@ -206,7 +206,7 @@
       </div>
     </section>
 
-    <!-- 6. أبرز ضوابط وتحديثات مناهج 2026 / 2027 -->
+    <!-- 6. ضوابط وتحديثات مناهج 2026 / 2027 -->
     <section class="section-block" aria-label="تحديثات مناهج 2026 و 2027">
       <div class="section-head-row">
         <div>
@@ -242,7 +242,7 @@
     </section>
   </main>
 
-  <!-- شريط تنقل سفلي للموبايل في منطقة الإبهام (Thumb-Zone) -->
+  <!-- شريط تنقل سفلي للموبايل في منطقة الإبهام -->
   <nav class="mobile-bottom-nav" aria-label="التنقل السريع للهاتف">
     <a class="mbn-item active" href="./index.html" aria-current="page">
       <span class="mbn-ico" aria-hidden="true">🏠</span>
@@ -273,19 +273,17 @@
   <script defer src="./assets/extra.js"></script>
   <script defer src="./assets/app.js"></script>
   <script defer src="./assets/modern-core.js"></script>
-  <script defer src="./assets/grade-hub.js?v=2027ui2"></script>
+  <script defer src="./assets/grade-hub.js"></script>
   <script defer src="./assets/stats.js"></script>
   <script defer src="./assets/suggestions.js"></script>
   <script>
     document.addEventListener("DOMContentLoaded", function () {
-      // 1. تهيئة صندوق المقترحات
       var sugMount = document.getElementById("homeSuggestionsMount");
       if (sugMount && typeof suggestMarkup === "function") {
         sugMount.innerHTML = suggestMarkup();
         if (typeof initSuggestions === "function") initSuggestions();
       }
 
-      // 2. ربط بطاقة الانطلاق السريع مع آخر صف اختاره الطالب
       var qsSelect = document.getElementById("heroQuickGradeSelect");
       var savedGrade = "";
       try { savedGrade = localStorage.getItem("azhar_selected_grade_v2") || ""; } catch (e) {}
@@ -304,7 +302,6 @@
       if (goExams) goExams.addEventListener("click", function () { saveAndGo("./exams.html"); });
       if (goReview) goReview.addEventListener("click", function () { saveAndGo("./review.html"); });
 
-      // 3. إظهار بطاقة "متابعة آخر تدريب" إذا كان لدى الطالب أسئلة مستحقة أو صف محفوظ
       var resumeEl = document.getElementById("resumeStudyBanner");
       if (resumeEl) {
         var dueCount = (window.AzharSpacedReview && typeof window.AzharSpacedReview.dueCount === "function")
@@ -328,4 +325,3 @@
   </script>
 </body>
 </html>
-                                                                                                                                                                                                mount.innerHTML = sugons ==
