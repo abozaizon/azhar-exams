@@ -1,3 +1,28 @@
+/* === AZHAR_DB_SYNC_GATE_V31 === */
+(function () {
+  if (window.__AZHAR_SYNC_GATE_V31__) return;
+  window.__AZHAR_SYNC_GATE_V31__ = true;
+  const origDocAdd = document.addEventListener.bind(document);
+  function gateDomReady(type, listener, options) {
+    if (type === "DOMContentLoaded" && window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
+      const runAfterDb = () => {
+        window.AZHAR_DB_READY.then(() => {
+          if (typeof listener === "function") listener.call(document, new Event("DOMContentLoaded"));
+          else if (listener && typeof listener.handleEvent === "function") listener.handleEvent(new Event("DOMContentLoaded"));
+        });
+      };
+      if (document.readyState === "loading") {
+        origDocAdd("DOMContentLoaded", runAfterDb, { once: true });
+      } else {
+        runAfterDb();
+      }
+      return;
+    }
+    return origDocAdd(type, listener, options);
+  }
+  document.addEventListener = gateDomReady;
+})();
+
 
 /* === AZHAR_OFFICIAL_SPEC_ENGINE_V23 === */
 (function () {
@@ -628,7 +653,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       await window.loadAzharBankScript(gradeKey, BASE);
     }
     let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-    let exam = all.find((e) => (window.AZHAR_FIND_EXAM ? window.AZHAR_FIND_EXAM(examId) === e : String(e.id).toLowerCase() === String(examId).toLowerCase())) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
+    let exam = all.find((e) => String(e.id).toLowerCase() === String(examId || '').toLowerCase()) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
     if (exam && typeof window.AZHAR_APPLY_SINGLE_SPEC === "function") { window.AZHAR_APPLY_SINGLE_SPEC(exam); }
 
     if (!exam) {
