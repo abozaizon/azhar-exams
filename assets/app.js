@@ -1144,3 +1144,66 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     }
   });
 })();
+
+
+/* === AZHAR_UX_FOCUS_AND_SWITCHER_2027 === */
+(function () {
+  if (window.__AZHAR_UX_FOCUS_2027__) return;
+  window.__AZHAR_UX_FOCUS_2027__ = true;
+
+  function initExamFocusAndGuard() {
+    const isRunner = /runner\.html/i.test(window.location.pathname) || document.body.dataset.page === "runner";
+    if (!isRunner) return;
+
+    let examInProgress = true;
+    document.body.classList.add("exam-focus-active");
+
+    window.addEventListener("beforeunload", function (e) {
+      if (!examInProgress) return;
+      e.preventDefault();
+      e.returnValue = "";
+    });
+
+    const obs = new MutationObserver(() => {
+      const cert = document.querySelector(".certificate, .certificate-box, #certificateCard, [data-certificate]");
+      if (cert) {
+        examInProgress = false;
+        document.body.classList.remove("exam-focus-active");
+      }
+    });
+    obs.observe(document.body, { childList: true, subtree: true });
+  }
+
+  function initQuickGradeContextPill() {
+    const lockedKey = localStorage.getItem("azhar_locked_grade") || localStorage.getItem("azhar_selected_grade");
+    if (!lockedKey) return;
+    const grades = Array.isArray(window.AZHAR_GRADES) ? window.AZHAR_GRADES : [];
+    const found = grades.find((g) => g.key === lockedKey);
+    if (!found) return;
+
+    const main = document.querySelector("main") || document.body;
+    if (document.getElementById("azharActiveGradePill")) return;
+
+    const wrap = document.createElement("div");
+    wrap.id = "azharActiveGradePill";
+    wrap.style.cssText = "display:flex; justify-content:center; padding-inline:1rem;";
+    wrap.innerHTML = `
+      <div class="azhar-grade-context-pill">
+        <span>🎓 الصف النشط: ${found.shortLabel}</span>
+        <button type="button" id="azharUnlockGradeBtn">تغيير الصف ⇄</button>
+      </div>
+    `;
+    main.insertBefore(wrap, main.firstChild);
+
+    document.getElementById("azharUnlockGradeBtn").addEventListener("click", () => {
+      localStorage.removeItem("azhar_locked_grade");
+      localStorage.removeItem("azhar_selected_grade");
+      window.location.href = "./index.html#gradeHubSection";
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    initExamFocusAndGuard();
+    initQuickGradeContextPill();
+  });
+})();
