@@ -515,3 +515,109 @@
   }
   document.addEventListener("DOMContentLoaded", () => setTimeout(fixExamCards, 250));
 })();
+
+/* === AZHAR_UNIFIED_ENHANCEMENTS_V2027 === */
+(function () {
+  function normAr(s) {
+    return String(s || "")
+      .replace(/[\u064B-\u065F\u0670]/g, "")
+      .replace(/[أإآٱ]/g, "ا")
+      .replace(/ة/g, "ه")
+      .replace(/ى/g, "ي")
+      .replace(/\s+/g, " ")
+      .trim()
+      .toLowerCase();
+  }
+  window.normalizeArabic = window.normalizeArabic || normAr;
+
+  function enhanceHeaderAndCountdown() {
+    // 1. تفعيل قائمة الهاتف المطوية واختيار الصف السريع في الهيدر
+    const header = document.getElementById("siteHeader");
+    if (header && !document.getElementById("mobileNavToggle")) {
+      const nav = header.querySelector(".nav-links, #mainNavLinks");
+      const inner = header.querySelector(".header-inner") || header;
+      if (nav) {
+        nav.id = nav.id || "mainNavLinks";
+        const btn = document.createElement("button");
+        btn.type = "button";
+        btn.id = "mobileNavToggle";
+        btn.className = "mobile-nav-toggle";
+        btn.setAttribute("aria-expanded", "false");
+        btn.textContent = "☰ القائمة";
+        btn.addEventListener("click", () => {
+          const open = nav.classList.toggle("is-open");
+          btn.setAttribute("aria-expanded", String(open));
+        });
+        inner.insertBefore(btn, nav);
+      }
+    }
+
+    // 2. عدّ تنازلي حي في صفحة جدول الامتحانات (schedule.html)
+    const schedMain = document.querySelector('[data-page="schedule"] main, body[data-page="schedule"] .container');
+    if (schedMain && !document.getElementById("liveExamCountdownBar")) {
+      const targetDate = new Date("2027-01-10T09:00:00+02:00").getTime();
+      const box = document.createElement("div");
+      box.id = "liveExamCountdownBar";
+      box.className = "card";
+      box.style.cssText = "margin-bottom:1rem;border-right:4px solid #d4af37;display:flex;flex-wrap:wrap;justify-content:space-between;align-items:center;gap:0.75rem;";
+      const tick = () => {
+        const diff = Math.max(0, targetDate - Date.now());
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        box.innerHTML =
+          "<strong>⏳ العدّ التنازلي لامتحانات الفصل الدراسي الأول 2026 / 2027:</strong>" +
+          '<span class="badge" dir="ltr">' + d + " يوم : " + h + " ساعة : " + m + " دقيقة</span>";
+      };
+      tick();
+      setInterval(tick, 60000);
+      schedMain.prepend(box);
+    }
+
+    // 3. تفعيل مؤقت الاختبار وحقل اسم الطالب في الشهادة داخل صفحة المشغّل (runner.html)
+    const params = new URLSearchParams(window.location.search);
+    const runnerRoot = document.getElementById("examRunnerMount") || document.querySelector(".runner-wrap, main");
+    if (runnerRoot && (location.pathname.includes("runner") || document.getElementById("quizContainer"))) {
+      if (params.get("mode") === "exam" && !document.getElementById("examLiveTimer")) {
+        let totalSec = (parseInt(params.get("duration") || "30", 10) || 30) * 60;
+        const timerBar = document.createElement("div");
+        timerBar.id = "examLiveTimer";
+        timerBar.style.cssText = "position:sticky;top:64px;z-index:900;background:#0f5132;color:#fff;padding:0.5rem 1rem;border-radius:12px;margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;font-weight:800;";
+        runnerRoot.prepend(timerBar);
+        const timerId = setInterval(() => {
+          totalSec--;
+          const mm = String(Math.floor(Math.max(0, totalSec) / 60)).padStart(2, "0");
+          const ss = String(Math.max(0, totalSec) % 60).padStart(2, "0");
+          timerBar.innerHTML = '<span>⏱️ وضع الامتحان الرسمي</span><span dir="ltr">' + mm + ":" + ss + "</span>";
+          if (totalSec <= 0) {
+            clearInterval(timerId);
+            const submitBtn = document.querySelector("#submitExamBtn, button[data-action='submit']");
+            if (submitBtn) submitBtn.click();
+          }
+        }, 1000);
+      }
+
+      // إضافة حقل اسم الطالب لشهادة الاجتياز
+      const observer = new MutationObserver(() => {
+        const cert = document.querySelector(".certificate-box");
+        if (cert && !cert.querySelector("#certStudentNameInput")) {
+          const inpWrap = document.createElement("div");
+          inpWrap.style.margin = "0.65rem 0";
+          inpWrap.innerHTML =
+            '<input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي لطباعته في الشهادة..." ' +
+            'style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />' +
+            '<div id="certStudentNameDisplay" style="font-size:1.15rem;font-weight:900;color:#0f5132;margin-top:0.4rem;"></div>';
+          cert.prepend(inpWrap);
+          const inp = inpWrap.querySelector("#certStudentNameInput");
+          const disp = inpWrap.querySelector("#certStudentNameDisplay");
+          inp.addEventListener("input", () => {
+            disp.textContent = inp.value.trim() ? "تُمنح هذه الشهادة للطالب/ة: " + inp.value.trim() : "";
+          });
+        }
+      });
+      observer.observe(document.body, { childList: true, subtree: true });
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", enhanceHeaderAndCountdown);
+})();
