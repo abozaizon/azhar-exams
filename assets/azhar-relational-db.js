@@ -119477,8 +119477,7 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "6",
         "7",
-        "5",
-        "6"
+        "5"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "36 ÷ 6 = 6."
@@ -119517,8 +119516,7 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "7",
         "8",
-        "6",
-        "8"
+        "6"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "56 ÷ 8 = 7."
@@ -119537,8 +119535,7 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "8",
         "9",
-        "7",
-        "9"
+        "7"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "72 ÷ 9 = 8."
@@ -119557,8 +119554,7 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "6",
         "7",
-        "5",
-        "7"
+        "5"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "42 ÷ 7 = 6."
@@ -119617,8 +119613,7 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "9",
         "10",
-        "8",
-        "9"
+        "8"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "81 ÷ 9 = 9."
@@ -119676,8 +119671,6 @@ window.AZHAR_RELATIONAL_DB = {
       "المصدر": "Mathematics (Language Institutes) – Primary 3",
       "الاختيارات": [
         "16",
-        "16",
-        "8",
         "8"
       ],
       "فهرس_الصحيح": 0,
@@ -130508,9 +130501,9 @@ window.AZHAR_RELATIONAL_DB = {
       "المصدر": "Mathematics (Language Institutes) – Prep 2",
       "الاختيارات": [
         "2√2",
-        "2√2",
         "4√2",
-        "2√4"
+        "2√4",
+        "√5"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "√(4×2) = 2√2."
@@ -132789,8 +132782,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "2",
-        "1"
+        "second",
+        "first"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Slope = (2 - 0) / (2 - 0) = 1."
@@ -140911,7 +140904,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-023",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #1] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -140921,8 +140914,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -140931,7 +140924,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-024",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #2] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -140942,7 +140935,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -140951,7 +140944,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-025",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #3] How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -140962,7 +140955,7 @@ window.AZHAR_RELATIONAL_DB = {
         "5",
         "10",
         "3",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(2) + 1 = 5."
@@ -140971,7 +140964,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-026",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #4] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -140982,7 +140975,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -140991,7 +140984,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-027",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #5] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141001,8 +140994,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141011,7 +141004,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-028",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #6] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141022,7 +141015,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141031,7 +141024,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-029",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #7] How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141041,8 +141034,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "3"
+        "3",
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141051,7 +141044,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-030",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #8] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141062,7 +141055,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141071,7 +141064,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-031",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #9] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141081,8 +141074,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141091,7 +141084,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-032",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #10] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141102,7 +141095,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141111,7 +141104,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-033",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #11] How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141122,7 +141115,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141131,7 +141124,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-034",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #12] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141142,7 +141135,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141151,7 +141144,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-035",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #13] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141161,8 +141154,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141171,7 +141164,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-036",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #14] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
@@ -141182,7 +141175,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141191,7 +141184,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-037",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #15] How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141202,7 +141195,7 @@ window.AZHAR_RELATIONAL_DB = {
         "5",
         "10",
         "3",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(2) + 1 = 5."
@@ -141211,7 +141204,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-038",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #16] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141222,7 +141215,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141231,7 +141224,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-039",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #17] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141241,8 +141234,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141251,7 +141244,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-040",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #18] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141262,7 +141255,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141271,7 +141264,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-041",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #19] How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141281,8 +141274,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "3"
+        "3",
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141291,7 +141284,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-042",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #20] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141302,7 +141295,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141311,7 +141304,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-043",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #21] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141321,8 +141314,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141331,7 +141324,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-044",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #22] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141342,7 +141335,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141351,7 +141344,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-045",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #23] How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141362,7 +141355,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141371,7 +141364,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-046",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #24] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141382,7 +141375,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141391,7 +141384,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-047",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #25] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141401,8 +141394,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141411,7 +141404,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-048",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #26] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141422,7 +141415,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141431,7 +141424,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-049",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #27] How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3d sublevel (l=2)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141442,7 +141435,7 @@ window.AZHAR_RELATIONAL_DB = {
         "5",
         "10",
         "3",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(2) + 1 = 5."
@@ -141451,7 +141444,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-050",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #28] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
@@ -141462,7 +141455,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141471,7 +141464,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-051",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #29] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "جيد",
@@ -141481,8 +141474,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141491,7 +141484,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-052",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #30] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141502,7 +141495,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141511,7 +141504,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-053",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #31] How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141521,8 +141514,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "3"
+        "3",
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141531,7 +141524,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-054",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #32] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141542,7 +141535,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141551,7 +141544,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-055",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #33] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141561,8 +141554,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141571,7 +141564,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-056",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #34] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141582,7 +141575,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141591,7 +141584,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-057",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #35] How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 3p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141602,7 +141595,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "3"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -141611,7 +141604,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-058",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #36] How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 4f sublevel (l=3)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141622,7 +141615,7 @@ window.AZHAR_RELATIONAL_DB = {
         "7",
         "14",
         "4",
-        "4"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(3) + 1 = 7."
@@ -141631,7 +141624,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-059",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #37] How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 1s sublevel (l=0)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141641,8 +141634,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "1",
         "2",
-        "1",
-        "1"
+        "n=2, l=2, m_l=0, m_s=+1/2",
+        "n=3, l=2, m_l=-1, m_s=-1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(0) + 1 = 1."
@@ -141651,7 +141644,7 @@ window.AZHAR_RELATIONAL_DB = {
       "id": "QST-S2S-CHM-EN-060",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "[Config #38] How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
+      "نص_السؤال": "How many magnetic quantum values (orbitals) exist in the 2p sublevel (l=1)?",
       "نوع_السؤال": "اختيار من متعدد",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متميز",
@@ -141662,7 +141655,7 @@ window.AZHAR_RELATIONAL_DB = {
         "3",
         "6",
         "2",
-        "2"
+        "n=2, l=2, m_l=0, m_s=+1/2"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Number of orbitals = 2l + 1 = 2(1) + 1 = 3."
@@ -142184,7 +142177,7 @@ window.AZHAR_RELATIONAL_DB = {
         "1",
         "2",
         "0",
-        "1"
+        "10"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Antiderivative is x^2; [x^2]₀¹ = 1 - 0 = 1."
@@ -143331,8 +143324,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "4",
         "2",
-        "2",
-        "6"
+        "6",
+        "Iron (Fe)"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Alkanes follow CₙH₂ₙ₊₂: 2(1) + 2 = 4."
@@ -143531,8 +143524,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "4",
         "2",
-        "2",
-        "6"
+        "6",
+        "Iron (Fe)"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Alkanes follow CₙH₂ₙ₊₂: 2(1) + 2 = 4."
@@ -143731,8 +143724,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "4",
         "2",
-        "2",
-        "6"
+        "6",
+        "Iron (Fe)"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Alkanes follow CₙH₂ₙ₊₂: 2(1) + 2 = 4."
@@ -143931,8 +143924,8 @@ window.AZHAR_RELATIONAL_DB = {
       "الاختيارات": [
         "4",
         "2",
-        "2",
-        "6"
+        "6",
+        "Iron (Fe)"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "Alkanes follow CₙH₂ₙ₊₂: 2(1) + 2 = 4."
@@ -144736,9 +144729,9 @@ window.AZHAR_RELATIONAL_DB = {
       "المصدر": "Biology (Language Institutes) – Sec 3",
       "الاختيارات": [
         "25%",
-        "25%",
         "50%",
-        "75%"
+        "75%",
+        "sarcomere"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "A = T = 25%, so A+T = 50%. Remaining G+C = 50%, thus G = 25%."
@@ -145136,9 +145129,9 @@ window.AZHAR_RELATIONAL_DB = {
       "المصدر": "Biology (Language Institutes) – Sec 3",
       "الاختيارات": [
         "25%",
-        "25%",
         "50%",
-        "75%"
+        "75%",
+        "sarcomere"
       ],
       "فهرس_الصحيح": 0,
       "سبب_الإجابة": "A = T = 25%, so A+T = 50%. Remaining G+C = 50%, thus G = 25%."
