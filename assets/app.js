@@ -1271,3 +1271,37 @@ window.addEventListener("azhar:dbloaded", function () {
     if (el) el.dispatchEvent(new Event("change", { bubbles: true }));
   });
 });
+
+
+/* === AZHAR_UNIFIED_MENU_TOGGLE_V32 === */
+(function () {
+  if (window.__AZHAR_MENU_TOGGLE_V32__) return;
+  window.__AZHAR_MENU_TOGGLE_V32__ = true;
+
+  document.addEventListener("click", function (e) {
+    const btn = e.target && e.target.closest("#mobileNavToggle, .mobile-nav-toggle");
+    const nav = document.getElementById("mainNavLinks") || document.querySelector("#siteHeader .nav-links");
+    if (!nav) return;
+
+    if (btn) {
+      e.preventDefault();
+      e.stopImmediatePropagation();
+      const isOpen = !nav.classList.contains("is-open");
+      nav.classList.toggle("is-open", isOpen);
+      nav.classList.toggle("open", isOpen);
+      btn.setAttribute("aria-expanded", String(isOpen));
+      btn.textContent = isOpen ? "✕ إغلاق" : "☰ القائمة";
+      return;
+    }
+
+    // إغلاق القائمة تلقائياً عند الضغط خارج الهيدر
+    if (nav.classList.contains("is-open") && !e.target.closest("#siteHeader")) {
+      nav.classList.remove("is-open", "open");
+      const toggle = document.getElementById("mobileNavToggle");
+      if (toggle) {
+        toggle.setAttribute("aria-expanded", "false");
+        toggle.textContent = "☰ القائمة";
+      }
+    }
+  }, true);
+})();

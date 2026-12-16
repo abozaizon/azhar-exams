@@ -1373,7 +1373,7 @@ html {
   }
 
   /* تقليص الشريط العلوي إلى صف واحد مدمج أثناء الامتحان النشط لتحرير مساحة القراءة */
-  body.exam-focus-active #siteHeader .nav-links,
+  body.exam-focus-active #siteHeader .nav-links:not(.is-open):not(.open),
   body.exam-focus-active #siteHeader #pwaInstallBtn,
   body.exam-focus-active #siteHeader .install-btn,
   body.exam-focus-active #siteHeader [data-install-pwa] {
@@ -1418,5 +1418,58 @@ html {
   main > .card:first-child,
   main > section:first-child {
     margin-top: 0.35rem !important;
+  }
+}
+
+
+/* === AZHAR_MOBILE_MENU_FIX_V32 === */
+@layer modern-ux {
+  #mobileNavToggle {
+    cursor: pointer !important;
+    position: relative;
+    z-index: 1005;
+    touch-action: manipulation;
+  }
+
+  @media (max-width: 900px) {
+    #siteHeader .nav-links.is-open,
+    #siteHeader .nav-links.open {
+      display: flex !important;
+      flex-direction: column !important;
+      align-items: stretch !important;
+      width: 100% !important;
+      gap: 0.45rem !important;
+      padding: 0.75rem !important;
+      margin-top: 0.5rem !important;
+      background: #0b3b28 !important;
+      border: 1px solid rgba(255, 255, 255, 0.22) !important;
+      border-radius: 14px !important;
+      box-shadow: 0 12px 28px rgba(0, 0, 0, 0.28) !important;
+      max-height: 75vh !important;
+      overflow-y: auto !important;
+      -webkit-mask-image: none !important;
+      mask-image: none !important;
+    }
+
+    #siteHeader .nav-links.is-open .nav-btn,
+    #siteHeader .nav-links.open .nav-btn,
+    #siteHeader .nav-links.is-open a,
+    #siteHeader .nav-links.open a {
+      display: flex !important;
+      width: 100% !important;
+      justify-content: flex-start !important;
+      padding: 0.6rem 0.85rem !important;
+      border-radius: 10px !important;
+      background: rgba(255, 255, 255, 0.1) !important;
+      color: #ffffff !important;
+      font-size: 0.92rem !important;
+    }
+
+    #siteHeader .nav-links.is-open .nav-btn.active,
+    #siteHeader .nav-links.open .nav-btn.active {
+      background: #d4af37 !important;
+      color: #0b291c !important;
+      font-weight: 800 !important;
+    }
   }
 }
