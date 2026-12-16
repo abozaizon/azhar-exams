@@ -1209,3 +1209,39 @@ html {
   color: #ffffff !important;
   border-color: #198754 !important;
 }
+
+
+/* === AZHAR_MOBILE_HEADER_POLISH_2027 === */
+.mobile-nav-toggle {
+  display: none;
+  background: rgba(255, 255, 255, 0.14);
+  color: #fff;
+  border: 1px solid rgba(255, 255, 255, 0.3);
+  border-radius: 10px;
+  padding: 0.4rem 0.75rem;
+  font-weight: 800;
+  cursor: pointer;
+}
+@media (max-width: 900px) {
+  .mobile-nav-toggle {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.35rem;
+  }
+  #siteHeader .nav-links:not(.is-open) {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    -webkit-overflow-scrolling: touch;
+    padding-inline-end: 1.5rem !important;
+    -webkit-mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+    mask-image: linear-gradient(to left, #000 88%, transparent 100%);
+  }
+  #siteHeader .nav-links.is-open {
+    display: flex !important;
+    flex-wrap: wrap !important;
+    overflow: visible !important;
+    -webkit-mask-image: none;
+    mask-image: none;
+  }
+}

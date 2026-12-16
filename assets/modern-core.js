@@ -106,37 +106,29 @@
   });
 })();
 
-// تحديث عدادات النماذج والأسئلة تلقائياً في بطاقات .stat-card ووسوم strong
+// تحديث عدادات النماذج والأسئلة تلقائياً من القاعدة بالأرقام الغربية
 (function syncDynamicDbCounters() {
   function applyCounts(subjCount, quesCount) {
     if (!subjCount && !quesCount) return;
+    const mEl = document.getElementById("statModelsHome");
+    const qEl = document.getElementById("statQuestionsHome");
+    if (mEl && subjCount) mEl.textContent = Number(subjCount).toLocaleString("en-US");
+    if (qEl && quesCount) qEl.textContent = Number(quesCount).toLocaleString("en-US") + "+";
+
     document.querySelectorAll(".stat-card").forEach((card) => {
       const valEl = card.querySelector(".stat-value");
       const lblEl = card.querySelector(".stat-label");
       if (!valEl || !lblEl) return;
       const label = lblEl.textContent || "";
-      if (subjCount && label.includes("نموذج")) {
-        valEl.textContent = Number(subjCount).toLocaleString("en-US");
-      }
-      if (quesCount && label.includes("سؤال")) {
-        valEl.textContent = Number(quesCount).toLocaleString("en-US");
-      }
-    });
-    document.querySelectorAll("strong").forEach((el) => {
-      const label = el.nextElementSibling ? el.nextElementSibling.textContent : "";
-      if (subjCount && label.includes("نموذج")) el.textContent = Number(subjCount).toLocaleString("en-US");
-      if (quesCount && label.includes("سؤال")) el.textContent = Number(quesCount).toLocaleString("en-US") + "+";
+      if (subjCount && label.includes("نموذج")) valEl.textContent = Number(subjCount).toLocaleString("en-US");
+      if (quesCount && label.includes("سؤال")) valEl.textContent = Number(quesCount).toLocaleString("en-US");
     });
   }
 
   document.addEventListener("DOMContentLoaded", () => {
     const db = window.AZHAR_RELATIONAL_DB;
     if (db && Array.isArray(db.questions) && db.questions.length) {
-      const sLen = Array.isArray(db.subjects) && db.subjects.length ? db.subjects.length : (Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA.length : 0);
-      applyCounts(sLen, db.questions.length);
-    } else if (Array.isArray(window.EXAMS_DATA) && window.EXAMS_DATA.length) {
-      const totalQ = window.EXAMS_DATA.reduce((acc, ex) => acc + (Array.isArray(ex.questions) ? ex.questions.length : 0), 0);
-      applyCounts(window.EXAMS_DATA.length, totalQ);
+      applyCounts((db.subjects || []).length, db.questions.length);
     }
     fetch("./database/db-manifest.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
