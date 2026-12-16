@@ -109,3 +109,6 @@ if [[ "$NO_PUSH" != "--no-push" && -d ".git" ]]; then
   git push origin main
   echo "🚀 تم رفع التحديث وبدء النشر التلقائي على GitHub Pages."
 fi
+
+# تحديث شرائح الصفوف الخفيفة تلقائياً بعد أي تحديث مستقبلي للقاعدة
+echo 'ℹ️ تذكير: أعد تشغيل مولد database/grades/ عند تحديث azhar_relational_db.json'

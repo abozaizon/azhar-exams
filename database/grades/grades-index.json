@@ -1,109 +1,119 @@
 {
+  "version": "2027-lazy-v25",
+  "totalSubjects": 192,
+  "totalQuestions": 11520,
   "grades": [
     {
-      "id": "GRD-P1",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P1.json"
+      "key": "prim1",
+      "name": "الأول الابتدائي الأزهري",
+      "subjectsCount": 7,
+      "questionsCount": 420,
+      "sizeKB": 250.3,
+      "chunkUrl": "database/grades/prim1.json"
     },
     {
-      "id": "GRD-P2",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P2.json"
+      "key": "prim2",
+      "name": "الثاني الابتدائي الأزهري",
+      "subjectsCount": 7,
+      "questionsCount": 420,
+      "sizeKB": 255.9,
+      "chunkUrl": "database/grades/prim2.json"
     },
     {
-      "id": "GRD-P3",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P3.json"
+      "key": "prim3",
+      "name": "الثالث الابتدائي الأزهري",
+      "subjectsCount": 7,
+      "questionsCount": 420,
+      "sizeKB": 260.4,
+      "chunkUrl": "database/grades/prim3.json"
     },
     {
-      "id": "GRD-P4",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P4.json"
+      "key": "prim4",
+      "name": "الرابع الابتدائي الأزهري",
+      "subjectsCount": 11,
+      "questionsCount": 660,
+      "sizeKB": 431.0,
+      "chunkUrl": "database/grades/prim4.json"
     },
     {
-      "id": "GRD-P5",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P5.json"
+      "key": "prim5",
+      "name": "الخامس الابتدائي الأزهري",
+      "subjectsCount": 11,
+      "questionsCount": 660,
+      "sizeKB": 440.1,
+      "chunkUrl": "database/grades/prim5.json"
     },
     {
-      "id": "GRD-P6",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-P6.json"
+      "key": "prim6",
+      "name": "السادس الابتدائي الأزهري",
+      "subjectsCount": 11,
+      "questionsCount": 660,
+      "sizeKB": 444.9,
+      "chunkUrl": "database/grades/prim6.json"
     },
     {
-      "id": "GRD-M1",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-M1.json"
+      "key": "prep1",
+      "name": "الأول الإعدادي الأزهري",
+      "subjectsCount": 15,
+      "questionsCount": 900,
+      "sizeKB": 650.5,
+      "chunkUrl": "database/grades/prep1.json"
     },
     {
-      "id": "GRD-M2",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-M2.json"
+      "key": "prep2",
+      "name": "الثاني الإعدادي الأزهري",
+      "subjectsCount": 15,
+      "questionsCount": 900,
+      "sizeKB": 639.8,
+      "chunkUrl": "database/grades/prep2.json"
     },
     {
-      "id": "GRD-M3",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-M3.json"
+      "key": "prep3",
+      "name": "الثالث الإعدادي (الشهادة الإعدادية)",
+      "subjectsCount": 16,
+      "questionsCount": 960,
+      "sizeKB": 703.6,
+      "chunkUrl": "database/grades/prep3.json"
     },
     {
-      "id": "GRD-S1-BAC",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S1-BAC.json"
+      "key": "sec1",
+      "name": "الأول الثانوي الأزهري",
+      "subjectsCount": 22,
+      "questionsCount": 1320,
+      "sizeKB": 1031.3,
+      "chunkUrl": "database/grades/sec1.json"
     },
     {
-      "id": "GRD-S1",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S1.json"
+      "key": "sec2_sci",
+      "name": "الثاني الثانوي (علمي)",
+      "subjectsCount": 21,
+      "questionsCount": 1260,
+      "sizeKB": 940.3,
+      "chunkUrl": "database/grades/sec2_sci.json"
     },
     {
-      "id": "GRD-S2-SCI",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S2-SCI.json"
+      "key": "sec2_art",
+      "name": "الثاني الثانوي (أدبي)",
+      "subjectsCount": 15,
+      "questionsCount": 900,
+      "sizeKB": 698.1,
+      "chunkUrl": "database/grades/sec2_art.json"
     },
     {
-      "id": "GRD-S2-ART",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S2-ART.json"
+      "key": "sec3_sci",
+      "name": "الثالث الثانوي (علمي)",
+      "subjectsCount": 19,
+      "questionsCount": 1140,
+      "sizeKB": 828.8,
+      "chunkUrl": "database/grades/sec3_sci.json"
     },
     {
-      "id": "GRD-S3-SCI",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S3-SCI.json"
-    },
-    {
-      "id": "GRD-S3-ART",
-      "name": null,
-      "subjectsCount": 0,
-      "questionsCount": 0,
-      "chunkUrl": "database/grades/GRD-S3-ART.json"
+      "key": "sec3_art",
+      "name": "الثالث الثانوي (أدبي)",
+      "subjectsCount": 15,
+      "questionsCount": 900,
+      "sizeKB": 710.6,
+      "chunkUrl": "database/grades/sec3_art.json"
     }
   ]
 }
