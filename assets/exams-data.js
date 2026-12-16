@@ -78,3 +78,5 @@ window.AZHAR_REGISTER_BANK = function (list) {
     }
   });
 };
+
+if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
