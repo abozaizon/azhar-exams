@@ -218931,3 +218931,4 @@ window.AZHAR_RELATIONAL_DB = {
     });
   }
 })();
+if (typeof window.AZHAR_APPLY_EXAM_SPECS === 'function') { window.AZHAR_APPLY_EXAM_SPECS(); }
