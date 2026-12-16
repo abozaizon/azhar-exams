@@ -16,9 +16,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css?v=2027pro9" />
-  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027pro9" />
-  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027pro9" />
+  <link rel="stylesheet" href="./assets/style.css?v=2027pro10" />
+  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027pro10" />
+  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027pro10" />
 </head>
 <body data-page="home" class="has-mobile-bottom-nav">
   <a href="#mainContent" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
@@ -398,11 +398,11 @@
         });
         ghMount.addEventListener("click", function (e) {
           if (e.target && e.target.tagName === "BUTTON") {
-            setTimeout(syncGradeHubFold, 30);
+            var sibs = e.target.parentElement ? e.target.parentElement.querySelectorAll("button") : []; sibs.forEach(function(b){ b.classList.remove("active"); }); e.target.classList.add("active"); setTimeout(syncGradeHubFold, 30);
           }
         });
         ghMount.addEventListener("input", function () {
-          setTimeout(syncGradeHubFold, 30);
+          var sibs = e.target.parentElement ? e.target.parentElement.querySelectorAll("button") : []; sibs.forEach(function(b){ b.classList.remove("active"); }); e.target.classList.add("active"); setTimeout(syncGradeHubFold, 30);
         });
         setTimeout(syncGradeHubFold, 120);
       }
