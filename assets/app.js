@@ -1207,3 +1207,39 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     initQuickGradeContextPill();
   });
 })();
+
+
+/* === AZHAR_DYNAMIC_HEADER_OFFSET_V26 === */
+(function () {
+  if (window.__AZHAR_HEADER_OFFSET_V26__) return;
+  window.__AZHAR_HEADER_OFFSET_V26__ = true;
+
+  function syncHeaderOffset() {
+    const header = document.getElementById("siteHeader");
+    const main = document.querySelector("main") || document.getElementById("quizMount");
+    if (!header) return;
+
+    const style = window.getComputedStyle(header);
+    const h = Math.ceil(header.getBoundingClientRect().height);
+    if (h > 0) {
+      document.documentElement.style.setProperty("--azhar-header-h", (h + 12) + "px");
+      if (style.position === "fixed" && main) {
+        const curPad = parseFloat(window.getComputedStyle(main).paddingTop) || 0;
+        if (curPad < h + 8) {
+          main.style.paddingTop = (h + 12) + "px";
+        }
+      }
+    }
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    syncHeaderOffset();
+    const header = document.getElementById("siteHeader");
+    if (header && "ResizeObserver" in window) {
+      new ResizeObserver(syncHeaderOffset).observe(header);
+    }
+    window.addEventListener("resize", syncHeaderOffset);
+    setTimeout(syncHeaderOffset, 150);
+    setTimeout(syncHeaderOffset, 600);
+  });
+})();
