@@ -17,6 +17,7 @@ const CORE_ASSETS = [
   "./languages-track.html",
   "./prep3-social-2027.html",
   "./404.html",
+  "./privacy.html",
   "./manifest.webmanifest",
   "./exam-specs-2027.json",
   "./database/grades/grades-index.json",
