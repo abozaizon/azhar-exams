@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-lazydb-v32";
+const CACHE_NAME = "azhar-exams-pwa-2027-v10-lazydb-v33";
 const CORE_ASSETS = [
   "./",
   "./index.html",
