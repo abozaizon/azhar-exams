@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-ux-v20";
+const CACHE_NAME = "azhar-exams-pwa-2027-lazydb-v25";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -13,6 +13,8 @@ const CORE_ASSETS = [
   "./assets/style.css",
   "./assets/modern-enhancements.css",
   "./assets/grade-hub.css",
+  "./assets/lazy-db-loader.js",
+  "./database/grades/grades-index.json",
   "./assets/app.js",
   "./assets/labs.js",
   "./assets/modern-core.js",
