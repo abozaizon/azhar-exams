@@ -90,3 +90,27 @@
     }
   });
 })();
+
+
+/* === مزامنة عدادات الصفحة الرئيسية بالأرقام الغربية من db-manifest.json === */
+(function () {
+  document.addEventListener("DOMContentLoaded", async () => {
+    try {
+      const res = await fetch("./database/db-manifest.json", { cache: "no-store" });
+      if (!res.ok) return;
+      const mf = await res.json();
+      const sCount = Number(mf.subjectsCount || 0);
+      const qCount = Number(mf.questionsCount || 0);
+      if (sCount > 0) {
+        document.querySelectorAll("[data-stat-subjects], #statSubjectsHome").forEach((el) => {
+          el.textContent = sCount.toLocaleString("en-US");
+        });
+      }
+      if (qCount > 0) {
+        document.querySelectorAll("[data-stat-questions], #statQuestionsHome").forEach((el) => {
+          el.textContent = qCount.toLocaleString("en-US") + "+";
+        });
+      }
+    } catch (e) {}
+  });
+})();

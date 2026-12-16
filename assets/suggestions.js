@@ -71,6 +71,12 @@
               <label for="sugGrade" style="display:block; font-weight:700; margin-bottom:0.25rem;">المرحلة الدراسية *</label>
               <select id="sugGrade" required>
                 <option value="الابتدائية">الابتدائية (الصفوف 1–6)</option>
+                <option value="الأول الابتدائي">الأول الابتدائي</option>
+                <option value="الثاني الابتدائي">الثاني الابتدائي</option>
+                <option value="الثالث الابتدائي">الثالث الابتدائي</option>
+                <option value="الرابع الابتدائي">الرابع الابتدائي</option>
+                <option value="الخامس الابتدائي">الخامس الابتدائي</option>
+                <option value="السادس الابتدائي">السادس الابتدائي</option>
                 <option value="الأول الإعدادي">الأول الإعدادي</option>
                 <option value="الثاني الإعدادي">الثاني الإعدادي</option>
                 <option value="الثالث الإعدادي">الثالث الإعدادي</option>
