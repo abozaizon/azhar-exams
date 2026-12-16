@@ -1,3 +1,102 @@
+/* === AZHAR_CORE_SPECS_V20 (يعمل قبل بناء الصفحات والمشغّل) === */
+(function () {
+  function getAzharSpecByMeta(ex) {
+    const g = String((ex && ex.gradeKey) || "");
+    const subj = String((ex && ex.subject) || "");
+    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
+
+    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
+    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
+    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
+    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
+    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
+    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
+    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
+    return { officialCount: 18, durationMin: 90 };
+  }
+
+  function pickBalancedQuestions(questions, targetCount) {
+    if (!Array.isArray(questions) || questions.length <= targetCount) {
+      return Array.isArray(questions) ? questions.slice() : [];
+    }
+    const buckets = {
+      "اختيار من متعدد": [],
+      "صواب وخطأ": [],
+      "أكمل": [],
+      "توصيل": [],
+      "ترتيب": [],
+      "مقالي": []
+    };
+    questions.forEach((q) => {
+      const t = String((q && (q.type || q["نوع_السؤال"])) || "اختيار من متعدد").trim();
+      if (buckets[t]) buckets[t].push(q);
+      else buckets["اختيار من متعدد"].push(q);
+    });
+
+    const plan = targetCount <= 15
+      ? { "اختيار من متعدد": 4, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 2, "مقالي": 3 }
+      : targetCount === 16
+      ? { "اختيار من متعدد": 6, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 1, "مقالي": 3 }
+      : targetCount <= 18
+      ? { "اختيار من متعدد": 7, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 2 }
+      : { "اختيار من متعدد": 8, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 1, "مقالي": 4 };
+
+    const picked = [];
+    const seen = new Set();
+
+    Object.keys(plan).forEach((k) => {
+      const arr = buckets[k] || [];
+      const limit = plan[k];
+      for (let i = 0; i < arr.length && i < limit && picked.length < targetCount; i++) {
+        const key = arr[i].id || arr[i].q;
+        if (!seen.has(key)) {
+          picked.push(arr[i]);
+          seen.add(key);
+        }
+      }
+    });
+
+    for (let i = 0; i < questions.length && picked.length < targetCount; i++) {
+      const key = questions[i].id || questions[i].q;
+      if (!seen.has(key)) {
+        picked.push(questions[i]);
+        seen.add(key);
+      }
+    }
+    return picked;
+  }
+
+  window.AZHAR_NORMALIZE_EXAM_LIST = function (list) {
+    if (!Array.isArray(list)) return list;
+    const params = new URLSearchParams(window.location.search);
+    const isRunner = /runner\.html/i.test(window.location.pathname);
+    const isExamMode = isRunner && params.get("mode") === "exam";
+
+    // استبعاد أي نماذج تجريبية ناقصة أقل من 10 أسئلة
+    for (let i = list.length - 1; i >= 0; i--) {
+      const item = list[i];
+      const len = Array.isArray(item && (item.fullQuestions || item.questions))
+        ? (item.fullQuestions || item.questions).length
+        : 0;
+      if (len < 10) list.splice(i, 1);
+    }
+
+    list.forEach((ex) => {
+      if (!ex || !Array.isArray(ex.questions)) return;
+      if (!Array.isArray(ex.fullQuestions)) {
+        ex.fullQuestions = ex.questions.slice();
+      }
+      const spec = getAzharSpecByMeta(ex);
+      ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
+      ex.durationMin = spec.durationMin;
+      ex.questions = isExamMode
+        ? pickBalancedQuestions(ex.fullQuestions, ex.officialCount)
+        : ex.fullQuestions.slice();
+    });
+    return list;
+  };
+})();
+
 // Badge numbers (en-US) and certificate dates (en-GB) standardized to Western digits.
 (function () {
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
@@ -657,199 +756,12 @@
 })();
 
 
-/* === AZHAR_SPECS_ENGINE_V18 === */
+/* === حقل اسم الطالب في الشهادة === */
 (function () {
-  if (window.__AZHAR_SPECS_ENGINE_V18__) return;
-  window.__AZHAR_SPECS_ENGINE_V18__ = true;
-
-  function getAzharOfficialSpec(ex) {
-    const g = String((ex && ex.gradeKey) || "");
-    const subj = String((ex && ex.subject) || "");
-    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
-
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
-    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
-    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
-    return { officialCount: 18, durationMin: 90 };
-  }
-
-  function buildBalancedAzharPaper(questions, targetCount) {
-    if (!Array.isArray(questions) || questions.length <= targetCount) {
-      return Array.isArray(questions) ? questions.slice() : [];
-    }
-    const buckets = {
-      "اختيار من متعدد": [],
-      "صواب وخطأ": [],
-      "أكمل": [],
-      "توصيل": [],
-      "ترتيب": [],
-      "مقالي": []
-    };
-    questions.forEach((q) => {
-      const t = String((q && (q.type || q["نوع_السؤال"])) || "اختيار من متعدد").trim();
-      if (buckets[t]) buckets[t].push(q);
-      else buckets["اختيار من متعدد"].push(q);
-    });
-
-    const plan = targetCount <= 15
-      ? { "اختيار من متعدد": 4, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 2, "مقالي": 3 }
-      : targetCount === 16
-      ? { "اختيار من متعدد": 6, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 1, "مقالي": 3 }
-      : targetCount <= 18
-      ? { "اختيار من متعدد": 7, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 2 }
-      : { "اختيار من متعدد": 8, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 1, "مقالي": 4 };
-
-    const picked = [];
-    const seen = new Set();
-
-    Object.keys(plan).forEach((k) => {
-      const arr = buckets[k] || [];
-      const limit = plan[k];
-      for (let i = 0; i < arr.length && i < limit && picked.length < targetCount; i++) {
-        const key = arr[i].id || arr[i].q;
-        if (!seen.has(key)) {
-          picked.push(arr[i]);
-          seen.add(key);
-        }
-      }
-    });
-
-    for (let i = 0; i < questions.length && picked.length < targetCount; i++) {
-      const key = questions[i].id || questions[i].q;
-      if (!seen.has(key)) {
-        picked.push(questions[i]);
-        seen.add(key);
-      }
-    }
-    return picked;
-  }
-
-  function applySpecsToExamItem(ex) {
-    if (!ex || !Array.isArray(ex.questions)) return ex;
-    if (!Array.isArray(ex.fullQuestions)) {
-      ex.fullQuestions = ex.questions.slice();
-    }
-    const spec = getAzharOfficialSpec(ex);
-    ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
-    ex.durationMin = spec.durationMin;
-
-    const params = new URLSearchParams(window.location.search);
-    const isRunner = /runner\.html/i.test(window.location.pathname);
-    const mode = params.get("mode") || "training";
-
-    if (isRunner && mode === "exam") {
-      ex.questions = buildBalancedAzharPaper(ex.fullQuestions, ex.officialCount);
-    } else {
-      ex.questions = ex.fullQuestions.slice();
-    }
-    return ex;
-  }
-
-  function wrapExamCollector(fn) {
-    if (typeof fn !== "function" || fn.__azharWrappedV18) return fn;
-    const wrapped = function () {
-      const raw = fn.apply(this, arguments);
-      if (!Array.isArray(raw)) return raw;
-      // استبعاد أي نماذج تجريبية ناقصة أقل من 10 أسئلة
-      const valid = raw.filter((ex) => {
-        const len = Array.isArray(ex && (ex.fullQuestions || ex.questions))
-          ? (ex.fullQuestions || ex.questions).length
-          : 0;
-        return len >= 10;
-      });
-      valid.forEach(applySpecsToExamItem);
-      return valid;
-    };
-    wrapped.__azharWrappedV18 = true;
-    return wrapped;
-  }
-
-  if (typeof collectAllExams === "function") {
-    collectAllExams = wrapExamCollector(collectAllExams);
-    window.collectAllExams = collectAllExams;
-  }
-  if (window.AzharDataLoader && typeof window.AzharDataLoader.collectAllExams === "function") {
-    window.AzharDataLoader.collectAllExams = wrapExamCollector(window.AzharDataLoader.collectAllExams);
-  }
-
-  // تحديث نص البطاقات في صفحة بنك الاختبارات ليعرض الورقة الرسمية وبنك التدريب بوضوح
-  function syncCatalogCardsMeta() {
-    const mount = document.getElementById("examsCatalogMount");
-    if (!mount) return;
-    const all = (window.AzharDataLoader && window.AzharDataLoader.collectAllExams)
-      ? window.AzharDataLoader.collectAllExams()
-      : [];
-    const byId = new Map(all.map((e) => [String(e.id), e]));
-
-    mount.querySelectorAll("article, .card, .exam-card").forEach((card) => {
-      const link = card.querySelector('a[href*="runner.html"]');
-      if (!link) return;
-      const href = link.getAttribute("href") || "";
-      const m = href.match(/[?&](?:exam|id)=([^&]+)/);
-      const ex = m ? byId.get(decodeURIComponent(m[1])) : null;
-      if (!ex) return;
-
-      const walker = document.createTreeWalker(card, NodeFilter.SHOW_TEXT);
-      let node;
-      while ((node = walker.nextNode())) {
-        if (/عدد الأسئلة:\s*\d+\s*•\s*الزمن:\s*\d+\s*دقيقة/.test(node.nodeValue)) {
-          node.nodeValue = `الورقة الرسمية: ${ex.officialCount} مفردة (${ex.durationMin} دقيقة) • بنك التدريب: ${ex.fullQuestions.length} سؤالاً`;
-        }
-      }
-    });
-  }
-
-  function initOfficialExamTimer() {
-    const params = new URLSearchParams(window.location.search);
-    if (params.get("mode") !== "exam") return;
-    if (document.getElementById("azharOfficialTimerBar")) return;
-
-    const examId = params.get("exam") || params.get("id") || "";
-    const list = (window.AzharDataLoader && window.AzharDataLoader.collectAllExams)
-      ? window.AzharDataLoader.collectAllExams()
-      : [];
-    const found = list.find((e) => e && String(e.id) === String(examId));
-    const mins = Number((found && found.durationMin) || 90);
-    const qTotal = (found && found.questions && found.questions.length) || 20;
-    let remainingSec = mins * 60;
-
-    const bar = document.createElement("div");
-    bar.id = "azharOfficialTimerBar";
-    bar.style.cssText = "position:sticky; top:0; z-index:999; background:#0f3d2e; color:#fff; padding:0.55rem 1rem; display:flex; justify-content:space-between; align-items:center; gap:0.5rem; flex-wrap:wrap; border-bottom:2px solid #c9a227; font-weight:800;";
-    bar.innerHTML = `
-      <span>⏱️ وضع الامتحان الرسمي (${qTotal} مفردة • ${mins} دقيقة)</span>
-      <span id="azharTimerClock" style="font-family:monospace; font-size:1.1rem; background:rgba(255,255,255,0.14); padding:0.2rem 0.65rem; border-radius:8px;">${String(mins).padStart(2, "0")}:00</span>
-    `;
-    document.body.insertBefore(bar, document.body.firstChild);
-
-    const clockEl = document.getElementById("azharTimerClock");
-    const iv = setInterval(() => {
-      remainingSec -= 1;
-      if (remainingSec <= 300) bar.style.background = "#8b1e1e";
-      if (remainingSec <= 0) {
-        clearInterval(iv);
-        if (clockEl) clockEl.textContent = "00:00";
-        const submitBtn = Array.from(document.querySelectorAll("button")).find((b) =>
-          /تسليم|إنهاء|تصحيح|اعتماد/.test(b.textContent || "")
-        );
-        if (submitBtn) submitBtn.click();
-        return;
-      }
-      const m = Math.floor(remainingSec / 60);
-      const s = remainingSec % 60;
-      if (clockEl) clockEl.textContent = `${String(m).padStart(2, "0")}:${String(s).padStart(2, "0")}`;
-    }, 1000);
-  }
-
-  function enhanceCertificateWithStudentName() {
+  document.addEventListener("DOMContentLoaded", () => {
     const observer = new MutationObserver(() => {
       const cert = document.querySelector(".certificate, .certificate-box, #certificateCard, [data-certificate]");
       if (!cert || cert.querySelector("#azharStudentNameInput")) return;
-
       const savedName = localStorage.getItem("azhar_student_name") || "";
       const box = document.createElement("div");
       box.style.cssText = "margin:0.75rem 0; padding:0.65rem; border:1px dashed #c9a227; border-radius:10px; background:rgba(201,162,39,0.08);";
@@ -859,7 +771,6 @@
         <div id="azharCertPrintedName" style="margin-top:0.45rem; font-size:1.1rem; font-weight:900; color:#0f3d2e;">${savedName ? "الطالب/ة: " + savedName : ""}</div>
       `;
       cert.insertBefore(box, cert.firstChild);
-
       const inp = document.getElementById("azharStudentNameInput");
       const out = document.getElementById("azharCertPrintedName");
       inp.addEventListener("input", () => {
@@ -869,15 +780,5 @@
       });
     });
     observer.observe(document.body, { childList: true, subtree: true });
-  }
-
-  document.addEventListener("DOMContentLoaded", () => {
-    syncCatalogCardsMeta();
-    const mount = document.getElementById("examsCatalogMount");
-    if (mount) {
-      new MutationObserver(syncCatalogCardsMeta).observe(mount, { childList: true, subtree: true });
-    }
-    initOfficialExamTimer();
-    enhanceCertificateWithStudentName();
   });
 })();
