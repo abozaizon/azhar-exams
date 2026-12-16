@@ -627,7 +627,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       await window.loadAzharBankScript(gradeKey, BASE);
     }
     let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-    let exam = all.find((e) => e.id === examId) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
+    let exam = all.find((e) => String(e.id).toLowerCase() === String(examId).toLowerCase()) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
     if (exam && typeof window.AZHAR_APPLY_SINGLE_SPEC === "function") { window.AZHAR_APPLY_SINGLE_SPEC(exam); }
 
     if (!exam) {
@@ -1146,20 +1146,26 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 })();
 
 
-/* === AZHAR_UX_FOCUS_AND_SWITCHER_2027 === */
+/* === AZHAR_UX_FOCUS_AND_SWITCHER_V27 === */
 (function () {
-  if (window.__AZHAR_UX_FOCUS_2027__) return;
-  window.__AZHAR_UX_FOCUS_2027__ = true;
+  if (window.__AZHAR_UX_FOCUS_V27__) return;
+  window.__AZHAR_UX_FOCUS_V27__ = true;
 
-  function initExamFocusAndGuard() {
+  function initExamFocusAndSafeGuard() {
     const isRunner = /runner\.html/i.test(window.location.pathname) || document.body.dataset.page === "runner";
     if (!isRunner) return;
 
-    let examInProgress = true;
+    const params = new URLSearchParams(window.location.search);
+    const isOfficialExam = params.get("mode") === "exam";
+    let examSubmitted = false;
+
     document.body.classList.add("exam-focus-active");
 
+    // تفعيل التحذير عند الخروج فقط في الامتحان الرسمي وبعد أن يجيب الطالب على سؤال واحد على الأقل
     window.addEventListener("beforeunload", function (e) {
-      if (!examInProgress) return;
+      if (!isOfficialExam || examSubmitted) return;
+      const hasAnswers = document.querySelector(".option-btn.selected, .option-btn[aria-pressed='true'], input[type='radio']:checked");
+      if (!hasAnswers) return;
       e.preventDefault();
       e.returnValue = "";
     });
@@ -1167,7 +1173,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     const obs = new MutationObserver(() => {
       const cert = document.querySelector(".certificate, .certificate-box, #certificateCard, [data-certificate]");
       if (cert) {
-        examInProgress = false;
+        examSubmitted = true;
         document.body.classList.remove("exam-focus-active");
       }
     });
@@ -1175,6 +1181,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
   }
 
   function initQuickGradeContextPill() {
+    // عدم التكرار إذا كان شريط grade-lock.js ظاهراً بالفعل
+    if ((document.body.textContent || "").includes("الصف المفعّل")) return;
     const lockedKey = localStorage.getItem("azhar_locked_grade") || localStorage.getItem("azhar_selected_grade");
     if (!lockedKey) return;
     const grades = Array.isArray(window.AZHAR_GRADES) ? window.AZHAR_GRADES : [];
@@ -1202,44 +1210,29 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     });
   }
 
-  document.addEventListener("DOMContentLoaded", () => {
-    initExamFocusAndGuard();
-    initQuickGradeContextPill();
-  });
-})();
-
-
-/* === AZHAR_DYNAMIC_HEADER_OFFSET_V26 === */
-(function () {
-  if (window.__AZHAR_HEADER_OFFSET_V26__) return;
-  window.__AZHAR_HEADER_OFFSET_V26__ = true;
-
   function syncHeaderOffset() {
     const header = document.getElementById("siteHeader");
     const main = document.querySelector("main") || document.getElementById("quizMount");
     if (!header) return;
-
     const style = window.getComputedStyle(header);
     const h = Math.ceil(header.getBoundingClientRect().height);
     if (h > 0) {
       document.documentElement.style.setProperty("--azhar-header-h", (h + 12) + "px");
       if (style.position === "fixed" && main) {
         const curPad = parseFloat(window.getComputedStyle(main).paddingTop) || 0;
-        if (curPad < h + 8) {
-          main.style.paddingTop = (h + 12) + "px";
-        }
+        if (curPad < h + 8) main.style.paddingTop = (h + 12) + "px";
       }
     }
   }
 
   document.addEventListener("DOMContentLoaded", () => {
+    initExamFocusAndSafeGuard();
+    setTimeout(initQuickGradeContextPill, 200);
     syncHeaderOffset();
     const header = document.getElementById("siteHeader");
     if (header && "ResizeObserver" in window) {
       new ResizeObserver(syncHeaderOffset).observe(header);
     }
     window.addEventListener("resize", syncHeaderOffset);
-    setTimeout(syncHeaderOffset, 150);
-    setTimeout(syncHeaderOffset, 600);
   });
 })();
