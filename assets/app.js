@@ -1,3 +1,19 @@
+/* === AZHAR_APP_ASYNC_GATE_V29 === */
+(function () {
+  function bootAzharApp() {
+    // ضمان تنفيذ مستمعات DOMContentLoaded فوراً إذا كانت الصفحة قد اكتمل تحميلها أثناء جلب الشريحة
+    const origAdd = document.addEventListener.bind(document);
+    document.addEventListener = function (type, listener, options) {
+      if (type === "DOMContentLoaded" && document.readyState !== "loading") {
+        setTimeout(function () {
+          if (typeof listener === "function") listener.call(document, new Event("DOMContentLoaded"));
+          else if (listener && typeof listener.handleEvent === "function") listener.handleEvent(new Event("DOMContentLoaded"));
+        }, 0);
+        return;
+      }
+      return origAdd(type, listener, options);
+    };
+
 /* === AZHAR_OFFICIAL_SPEC_ENGINE_V23 === */
 (function () {
   if (window.__AZHAR_SPEC_ENGINE_V23__) return;
@@ -1245,3 +1261,12 @@ window.addEventListener("azhar:dbloaded", function () {
     if (el) el.dispatchEvent(new Event("change", { bubbles: true }));
   });
 });
+
+  }
+
+  if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
+    window.AZHAR_DB_READY.then(bootAzharApp);
+  } else {
+    bootAzharApp();
+  }
+})();

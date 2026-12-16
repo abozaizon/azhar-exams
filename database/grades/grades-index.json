@@ -1,122 +1,93 @@
 {
-  "version": "2027-lazy-v27",
+  "version": "2027-lazy-v29",
   "totalSubjects": 192,
   "totalQuestions": 11520,
   "grades": [
     {
       "key": "prim1",
-      "name": "الأول الابتدائي الأزهري",
       "subjectsCount": 7,
       "questionsCount": 420,
-      "sizeKB": 250.3,
-      "chunkUrl": "database/grades/prim1.json"
+      "sizeKB": 250.3
     },
     {
       "key": "prim2",
-      "name": "الثاني الابتدائي الأزهري",
       "subjectsCount": 7,
       "questionsCount": 420,
-      "sizeKB": 255.9,
-      "chunkUrl": "database/grades/prim2.json"
+      "sizeKB": 255.8
     },
     {
       "key": "prim3",
-      "name": "الثالث الابتدائي الأزهري",
       "subjectsCount": 7,
       "questionsCount": 420,
-      "sizeKB": 260.4,
-      "chunkUrl": "database/grades/prim3.json"
+      "sizeKB": 260.3
     },
     {
       "key": "prim4",
-      "name": "الرابع الابتدائي الأزهري",
       "subjectsCount": 11,
       "questionsCount": 660,
-      "sizeKB": 431.0,
-      "chunkUrl": "database/grades/prim4.json"
+      "sizeKB": 431.0
     },
     {
       "key": "prim5",
-      "name": "الخامس الابتدائي الأزهري",
       "subjectsCount": 11,
       "questionsCount": 660,
-      "sizeKB": 440.1,
-      "chunkUrl": "database/grades/prim5.json"
+      "sizeKB": 440.0
     },
     {
       "key": "prim6",
-      "name": "السادس الابتدائي الأزهري",
       "subjectsCount": 11,
       "questionsCount": 660,
-      "sizeKB": 444.9,
-      "chunkUrl": "database/grades/prim6.json"
+      "sizeKB": 444.9
     },
     {
       "key": "prep1",
-      "name": "الأول الإعدادي الأزهري",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 650.5,
-      "chunkUrl": "database/grades/prep1.json"
+      "sizeKB": 650.5
     },
     {
       "key": "prep2",
-      "name": "الثاني الإعدادي الأزهري",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 639.8,
-      "chunkUrl": "database/grades/prep2.json"
+      "sizeKB": 639.8
     },
     {
       "key": "prep3",
-      "name": "الثالث الإعدادي (الشهادة الإعدادية)",
       "subjectsCount": 16,
       "questionsCount": 960,
-      "sizeKB": 703.6,
-      "chunkUrl": "database/grades/prep3.json"
+      "sizeKB": 703.6
     },
     {
       "key": "sec1",
-      "name": "الأول الثانوي الأزهري",
       "subjectsCount": 22,
       "questionsCount": 1320,
-      "sizeKB": 1031.3,
-      "chunkUrl": "database/grades/sec1.json"
+      "sizeKB": 1031.3
     },
     {
       "key": "sec2_sci",
-      "name": "الثاني الثانوي (علمي)",
       "subjectsCount": 21,
       "questionsCount": 1260,
-      "sizeKB": 940.3,
-      "chunkUrl": "database/grades/sec2_sci.json"
+      "sizeKB": 940.3
     },
     {
       "key": "sec2_art",
-      "name": "الثاني الثانوي (أدبي)",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 698.1,
-      "chunkUrl": "database/grades/sec2_art.json"
+      "sizeKB": 698.1
     },
     {
       "key": "sec3_sci",
-      "name": "الثالث الثانوي (علمي)",
       "subjectsCount": 19,
       "questionsCount": 1140,
-      "sizeKB": 828.8,
-      "chunkUrl": "database/grades/sec3_sci.json"
+      "sizeKB": 828.8
     },
     {
       "key": "sec3_art",
-      "name": "الثالث الثانوي (أدبي)",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 710.6,
-      "chunkUrl": "database/grades/sec3_art.json"
+      "sizeKB": 710.6
     }
   ],
-  "useLowercaseId": false,
   "examToGrade": {
     "rel-sub-p1-qur": "prim1",
     "sub-p1-qur": "prim1",
