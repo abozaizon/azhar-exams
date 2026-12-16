@@ -1247,3 +1247,120 @@ html {
 }
 
 #azharMobileNavBtn, #mobileNavToggle { display: none !important; }
+
+
+/* === AZHAR_MODERN_UX_LAYER_2027 === */
+@layer modern-ux {
+  /* 1. منع اهتزاز الأرقام في المؤقتات والعدادات */
+  #quizTimer, #azharTimerClock, .stat-value, .badge-count, .countdown-num {
+    font-variant-numeric: tabular-nums;
+    font-feature-settings: "tnum" 1;
+  }
+
+  /* 2. قراءة مريحة للنصوص العربية والآيات والأحاديث */
+  .question-text, .reading-text, .rationale-text {
+    line-height: 1.95;
+    font-size: clamp(1.02rem, 2.6vw, 1.16rem);
+    text-wrap: pretty;
+  }
+
+  /* 3. استجابة لمسية فورية للأزرار والبطاقات دون تأخير 300ms */
+  button, a.btn, .option-btn, .exam-card, .gh-card {
+    touch-action: manipulation;
+    -webkit-tap-highlight-color: transparent;
+  }
+
+  .option-btn {
+    min-height: 52px;
+    padding-block: 0.85rem;
+    padding-inline: 1.1rem;
+    transition: transform 0.14s cubic-bezier(0.2, 0.8, 0.2, 1),
+                border-color 0.18s ease,
+                background-color 0.18s ease;
+  }
+
+  .option-btn:active {
+    transform: scale(0.985);
+  }
+
+  /* 4. وضع التركيز الكامل أثناء الامتحان النشط (Distraction-Free Mode) */
+  body.exam-focus-active .mobile-bottom-nav,
+  body.exam-focus-active #siteFooter {
+    display: none !important;
+  }
+
+  body.exam-focus-active {
+    padding-bottom: 1.5rem !important;
+  }
+
+  /* 5. شارة الصف النشط للتبديل السريع بين الإخوة */
+  .azhar-grade-context-pill {
+    display: inline-flex;
+    align-items: center;
+    gap: 0.5rem;
+    padding: 0.35rem 0.85rem;
+    border-radius: 999px;
+    background: rgba(15, 81, 50, 0.1);
+    border: 1px solid rgba(15, 81, 50, 0.28);
+    color: var(--primary, #0f5132);
+    font-size: 0.85rem;
+    font-weight: 800;
+    margin: 0.5rem auto;
+  }
+
+  .azhar-grade-context-pill button {
+    background: var(--primary, #0f5132);
+    color: #fff;
+    border: none;
+    border-radius: 999px;
+    padding: 0.2rem 0.65rem;
+    font-size: 0.78rem;
+    font-weight: 700;
+    cursor: pointer;
+  }
+
+  /* 6. تنسيق المختبرات التفاعلية */
+  .azhar-labs-grid {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(290px, 1fr));
+    gap: 1rem;
+    margin-block: 1rem;
+  }
+
+  .azhar-lab-card {
+    border: 1px solid var(--border, #dce5df);
+    border-radius: 16px;
+    padding: 1rem;
+    background: var(--card-bg, #ffffff);
+    display: flex;
+    flex-direction: column;
+    gap: 0.65rem;
+  }
+
+  .azhar-lab-slider {
+    width: 100%;
+    min-height: 36px;
+    accent-color: #0f5132;
+    cursor: pointer;
+  }
+
+  /* 7. تنسيق طباعة احترافي لشهادة الاجتياز (@media print) */
+  @media print {
+    header, nav, footer, .mobile-bottom-nav, .quiz-nav-row,
+    .q-palette, .btn, #modeTrainBtn, #modeExamBtn, .azhar-grade-context-pill {
+      display: none !important;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    .certificate, .certificate-box, #certificateCard, .card {
+      box-shadow: none !important;
+      border: 2px solid #0f5132 !important;
+      page-break-inside: avoid;
+      padding: 2rem !important;
+    }
+  }
+}

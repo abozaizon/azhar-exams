@@ -1,0 +1,109 @@
+{
+  "grades": [
+    {
+      "id": "GRD-P1",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P1.json"
+    },
+    {
+      "id": "GRD-P2",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P2.json"
+    },
+    {
+      "id": "GRD-P3",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P3.json"
+    },
+    {
+      "id": "GRD-P4",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P4.json"
+    },
+    {
+      "id": "GRD-P5",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P5.json"
+    },
+    {
+      "id": "GRD-P6",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-P6.json"
+    },
+    {
+      "id": "GRD-M1",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-M1.json"
+    },
+    {
+      "id": "GRD-M2",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-M2.json"
+    },
+    {
+      "id": "GRD-M3",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-M3.json"
+    },
+    {
+      "id": "GRD-S1-BAC",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S1-BAC.json"
+    },
+    {
+      "id": "GRD-S1",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S1.json"
+    },
+    {
+      "id": "GRD-S2-SCI",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S2-SCI.json"
+    },
+    {
+      "id": "GRD-S2-ART",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S2-ART.json"
+    },
+    {
+      "id": "GRD-S3-SCI",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S3-SCI.json"
+    },
+    {
+      "id": "GRD-S3-ART",
+      "name": null,
+      "subjectsCount": 0,
+      "questionsCount": 0,
+      "chunkUrl": "database/grades/GRD-S3-ART.json"
+    }
+  ]
+}
