@@ -1,4 +1,109 @@
-/* === AZHAR_OFFICIAL_SPEC_ENGINE_V21 === */
+/* === AZHAR_OFFICIAL_SPEC_ENGINE_V22 === */
+(function () {
+  if (window.__AZHAR_SPEC_ENGINE_V22__) return;
+  window.__AZHAR_SPEC_ENGINE_V22__ = true;
+
+  window.getAzharOfficialSpec = function (ex) {
+    const g = String((ex && ex.gradeKey) || "");
+    const subj = String((ex && ex.subject) || "");
+    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
+
+    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
+    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
+    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
+    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
+    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
+    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
+    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
+    return { officialCount: 18, durationMin: 90 };
+  };
+
+  window.buildBalancedAzharQuestions = function (questions, targetCount) {
+    if (!Array.isArray(questions) || questions.length <= targetCount) {
+      return Array.isArray(questions) ? questions.slice() : [];
+    }
+    const buckets = {
+      "اختيار من متعدد": [],
+      "صواب وخطأ": [],
+      "أكمل": [],
+      "توصيل": [],
+      "ترتيب": [],
+      "مقالي": []
+    };
+    questions.forEach((q) => {
+      const rawT = String((q && (q.type || q["نوع_السؤال"])) || "اختيار من متعدد").trim();
+      const t = (rawT === "mcq") ? "اختيار من متعدد"
+              : (rawT === "true_false") ? "صواب وخطأ"
+              : (rawT === "complete") ? "أكمل"
+              : (rawT === "matching") ? "توصيل"
+              : (rawT === "order") ? "ترتيب"
+              : (rawT === "essay") ? "مقالي" : rawT;
+      if (buckets[t]) buckets[t].push(q);
+      else buckets["اختيار من متعدد"].push(q);
+    });
+
+    const plan = targetCount <= 15
+      ? { "اختيار من متعدد": 4, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 2, "مقالي": 3 }
+      : targetCount === 16
+      ? { "اختيار من متعدد": 6, "صواب وخطأ": 3, "أكمل": 3, "توصيل": 1, "مقالي": 3 }
+      : targetCount <= 18
+      ? { "اختيار من متعدد": 7, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 2, "مقالي": 2 }
+      : { "اختيار من متعدد": 8, "صواب وخطأ": 4, "أكمل": 3, "توصيل": 1, "مقالي": 4 };
+
+    const picked = [];
+    const seen = new Set();
+
+    Object.keys(plan).forEach((k) => {
+      const arr = buckets[k] || [];
+      const limit = plan[k];
+      for (let i = 0; i < arr.length && i < limit && picked.length < targetCount; i++) {
+        const key = arr[i].id || arr[i].q;
+        if (!seen.has(key)) {
+          picked.push(arr[i]);
+          seen.add(key);
+        }
+      }
+    });
+
+    for (let i = 0; i < questions.length && picked.length < targetCount; i++) {
+      const key = questions[i].id || questions[i].q;
+      if (!seen.has(key)) {
+        picked.push(questions[i]);
+        seen.add(key);
+      }
+    }
+    return picked;
+  };
+
+  window.AZHAR_NORMALIZE_EXAM_LIST = function (list) {
+    if (!Array.isArray(list)) return list;
+    const params = new URLSearchParams(window.location.search);
+    const isExamMode = params.get("mode") === "exam";
+
+    for (let i = list.length - 1; i >= 0; i--) {
+      const item = list[i];
+      const len = Array.isArray(item && (item.fullQuestions || item.questions))
+        ? (item.fullQuestions || item.questions).length
+        : 0;
+      if (len < 10) list.splice(i, 1);
+    }
+
+    list.forEach((ex) => {
+      if (!ex || !Array.isArray(ex.questions)) return;
+      if (!Array.isArray(ex.fullQuestions) || ex.fullQuestions.length < ex.questions.length) {
+        ex.fullQuestions = ex.questions.slice();
+      }
+      const spec = window.getAzharOfficialSpec(ex);
+      ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
+      ex.durationMin = spec.durationMin;
+      ex.questions = isExamMode
+        ? window.buildBalancedAzharQuestions(ex.fullQuestions, ex.officialCount)
+        : ex.fullQuestions.slice();
+    });
+    return list;
+  };
+})();
+
 (function () {
   if (window.__AZHAR_SPEC_ENGINE_V21__) return;
   window.__AZHAR_SPEC_ENGINE_V21__ = true;
@@ -186,4 +291,20 @@ window.AZHAR_REGISTER_BANK = function (list) {
 };
 
 if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
-window.AZHAR_NORMALIZE_EXAM_LIST(window.EXAMS_DATA);
+
+(function () {
+  if (typeof window.AZHAR_REGISTER_BANK === "function" && !window.AZHAR_REGISTER_BANK.__wrappedV22) {
+    const _origRegister = window.AZHAR_REGISTER_BANK;
+    window.AZHAR_REGISTER_BANK = function (list) {
+      const res = _origRegister.apply(this, arguments);
+      if (typeof window.AZHAR_NORMALIZE_EXAM_LIST === "function") {
+        window.AZHAR_NORMALIZE_EXAM_LIST(window.EXAMS_DATA);
+      }
+      return res;
+    };
+    window.AZHAR_REGISTER_BANK.__wrappedV22 = true;
+  }
+  if (typeof window.AZHAR_NORMALIZE_EXAM_LIST === "function" && Array.isArray(window.EXAMS_DATA)) {
+    window.AZHAR_NORMALIZE_EXAM_LIST(window.EXAMS_DATA);
+  }
+})();
