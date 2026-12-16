@@ -1364,3 +1364,45 @@ html {
     }
   }
 }
+
+
+/* === AZHAR_HEADER_OVERLAP_FIX_V26 === */
+@layer modern-ux {
+  html {
+    scroll-padding-top: var(--azhar-header-h, 150px);
+  }
+
+  /* تقليص الشريط العلوي إلى صف واحد مدمج أثناء الامتحان النشط لتحرير مساحة القراءة */
+  body.exam-focus-active #siteHeader .nav-links,
+  body.exam-focus-active #siteHeader #pwaInstallBtn,
+  body.exam-focus-active #siteHeader .install-btn,
+  body.exam-focus-active #siteHeader [data-install-pwa] {
+    display: none !important;
+  }
+
+  body.exam-focus-active #siteHeader .header-inner {
+    padding-block: 0.45rem !important;
+    min-height: 50px !important;
+  }
+
+  /* ضبط المسافة العلوية لحاوية المشغّل حتى لا يغطيها الشريط العلوي أبداً */
+  #quizMount, .quiz-shell {
+    margin-top: 0.5rem;
+  }
+
+  /* جعل أزرار اعتماد النتيجة وإعادة المحاولة بعرض كامل ومتوازن على الهواتف */
+  @media (max-width: 640px) {
+    .quiz-nav-row,
+    .quiz-shell .card > div[style*="flex"] {
+      flex-direction: column !important;
+      align-items: stretch !important;
+    }
+
+    .quiz-nav-row .btn,
+    .quiz-shell .card .btn {
+      width: 100% !important;
+      justify-content: center !important;
+      text-align: center !important;
+    }
+  }
+}
