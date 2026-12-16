@@ -1,11 +1,11 @@
 {
-  "version": "v7",
-  "updatedAt": "2026-12-15T21:14:06Z",
-  "sha256": "21ac422803e1",
+  "version": "v8",
+  "updatedAt": "2026-12-16T06:54:51Z",
+  "sha256": "69ac0716fde2",
   "gradesCount": 15,
-  "subjectsCount": 124,
-  "lessonsCount": 243,
-  "questionsCount": 7440,
+  "subjectsCount": 192,
+  "lessonsCount": 447,
+  "questionsCount": 11520,
   "examsCount": 13,
   "sourceFile": "assets/azhar-relational-db.js"
 }
