@@ -218932,3 +218932,4 @@ window.AZHAR_RELATIONAL_DB = {
   }
 })();
 if (typeof window.AZHAR_APPLY_EXAM_SPECS === 'function') { window.AZHAR_APPLY_EXAM_SPECS(); }
+if (typeof EXAMS_DATA !== "undefined" && typeof window.AZHAR_NORMALIZE_EXAM_LIST === "function") { window.AZHAR_NORMALIZE_EXAM_LIST(EXAMS_DATA); }
