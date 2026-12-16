@@ -19,7 +19,36 @@
   <header id="siteHeader" class="site-header"></header>
   <main class="container">
     <div id="scheduleMount"></div>
-  </main>
+  
+  <section id="azharScheduleCountdown" class="card" style="margin-top:1rem; text-align:center; border:2px solid #c9a227;">
+    <h2 style="margin:0 0 0.4rem 0; font-size:1.15rem; color:var(--primary);">⏳ العدّ التنازلي لامتحانات الفصل الدراسي الأول 2026/2027</h2>
+    <p id="azharCountdownLabel" style="margin:0 0 0.65rem 0; color:var(--text-muted); font-size:0.9rem;">الوقت المتبقي على انطلاق امتحانات النقل والشهادات الأزهرية</p>
+    <div id="azharCountdownDigits" style="font-size:1.35rem; font-weight:900; color:var(--primary); direction:ltr;">--d : --h : --m : --s</div>
+  </section>
+  <script>
+    (function () {
+      const target = new Date("2026-12-31T09:00:00+02:00").getTime();
+      const el = document.getElementById("azharCountdownDigits");
+      if (!el) return;
+      function tick() {
+        const diff = target - Date.now();
+        if (diff <= 0) {
+          el.textContent = "بدأت امتحانات الفصل الدراسي الأول 2026/2027 — بالتوفيق!";
+          el.style.direction = "rtl";
+          return;
+        }
+        const d = Math.floor(diff / 86400000);
+        const h = Math.floor((diff % 86400000) / 3600000);
+        const m = Math.floor((diff % 3600000) / 60000);
+        const s = Math.floor((diff % 60000) / 1000);
+        el.textContent = `${d} يوم • ${String(h).padStart(2, "0")} ساعة • ${String(m).padStart(2, "0")} دقيقة • ${String(s).padStart(2, "0")} ثانية`;
+        el.style.direction = "rtl";
+      }
+      tick();
+      setInterval(tick, 1000);
+    })();
+  </script>
+</main>
   <footer id="siteFooter" class="site-footer"></footer>
   <script src="./assets/exams-data.js"></script>
   <script src="./assets/azhar-relational-db.js?v=69ac0716fde2"></script>
