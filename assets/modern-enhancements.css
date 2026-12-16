@@ -700,3 +700,19 @@ html, body {
     grid-template-columns: 1fr !important;
   }
 }
+
+/* === لمسات تحسين بصرية دقيقة للهاتف === */
+body.has-mobile-bottom-nav {
+  padding-bottom: 5.75rem !important;
+}
+
+#gradeHubSection,
+#suggestionsSection {
+  scroll-margin-top: 108px !important;
+}
+
+.kpi-bento-val {
+  direction: ltr;
+  unicode-bidi: isolate;
+  display: inline-block;
+}
