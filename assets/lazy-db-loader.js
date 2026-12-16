@@ -1,9 +1,9 @@
 /* ==========================================================================
-   محمّل شرائح قاعدة البيانات الكسول (Lazy Grade Chunk Loader v28)
+   محمّل شرائح قاعدة البيانات الكسول (Lazy Grade Chunk Loader v29)
    ========================================================================== */
 (function () {
-  if (window.__AZHAR_LAZY_DB_V28__) return;
-  window.__AZHAR_LAZY_DB_V28__ = true;
+  if (window.__AZHAR_LAZY_DB_V29__) return;
+  window.__AZHAR_LAZY_DB_V29__ = true;
 
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
   const BASE = isSub ? "../" : "./";
@@ -60,15 +60,6 @@
     if (fromUrl) return fromUrl;
 
     try {
-      // فحص المفاتيح المعروفة أولاً ثم مسح كافة مفاتيح localStorage الخاصة بالبوابة
-      const priorityKeys = [
-        "azhar_grade_lock", "azhar_locked_grade", "azharLockedGrade",
-        "azhar_selected_grade_v2", "azhar_selected_grade", "azhar_active_grade"
-      ];
-      for (const k of priorityKeys) {
-        const hit = resolveGradeAlias(localStorage.getItem(k));
-        if (hit) return hit;
-      }
       for (let i = 0; i < localStorage.length; i++) {
         const k = localStorage.key(i) || "";
         if (/azhar|grade|lock/i.test(k)) {
@@ -90,45 +81,45 @@
   }
 
   function convertChunkToExams(chunk, gradeKey) {
-    const subMap = Object.fromEntries((chunk.subjects || []).map((s) => [s.id, s]));
-    const lesMap = Object.fromEntries((chunk.lessons || []).map((l) => [l.id, l]));
+    const subById = Object.fromEntries((chunk.subjects || []).map((s) => [s.id, s]));
+    const lesById = Object.fromEntries((chunk.lessons || []).map((l) => [l.id, l]));
     const grouped = {};
 
     (chunk.questions || []).forEach((q) => {
-      const sid = q.المادة_id || q.subjectId;
-      const sub = subMap[sid];
-      const les = lesMap[q.الدرس_id || q.lessonId];
+      const sub = subById[q["المادة_id"] || q.subjectId];
       if (!sub) return;
-      if (!grouped[sub.id]) {
-        const eid = "rel-" + String(sub.id).toLowerCase();
-        grouped[sub.id] = {
-          id: eid,
-          subjectId: sub.id,
-          gradeId: sub.الصف_id || "",
-          title: `${sub.اسم_المادة} — ${sub.الصف} (${sub.المرحلة})`,
-          grade: sub.الصف,
-          gradeKey: gradeKey,
-          stage: sub.المرحلة,
-          track: sub.النوع || "عام",
-          subject: sub.اسم_المادة,
-          term: les ? les.الترم : "الترم الأول",
-          durationMin: 30,
-          description: `بنك أسئلة مصنف وفق بلوم ومستوى الصعوبة — ${sub.اسم_المادة} (${sub.الصف}).`,
+      const les = lesById[q["الدرس_id"] || q.lessonId] || {};
+      const key = sub.id;
+      if (!grouped[key]) {
+        const gKey = sub.gradeKey || gradeKey || "prep1";
+        grouped[key] = {
+          id: "rel-" + sub.id,
+          gradeKey: gKey,
+          title: sub["اسم_المادة"] + " — " + sub["الصف"],
+          grade: sub["الصف"],
+          stage: sub["المرحلة"],
+          track: sub["النوع"] === "لغات"
+            ? "لغات / مستوى رفيع"
+            : (gKey.includes("sci") ? "علمي" : gKey.includes("art") ? "أدبي" : "عربي أزهري"),
+          subject: sub["اسم_المادة"],
+          term: les["الترم"] || "الترم الأول",
+          durationMin: 20,
+          description: "بنك الأسئلة العلائقي الموثق لعام 2026/2027 — مصنف حسب مستويات بلوم والصعوبة (60/25/15).",
           questions: []
         };
       }
-      grouped[sub.id].questions.push({
+      grouped[key].questions.push({
         id: q.id,
-        lesson: les ? les.عنوان_الدرس : "",
-        q: q.نص_السؤال || q.q,
-        type: q.نوع_السؤال || q.type || "اختيار من متعدد",
-        questionType: q.نوع_السؤال || q.type || "اختيار من متعدد",
-        bloom: q.مستوى_بلوم || "",
-        difficulty: q.الصعوبة || "متوسط",
-        points: q.الدرجة || 1,
-        options: Array.isArray(q.options) ? q.options : (Array.isArray(q.الاختيارات) ? q.الاختيارات : [q.الإجابة_النموذجية || ""]),
-        answer: typeof q.correct === "number" ? q.correct : (typeof q.answer === "number" ? q.answer : (typeof q.فهرس_الصحيح === "number" ? q.فهرس_الصحيح : 0)),
-        rationale: q.rationale || q.سبب_الإجابة || `${q.الإجابة_النموذجية || ""} — [المرجع: ${q.المصدر || "قطاع المعاهد الأزهرية"}]`
+        type: q["نوع_السؤال"] || q.type || "mcq",
+        q: q["نص_السؤال"] || q.q || "",
+        options: q["الاختيارات"] || q.options || [],
+        answer: q["فهرس_الصحيح"] !== undefined ? q["فهرس_الصحيح"] : (q.answer ?? 0),
+        modelAnswer: q["الإجابة_النموذجية"] || q.modelAnswer || "",
+        marks: q["الدرجة"] || q.marks || 1,
+        bloom: q["مستوى_بلوم"] || q.bloom || "",
+        difficulty: q["الصعوبة"] || q.difficulty || "",
+        rationale: (q["سبب_الإجابة"] || q.rationale || "") +
+          (q["نوع_السؤال"] ? " [" + q["نوع_السؤال"] + " • " + (q["مستوى_بلوم"] || "") + " • " + (q["الصعوبة"] || "") + " • " + (q["المصدر"] || "") + "]" : "")
       });
     });
 
@@ -242,7 +233,7 @@
     }
   }
 
-  const safetyTimeout = new Promise((r) => setTimeout(r, 4000));
+  const safetyTimeout = new Promise((r) => setTimeout(r, 4500));
   window.AZHAR_DB_READY = Promise.race([bootstrapLazyDB(), safetyTimeout]);
 
   window.AzharLazyDB = {
@@ -252,16 +243,10 @@
     ready: window.AZHAR_DB_READY
   };
 
-  // في صفحات الكتالوج والمراجعة، بعد عرض الصف النشط فوراً، حمّل بقية الشرائح في الخلفية لعمل الفلاتر الشاملة
   window.AZHAR_DB_READY.then(() => {
     const p = window.location.pathname;
     if (/exams\.html|review\.html/i.test(p)) {
-      setTimeout(() => {
-        loadAllGrades().then(() => {
-          const fg = document.getElementById("filterGrade") || document.getElementById("reviewGradeFilter");
-          if (fg) fg.dispatchEvent(new Event("change", { bubbles: true }));
-        });
-      }, 300);
+      setTimeout(loadAllGrades, 250);
     }
   });
 

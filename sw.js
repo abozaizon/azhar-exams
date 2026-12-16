@@ -1,26 +1,38 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-lazydb-v28";
+const CACHE_NAME = "azhar-exams-pwa-2027-lazydb-v29";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./exams.html",
   "./exams/runner.html",
+  "./exam.html",
   "./game.html",
+  "./games-and-mistakes.html",
   "./mistakes.html",
   "./review.html",
   "./schedule.html",
   "./resources.html",
+  "./preparatory.html",
+  "./second-secondary-science.html",
+  "./second-secondary-literary.html",
+  "./languages-track.html",
+  "./prep3-social-2027.html",
+  "./404.html",
   "./manifest.webmanifest",
+  "./exam-specs-2027.json",
+  "./database/grades/grades-index.json",
   "./assets/style.css",
   "./assets/modern-enhancements.css",
   "./assets/grade-hub.css",
-  "./assets/lazy-db-loader.js",
-  "./database/grades/grades-index.json",
   "./assets/app.js",
-  "./assets/labs.js",
   "./assets/modern-core.js",
+  "./assets/exams-data.js",
+  "./assets/lazy-db-loader.js",
+  "./assets/schedule-data.js",
+  "./assets/extra-data.js",
+  "./assets/extra.js",
   "./assets/grade-hub.js",
   "./assets/grade-lock.js",
-  "./assets/exams-data.js",
+  "./assets/labs.js",
   "./assets/stats.js",
   "./assets/suggestions.js"
 ];
@@ -28,7 +40,7 @@ const CORE_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -54,7 +66,6 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
-  // Network-First للملفات البرمجية والصفحات لضمان وصول التحديثات فوراً مع دعم العمل دون إنترنت
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -64,6 +75,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req))
+      .catch(() => caches.match(req).then((cached) => cached || Response.error()))
   );
 });
