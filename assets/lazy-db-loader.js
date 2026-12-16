@@ -250,3 +250,82 @@
     if (newKey) loadGradeChunk(newKey);
   });
 })();
+
+
+/* === AZHAR_OFFICIAL_BLUEPRINT_2027 (مواصفات الورقة الامتحانية الرسمية في mode=exam) === */
+(function () {
+  if (window.__AZHAR_BLUEPRINT_2027__) return;
+  window.__AZHAR_BLUEPRINT_2027__ = true;
+
+  const STAGE_SPECS = {
+    prim1: { count: 15, durationMin: 45 },
+    prim2: { count: 15, durationMin: 45 },
+    prim3: { count: 15, durationMin: 60 },
+    prim4: { count: 16, durationMin: 60 },
+    prim5: { count: 16, durationMin: 60 },
+    prim6: { count: 16, durationMin: 90 },
+    prep1: { count: 18, durationMin: 90 },
+    prep2: { count: 18, durationMin: 90 },
+    prep3: { count: 20, durationMin: 120 },
+    sec1:  { count: 20, durationMin: 90 },
+    sec2_sci: { count: 20, durationMin: 120 },
+    sec2_art: { count: 20, durationMin: 120 },
+    sec3_sci: { count: 20, durationMin: 150 },
+    sec3_art: { count: 20, durationMin: 150 }
+  };
+
+  function shuffleOptionsSafely(q) {
+    if (!Array.isArray(q.options) || q.options.length < 2 || typeof q.answer !== "number") return q;
+    const tagged = q.options.map((txt, idx) => ({ txt, ok: idx === q.answer }));
+    for (let i = tagged.length - 1; i > 0; i--) {
+      const j = Math.floor(Math.random() * (i + 1));
+      [tagged[i], tagged[j]] = [tagged[j], tagged[i]];
+    }
+    return Object.assign({}, q, {
+      options: tagged.map((x) => x.txt),
+      answer: Math.max(0, tagged.findIndex((x) => x.ok))
+    });
+  }
+
+  function applyOfficialBlueprintIfExamMode() {
+    const isRunner = /runner\.html/i.test(window.location.pathname);
+    const params = new URLSearchParams(window.location.search);
+    if (!isRunner || params.get("mode") !== "exam") return;
+
+    const examParam = params.get("exam") || params.get("id") || "";
+    const exam = window.AZHAR_FIND_EXAM ? window.AZHAR_FIND_EXAM(examParam) : null;
+    if (!exam || !Array.isArray(exam.questions) || exam.__blueprintApplied) return;
+
+    const spec = STAGE_SPECS[exam.gradeKey] || { count: 20, durationMin: 90 };
+    const dbExams = (window.AZHAR_RELATIONAL_DB && Array.isArray(window.AZHAR_RELATIONAL_DB.exams))
+      ? window.AZHAR_RELATIONAL_DB.exams
+      : [];
+    const matchedDbSpec = dbExams.find((row) =>
+      row && ((row["الصف"] && exam.grade && exam.grade.includes(row["الصف"])) || (row["المرحلة"] && exam.stage && exam.stage.includes(row["المرحلة"])))
+    );
+
+    const targetCount = Number((matchedDbSpec && matchedDbSpec["عدد_الأسئلة"]) || spec.count);
+    const targetMins = Number((matchedDbSpec && matchedDbSpec["الزمن_بالدقائق"]) || spec.durationMin);
+
+    if (exam.questions.length > targetCount) {
+      // سحب عينة متوازنة من كامل وحدات المنهج مع الحفاظ على التوزيع النسبي
+      const step = exam.questions.length / targetCount;
+      const picked = [];
+      for (let i = 0; i < targetCount; i++) {
+        const idx = Math.min(exam.questions.length - 1, Math.floor(i * step));
+        picked.push(shuffleOptionsSafely(exam.questions[idx]));
+      }
+      exam.questions = picked;
+    } else {
+      exam.questions = exam.questions.map(shuffleOptionsSafely);
+    }
+
+    exam.durationMin = targetMins;
+    exam.__blueprintApplied = true;
+  }
+
+  if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
+    window.AZHAR_DB_READY.then(applyOfficialBlueprintIfExamMode);
+  }
+  window.addEventListener("azhar:dbloaded", applyOfficialBlueprintIfExamMode);
+})();

@@ -1,5 +1,5 @@
 {
-  "version": "2027-lazy-v30",
+  "version": "2027-v10-lazy-v33",
   "totalSubjects": 192,
   "totalQuestions": 11520,
   "grades": [
@@ -43,13 +43,13 @@
       "key": "prep1",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 650.5
+      "sizeKB": 652.7
     },
     {
       "key": "prep2",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 639.8
+      "sizeKB": 641.3
     },
     {
       "key": "prep3",
