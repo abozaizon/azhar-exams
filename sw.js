@@ -1,30 +1,22 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-pro-v21";
+const CACHE_NAME = "azhar-exams-pwa-2027-pro-v22";
 const CORE_ASSETS = [
   "./",
   "./index.html",
   "./exams.html",
   "./exams/runner.html",
-  "./review.html",
-  "./mistakes.html",
   "./game.html",
+  "./mistakes.html",
+  "./review.html",
   "./schedule.html",
   "./resources.html",
-  "./prep3-social-2027.html",
-  "./404.html",
   "./manifest.webmanifest",
-  "./database/db-manifest.json",
-  "./assets/style.css?v=2027pro12",
-  "./assets/grade-hub.css?v=2027pro12",
-  "./assets/modern-enhancements.css?v=2027pro12",
+  "./assets/style.css",
+  "./assets/modern-enhancements.css",
+  "./assets/grade-hub.css",
   "./assets/app.js",
   "./assets/modern-core.js",
-  "./assets/exams-data.js",
-  "./assets/azhar-relational-db.js?v=69ac0716fde2",
-  "./assets/extra-data.js",
-  "./assets/extra.js",
   "./assets/grade-hub.js",
-  "./assets/labs.js",
-  "./assets/schedule-data.js",
+  "./assets/exams-data.js",
   "./assets/stats.js",
   "./assets/suggestions.js"
 ];
@@ -32,7 +24,7 @@ const CORE_ASSETS = [
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
+      .then((cache) => cache.addAll(CORE_ASSETS).catch(() => {}))
       .then(() => self.skipWaiting())
   );
 });
@@ -58,6 +50,7 @@ self.addEventListener("fetch", (event) => {
     return;
   }
 
+  // Network-First للملفات البرمجية والصفحات لضمان وصول التحديثات فوراً مع دعم العمل دون إنترنت
   event.respondWith(
     fetch(req)
       .then((res) => {
@@ -67,6 +60,6 @@ self.addEventListener("fetch", (event) => {
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || Response.error()))
+      .catch(() => caches.match(req))
   );
 });
