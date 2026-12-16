@@ -1,18 +1,3 @@
-/* === AZHAR_APP_ASYNC_GATE_V29 === */
-(function () {
-  function bootAzharApp() {
-    // ضمان تنفيذ مستمعات DOMContentLoaded فوراً إذا كانت الصفحة قد اكتمل تحميلها أثناء جلب الشريحة
-    const origAdd = document.addEventListener.bind(document);
-    document.addEventListener = function (type, listener, options) {
-      if (type === "DOMContentLoaded" && document.readyState !== "loading") {
-        setTimeout(function () {
-          if (typeof listener === "function") listener.call(document, new Event("DOMContentLoaded"));
-          else if (listener && typeof listener.handleEvent === "function") listener.handleEvent(new Event("DOMContentLoaded"));
-        }, 0);
-        return;
-      }
-      return origAdd(type, listener, options);
-    };
 
 /* === AZHAR_OFFICIAL_SPEC_ENGINE_V23 === */
 (function () {
@@ -643,7 +628,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       await window.loadAzharBankScript(gradeKey, BASE);
     }
     let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-    let exam = all.find((e) => String(e.id).toLowerCase() === String(examId).toLowerCase()) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
+    let exam = all.find((e) => (window.AZHAR_FIND_EXAM ? window.AZHAR_FIND_EXAM(examId) === e : String(e.id).toLowerCase() === String(examId).toLowerCase())) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
     if (exam && typeof window.AZHAR_APPLY_SINGLE_SPEC === "function") { window.AZHAR_APPLY_SINGLE_SPEC(exam); }
 
     if (!exam) {
@@ -1113,12 +1098,12 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     renderFooter();
     enhanceHeaderAndCountdown();
     const page = document.body.getAttribute("data-page");
-    if (page === "exams") initExamsPage();
-    if (page === "runner") initRunnerPage();
-    if (page === "review") initReviewPage();
-    if (page === "mistakes") initMistakesPage();
-    if (page === "game") initGamePage();
-    if (page === "schedule") initSchedulePage();
+    if (page === "exams") Promise.resolve(window.AZHAR_DB_READY).then(() => { initExamsPage(); });
+    if (page === "runner") Promise.resolve(window.AZHAR_DB_READY).then(() => { initRunnerPage(); });
+    if (page === "review") Promise.resolve(window.AZHAR_DB_READY).then(() => { initReviewPage(); });
+    if (page === "mistakes") Promise.resolve(window.AZHAR_DB_READY).then(() => { initMistakesPage(); });
+    if (page === "game") Promise.resolve(window.AZHAR_DB_READY).then(() => { initGamePage(); });
+    if (page === "schedule") Promise.resolve(window.AZHAR_DB_READY).then(() => { initSchedulePage(); });
   });
 })();
 
@@ -1261,12 +1246,3 @@ window.addEventListener("azhar:dbloaded", function () {
     if (el) el.dispatchEvent(new Event("change", { bubbles: true }));
   });
 });
-
-  }
-
-  if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
-    window.AZHAR_DB_READY.then(bootAzharApp);
-  } else {
-    bootAzharApp();
-  }
-})();

@@ -1,9 +1,9 @@
 /* ==========================================================================
-   محمّل شرائح قاعدة البيانات الكسول (Lazy Grade Chunk Loader v29)
+   محمّل شرائح قاعدة البيانات الكسول (Lazy Grade Chunk Loader v30)
    ========================================================================== */
 (function () {
-  if (window.__AZHAR_LAZY_DB_V29__) return;
-  window.__AZHAR_LAZY_DB_V29__ = true;
+  if (window.__AZHAR_LAZY_DB_V30__) return;
+  window.__AZHAR_LAZY_DB_V30__ = true;
 
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
   const BASE = isSub ? "../" : "./";
@@ -20,6 +20,25 @@
 
   window.AZHAR_RELATIONAL_DB = window.AZHAR_RELATIONAL_DB || {
     grades: [], subjects: [], lessons: [], questions: [], exams: []
+  };
+
+  function stripExamPrefix(id) {
+    return String(id || "").trim().toLowerCase().replace(/^(?:rel-|b-)/, "");
+  }
+
+  window.AZHAR_FIND_EXAM = function (examId) {
+    const list = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    if (!list.length) return null;
+    const raw = String(examId || "").trim().toLowerCase();
+    const core = stripExamPrefix(raw);
+    if (!raw) return list[0] || null;
+
+    return (
+      list.find((e) => e && String(e.id).toLowerCase() === raw) ||
+      list.find((e) => e && stripExamPrefix(e.id) === core) ||
+      list.find((e) => e && String(e.subjectId || "").toLowerCase() === core) ||
+      null
+    );
   };
 
   function resolveGradeAlias(raw) {
@@ -86,7 +105,8 @@
     const grouped = {};
 
     (chunk.questions || []).forEach((q) => {
-      const sub = subById[q["المادة_id"] || q.subjectId];
+      const sid = q["المادة_id"] || q.subjectId;
+      const sub = subById[sid];
       if (!sub) return;
       const les = lesById[q["الدرس_id"] || q.lessonId] || {};
       const key = sub.id;
@@ -94,14 +114,15 @@
         const gKey = sub.gradeKey || gradeKey || "prep1";
         grouped[key] = {
           id: "rel-" + sub.id,
+          subjectId: sub.id,
           gradeKey: gKey,
-          title: sub["اسم_المادة"] + " — " + sub["الصف"],
-          grade: sub["الصف"],
-          stage: sub["المرحلة"],
-          track: sub["النوع"] === "لغات"
+          title: (sub["اسم_المادة"] || sub.name || "") + " — " + (sub["الصف"] || sub.grade || ""),
+          grade: sub["الصف"] || sub.grade || "",
+          stage: sub["المرحلة"] || sub.stage || "",
+          track: (sub["النوع"] || "") === "لغات"
             ? "لغات / مستوى رفيع"
             : (gKey.includes("sci") ? "علمي" : gKey.includes("art") ? "أدبي" : "عربي أزهري"),
-          subject: sub["اسم_المادة"],
+          subject: sub["اسم_المادة"] || sub.name || "",
           term: les["الترم"] || "الترم الأول",
           durationMin: 20,
           description: "بنك الأسئلة العلائقي الموثق لعام 2026/2027 — مصنف حسب مستويات بلوم والصعوبة (60/25/15).",
@@ -112,7 +133,7 @@
         id: q.id,
         type: q["نوع_السؤال"] || q.type || "mcq",
         q: q["نص_السؤال"] || q.q || "",
-        options: q["الاختيارات"] || q.options || [],
+        options: Array.isArray(q["الاختيارات"]) ? q["الاختيارات"] : (Array.isArray(q.options) ? q.options : []),
         answer: q["فهرس_الصحيح"] !== undefined ? q["فهرس_الصحيح"] : (q.answer ?? 0),
         modelAnswer: q["الإجابة_النموذجية"] || q.modelAnswer || "",
         marks: q["الدرجة"] || q.marks || 1,
@@ -143,10 +164,10 @@
       window.AZHAR_REGISTER_BANK(newExams);
     } else {
       window.EXAMS_DATA = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-      const existingIds = new Set(window.EXAMS_DATA.map((x) => x && String(x.id).toLowerCase()));
+      const existingIds = new Set(window.EXAMS_DATA.map((x) => x && stripExamPrefix(x.id)));
       newExams.forEach((ex) => {
-        if (!existingIds.has(String(ex.id).toLowerCase())) {
-          existingIds.add(String(ex.id).toLowerCase());
+        if (!existingIds.has(stripExamPrefix(ex.id))) {
+          existingIds.add(stripExamPrefix(ex.id));
           window.EXAMS_DATA.push(ex);
         }
       });
@@ -183,29 +204,6 @@
     await Promise.all(ALL_KEYS.map((k) => loadGradeChunk(k)));
   }
 
-  function applyIndexStats(idx) {
-    if (!idx) return;
-    const apply = () => {
-      const mEl = document.getElementById("statModelsHome");
-      const qEl = document.getElementById("statQuestionsHome");
-      if (mEl && idx.totalSubjects) mEl.textContent = Number(idx.totalSubjects).toLocaleString("en-US");
-      if (qEl && idx.totalQuestions) qEl.textContent = Number(idx.totalQuestions).toLocaleString("en-US") + "+";
-      document.querySelectorAll(".stat-card").forEach((card) => {
-        const valEl = card.querySelector(".stat-value");
-        const lblEl = card.querySelector(".stat-label");
-        if (!valEl || !lblEl) return;
-        const lbl = lblEl.textContent || "";
-        if (idx.totalSubjects && lbl.includes("نموذج")) valEl.textContent = Number(idx.totalSubjects).toLocaleString("en-US");
-        if (idx.totalQuestions && lbl.includes("سؤال")) valEl.textContent = Number(idx.totalQuestions).toLocaleString("en-US");
-      });
-    };
-    if (document.readyState === "loading") {
-      document.addEventListener("DOMContentLoaded", apply);
-    } else {
-      apply();
-    }
-  }
-
   async function bootstrapLazyDB() {
     const params = new URLSearchParams(window.location.search);
     const examParam = String(params.get("exam") || params.get("id") || "").trim().toLowerCase();
@@ -216,24 +214,21 @@
       if (res.ok) {
         const idx = await res.json();
         window.AZHAR_GRADES_INDEX = idx;
-        applyIndexStats(idx);
-        if (examParam && idx.examToGrade && idx.examToGrade[examParam]) {
-          targetKey = idx.examToGrade[examParam];
+        if (examParam && idx.examToGrade) {
+          const matchedGrade = idx.examToGrade[examParam] || idx.examToGrade[stripExamPrefix(examParam)];
+          if (matchedGrade) targetKey = matchedGrade;
         }
       }
     } catch (e) {}
 
     await Promise.all([loadGradeChunk(targetKey), loadGradeChunk("general")]);
 
-    if (examParam && Array.isArray(window.EXAMS_DATA)) {
-      const found = window.EXAMS_DATA.some(
-        (e) => e && (String(e.id).toLowerCase() === examParam || String(e.id).toLowerCase() === "rel-" + examParam)
-      );
-      if (!found) await loadAllGrades();
+    if (examParam && !window.AZHAR_FIND_EXAM(examParam)) {
+      await loadAllGrades();
     }
   }
 
-  const safetyTimeout = new Promise((r) => setTimeout(r, 4500));
+  const safetyTimeout = new Promise((r) => setTimeout(r, 5000));
   window.AZHAR_DB_READY = Promise.race([bootstrapLazyDB(), safetyTimeout]);
 
   window.AzharLazyDB = {
