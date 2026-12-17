@@ -1,5 +1,5 @@
 (function () {
-  const SHEET_BASELINE_VISITS = 14820;
+  const SHEET_BASELINE_VISITS = 0; // G1 in Google Sheets is the sole source of truth
   const VISITOR_STORAGE_KEY = "azhar_platform_visitor_stats_v4";
   const DEFAULT_APPS_SCRIPT_URL =
     "https://script.google.com/macros/s/AKfycbznzuNsliAjgYpBVna9eZRkbj-Z6vJbA_2J3O8t7pMM_sJf5fk74p1LsEaAhjXzfvOx-g/exec";
@@ -15,8 +15,8 @@
   }
 
   function renderAllCounts(stats) {
-    const total = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || SHEET_BASELINE_VISITS));
-    const formattedPlus = total.toLocaleString("en-US") + "+";
+    const total = Number(stats.totalVisits || 0);
+    const formattedPlus = total > 0 ? total.toLocaleString("en-US") : "—";
     const formattedExact = total.toLocaleString("en-US");
 
     setStatText("statVisitors", formattedPlus);
@@ -76,7 +76,7 @@
       if (res.ok) {
         const data = await res.json();
         const remoteVisits = Number(data.visitors || data.totalVisits || 0);
-        if (remoteVisits >= SHEET_BASELINE_VISITS) {
+        if (Number.isFinite(remoteVisits) && remoteVisits > 0) {
           stats.totalVisits = remoteVisits;
           try {
             localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats));
