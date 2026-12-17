@@ -1501,3 +1501,44 @@ window.addEventListener("azhar:dbloaded", function () {
     }
   }
 })();
+
+/* === AZHAR_ESSAY_INPUT_V34 === */
+(function () {
+  function upgradeOpenEndedCards() {
+    document.querySelectorAll(".question-card, .q-card, [data-question-index]").forEach((card) => {
+      if (card.dataset.v34Enhanced === "1") return;
+      const hasChoice = card.querySelector("input[type='radio'], input[type='checkbox'], .option-btn, button[data-option-index]");
+      const hasInput = card.querySelector("textarea, input[type='text']");
+      if (hasChoice || hasInput) return;
+
+      const modelBox = card.querySelector(".model-answer, .answer-box, .rationale, div[style*='background']");
+      if (!modelBox) return;
+      const txt = (modelBox.textContent || "").trim();
+      if (txt.length < 10) return;
+
+      card.dataset.v34Enhanced = "1";
+      modelBox.style.display = "none";
+
+      const wrap = document.createElement("div");
+      wrap.style.cssText = "margin-top:0.75rem;display:flex;flex-direction:column;gap:0.5rem;";
+      wrap.innerHTML =
+        '<textarea rows="3" placeholder="اكتب إجابتك هنا قبل عرض الإجابة النموذجية..." ' +
+        'style="width:100%;padding:0.65rem;border:1px solid #cbd5e1;border-radius:10px;font-family:inherit;font-size:0.95rem;resize:vertical;"></textarea>' +
+        '<button type="button" class="btn btn-outline btn-sm" style="align-self:flex-start;">👁️ عرض الإجابة النموذجية للتقييم الذاتي</button>';
+
+      const btn = wrap.querySelector("button");
+      btn.addEventListener("click", () => {
+        const shown = modelBox.style.display !== "none";
+        modelBox.style.display = shown ? "none" : "block";
+        btn.textContent = shown ? "👁️ عرض الإجابة النموذجية للتقييم الذاتي" : "🙈 إخفاء الإجابة النموذجية";
+      });
+      modelBox.parentNode.insertBefore(wrap, modelBox);
+    });
+  }
+
+  document.addEventListener("DOMContentLoaded", () => {
+    upgradeOpenEndedCards();
+    const obs = new MutationObserver(upgradeOpenEndedCards);
+    obs.observe(document.body, { childList: true, subtree: true });
+  });
+})();
