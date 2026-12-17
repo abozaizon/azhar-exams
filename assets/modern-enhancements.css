@@ -1487,11 +1487,5 @@ html {
   vertical-align: middle;
 }
 
-/* إخفاء عنصر القائمة الثابتة غير القابل للتغيير */
-[data-non-interactive-grade-picker], .locked-grade-static-list { display: none !important; }
 
-/* إخفاء عنصر القائمة الثابتة غير القابل للتغيير */
-[data-non-interactive-grade-picker], .locked-grade-static-list { display: none !important; }
 
-/* إخفاء عنصر القائمة الثابتة غير القابل للتغيير */
-[data-non-interactive-grade-picker], .locked-grade-static-list { display: none !important; }
