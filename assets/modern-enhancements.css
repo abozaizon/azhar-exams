@@ -1473,3 +1473,16 @@ html {
     }
   }
 }
+
+/* === AZHAR_LOGO_SEO_FIX === */
+.brand-logo-img {
+  width: 44px;
+  height: 44px;
+  object-fit: contain;
+  border-radius: 10px;
+  background: #ffffff;
+  padding: 2px;
+  flex-shrink: 0;
+  display: inline-block;
+  vertical-align: middle;
+}

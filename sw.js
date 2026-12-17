@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-v10-lazydb-v33";
+const CACHE_NAME = "azhar-exams-pwa-2027-pro-v13-seo";
 const CORE_ASSETS = [
   "./",
   "./index.html",
@@ -35,7 +35,10 @@ const CORE_ASSETS = [
   "./assets/grade-lock.js",
   "./assets/labs.js",
   "./assets/stats.js",
-  "./assets/suggestions.js"
+  "./assets/suggestions.js",
+  "./assets/logo.png",
+  "./assets/icon-192.png",
+  "./assets/icon-512.png"
 ];
 
 self.addEventListener("install", (event) => {
