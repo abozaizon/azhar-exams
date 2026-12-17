@@ -1487,5 +1487,191 @@ html {
   vertical-align: middle;
 }
 
+/* === AZHAR_CERT_PRINT_V33_START === */
+.azhar-legacy-cert-hidden {
+  display: none !important;
+}
 
+#azharCertPrintPortal {
+  display: none;
+}
 
+.azhar-cert-toolbar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  background: #f5f9f6;
+  border: 1px solid #cce0d4;
+  border-radius: 12px;
+  padding: 0.9rem 1rem;
+  margin-bottom: 1rem;
+  text-align: right;
+}
+
+.azhar-cert-field {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.6rem;
+}
+
+.azhar-cert-field label {
+  font-weight: 800;
+  color: #0f5132;
+  font-size: 0.92rem;
+}
+
+.azhar-cert-field input {
+  flex: 1 1 220px;
+  min-height: 42px;
+  padding: 0.5rem 0.8rem;
+  border: 1.5px solid #aac4b4;
+  border-radius: 10px;
+  font-family: inherit;
+  font-size: 0.98rem;
+  font-weight: 700;
+  background: #ffffff;
+  color: #16241d;
+}
+
+.azhar-cert-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem;
+}
+
+.azhar-cert-card {
+  background: #fffdf8;
+  border: 6px solid #0f5132;
+  outline: 2px solid #c89b3c;
+  outline-offset: -11px;
+  border-radius: 10px;
+  padding: 2rem 1.4rem 1.5rem;
+  text-align: center;
+  color: #16241d;
+  -webkit-print-color-adjust: exact;
+  print-color-adjust: exact;
+}
+
+.azhar-cert-kicker {
+  font-size: 0.9rem;
+  font-weight: 800;
+  color: #4b5e54;
+}
+
+.azhar-cert-heading {
+  font-size: clamp(1.45rem, 3vw, 2rem);
+  font-weight: 900;
+  color: #093520;
+  margin: 0.35rem 0 0.7rem;
+}
+
+.azhar-cert-sub {
+  color: #4b5e54;
+  margin: 0 0 0.35rem;
+  font-size: 0.96rem;
+}
+
+.azhar-cert-student {
+  display: inline-block;
+  font-size: clamp(1.4rem, 3vw, 2.05rem);
+  font-weight: 900;
+  color: #0f5132;
+  padding: 0.15rem 1.8rem 0.35rem;
+  border-bottom: 2.5px solid #c89b3c;
+  margin-bottom: 0.85rem;
+}
+
+.azhar-cert-exam {
+  font-size: 1rem;
+  margin: 0 0 1rem;
+  color: #16241d;
+}
+
+.azhar-cert-metrics {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 0.65rem;
+  max-width: 560px;
+  margin: 0 auto 1rem;
+}
+
+.azhar-cert-metric {
+  background: #ffffff;
+  border: 1.5px solid #e7cb83;
+  border-radius: 10px;
+  padding: 0.65rem 0.5rem;
+}
+
+.azhar-cert-metric.accent {
+  background: #fbf6e8;
+  border-color: #c89b3c;
+}
+
+.azhar-cert-metric span {
+  display: block;
+  font-size: 0.78rem;
+  color: #4b5e54;
+  font-weight: 700;
+}
+
+.azhar-cert-metric strong {
+  font-size: 1.15rem;
+  color: #093520;
+  font-weight: 900;
+}
+
+.azhar-cert-date {
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #4b5e54;
+}
+
+@media (max-width: 520px) {
+  .azhar-cert-metrics { grid-template-columns: 1fr; max-width: 240px; }
+}
+
+@media print {
+  .no-print, .azhar-legacy-cert-hidden {
+    display: none !important;
+  }
+
+  body.print-cert-only {
+    background: #ffffff !important;
+    margin: 0 !important;
+    padding: 0 !important;
+  }
+
+  body.print-cert-only > *:not(#azharCertPrintPortal) {
+    display: none !important;
+  }
+
+  body.print-cert-only #azharCertPrintPortal {
+    display: block !important;
+    width: 100% !important;
+    padding: 8mm !important;
+  }
+
+  body.print-cert-only #azharCertPrintPortal .azhar-cert-card {
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+    padding: 20mm 16mm !important;
+  }
+
+  body.print-exam-only .certificate-box,
+  body.print-exam-only #azharGlobalActiveGradeBanner,
+  body.print-exam-only .azhar-cert-toolbar {
+    display: none !important;
+  }
+
+  body.print-exam-only .card {
+    border: 1px solid #cbd5e1 !important;
+    padding: 0.9rem 1rem !important;
+    margin-bottom: 0.7rem !important;
+    box-shadow: none !important;
+    page-break-inside: avoid !important;
+    break-inside: avoid !important;
+  }
+}
+/* === AZHAR_CERT_PRINT_V33_END === */

@@ -1,0 +1,792 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</title>
+  <meta name="theme-color" content="#0f5132" />
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Amiri:wght@700&family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --emerald: #0f5132;
+      --emerald-deep: #093520;
+      --emerald-soft: #eef7f2;
+      --gold: #c89b3c;
+      --gold-light: #e7cb83;
+      --gold-soft: #fbf6e8;
+      --ink: #16241d;
+      --muted: #4b5e54;
+      --paper: #fffdf8;
+      --page-bg: #edf2ee;
+    }
+
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      padding: 16px;
+      font-family: "Cairo", "Segoe UI", Tahoma, sans-serif;
+      background: var(--page-bg);
+      color: var(--ink);
+      min-height: 100vh;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 16px;
+    }
+
+    .controls-bar {
+      width: min(1040px, 100%);
+      background: #ffffff;
+      border: 1px solid #d5e2da;
+      border-radius: 14px;
+      padding: 14px 16px;
+      display: flex;
+      flex-wrap: wrap;
+      gap: 10px;
+      align-items: center;
+      justify-content: space-between;
+      box-shadow: 0 8px 24px rgba(15, 81, 50, 0.08);
+    }
+
+    .name-group {
+      display: flex;
+      flex-wrap: wrap;
+      align-items: center;
+      gap: 8px;
+      flex: 1 1 280px;
+    }
+
+    .name-group label {
+      font-weight: 800;
+      color: var(--emerald);
+      font-size: 0.92rem;
+    }
+
+    .name-group input {
+      flex: 1 1 190px;
+      min-height: 42px;
+      padding: 8px 12px;
+      border: 1.5px solid #b8cdc0;
+      border-radius: 10px;
+      font-family: inherit;
+      font-size: 0.98rem;
+      font-weight: 700;
+      color: var(--ink);
+      background: #fbfdfb;
+    }
+
+    .name-group input:focus {
+      outline: none;
+      border-color: var(--emerald);
+      box-shadow: 0 0 0 3px rgba(15, 81, 50, 0.14);
+    }
+
+    .btn-row {
+      display: flex;
+      flex-wrap: wrap;
+      gap: 8px;
+      align-items: center;
+    }
+
+    .btn {
+      appearance: none;
+      border: 1.5px solid transparent;
+      border-radius: 10px;
+      padding: 9px 14px;
+      min-height: 42px;
+      font-family: inherit;
+      font-size: 0.88rem;
+      font-weight: 800;
+      cursor: pointer;
+      text-decoration: none;
+      display: inline-flex;
+      align-items: center;
+      justify-content: center;
+      gap: 6px;
+      transition: transform 0.12s ease, opacity 0.15s ease;
+    }
+
+    .btn:active { transform: scale(0.98); }
+    .btn-primary { background: var(--emerald); color: #ffffff; }
+    .btn-gold { background: var(--gold); color: #1f1705; }
+    .btn-outline { background: #ffffff; color: var(--emerald); border-color: #b5cbbd; }
+
+    .status-toast {
+      width: min(1040px, 100%);
+      text-align: center;
+      font-size: 0.88rem;
+      font-weight: 700;
+      color: var(--emerald);
+      min-height: 1.2em;
+    }
+
+    .cert-frame-wrap {
+      width: min(1040px, 100%);
+    }
+
+    .cert-sheet {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 297 / 210;
+      min-height: 540px;
+      background:
+        radial-gradient(circle at 50% 0%, rgba(200, 155, 60, 0.10), transparent 52%),
+        radial-gradient(circle at 0% 100%, rgba(15, 81, 50, 0.06), transparent 45%),
+        radial-gradient(circle at 100% 100%, rgba(15, 81, 50, 0.06), transparent 45%),
+        var(--paper);
+      border: 8px solid var(--emerald);
+      outline: 3px solid var(--gold);
+      outline-offset: -14px;
+      border-radius: 10px;
+      padding: 36px 48px 30px;
+      box-shadow: 0 20px 55px rgba(9, 53, 32, 0.16);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      text-align: center;
+      overflow: hidden;
+      -webkit-print-color-adjust: exact;
+      print-color-adjust: exact;
+    }
+
+    .cert-inner-border {
+      position: absolute;
+      inset: 18px;
+      border: 1.5px solid var(--gold-light);
+      pointer-events: none;
+    }
+
+    .corner {
+      position: absolute;
+      width: 22px;
+      height: 22px;
+      border: 3px solid var(--gold);
+      pointer-events: none;
+    }
+    .corner.tl { top: 20px; left: 20px; border-right: 0; border-bottom: 0; }
+    .corner.tr { top: 20px; right: 20px; border-left: 0; border-bottom: 0; }
+    .corner.bl { bottom: 20px; left: 20px; border-right: 0; border-top: 0; }
+    .corner.br { bottom: 20px; right: 20px; border-left: 0; border-top: 0; }
+
+    .cert-top {
+      position: relative;
+      z-index: 1;
+    }
+
+    .bismillah {
+      font-family: "Amiri", "Traditional Arabic", serif;
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      color: var(--emerald);
+      margin-bottom: 6px;
+    }
+
+    .emblem-row {
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 12px;
+      margin-bottom: 6px;
+    }
+
+    .emblem-line {
+      height: 1.5px;
+      width: clamp(48px, 12vw, 140px);
+      background: linear-gradient(90deg, transparent, var(--gold), transparent);
+    }
+
+    .portal-kicker {
+      font-size: clamp(0.88rem, 1.5vw, 1.02rem);
+      font-weight: 800;
+      color: var(--muted);
+      letter-spacing: 0.2px;
+    }
+
+    .cert-title {
+      font-family: "Amiri", "Traditional Arabic", "Cairo", serif;
+      font-size: clamp(1.9rem, 4vw, 2.75rem);
+      font-weight: 700;
+      color: var(--emerald-deep);
+      margin: 4px 0 0;
+      line-height: 1.25;
+    }
+
+    .cert-body {
+      position: relative;
+      z-index: 1;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      gap: 10px;
+      padding: 8px 0;
+    }
+
+    .cert-lead {
+      font-size: clamp(0.95rem, 1.7vw, 1.12rem);
+      color: var(--muted);
+      margin: 0;
+    }
+
+    .student-name {
+      font-family: "Amiri", "Cairo", serif;
+      font-size: clamp(1.85rem, 4vw, 2.7rem);
+      font-weight: 700;
+      color: var(--emerald);
+      padding: 2px 32px 6px;
+      border-bottom: 2.5px solid var(--gold);
+      min-width: 240px;
+      max-width: 90%;
+      line-height: 1.3;
+    }
+
+    .exam-desc {
+      font-size: clamp(0.95rem, 1.6vw, 1.1rem);
+      color: var(--ink);
+      margin: 4px 0 0;
+      max-width: 820px;
+      line-height: 1.7;
+    }
+
+    .exam-title {
+      font-weight: 900;
+      color: var(--emerald-deep);
+      font-size: clamp(1.1rem, 2.1vw, 1.38rem);
+    }
+
+    .grade-pill {
+      display: inline-block;
+      background: var(--emerald-soft);
+      color: var(--emerald);
+      border: 1px solid #b9d7c5;
+      border-radius: 999px;
+      padding: 3px 14px;
+      font-size: 0.88rem;
+      font-weight: 800;
+    }
+
+    .stats-grid {
+      width: min(680px, 100%);
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 12px;
+      margin-top: 8px;
+    }
+
+    .stat-box {
+      background: #ffffff;
+      border: 1.5px solid var(--gold-light);
+      border-radius: 12px;
+      padding: 10px 12px;
+      box-shadow: 0 3px 10px rgba(15, 81, 50, 0.05);
+    }
+
+    .stat-box.accent {
+      background: var(--gold-soft);
+      border-color: var(--gold);
+    }
+
+    .stat-label {
+      font-size: 0.8rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 2px;
+    }
+
+    .stat-val {
+      font-size: clamp(1.15rem, 2.2vw, 1.5rem);
+      font-weight: 900;
+      color: var(--emerald-deep);
+      font-variant-numeric: tabular-nums;
+    }
+
+    .cert-footer {
+      position: relative;
+      z-index: 1;
+      display: grid;
+      grid-template-columns: 1fr auto 1fr;
+      align-items: end;
+      gap: 16px;
+      padding-top: 12px;
+      border-top: 1px dashed rgba(200, 155, 60, 0.55);
+      font-size: 0.9rem;
+    }
+
+    .foot-right { text-align: right; }
+    .foot-left { text-align: left; }
+
+    .foot-label {
+      font-size: 0.78rem;
+      color: var(--muted);
+      font-weight: 700;
+      margin-bottom: 3px;
+    }
+
+    .foot-strong {
+      font-weight: 800;
+      color: var(--emerald-deep);
+    }
+
+    .seal-badge {
+      width: 96px;
+      height: 96px;
+      border-radius: 50%;
+      background: radial-gradient(circle, #fff8e4 0%, #f1dfae 72%, #d5ae52 100%);
+      border: 3px double var(--emerald);
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      justify-content: center;
+      padding: 6px;
+      color: var(--emerald-deep);
+      box-shadow: 0 4px 12px rgba(200, 155, 60, 0.25);
+    }
+
+    .seal-badge .seal-top {
+      font-size: 0.68rem;
+      font-weight: 900;
+      line-height: 1.2;
+    }
+
+    .seal-badge .seal-code {
+      font-size: 0.6rem;
+      font-weight: 800;
+      margin-top: 3px;
+      color: #5d4206;
+    }
+
+    @media (max-width: 720px) {
+      body { padding: 10px; }
+      .cert-sheet {
+        aspect-ratio: auto;
+        min-height: 0;
+        padding: 30px 22px 24px;
+        gap: 16px;
+      }
+      .stats-grid { grid-template-columns: 1fr; max-width: 300px; }
+      .cert-footer { grid-template-columns: 1fr; text-align: center; justify-items: center; }
+      .foot-right, .foot-left { text-align: center; }
+    }
+
+    @page {
+      size: A4 landscape;
+      margin: 6mm;
+    }
+
+    @media print {
+      html, body {
+        background: #ffffff !important;
+        margin: 0 !important;
+        padding: 0 !important;
+        min-height: 0 !important;
+        width: 100% !important;
+        display: block !important;
+      }
+      .no-print { display: none !important; }
+      .cert-frame-wrap {
+        width: 100% !important;
+        margin: 0 !important;
+        padding: 0 !important;
+      }
+      .cert-sheet {
+        width: 100% !important;
+        height: 196mm !important;
+        min-height: 0 !important;
+        aspect-ratio: auto !important;
+        box-shadow: none !important;
+        border-radius: 0 !important;
+        page-break-inside: avoid !important;
+        break-inside: avoid !important;
+        page-break-after: avoid !important;
+        padding: 14mm 18mm 10mm !important;
+      }
+      .stats-grid { grid-template-columns: repeat(3, 1fr) !important; max-width: 680px !important; }
+      .cert-footer { grid-template-columns: 1fr auto 1fr !important; text-align: initial !important; }
+      .foot-right { text-align: right !important; }
+      .foot-left { text-align: left !important; }
+    }
+  </style>
+</head>
+<body>
+  <div class="controls-bar no-print">
+    <div class="name-group">
+      <label for="certNameInput">اسم الطالب / الطالبة:</label>
+      <input type="text" id="certNameInput" placeholder="اكتب الاسم الكامل كما يظهر في الشهادة" autocomplete="name" />
+    </div>
+    <div class="btn-row">
+      <button type="button" class="btn btn-primary" id="btnPrintPdf">🖨️ طباعة / حفظ PDF (صفحة واحدة)</button>
+      <button type="button" class="btn btn-gold" id="btnSavePng">🖼️ حفظ كصورة PNG</button>
+      <button type="button" class="btn btn-outline" id="btnCopyLink">🔗 نسخ الرابط</button>
+      <a class="btn btn-outline" id="btnBack" href="./exams.html">← العودة</a>
+    </div>
+  </div>
+
+  <div class="status-toast no-print" id="statusToast" aria-live="polite"></div>
+
+  <main class="cert-frame-wrap">
+    <section class="cert-sheet" id="certSheet" aria-label="شهادة اجتياز الاختبار الإلكتروني">
+      <div class="cert-inner-border"></div>
+      <div class="corner tl"></div>
+      <div class="corner tr"></div>
+      <div class="corner bl"></div>
+      <div class="corner br"></div>
+
+      <header class="cert-top">
+        <div class="bismillah">بسم الله الرحمن الرحيم</div>
+        <div class="emblem-row">
+          <span class="emblem-line"></span>
+          <svg width="42" height="42" viewBox="0 0 64 64" aria-hidden="true">
+            <g transform="translate(32,32)">
+              <rect x="-17" y="-17" width="34" height="34" fill="#0f5132" stroke="#c89b3c" stroke-width="2.5" />
+              <rect x="-17" y="-17" width="34" height="34" transform="rotate(45)" fill="#0f5132" stroke="#c89b3c" stroke-width="2.5" />
+              <circle r="10" fill="#fbf6e8" stroke="#c89b3c" stroke-width="2" />
+              <circle r="4" fill="#0f5132" />
+            </g>
+          </svg>
+          <span class="emblem-line"></span>
+        </div>
+        <div class="portal-kicker">الأزهر الشريف • بوابة الاختبارات التفاعلية</div>
+        <h1 class="cert-title" id="certTitle">شهادة اجتياز وتقدير</h1>
+      </header>
+
+      <div class="cert-body">
+        <p class="cert-lead">تشهد بوابة اختبارات الأزهر الشريف التفاعلية بأن:</p>
+        <div class="student-name" id="certStudent">طالب / طالبة الأزهر الشريف</div>
+        <p class="exam-desc">
+          قد أتمَّ <span id="certModeText">الاختبار الإلكتروني</span> بنجاح في مادة / نموذج:<br />
+          <span class="exam-title" id="certExam">اختبار إلكتروني — بوابة الأزهر</span>
+        </p>
+        <div class="grade-pill" id="certGrade" style="display:none;"></div>
+
+        <div class="stats-grid">
+          <div class="stat-box">
+            <div class="stat-label">النتيجة المحققة</div>
+            <div class="stat-val"><bdi dir="ltr" id="certScore">0 / 0</bdi></div>
+          </div>
+          <div class="stat-box">
+            <div class="stat-label">النسبة المئوية</div>
+            <div class="stat-val"><bdi dir="ltr" id="certPct">0%</bdi></div>
+          </div>
+          <div class="stat-box accent">
+            <div class="stat-label">التقدير العام</div>
+            <div class="stat-val" id="certAppreciation">—</div>
+          </div>
+        </div>
+      </div>
+
+      <footer class="cert-footer">
+        <div class="foot-right">
+          <div class="foot-label">تاريخ الإصدار</div>
+          <div class="foot-strong"><bdi dir="ltr" id="certDate">—</bdi></div>
+        </div>
+
+        <div class="seal-badge" aria-label="ختم التحقق الرقمي">
+          <span class="seal-top">تحقق رقمي<br />بوابة الأزهر</span>
+          <span class="seal-code"><bdi dir="ltr" id="certSerial">AZH-2026</bdi></span>
+        </div>
+
+        <div class="foot-left">
+          <div class="foot-label">الجهة المصدرة</div>
+          <div class="foot-strong">بوابة اختبارات الأزهر التفاعلية</div>
+          <div style="font-size:0.75rem; color:var(--muted);">العام الدراسي <bdi dir="ltr">2026 / 2027</bdi></div>
+        </div>
+      </footer>
+    </section>
+  </main>
+
+  <script>
+    (function () {
+      const STORE_LAST = "azhar_last_certificate_v1";
+      const STORE_NAME = "azhar_cert_student_name";
+
+      function toWestern(s) {
+        return String(s || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
+      }
+
+      function safeReturnUrl(raw) {
+        const s = String(raw || "").trim();
+        if (/^(?:\.\/)?(?:exams\/runner\.html|exams\.html|index\.html)(?:[?#].*)?$/.test(s)) {
+          return s.startsWith("./") ? s : "./" + s;
+        }
+        return "./exams.html";
+      }
+
+      function getAppreciation(pct) {
+        if (pct >= 90) return { title: "شهادة اجتياز وتقدير", label: "ممتاز" };
+        if (pct >= 80) return { title: "شهادة اجتياز وتقدير", label: "جيد جداً" };
+        if (pct >= 65) return { title: "شهادة اجتياز وتقدير", label: "جيد" };
+        if (pct >= 50) return { title: "شهادة اجتياز وتقدير", label: "مقبول" };
+        return { title: "إفادة إتمام تدريب", label: "يحتاج مراجعة" };
+      }
+
+      function makeSerial(data) {
+        const src = `${data.name}|${data.exam}|${data.score}/${data.total}|${data.date}`;
+        let h = 2166136261;
+        for (let i = 0; i < src.length; i++) {
+          h ^= src.charCodeAt(i);
+          h = Math.imul(h, 16777619);
+        }
+        const num = String((h >>> 0) % 1000000).padStart(6, "0");
+        const yr = (data.date.match(/\d{4}/) || ["2026"])[0];
+        return `AZH-${yr}-${num}`;
+      }
+
+      function loadState() {
+        const params = new URLSearchParams(window.location.search);
+        let saved = {};
+        try { saved = JSON.parse(localStorage.getItem(STORE_LAST) || "{}") || {}; } catch (e) {}
+        let savedName = "";
+        try { savedName = localStorage.getItem(STORE_NAME) || ""; } catch (e) {}
+
+        const hasUrlData = params.has("score") || params.has("exam");
+        const scoreRaw = hasUrlData ? params.get("score") : saved.score;
+        const totalRaw = hasUrlData ? params.get("total") : saved.total;
+        const score = Math.max(0, parseInt(toWestern(scoreRaw), 10) || 0);
+        const total = Math.max(0, parseInt(toWestern(totalRaw), 10) || 0);
+        const today = new Date().toLocaleDateString("en-GB");
+
+        return {
+          name: (params.get("name") || saved.name || savedName || "").trim(),
+          exam: (params.get("exam") || saved.exam || "اختبار إلكتروني — بوابة الأزهر").trim(),
+          grade: (params.get("grade") || saved.grade || "").trim(),
+          mode: (params.get("mode") || saved.mode || "الاختبار الإلكتروني").trim(),
+          score,
+          total,
+          date: toWestern(params.get("date") || saved.date || today).trim(),
+          ret: safeReturnUrl(params.get("ret") || saved.ret || "")
+        };
+      }
+
+      const state = loadState();
+      const nameInput = document.getElementById("certNameInput");
+      const toastEl = document.getElementById("statusToast");
+
+      function toast(msg) {
+        if (!toastEl) return;
+        toastEl.textContent = msg;
+        clearTimeout(toast._t);
+        toast._t = setTimeout(() => { toastEl.textContent = ""; }, 3500);
+      }
+
+      function updateUrl() {
+        try {
+          const u = new URL(window.location.href);
+          u.searchParams.set("name", state.name);
+          u.searchParams.set("exam", state.exam);
+          if (state.grade) u.searchParams.set("grade", state.grade);
+          u.searchParams.set("mode", state.mode);
+          u.searchParams.set("score", String(state.score));
+          u.searchParams.set("total", String(state.total));
+          u.searchParams.set("date", state.date);
+          u.searchParams.set("ret", state.ret);
+          window.history.replaceState({}, "", u.toString());
+        } catch (e) {}
+      }
+
+      function render() {
+        const pct = state.total > 0 ? Math.round((state.score / state.total) * 100) : 0;
+        const app = getAppreciation(pct);
+        const serial = makeSerial(state);
+
+        document.getElementById("certTitle").textContent = app.title;
+        document.getElementById("certStudent").textContent = state.name || "طالب / طالبة الأزهر الشريف";
+        document.getElementById("certModeText").textContent = state.mode;
+        document.getElementById("certExam").textContent = state.exam;
+
+        const gradeEl = document.getElementById("certGrade");
+        if (state.grade) {
+          gradeEl.textContent = state.grade;
+          gradeEl.style.display = "inline-block";
+        } else {
+          gradeEl.style.display = "none";
+        }
+
+        document.getElementById("certScore").textContent = `${state.score} / ${state.total}`;
+        document.getElementById("certPct").textContent = `${pct}%`;
+        document.getElementById("certAppreciation").textContent = app.label;
+        document.getElementById("certDate").textContent = state.date;
+        document.getElementById("certSerial").textContent = serial;
+        document.getElementById("btnBack").setAttribute("href", state.ret);
+        document.title = `${app.title} — ${state.name || "بوابة الأزهر"}`;
+
+        try {
+          localStorage.setItem(STORE_LAST, JSON.stringify(state));
+          if (state.name) localStorage.setItem(STORE_NAME, state.name);
+        } catch (e) {}
+        return { pct, app, serial };
+      }
+
+      nameInput.value = state.name;
+      nameInput.addEventListener("input", () => {
+        state.name = nameInput.value.trim();
+        render();
+        updateUrl();
+      });
+
+      document.getElementById("btnPrintPdf").addEventListener("click", () => {
+        window.print();
+      });
+
+      document.getElementById("btnCopyLink").addEventListener("click", () => {
+        updateUrl();
+        const url = window.location.href;
+        if (navigator.clipboard && navigator.clipboard.writeText) {
+          navigator.clipboard.writeText(url).then(() => toast("✅ تم نسخ رابط الشهادة")).catch(() => toast("انسخ الرابط من شريط العنوان"));
+        } else {
+          toast("انسخ الرابط من شريط العنوان");
+        }
+      });
+
+      document.getElementById("btnSavePng").addEventListener("click", async () => {
+        try {
+          if (document.fonts && document.fonts.ready) await document.fonts.ready;
+          const info = render();
+          const canvas = document.createElement("canvas");
+          canvas.width = 1600;
+          canvas.height = 1131;
+          const ctx = canvas.getContext("2d");
+
+          // الخلفية
+          ctx.fillStyle = "#fffdf8";
+          ctx.fillRect(0, 0, canvas.width, canvas.height);
+
+          // الإطار الزمردي والذهبي
+          ctx.lineWidth = 22;
+          ctx.strokeStyle = "#0f5132";
+          ctx.strokeRect(20, 20, canvas.width - 40, canvas.height - 40);
+
+          ctx.lineWidth = 5;
+          ctx.strokeStyle = "#c89b3c";
+          ctx.strokeRect(48, 48, canvas.width - 96, canvas.height - 96);
+
+          ctx.lineWidth = 2;
+          ctx.strokeStyle = "#e7cb83";
+          ctx.strokeRect(62, 62, canvas.width - 124, canvas.height - 124);
+
+          ctx.textAlign = "center";
+          ctx.textBaseline = "middle";
+          ctx.direction = "rtl";
+
+          ctx.fillStyle = "#0f5132";
+          ctx.font = '700 34px "Amiri", "Traditional Arabic", serif';
+          ctx.fillText("بسم الله الرحمن الرحيم", 800, 130);
+
+          ctx.fillStyle = "#4b5e54";
+          ctx.font = '800 28px "Cairo", Tahoma, sans-serif';
+          ctx.fillText("الأزهر الشريف • بوابة الاختبارات التفاعلية", 800, 195);
+
+          ctx.fillStyle = "#093520";
+          ctx.font = '700 68px "Amiri", "Cairo", serif';
+          ctx.fillText(info.app.title, 800, 280);
+
+          ctx.fillStyle = "#4b5e54";
+          ctx.font = '600 30px "Cairo", Tahoma, sans-serif';
+          ctx.fillText("تشهد بوابة اختبارات الأزهر الشريف التفاعلية بأن:", 800, 385);
+
+          const stuName = state.name || "طالب / طالبة الأزهر الشريف";
+          ctx.fillStyle = "#0f5132";
+          ctx.font = '700 64px "Amiri", "Cairo", serif';
+          ctx.fillText(stuName, 800, 468);
+
+          ctx.strokeStyle = "#c89b3c";
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.moveTo(470, 520);
+          ctx.lineTo(1130, 520);
+          ctx.stroke();
+
+          ctx.fillStyle = "#16241d";
+          ctx.font = '600 28px "Cairo", Tahoma, sans-serif';
+          ctx.fillText(`قد أتمَّ ${state.mode} بنجاح في مادة / نموذج:`, 800, 580);
+
+          ctx.fillStyle = "#093520";
+          ctx.font = '800 36px "Cairo", Tahoma, sans-serif';
+          ctx.fillText(state.exam, 800, 636, 1300);
+
+          if (state.grade) {
+            ctx.fillStyle = "#0f5132";
+            ctx.font = '700 24px "Cairo", Tahoma, sans-serif';
+            ctx.fillText(state.grade, 800, 686);
+          }
+
+          // بطاقات النتيجة
+          const boxes = [
+            { x: 1030, label: "النتيجة المحققة", val: `${state.score} / ${state.total}`, bg: "#ffffff", br: "#e7cb83" },
+            { x: 640, label: "النسبة المئوية", val: `${info.pct}%`, bg: "#ffffff", br: "#e7cb83" },
+            { x: 250, label: "التقدير العام", val: info.app.label, bg: "#fbf6e8", br: "#c89b3c" }
+          ];
+          boxes.forEach((b) => {
+            ctx.fillStyle = b.bg;
+            ctx.strokeStyle = b.br;
+            ctx.lineWidth = 3;
+            ctx.fillRect(b.x, 735, 320, 125);
+            ctx.strokeRect(b.x, 735, 320, 125);
+
+            ctx.fillStyle = "#4b5e54";
+            ctx.font = '700 22px "Cairo", Tahoma, sans-serif';
+            ctx.direction = "rtl";
+            ctx.fillText(b.label, b.x + 160, 774);
+
+            ctx.fillStyle = "#093520";
+            ctx.font = '900 38px "Cairo", Tahoma, sans-serif';
+            ctx.direction = b.val.includes("/") || b.val.includes("%") ? "ltr" : "rtl";
+            ctx.fillText(b.val, b.x + 160, 826);
+          });
+
+          // التذييل
+          ctx.direction = "rtl";
+          ctx.fillStyle = "#4b5e54";
+          ctx.font = '700 22px "Cairo", Tahoma, sans-serif';
+          ctx.textAlign = "right";
+          ctx.fillText("تاريخ الإصدار", 1450, 955);
+          ctx.textAlign = "left";
+          ctx.fillText("بوابة اختبارات الأزهر التفاعلية", 150, 955);
+
+          ctx.fillStyle = "#093520";
+          ctx.font = '800 26px "Cairo", Tahoma, sans-serif';
+          ctx.direction = "ltr";
+          ctx.textAlign = "right";
+          ctx.fillText(state.date, 1450, 995);
+
+          ctx.direction = "rtl";
+          ctx.textAlign = "left";
+          ctx.font = '700 21px "Cairo", Tahoma, sans-serif';
+          ctx.fillStyle = "#4b5e54";
+          ctx.fillText("العام الدراسي 2026 / 2027", 150, 995);
+
+          // ختم التحقق
+          ctx.beginPath();
+          ctx.arc(800, 975, 68, 0, Math.PI * 2);
+          ctx.fillStyle = "#f4e5bc";
+          ctx.fill();
+          ctx.lineWidth = 4;
+          ctx.strokeStyle = "#0f5132";
+          ctx.stroke();
+
+          ctx.textAlign = "center";
+          ctx.fillStyle = "#093520";
+          ctx.font = '900 18px "Cairo", Tahoma, sans-serif';
+          ctx.fillText("تحقق رقمي", 800, 958);
+          ctx.direction = "ltr";
+          ctx.font = '800 15px "Cairo", Tahoma, sans-serif';
+          ctx.fillStyle = "#5d4206";
+          ctx.fillText(info.serial, 800, 988);
+
+          const a = document.createElement("a");
+          a.download = `azhar-certificate-${info.serial}.png`;
+          a.href = canvas.toDataURL("image/png");
+          document.body.appendChild(a);
+          a.click();
+          a.remove();
+          toast("✅ تم تنزيل الشهادة كصورة PNG");
+        } catch (err) {
+          toast("استخدم زر طباعة / حفظ PDF لحفظ الشهادة على هذا المتصفح.");
+        }
+      });
+
+      render();
+    })();
+  </script>
+</body>
+</html>
