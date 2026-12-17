@@ -1,5 +1,5 @@
 {
-  "version": "2027-v11-cca1e82ec13c",
+  "version": "2027-v12-01c3eb109733",
   "totalSubjects": 192,
   "totalQuestions": 11520,
   "grades": [
@@ -56,7 +56,7 @@
       "id": "prep1",
       "subjectsCount": 15,
       "questionsCount": 900,
-      "sizeKB": 652.7,
+      "sizeKB": 662.0,
       "chunkUrl": "database/grades/prep1.json"
     },
     {
@@ -72,7 +72,7 @@
       "id": "prep3",
       "subjectsCount": 16,
       "questionsCount": 960,
-      "sizeKB": 716.7,
+      "sizeKB": 704.2,
       "chunkUrl": "database/grades/prep3.json"
     },
     {
