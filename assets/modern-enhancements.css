@@ -1675,3 +1675,6 @@ html {
   }
 }
 /* === AZHAR_CERT_PRINT_V33_END === */
+
+/* === AZHAR_MATH_LTR_V33 === */
+.math-ltr { direction: ltr; unicode-bidi: isolate; display: inline; }

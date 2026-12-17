@@ -1,3 +1,38 @@
+/* === AZHAR_MATH_LTR_V33 === */
+window.formatAzharMath = function (raw) {
+  const s = String(raw == null ? "" : raw);
+  const escFn = typeof window.escapeText === "function"
+    ? window.escapeText
+    : function (v) {
+        return String(v == null ? "" : v)
+          .replace(/&/g, "&amp;").replace(/</g, "&lt;")
+          .replace(/>/g, "&gt;").replace(/"/g, "&quot;").replace(/'/g, "&#39;");
+      };
+  if (!s) return "";
+  const hasAr = /[\u0600-\u06FF]/.test(s);
+  const hasMath = /[=+\-×÷*/^<>≤≥≠∈∉⊂⊄∪∩,()\[\]{}°²³√π]/.test(s);
+  if (!hasAr) {
+    const words = (s.match(/[A-Za-z]{3,}/g) || []).length;
+    return (hasMath && words <= 2)
+      ? '<bdi dir="ltr" class="math-ltr">' + escFn(s) + '</bdi>'
+      : escFn(s);
+  }
+  if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return escFn(s);
+  const re = /(\{\s*\([^(){}\u0600-\u06FF]+\)(?:\s*,\s*\([^(){}\u0600-\u06FF]+\))*\s*\}|[\(\[][^\(\)\[\]{}\u0600-\u06FF]+,[^\(\)\[\]{}\u0600-\u06FF]+[\)\]]|[A-Za-z0-9²³√π\(\)\[\]{}]+(?:\s*[+\-×÷*/^=<>≤≥≠∈∉⊂⊄∪∩]\s*[A-Za-z0-9²³√π\(\)\[\]{}]+)+|\b[A-Za-z]{1,2}\d*[+\-*]?)/g;
+  let out = "", last = 0, m;
+  while ((m = re.exec(s)) !== null) {
+    out += escFn(s.slice(last, m.index));
+    let tok = m[0], trail = "";
+    while (tok.length > 1 && /[.,;:\s]$/.test(tok)) {
+      trail = tok.slice(-1) + trail;
+      tok = tok.slice(0, -1);
+    }
+    out += '<bdi dir="ltr" class="math-ltr">' + escFn(tok) + '</bdi>' + escFn(trail);
+    last = m.index + m[0].length;
+  }
+  return out + escFn(s.slice(last));
+};
+
 /* === AZHAR_DB_SYNC_GATE_V31 === */
 (function () {
   if (window.__AZHAR_SYNC_GATE_V31__) return;
@@ -738,7 +773,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               <div class="card" style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
                   <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
-                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${esc(q.q)}
+                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}
                   </h3>
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
@@ -751,10 +786,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                     } else if (oi === picked) {
                       cls += " selected";
                     }
-                    return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${esc(opt)}</button>`;
+                    return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${window.formatAzharMath ? window.formatAzharMath(opt) : esc(opt)}</button>`;
                   }).join("")}
                 </div>
-                ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${esc(q.rationale)}</div>` : ""}
+                ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
               </div>
             `;
           }
@@ -768,7 +803,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                 <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
                   <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span>
                   <span class="badge badge-track" style="margin-inline-end:0.35rem;">سؤال مقالي</span>
-                  ${esc(q.q)}
+                  ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}
                 </h3>
                 <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
               </div>
@@ -781,7 +816,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               ${showModel ? `
                 <div class="rationale-box">
                   <div style="color:#0f5132; font-weight:800; margin-bottom:0.35rem;">✅ الإجابة النموذجية: ${esc(q.modelAnswer || q.rationale || "")}</div>
-                  ${q.rationale && q.rationale !== q.modelAnswer ? `<div><strong>التعليل العلمي:</strong> ${esc(q.rationale)}</div>` : ""}
+                  ${q.rationale && q.rationale !== q.modelAnswer ? `<div><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
                   ${!submitted ? `
                     <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;" class="no-print">
                       <button type="button" class="btn btn-sm ${essayState.selfCorrect === true ? "btn-primary" : "btn-outline"}" data-self-grade="${qi}" data-val="1">✅ إجابتي مطابقة (صحيحة)</button>
@@ -946,9 +981,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               : (q.modelAnswer || "");
             return `
               <div style="padding:0.75rem 0; border-top:1px solid var(--border);">
-                <div style="font-weight:700; margin-bottom:0.35rem;">${(i + 1).toLocaleString("en-US")}. ${esc(q.q)}</div>
+                <div style="font-weight:700; margin-bottom:0.35rem;">${(i + 1).toLocaleString("en-US")}. ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}</div>
                 <div style="color:#198754; font-weight:800; font-size:0.92rem;">✅ الإجابة الصحيحة: ${esc(correctText)}</div>
-                <div style="color:var(--text-muted); font-size:0.88rem; margin-top:0.2rem;">💡 التعليل: ${esc(q.rationale)}</div>
+                <div style="color:var(--text-muted); font-size:0.88rem; margin-top:0.2rem;">💡 التعليل: ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>
               </div>
             `;
           }).join("")}
