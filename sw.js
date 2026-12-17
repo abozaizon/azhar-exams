@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-axis-v31";
+const CACHE_NAME = "azhar-exams-pwa-2027-v32-cc4f0a4ab37f";
 const CORE_ASSETS = [
   "./",
   "./index.html",

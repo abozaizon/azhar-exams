@@ -743,7 +743,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
                 <div>
-                  ${q.options.map((opt, oi) => {
+                  ${(Array.isArray(q.options) ? q.options : []).map((opt, oi) => {
                     let cls = "option-btn";
                     if (showResult) {
                       if (oi === q.answer) cls += " correct";
@@ -1305,4 +1305,164 @@ window.addEventListener("azhar:dbloaded", function () {
       }
     }
   }, true);
+})();
+/* === AZHAR_V9_SAFETY_PATCH === */
+(function () {
+  if (window.__AZHAR_V9_SAFETY_PATCH__) return;
+  window.__AZHAR_V9_SAFETY_PATCH__ = true;
+
+  function normalizeQuestionType(q) {
+    const t = String((q && (q.type || q["نوع_السؤال"])) || "").toLowerCase();
+    if (t.includes("essay") || t.includes("مقالي")) return "essay";
+    if (t.includes("true") || t.includes("صواب") || t.includes("صح")) return "true_false";
+    if (t.includes("complete") || t.includes("اكمل") || t.includes("أكمل")) return "complete";
+    if (t.includes("match") || t.includes("توصيل")) return "matching";
+    if (t.includes("order") || t.includes("ترتيب")) return "ordering";
+    const opts = q && (q.options || q["الاختيارات"]);
+    return Array.isArray(opts) && opts.length >= 2 ? "mcq" : "essay";
+  }
+
+  function scoreQuestion(q, userValue) {
+    if (normalizeQuestionType(q) === "essay") {
+      return { graded: false, correct: null, needsSelfCheck: true };
+    }
+    const ans = q && (q.answer != null ? q.answer : q["فهرس_الصحيح"] != null ? q["فهرس_الصحيح"] : q["فهرس_الإجابة"]);
+    if (ans == null || userValue == null || userValue === "") {
+      return { graded: true, correct: false };
+    }
+    return { graded: true, correct: Number(userValue) === Number(ans) };
+  }
+
+  function resolveExamDuration(examSpec, fallbackMin) {
+    const candidates = [
+      examSpec && examSpec.durationMin,
+      examSpec && examSpec["الزمن_دقيقة"],
+      examSpec && examSpec.duration_minutes,
+      examSpec && examSpec.durationMinutes,
+      examSpec && examSpec["الزمن_بالدقائق"],
+      examSpec && examSpec["المدة_بالدقائق"]
+    ];
+    for (const v of candidates) {
+      const n = Number(v);
+      if (Number.isFinite(n) && n > 0) return n;
+    }
+    const fb = Number(fallbackMin);
+    return Number.isFinite(fb) && fb > 0 ? fb : 30;
+  }
+
+  function shuffleInPlace(arr, rng) {
+    const r = rng || Math.random;
+    for (let i = arr.length - 1; i > 0; i--) {
+      const j = Math.floor(r() * (i + 1));
+      [arr[i], arr[j]] = [arr[j], arr[i]];
+    }
+    return arr;
+  }
+
+  function detectDifficultyScheme(questions) {
+    const labels = new Set(questions.map((q) => String((q && (q.difficulty || q["مستوى_الصعوبة"])) || "").trim()));
+    if (labels.has("سهل") || labels.has("صعب")) return "standard";
+    if (labels.has("جيد") || labels.has("متميز")) return "azhar_tier";
+    return "unknown";
+  }
+
+  function getBucket(q, scheme) {
+    const s = String((q && (q.difficulty || q["مستوى_الصعوبة"])) || "").trim();
+    if (scheme === "standard") return s === "سهل" ? "easy" : s === "صعب" ? "hard" : "medium";
+    if (scheme === "azhar_tier") return s === "متوسط" ? "easy" : s === "متميز" ? "hard" : "medium";
+    return "medium";
+  }
+
+  function selectWeightedQuestions(pool, totalCount) {
+    if (!Array.isArray(pool) || pool.length <= totalCount) return Array.isArray(pool) ? shuffleInPlace(pool.slice()) : [];
+    const scheme = detectDifficultyScheme(pool);
+    const easyTarget = Math.round(totalCount * 0.60);
+    const medTarget = Math.round(totalCount * 0.25);
+    const targets = { easy: easyTarget, medium: medTarget, hard: totalCount - easyTarget - medTarget };
+    const byBucket = { easy: [], medium: [], hard: [] };
+    pool.forEach((q) => byBucket[getBucket(q, scheme)].push(q));
+
+    const picked = [];
+    const usedIds = new Set();
+    ["easy", "medium", "hard"].forEach((b) => {
+      const byLesson = new Map();
+      shuffleInPlace(byBucket[b].slice()).forEach((q) => {
+        const k = q.lessonId || q.lesson_id || q["الدرس"] || "_all";
+        if (!byLesson.has(k)) byLesson.set(k, []);
+        byLesson.get(k).push(q);
+      });
+      const lessonKeys = shuffleInPlace(Array.from(byLesson.keys()));
+      let round = 0, added = 0;
+      while (added < targets[b] && lessonKeys.length > 0) {
+        let progressed = false;
+        for (const k of lessonKeys) {
+          if (added >= targets[b]) break;
+          const arr = byLesson.get(k);
+          if (round < arr.length) {
+            const item = arr[round];
+            const id = item.id || item["المعرف"] || JSON.stringify(item).slice(0, 40);
+            if (!usedIds.has(id)) {
+              usedIds.add(id);
+              picked.push(item);
+              added++;
+              progressed = true;
+            }
+          }
+        }
+        if (!progressed) break;
+        round++;
+      }
+    });
+
+    if (picked.length < totalCount) {
+      for (const q of shuffleInPlace(pool.slice())) {
+        if (picked.length >= totalCount) break;
+        const id = q.id || q["المعرف"] || JSON.stringify(q).slice(0, 40);
+        if (!usedIds.has(id)) { usedIds.add(id); picked.push(q); }
+      }
+    }
+    return shuffleInPlace(picked);
+  }
+
+  function findSubmitButton() {
+    return (
+      document.querySelector("#submitExamBtn, button[data-action='submit']") ||
+      Array.from(document.querySelectorAll("button")).find((b) =>
+        /تسليم|إنهاء|تصحيح|اعتماد/.test(b.textContent || "")
+      ) || null
+    );
+  }
+
+  window.AzharV9 = {
+    normalizeQuestionType,
+    scoreQuestion,
+    resolveExamDuration,
+    selectWeightedQuestions,
+    findSubmitButton
+  };
+
+  // مزامنة مدة الامتحان من قاعدة البيانات الأصلية إن وُجدت بدلاً من تجاهلها
+  if (window.AzharDataLoader && typeof window.AzharDataLoader.collectAllExams === "function") {
+    const prev = window.AzharDataLoader.collectAllExams;
+    if (!prev.__azharV9Wrapped) {
+      const wrapped = function () {
+        const list = prev.apply(this, arguments);
+        const dbExams = (window.AZHAR_RELATIONAL_DB && Array.isArray(window.AZHAR_RELATIONAL_DB.exams))
+          ? window.AZHAR_RELATIONAL_DB.exams
+          : [];
+        if (Array.isArray(list) && dbExams.length) {
+          const byId = new Map(dbExams.map((e) => [String(e.id || e.exam_id || ""), e]));
+          list.forEach((ex) => {
+            const orig = byId.get(String(ex && ex.id));
+            if (orig) {
+              ex.durationMin = resolveExamDuration(orig, ex.durationMin);
+            }
+          });
+        }
+        return list;
+      };
+      wrapped.__azharV9Wrapped = true;
+      window.AzharDataLoader.collectAllExams = wrapped;
+    }
+  }
 })();
