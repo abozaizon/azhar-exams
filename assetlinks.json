@@ -1,0 +1,8 @@
+[{
+      "relation": ["delegate_permission/common.handle_all_urls"],
+      "target": {
+        "namespace": "android_app",
+        "package_name": "io.github.abozaizon.twa",
+        "sha256_cert_fingerprints": ["60:6F:E1:D5:E3:30:DB:24:CF:E0:B1:9B:E8:7D:9D:DE:6E:5A:19:A2:30:11:C2:DF:40:C2:3B:99:B3:2C:7C:EA"]
+      }
+    }]
