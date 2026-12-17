@@ -1,7 +1,7 @@
-/* === AZHAR_GLOBAL_GRADE_LOCK_V24 === */
+/* === AZHAR_GLOBAL_GRADE_LOCK_V31 === */
 (function () {
-  if (window.__AZHAR_GRADE_LOCK_V24__) return;
-  window.__AZHAR_GRADE_LOCK_V24__ = true;
+  if (window.__AZHAR_GRADE_LOCK_V31__) return;
+  window.__AZHAR_GRADE_LOCK_V31__ = true;
 
   const STORAGE_KEY = "azhar_selected_grade_v2";
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
@@ -26,6 +26,7 @@
 
   const GRADE_BY_KEY = Object.fromEntries(GRADES.map((g) => [g.key, g]));
   let isChangingGrade = false;
+  let isSyncingSelect = false;
 
   function normAr(s) {
     return String(s || "")
@@ -70,6 +71,56 @@
     return fallback;
   }
 
+  function restoreSelectOptions(sel) {
+    if (!sel) return;
+    Array.from(sel.options).forEach((opt) => {
+      opt.hidden = false;
+      opt.disabled = false;
+    });
+  }
+
+  function syncSelectValue(sel, targetValue) {
+    if (!sel || !targetValue) return;
+    const hasOpt = Array.from(sel.options).some((o) => o.value === targetValue);
+    if (!hasOpt || sel.value === targetValue) return;
+    isSyncingSelect = true;
+    sel.value = targetValue;
+    sel.dispatchEvent(new Event("change", { bubbles: true }));
+    isSyncingSelect = false;
+  }
+
+  function hideRedundantField(sel) {
+    if (!sel) return;
+    restoreSelectOptions(sel);
+    const label = sel.id ? document.querySelector('label[for="' + sel.id + '"]') : null;
+    if (label) label.style.display = "none";
+    sel.style.display = "none";
+    const wrap = sel.closest(".filter-group, .form-group, .field") || sel.parentElement;
+    if (wrap && wrap !== document.body && wrap.tagName !== "MAIN") {
+      const others = Array.from(wrap.querySelectorAll("select, input, textarea")).filter((el) => el !== sel);
+      if (others.length === 0) {
+        wrap.style.display = "none";
+        wrap.setAttribute("data-hidden-duplicate-grade", "1");
+      }
+    }
+  }
+
+  function renderGradePickerGrid(activeKey, dataAttr) {
+    const stages = ["ابتدائي", "إعدادي", "ثانوي"];
+    return stages.map((st) => `
+      <div style="margin-bottom:0.8rem;">
+        <div style="font-weight:800; font-size:0.88rem; color:var(--primary); margin-bottom:0.4rem;">المرحلة ${st}</div>
+        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.45rem;">
+          ${GRADES.filter((g) => g.stage === st).map((g) => `
+            <button type="button" class="btn ${g.key === activeKey ? "btn-primary" : "btn-outline"} btn-sm" ${dataAttr}="${g.key}" style="justify-content:flex-start; text-align:right; padding:0.55rem 0.75rem;">
+              ${g.key === activeKey ? "✅ " : ""}${g.title}
+            </button>
+          `).join("")}
+        </div>
+      </div>
+    `).join("");
+  }
+
   function updateAllInternalLinks(gradeKey) {
     if (!gradeKey) return;
     const targetPages = ["index.html", "exams.html", "review.html", "schedule.html", "resources.html", "mistakes.html", "game.html"];
@@ -91,18 +142,12 @@
     const meta = GRADE_BY_KEY[gradeKey];
     if (!meta) return;
     const activeNorm = normAr(meta.title);
-
-    // تصفية عناصر الوصول السريع أو الشريط العلوي لأي روابط تخص صفوفاً أخرى
     document.querySelectorAll(".quick-links a, .quick-links button, .gh-topbar a, [class*='quick'] a, [class*='quick'] button").forEach((el) => {
       const txt = normAr(el.textContent);
       if (!txt) return;
       const mentionsOther = GRADES.some((g) => g.key !== gradeKey && g.aliases.some((a) => txt.includes(normAr(a))));
       const mentionsMine = meta.aliases.some((a) => txt.includes(normAr(a))) || txt.includes(activeNorm);
-      if (mentionsOther && !mentionsMine) {
-        el.style.display = "none";
-      } else {
-        el.style.display = "";
-      }
+      el.style.display = (mentionsOther && !mentionsMine) ? "none" : "";
     });
   }
 
@@ -115,42 +160,23 @@
     const meta = GRADE_BY_KEY[gradeKey] || GRADES[0];
 
     if (isChangingGrade) {
-      const stages = ["ابتدائي", "إعدادي", "ثانوي"];
       mount.innerHTML = `
         <div class="card" style="border:2px solid var(--primary);">
           <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:0.85rem;">
             <div>
               <h2 class="section-title" style="margin:0;">🔄 اختر صفك الدراسي الجديد</h2>
-              <p class="section-sub" style="margin:0.2rem 0 0;">بمجرد اختيار الصف ستختفي باقي الصفوف تلقائياً في جميع صفحات البوابة</p>
+              <p class="section-sub" style="margin:0.2rem 0 0;">بمجرد اختيار الصف تتحدث جميع المواد والمسارات والصفحات تلقائياً</p>
             </div>
             <button type="button" id="azharCancelChangeGradeBtn" class="btn btn-outline btn-sm">إبقاء (${meta.title})</button>
           </div>
-          ${stages.map((st) => `
-            <div style="margin-bottom:0.9rem;">
-              <div style="font-weight:800; color:var(--primary); margin-bottom:0.45rem;">المرحلة ${st}</div>
-              <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(210px, 1fr)); gap:0.55rem;">
-                ${GRADES.filter((g) => g.stage === st).map((g) => `
-                  <button type="button" class="btn ${g.key === gradeKey ? "btn-primary" : "btn-outline"} btn-sm" data-pick-grade="${g.key}" style="justify-content:flex-start; text-align:right; padding:0.65rem 0.85rem;">
-                    ${g.key === gradeKey ? "✅ " : ""}${g.title}
-                  </button>
-                `).join("")}
-              </div>
-            </div>
-          `).join("")}
+          ${renderGradePickerGrid(gradeKey, "data-pick-grade")}
         </div>
       `;
       mount.querySelectorAll("[data-pick-grade]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          window.AzharGradeLock.setGrade(btn.getAttribute("data-pick-grade"));
-        });
+        btn.addEventListener("click", () => window.AzharGradeLock.setGrade(btn.getAttribute("data-pick-grade")));
       });
       const cancelBtn = document.getElementById("azharCancelChangeGradeBtn");
-      if (cancelBtn) {
-        cancelBtn.addEventListener("click", () => {
-          isChangingGrade = false;
-          renderHomeLockedHub(gradeKey);
-        });
-      }
+      if (cancelBtn) cancelBtn.addEventListener("click", () => { isChangingGrade = false; renderHomeLockedHub(gradeKey); });
       return;
     }
 
@@ -161,6 +187,7 @@
       <div class="card" style="border-right:5px solid var(--primary);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
+            <span class="badge badge-grade">الصف المفعّل • المرحلة ${meta.stage}</span>
             <h2 class="section-title" style="margin:0.35rem 0 0.2rem;">🎓 ${meta.title}</h2>
             <p class="section-sub" style="margin:0;">${meta.note}</p>
           </div>
@@ -170,7 +197,6 @@
             <button type="button" id="azharChangeGradeHomeBtn" class="btn btn-gold btn-sm">🔄 تغيير الصف</button>
           </div>
         </div>
-
         ${gradeExams.length ? `
           <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(230px, 1fr)); gap:0.65rem; margin-top:0.75rem;">
             ${gradeExams.map((ex) => `
@@ -188,11 +214,18 @@
     `;
 
     const changeBtn = document.getElementById("azharChangeGradeHomeBtn");
-    if (changeBtn) {
-      changeBtn.addEventListener("click", () => {
-        isChangingGrade = true;
-        renderHomeLockedHub(gradeKey);
-      });
+    if (changeBtn) changeBtn.addEventListener("click", () => { isChangingGrade = true; renderHomeLockedHub(gradeKey); });
+  }
+
+  function removeStaleAppUnlockBanner(mainContainer) {
+    const oldUnlock = document.getElementById("azharUnlockGradeBtn");
+    if (!oldUnlock) return;
+    let node = oldUnlock.parentElement;
+    while (node && node.parentElement && node.parentElement !== mainContainer && node.parentElement !== document.body) {
+      node = node.parentElement;
+    }
+    if (node && node.id !== "azharGlobalActiveGradeBanner" && node !== mainContainer) {
+      node.remove();
     }
   }
 
@@ -203,6 +236,8 @@
 
     const mainContainer = document.querySelector("main.container, main, .container");
     if (!mainContainer) return;
+
+    removeStaleAppUnlockBanner(mainContainer);
 
     const meta = GRADE_BY_KEY[gradeKey] || GRADES[0];
     let banner = document.getElementById("azharGlobalActiveGradeBanner");
@@ -217,6 +252,7 @@
     banner.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
+          <span class="badge badge-grade">الصف المفعّل</span>
           <strong style="font-size:1rem; color:var(--primary);">${meta.title}</strong>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
@@ -224,13 +260,7 @@
         </div>
       </div>
       <div id="azharGlobalSwitchDrawer" style="${isChangingGrade ? "display:block;" : "display:none;"} margin-top:0.8rem; padding-top:0.8rem; border-top:1px solid var(--border);">
-        <div style="display:grid; grid-template-columns:repeat(auto-fit, minmax(200px, 1fr)); gap:0.45rem;">
-          ${GRADES.map((g) => `
-            <button type="button" class="btn ${g.key === gradeKey ? "btn-primary" : "btn-outline"} btn-sm" data-global-pick="${g.key}" style="justify-content:flex-start; text-align:right;">
-              ${g.key === gradeKey ? "✅ " : ""}${g.title}
-            </button>
-          `).join("")}
-        </div>
+        ${renderGradePickerGrid(gradeKey, "data-global-pick")}
       </div>
     `;
 
@@ -243,74 +273,76 @@
       });
     }
     banner.querySelectorAll("[data-global-pick]").forEach((btn) => {
-      btn.addEventListener("click", () => {
-        window.AzharGradeLock.setGrade(btn.getAttribute("data-global-pick"));
-      });
+      btn.addEventListener("click", () => window.AzharGradeLock.setGrade(btn.getAttribute("data-global-pick")));
     });
-  }
-
-  function lockSelectElement(sel, targetValue) {
-    if (!sel) return;
-    const prev = sel.value;
-    sel.value = targetValue;
-    Array.from(sel.options).forEach((opt) => {
-      opt.hidden = opt.value !== targetValue;
-      opt.disabled = opt.value !== targetValue;
-    });
-    if (prev !== targetValue) {
-      sel.dispatchEvent(new Event("change", { bubbles: true }));
-    }
   }
 
   function applyPageFilters(gradeKey) {
     const meta = GRADE_BY_KEY[gradeKey];
     if (!meta) return;
 
-    // 1. مزامنة قائمة الصفحة الرئيسية
+    // 1. Home quick grade selector
     const heroSel = document.getElementById("heroGradeSelect") || document.querySelector(".jump-card select, aside select");
     if (heroSel) {
-      if (heroSel.value !== gradeKey) {
-        heroSel.value = gradeKey;
-        heroSel.dispatchEvent(new Event("change", { bubbles: true }));
-      }
+      restoreSelectOptions(heroSel);
+      syncSelectValue(heroSel, gradeKey);
       const hintEl = document.getElementById("heroGradeHint");
       if (hintEl) hintEl.textContent = meta.note;
     }
 
-    // 2. مزامنة صفحة الاختبارات (exams.html) وإخفاء باقي الصفوف
+    // 2. exams.html: hide redundant locked #filterGrade & #filterStage (single switcher in top banner!)
+    //    while keeping #filterGrade options unlocked and synced internally for app.js filtering.
     const filterGrade = document.getElementById("filterGrade");
     const filterStage = document.getElementById("filterStage");
     if (filterGrade) {
-      lockSelectElement(filterGrade, gradeKey);
-      if (filterStage && filterStage.closest(".filter-group")) {
-        filterStage.closest(".filter-group").style.display = "none";
+      hideRedundantField(filterGrade);
+      syncSelectValue(filterGrade, gradeKey);
+      if (filterGrade.dataset.azharResetGuard !== "1") {
+        filterGrade.dataset.azharResetGuard = "1";
+        filterGrade.addEventListener("change", () => {
+          if (isSyncingSelect) return;
+          const active = getActiveGrade();
+          if (!filterGrade.value) {
+            syncSelectValue(filterGrade, active);
+          } else {
+            const k = resolveKey(filterGrade.value);
+            if (k && k !== active) window.AzharGradeLock.setGrade(k);
+          }
+        });
+      }
+      if (filterStage) hideRedundantField(filterStage);
+    }
+
+    // 3. review.html: keep #reviewGradeFilter fully interactive and wired to global grade axis
+    const reviewFilter = document.getElementById("reviewGradeFilter");
+    if (reviewFilter) {
+      restoreSelectOptions(reviewFilter);
+      syncSelectValue(reviewFilter, gradeKey);
+      if (reviewFilter.dataset.azharAxisBound !== "1") {
+        reviewFilter.dataset.azharAxisBound = "1";
+        reviewFilter.addEventListener("change", () => {
+          if (isSyncingSelect) return;
+          const k = resolveKey(reviewFilter.value);
+          if (k && k !== getActiveGrade()) window.AzharGradeLock.setGrade(k);
+        });
       }
     }
 
-    // 3. مزامنة صفحة المراجعة (review.html) وإخفاء باقي الصفوف
-    const reviewFilter = document.getElementById("reviewGradeFilter");
-    if (reviewFilter) {
-      lockSelectElement(reviewFilter, gradeKey);
-    }
-
-    // 4. مزامنة صفحة المختبرات والمراجع (resources.html)
+    // 4. resources.html: keep #gradeSelect options unlocked and synced
     const labGradeSel = document.getElementById("gradeSelect");
     if (labGradeSel && meta.labKey) {
-      lockSelectElement(labGradeSel, meta.labKey);
+      restoreSelectOptions(labGradeSel);
+      syncSelectValue(labGradeSel, meta.labKey);
     }
 
-    // 5. تصفية بطاقات وجداول الصفوف في schedule.html و mistakes.html و resources.html
+    // 5. Filter cards/tables in schedule.html, mistakes.html, resources.html
     const activeAliases = meta.aliases.map(normAr);
     document.querySelectorAll("#scheduleMount .card, #scheduleMount tr, #mistakesMount .card, #resMount .card").forEach((node) => {
       const txt = normAr(node.textContent);
       if (!txt) return;
       const matchesActive = activeAliases.some((a) => txt.includes(a));
       const matchesOther = GRADES.some((g) => g.key !== gradeKey && g.aliases.some((a) => txt.includes(normAr(a))));
-      if (matchesOther && !matchesActive) {
-        node.style.display = "none";
-      } else {
-        node.style.display = "";
-      }
+      node.style.display = (matchesOther && !matchesActive) ? "none" : "";
     });
   }
 
@@ -330,7 +362,11 @@
       const resolved = resolveKey(newKey);
       if (!resolved) return;
       isChangingGrade = false;
-      try { localStorage.setItem(STORAGE_KEY, resolved); } catch (e) {}
+      try {
+        localStorage.removeItem("azhar_locked_grade");
+        localStorage.removeItem("azhar_selected_grade");
+        localStorage.setItem(STORAGE_KEY, resolved);
+      } catch (e) {}
       try {
         const u = new URL(window.location.href);
         u.searchParams.set("grade", resolved);
@@ -345,7 +381,7 @@
     const heroSel = document.getElementById("heroGradeSelect") || document.querySelector(".jump-card select, aside select");
     if (heroSel) {
       heroSel.addEventListener("change", () => {
-        if (heroSel.value) window.AzharGradeLock.setGrade(heroSel.value);
+        if (!isSyncingSelect && heroSel.value) window.AzharGradeLock.setGrade(heroSel.value);
       });
     }
 
@@ -364,6 +400,20 @@
         window.location.href = BASE + "review.html?grade=" + encodeURIComponent(getActiveGrade());
       });
     }
+
+    // Keep active grade intact if user hits "إعادة ضبط" on exams.html
+    document.addEventListener("click", (e) => {
+      const btn = e.target && e.target.closest ? e.target.closest("button") : null;
+      if (!btn) return;
+      const txt = (btn.textContent || "").trim();
+      if (txt.includes("إعادة ضبط") || btn.type === "reset") {
+        setTimeout(() => {
+          const fg = document.getElementById("filterGrade");
+          if (fg) syncSelectValue(fg, getActiveGrade());
+          window.dispatchEvent(new CustomEvent("azhar:gradechange", { detail: { gradeKey: getActiveGrade() } }));
+        }, 0);
+      }
+    });
 
     syncEverything();
     setTimeout(syncEverything, 180);

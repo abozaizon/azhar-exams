@@ -1232,6 +1232,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     document.getElementById("azharUnlockGradeBtn").addEventListener("click", () => {
       localStorage.removeItem("azhar_locked_grade");
       localStorage.removeItem("azhar_selected_grade");
+      localStorage.removeItem("azhar_selected_grade_v2");
       window.location.href = "./index.html#gradeHubSection";
     });
   }
