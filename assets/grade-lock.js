@@ -161,7 +161,6 @@
       <div class="card" style="border-right:5px solid var(--primary);">
         <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem; margin-bottom:0.85rem;">
           <div>
-            <span class="badge badge-grade">الصف المفعّل حالياً • المرحلة ${meta.stage}</span>
             <h2 class="section-title" style="margin:0.35rem 0 0.2rem;">🎓 ${meta.title}</h2>
             <p class="section-sub" style="margin:0;">${meta.note}</p>
           </div>
@@ -218,9 +217,7 @@
     banner.innerHTML = `
       <div style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem;">
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
-          <span class="badge badge-grade">الصف المفعّل</span>
           <strong style="font-size:1rem; color:var(--primary);">${meta.title}</strong>
-          <span style="font-size:0.84rem; color:var(--text-muted);">(تم إخفاء باقي الصفوف للتركيز)</span>
         </div>
         <div style="display:flex; align-items:center; gap:0.5rem; flex-wrap:wrap;">
           <button type="button" id="azharToggleGlobalSwitchBtn" class="btn btn-gold btn-sm">🔄 تغيير الصف</button>
