@@ -1547,14 +1547,17 @@ window.addEventListener("azhar:dbloaded", function () {
   });
 })();
 
-/*==AZHAR_V41_BIND==*/
+/*==AZHAR_V43_BIND==*/
 (function () {
-  if (typeof window !== "undefined" && typeof window.AZHAR_V41_NORMALIZE === "function") {
-    window.buildBalancedAzharQuestions = window.AZHAR_V41_PICK_BALANCED;
-    window.AZHAR_NORMALIZE_EXAM_LIST = window.AZHAR_V41_NORMALIZE;
+  if (typeof window !== "undefined" && typeof window.AZHAR_V43_NORMALIZE === "function") {
+    window.buildBalancedAzharQuestions = window.AZHAR_V43_PICK_BALANCED;
+    window.AZHAR_NORMALIZE_EXAM_LIST = window.AZHAR_V43_NORMALIZE;
+    window.AZHAR_APPLY_SINGLE_SPEC = window.AZHAR_V43_APPLY_SINGLE;
+    window.AZHAR_V41_NORMALIZE = window.AZHAR_V43_NORMALIZE;
+    window.AZHAR_V41_PICK_BALANCED = window.AZHAR_V43_PICK_BALANCED;
     if (Array.isArray(window.EXAMS_DATA)) {
-      window.AZHAR_V41_NORMALIZE(window.EXAMS_DATA);
+      window.AZHAR_V43_NORMALIZE(window.EXAMS_DATA);
     }
   }
 })();
-/*==/AZHAR_V41_BIND==*/
+/*==/AZHAR_V43_BIND==*/
