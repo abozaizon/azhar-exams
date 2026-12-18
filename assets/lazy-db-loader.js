@@ -229,7 +229,11 @@
   }
 
   const safetyTimeout = new Promise((r) => setTimeout(r, 5000));
-  window.AZHAR_DB_READY = Promise.race([bootstrapLazyDB(), safetyTimeout]);
+  const bootP = bootstrapLazyDB().finally(function () {
+    window.__AZHAR_DB_BOOT_DONE__ = true;
+    window.dispatchEvent(new CustomEvent("azhar:bootstrapdone"));
+  });
+  window.AZHAR_DB_READY = Promise.race([bootP, safetyTimeout]);
 
   window.AzharLazyDB = {
     loadGradeChunk,
