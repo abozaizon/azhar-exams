@@ -1345,24 +1345,8 @@ html {
   }
 
   /* 7. تنسيق طباعة احترافي لشهادة الاجتياز (@media print) */
-  @media print {
-    header, nav, footer, .mobile-bottom-nav, .quiz-nav-row,
-    .q-palette, .btn, #modeTrainBtn, #modeExamBtn, .azhar-grade-context-pill {
-      display: none !important;
-    }
+  /* unwrapped to v37 */
 
-    body {
-      background: #ffffff !important;
-      color: #0f172a !important;
-    }
-
-    .certificate, .certificate-box, #certificateCard, .card {
-      box-shadow: none !important;
-      border: 2px solid #0f5132 !important;
-      page-break-inside: avoid;
-      padding: 2rem !important;
-    }
-  }
 }
 
 
@@ -1631,6 +1615,26 @@ html {
   .azhar-cert-metrics { grid-template-columns: 1fr; max-width: 240px; }
 }
 
+
+/* === AZHAR_PRINT_UNLAYERED_V37 === */
+@media print {
+    header, nav, footer, .mobile-bottom-nav, .quiz-nav-row,
+    .q-palette, .btn, #modeTrainBtn, #modeExamBtn, .azhar-grade-context-pill {
+      display: none !important;
+    }
+
+    body {
+      background: #ffffff !important;
+      color: #0f172a !important;
+    }
+
+    .certificate, .certificate-box, #certificateCard {
+      box-shadow: none !important;
+      border: 2px solid #0f5132 !important;
+      page-break-inside: avoid;
+      padding: 2rem !important;
+    }
+  }
 @media print {
   .no-print, .azhar-legacy-cert-hidden {
     display: none !important;
