@@ -454,10 +454,25 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
   }
 })();
 
-/*==AZHAR_ENGINE_V41==*/
+/*==AZHAR_ENGINE_V43==*/
 (function () {
   var g = typeof window !== "undefined" ? window : globalThis;
-  g.__AZHAR_PAGE_RUN_ID = g.__AZHAR_PAGE_RUN_ID || (Date.now() + "-" + Math.random().toString(36).slice(2));
+  var HIST_PREFIX = "azhar_seen_qs_v43::";
+  var committedThisRun = {};
+
+  function newRunId() {
+    return Date.now() + "-" + Math.random().toString(36).slice(2);
+  }
+  g.__AZHAR_PAGE_RUN_ID = g.__AZHAR_PAGE_RUN_ID || newRunId();
+
+  function cleanId(raw) {
+    return String(raw || "").trim().replace(/^(?:EXM|REL|B)-/i, "").toLowerCase();
+  }
+
+  function qKey(q) {
+    if (!q || typeof q !== "object") return "";
+    return String(q.id || (String(q.q || q["نص_السؤال"] || "").slice(0, 72))).trim();
+  }
 
   function shuffle(arr) {
     var a = Array.isArray(arr) ? arr.slice() : [];
@@ -509,9 +524,84 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
     return "__none__";
   }
 
-  function pickBalanced(questions, targetCount) {
-    if (!Array.isArray(questions) || questions.length === 0) return [];
-    if (questions.length <= targetCount) return shuffle(questions.map(shuffleOpts));
+  function readHistory(examId) {
+    var empty = { seen: [], lastIds: [], lastFirstLesson: "" };
+    if (!examId) return empty;
+    try {
+      if (typeof g.localStorage === "undefined" || !g.localStorage) return empty;
+      var raw = g.localStorage.getItem(HIST_PREFIX + cleanId(examId));
+      if (!raw) return empty;
+      var p = JSON.parse(raw);
+      return {
+        seen: Array.isArray(p.seen) ? p.seen : [],
+        lastIds: Array.isArray(p.lastIds) ? p.lastIds : [],
+        lastFirstLesson: String(p.lastFirstLesson || "")
+      };
+    } catch (_) { return empty; }
+  }
+
+  function writeHistory(examId, totalQuestions, pickedIds, firstLesson) {
+    if (!examId || !Array.isArray(pickedIds) || !pickedIds.length) return;
+    try {
+      if (typeof g.localStorage === "undefined" || !g.localStorage) return;
+      var key = HIST_PREFIX + cleanId(examId);
+      var prev = readHistory(examId);
+      var validMap = {};
+      (totalQuestions || []).forEach(function (q) { validMap[qKey(q)] = true; });
+      var totalUnique = Object.keys(validMap).length;
+      var nextMap = {};
+      prev.seen.forEach(function (id) { if (!totalUnique || validMap[id]) nextMap[id] = true; });
+      pickedIds.forEach(function (id) { if (id) nextMap[id] = true; });
+      var nextSeen = Object.keys(nextMap);
+      if (totalUnique > 0 && nextSeen.length >= totalUnique) {
+        nextSeen = pickedIds.slice();
+      }
+      g.localStorage.setItem(key, JSON.stringify({
+        seen: nextSeen,
+        lastIds: pickedIds.slice(),
+        lastFirstLesson: String(firstLesson || "")
+      }));
+    } catch (_) {}
+  }
+
+  function shuffleLessonKeys(keys, avoidFirst) {
+    var ks = shuffle(keys);
+    if (ks.length > 1 && avoidFirst && ks[0] === avoidFirst) {
+      var idx = 1 + Math.floor(Math.random() * (ks.length - 1));
+      var tmp = ks[0]; ks[0] = ks[idx]; ks[idx] = tmp;
+    }
+    return ks;
+  }
+
+  function pickBalancedWithMeta(questions, targetCount, examId) {
+    if (!Array.isArray(questions) || questions.length === 0) {
+      return { questions: [], pickedIds: [], firstLesson: "" };
+    }
+    var hist = readHistory(examId);
+    var seenSet = {};
+    var lastSet = {};
+    hist.seen.forEach(function (id) { seenSet[id] = true; });
+    hist.lastIds.forEach(function (id) { lastSet[id] = true; });
+
+    var byLessonAll = {};
+    questions.forEach(function (q) {
+      var lk = lessonKey(q);
+      if (!byLessonAll[lk]) byLessonAll[lk] = [];
+      byLessonAll[lk].push(q);
+    });
+    var keys = shuffleLessonKeys(Object.keys(byLessonAll), hist.lastFirstLesson);
+
+    if (questions.length <= targetCount) {
+      var allOut = [];
+      keys.forEach(function (lk) {
+        allOut = allOut.concat(shuffle(byLessonAll[lk]).map(shuffleOpts));
+      });
+      return {
+        questions: allOut,
+        pickedIds: allOut.map(qKey),
+        firstLesson: keys[0] || ""
+      };
+    }
 
     var useAzharScale = questions.some(function (q) {
       return /جيد|متميز/.test(String((q && (q.difficulty || q["الصعوبة"])) || ""));
@@ -528,38 +618,56 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
       return 0;
     }
 
+    // Group by lesson -> tier -> [lastUsed, seenNotLast, unseen] so .pop() pulls unseen first
     var buckets = {};
-    questions.forEach(function (q) {
-      var lk = lessonKey(q);
-      if (!buckets[lk]) buckets[lk] = [[], [], []];
-      buckets[lk][tierOf(q)].push(q);
-    });
-    Object.keys(buckets).forEach(function (lk) {
-      buckets[lk][0] = shuffle(buckets[lk][0]);
-      buckets[lk][1] = shuffle(buckets[lk][1]);
-      buckets[lk][2] = shuffle(buckets[lk][2]);
+    keys.forEach(function (lk) {
+      var tRaw = [[], [], []];
+      byLessonAll[lk].forEach(function (q) { tRaw[tierOf(q)].push(q); });
+      buckets[lk] = tRaw.map(function (arr) {
+        var u = [], s = [], l = [];
+        arr.forEach(function (q) {
+          var id = qKey(q);
+          if (!seenSet[id]) u.push(q);
+          else if (!lastSet[id]) s.push(q);
+          else l.push(q);
+        });
+        return shuffle(l).concat(shuffle(s), shuffle(u));
+      });
     });
 
-    var keys = shuffle(Object.keys(buckets));
+    function prioOf(arr) {
+      if (!arr.length) return -1;
+      var id = qKey(arr[arr.length - 1]);
+      if (!seenSet[id]) return 2;
+      if (!lastSet[id]) return 1;
+      return 0;
+    }
+
     var q2 = Math.round(targetCount * 0.15);
     var q0 = Math.round(targetCount * 0.60);
     var q1 = Math.max(0, targetCount - q0 - q2);
     var quotas = [q0, q1, q2];
     var got = [0, 0, 0];
-    var picked = [];
+    var pickedByLesson = {};
+    var pickedCount = 0;
 
-    while (picked.length < targetCount) {
+    while (pickedCount < targetCount) {
       var progressed = false;
-      for (var i = 0; i < keys.length && picked.length < targetCount; i++) {
-        var b = buckets[keys[i]];
+      for (var i = 0; i < keys.length && pickedCount < targetCount; i++) {
+        var lk = keys[i];
+        var b = buckets[lk];
         var order = [0, 1, 2].sort(function (a, c) {
+          var pa = prioOf(b[a]), pc = prioOf(b[c]);
+          if (pa !== pc) return pc - pa;
           return (quotas[c] - got[c]) - (quotas[a] - got[a]);
         });
         for (var r = 0; r < 3; r++) {
           var t = order[r];
           if (b[t].length > 0) {
-            picked.push(b[t].pop());
+            if (!pickedByLesson[lk]) pickedByLesson[lk] = [];
+            pickedByLesson[lk].push(b[t].pop());
             got[t]++;
+            pickedCount++;
             progressed = true;
             break;
           }
@@ -567,52 +675,121 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
       }
       if (!progressed) break;
     }
-    return shuffle(picked.map(shuffleOpts));
+
+    // Reorder topics according to shuffled keys (first topic guaranteed different when >1 topic)
+    var ordered = [];
+    var usedKeys = [];
+    keys.forEach(function (lk) {
+      if (pickedByLesson[lk] && pickedByLesson[lk].length) {
+        usedKeys.push(lk);
+        ordered = ordered.concat(shuffle(pickedByLesson[lk]).map(shuffleOpts));
+      }
+    });
+
+    return {
+      questions: ordered,
+      pickedIds: ordered.map(qKey),
+      firstLesson: usedKeys[0] || ""
+    };
   }
 
-  function normalizeList(list) {
-    if (!Array.isArray(list)) return list;
+  function pickBalanced(questions, targetCount, examId) {
+    return pickBalancedWithMeta(questions, targetCount, examId).questions;
+  }
+
+  function orderTopicsAndShuffleAll(questions, examId) {
+    if (!Array.isArray(questions) || questions.length === 0) return [];
+    var hist = readHistory(examId);
+    var groups = {};
+    questions.forEach(function (q) {
+      var lk = lessonKey(q);
+      if (!groups[lk]) groups[lk] = [];
+      groups[lk].push(q);
+    });
+    var keys = shuffleLessonKeys(Object.keys(groups), hist.lastFirstLesson);
+    var out = [];
+    keys.forEach(function (lk) {
+      out = out.concat(shuffle(groups[lk]).map(shuffleOpts));
+    });
+    return out;
+  }
+
+  function normalizeOne(ex, commitHistory) {
+    if (!ex || !Array.isArray(ex.questions)) return ex;
     var loc = g.location || { pathname: "", search: "" };
     var params = new URLSearchParams(loc.search || "");
     var isRunner = /runner\.html/i.test(loc.pathname || "");
     var mode = params.get("mode") || "training";
     var runId = String(g.__AZHAR_PAGE_RUN_ID || "0");
+    var targetId = cleanId(params.get("exam") || params.get("id") || "");
 
+    if (!Array.isArray(ex.fullQuestions) || ex.fullQuestions.length < ex.questions.length) {
+      ex.fullQuestions = ex.questions.slice();
+    }
+    var spec = getSpec(ex);
+    ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
+    ex.durationMin = spec.durationMin;
+
+    var key = runId + "|" + mode + "|" + ex.fullQuestions.length + "|" + (isRunner ? "R" : "C");
+    if (ex.__pickedKey !== key || ex.questions.length === 0) {
+      if (isRunner && mode === "exam") {
+        var res = pickBalancedWithMeta(ex.fullQuestions, ex.officialCount, ex.id);
+        ex.questions = res.questions;
+        ex.__pickedMeta = { pickedIds: res.pickedIds, firstLesson: res.firstLesson };
+      } else if (isRunner) {
+        ex.questions = orderTopicsAndShuffleAll(ex.fullQuestions, ex.id);
+        ex.__pickedMeta = null;
+      } else {
+        ex.questions = ex.fullQuestions.slice();
+        ex.__pickedMeta = null;
+      }
+      ex.__pickedKey = key;
+    }
+
+    if (commitHistory && isRunner && mode === "exam" && ex.__pickedMeta) {
+      var cid = cleanId(ex.id);
+      var isTarget = !targetId || targetId === cid;
+      if (isTarget && !committedThisRun[cid]) {
+        writeHistory(ex.id, ex.fullQuestions, ex.__pickedMeta.pickedIds, ex.__pickedMeta.firstLesson);
+        committedThisRun[cid] = true;
+      }
+    }
+    return ex;
+  }
+
+  function normalizeList(list) {
+    if (!Array.isArray(list)) return list;
     for (var i = list.length - 1; i >= 0; i--) {
       var item = list[i];
       var src = item && (item.fullQuestions || item.questions);
       if (!Array.isArray(src) || src.length < 10) list.splice(i, 1);
     }
-
-    list.forEach(function (ex) {
-      if (!ex || !Array.isArray(ex.questions)) return;
-      if (!Array.isArray(ex.fullQuestions) || ex.fullQuestions.length < ex.questions.length) {
-        ex.fullQuestions = ex.questions.slice();
-      }
-      var spec = getSpec(ex);
-      ex.officialCount = Math.min(spec.officialCount, ex.fullQuestions.length);
-      ex.durationMin = spec.durationMin;
-
-      var key = runId + "|" + mode + "|" + ex.fullQuestions.length + "|" + (isRunner ? "R" : "C");
-      if (ex.__pickedKey === key && ex.questions.length > 0) return;
-
-      if (isRunner && mode === "exam") {
-        ex.questions = pickBalanced(ex.fullQuestions, ex.officialCount);
-      } else if (isRunner) {
-        ex.questions = shuffle(ex.fullQuestions.map(shuffleOpts));
-      } else {
-        ex.questions = ex.fullQuestions.slice();
-      }
-      ex.__pickedKey = key;
-    });
+    list.forEach(function (ex) { normalizeOne(ex, false); });
     return list;
   }
 
+  function applySingle(ex) {
+    return normalizeOne(ex, true);
+  }
+
+  function resetRun() {
+    g.__AZHAR_PAGE_RUN_ID = newRunId();
+    committedThisRun = {};
+  }
+
+  g.AZHAR_V43_SHUFFLE = shuffle;
+  g.AZHAR_V43_SHUFFLE_OPTS = shuffleOpts;
+  g.AZHAR_V43_PICK_BALANCED = pickBalanced;
+  g.AZHAR_V43_NORMALIZE = normalizeList;
+  g.AZHAR_V43_APPLY_SINGLE = applySingle;
+  g.AZHAR_V43_NEW_RUN = resetRun;
+  // Backward-compatible aliases for lazy-db-loader.js and app.js
   g.AZHAR_V41_SHUFFLE = shuffle;
   g.AZHAR_V41_SHUFFLE_OPTS = shuffleOpts;
   g.AZHAR_V41_PICK_BALANCED = pickBalanced;
   g.AZHAR_V41_NORMALIZE = normalizeList;
   g.buildBalancedAzharQuestions = pickBalanced;
   g.AZHAR_NORMALIZE_EXAM_LIST = normalizeList;
+  g.AZHAR_APPLY_SINGLE_SPEC = applySingle;
 })();
-/*==/AZHAR_ENGINE_V41==*/
+/*==/AZHAR_ENGINE_V43==*/
