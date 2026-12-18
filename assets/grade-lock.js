@@ -142,7 +142,7 @@
     const meta = GRADE_BY_KEY[gradeKey];
     if (!meta) return;
     const activeNorm = normAr(meta.title);
-    document.querySelectorAll(".quick-links a, .quick-links button, .gh-topbar a, [class*='quick'] a, [class*='quick'] button").forEach((el) => {
+    document.querySelectorAll(".quick-links a, .quick-links button, .gh-topbar a, [class*='quick']:not(.hero-quick-chips):not(.quick-chip) a, [class*='quick']:not(.hero-quick-chips):not(.quick-chip) button").forEach((el) => {
       const txt = normAr(el.textContent);
       if (!txt) return;
       const mentionsOther = GRADES.some((g) => g.key !== gradeKey && g.aliases.some((a) => txt.includes(normAr(a))));
