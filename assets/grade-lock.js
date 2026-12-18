@@ -144,6 +144,7 @@
     if (!meta) return;
     const activeNorm = normAr(meta.title);
     document.querySelectorAll(".quick-links a, .quick-links button, .gh-topbar a, [class*='quick']:not(.hero-quick-chips):not(.quick-chip) a, [class*='quick']:not(.hero-quick-chips):not(.quick-chip) button").forEach((el) => {
+      if (el.closest && (el.closest("#azharGradeQuickSubjectsBar") || el.closest(".hero-quick-chips") || el.classList.contains("quick-chip"))) return;
       const txt = normAr(el.textContent);
       if (!txt) return;
       const mentionsOther = GRADES.some((g) => g.key !== gradeKey && g.aliases.some((a) => txt.includes(normAr(a))));
@@ -178,7 +179,7 @@
       });
       const cancelBtn = document.getElementById("azharCancelChangeGradeBtn");
       if (cancelBtn) cancelBtn.addEventListener("click", () => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return; isChangingGrade = false; renderHomeLockedHub(gradeKey); });
+      isChangingGrade = false; renderHomeLockedHub(gradeKey); });
       return;
     }
 
@@ -217,7 +218,7 @@
 
     const changeBtn = document.getElementById("azharChangeGradeHomeBtn");
     if (changeBtn) changeBtn.addEventListener("click", () => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return; isChangingGrade = true; renderHomeLockedHub(gradeKey); });
+      isChangingGrade = true; renderHomeLockedHub(gradeKey); });
   }
 
   function removeStaleAppUnlockBanner(mainContainer) {
@@ -271,8 +272,7 @@
     const drawer = document.getElementById("azharGlobalSwitchDrawer");
     if (toggleBtn && drawer) {
       toggleBtn.addEventListener("click", () => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return;
-        isChangingGrade = !isChangingGrade;
+      isChangingGrade = !isChangingGrade;
         drawer.style.display = isChangingGrade ? "block" : "none";
       });
     }
@@ -392,8 +392,7 @@
     const goExamsBtn = document.getElementById("heroGoExamsBtn");
     if (goExamsBtn) {
       goExamsBtn.addEventListener("click", (e) => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return;
-        e.preventDefault();
+      e.preventDefault();
         window.location.href = BASE + "exams.html?grade=" + encodeURIComponent(getActiveGrade());
       });
     }
@@ -401,15 +400,13 @@
     const goReviewBtn = document.getElementById("heroGoReviewBtn");
     if (goReviewBtn) {
       goReviewBtn.addEventListener("click", (e) => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return;
-        e.preventDefault();
+      e.preventDefault();
         window.location.href = BASE + "review.html?grade=" + encodeURIComponent(getActiveGrade());
       });
     }
 
     // Keep active grade intact if user hits "إعادة ضبط" on exams.html
     document.addEventListener("click", (e) => {
-      if (e.target && e.target.closest && e.target.closest('.hero-quick-chips')) return;
       const btn = e.target && e.target.closest ? e.target.closest("button") : null;
       if (!btn) return;
       const txt = (btn.textContent || "").trim();

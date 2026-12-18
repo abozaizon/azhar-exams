@@ -131,15 +131,21 @@
       </div>
     `;
 
-    bar.querySelectorAll("[data-quick-sub]").forEach((btn) => {
+        bar.querySelectorAll("[data-quick-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.getAttribute("data-quick-sub") || "";
-        if (searchInput) {
-          searchInput.value = searchInput.value === val ? "" : val;
-          searchInput.dispatchEvent(new Event("input", { bubbles: true }));
-          searchInput.dispatchEvent(new Event("change", { bubbles: true }));
+        const live = document.getElementById("filterSearch")
+          || document.querySelector("input[type='search']:not(#ghQuickSearch):not(#gh-lesson-search), input[placeholder*='مادة'], input[placeholder*='درس']");
+        if (live && live.getClientRects().length > 0) {
+          live.value = live.value === val ? "" : val;
+          live.dispatchEvent(new Event("input", { bubbles: true }));
+          live.dispatchEvent(new Event("change", { bubbles: true }));
+          renderGradeQuickSubjects(gradeKey);
+          try { live.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
+        } else {
+          const base = window.location.pathname.indexOf("/exams/") !== -1 ? "../" : "./";
+          window.location.href = base + "exams.html?grade=" + encodeURIComponent(gradeKey) + "&subject=" + encodeURIComponent(val);
         }
-        renderGradeQuickSubjects(gradeKey);
       });
     });
 
