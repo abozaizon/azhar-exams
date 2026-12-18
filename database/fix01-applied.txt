@@ -1,0 +1,6 @@
+{
+  "fix": "01-answer-positions",
+  "appliedAt": "2026-12-18T12:08:15",
+  "questionsReordered": 9338,
+  "backup": "backup-before-fix01-20261218-1208.zip"
+}
