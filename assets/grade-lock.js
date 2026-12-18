@@ -127,6 +127,7 @@
     document.querySelectorAll("a[href]").forEach((a) => {
       const href = a.getAttribute("href");
       if (!href || href.startsWith("#") || href.startsWith("http") || href.startsWith("mailto:")) return;
+      if (href.includes('subject=') || href.includes('lesson=')) return;
       const [pathPart, hashPart] = href.split("#");
       if (!targetPages.some((p) => pathPart.endsWith(p))) return;
       try {
