@@ -1,19 +1,22 @@
 /* ==========================================================================
-   شاشة التحميل الأولي لبنك الأسئلة (Loading Screen v1)
-   - لا تظهر إن اكتمل التحميل خلال مهلة قصيرة، فلا تكون هناك ومضة
-   - تظهر عند التأخر، وتُخفى تلقائيًا حين يكتمل التحميل الأولي
-   - عند التأخر الشديد: رسالة + زر "إعادة المحاولة"، ثم زر "المتابعة بدون انتظار"
-   - عند الفشل ولم تصل أي شريحة: رسالة خطأ مع زر "إعادة المحاولة"
+   شاشة التحميل الأولي لبنك الأسئلة (Loading Screen v2)
+   المراحل:
+   1) بطاقة وسط الشاشة عند التأخر (بعد 0.4 ثانية)
+   2) بعد 4 ثوانٍ: رسالة بطء + "إعادة المحاولة" + "متابعة بدون انتظار"
+   3) بعد 7 ثوانٍ: تتحول إلى شريط سفلي لا يحجب الصفحة، فيمكن التصفح
+   4) عند الفشل: رسالة خطأ مع "إعادة المحاولة" و"إخفاء"
+   5) إذا لم يكتمل التحميل بعد 20 ثانية: تُنهى المرحلة وتظهر الحالة المناسبة
+   تختفي الشاشة تلقائيًا عند اكتمال التحميل.
    يعتمد على الحدث azhar:bootstrapdone الذي يُطلقه lazy-db-loader.js.
-   ويمكن ضبط المهل قبل تحميل هذا الملف:
-     window.AZHAR_LOADING_CONFIG = { showDelay: 400, slowAfter: 6000, giveUpAfter: 25000 };
+   ضبط المهل قبل تحميل هذا الملف:
+     window.AZHAR_LOADING_CONFIG = { showDelay: 400, slowAfter: 4000, softAfter: 7000, hardStopAfter: 20000 };
    ========================================================================== */
 (function () {
   if (window.__AZHAR_LOADING_SCREEN__) return;
   window.__AZHAR_LOADING_SCREEN__ = true;
 
   var cfg = Object.assign(
-    { showDelay: 400, slowAfter: 6000, giveUpAfter: 25000 },
+    { showDelay: 400, slowAfter: 4000, softAfter: 7000, hardStopAfter: 20000 },
     window.AZHAR_LOADING_CONFIG || {}
   );
   var startedAt = Date.now();
@@ -21,8 +24,14 @@
   var clock = null;
   var timers = [];
   var done = false;
-  var wantSlow = false;
-  var wantGiveUp = false;
+  var mode = "card";      // card | soft | error | softerr
+  var slowShown = false;
+
+  var TITLE_LOADING = "جارٍ تحميل بنك الأسئلة";
+  var MSG_LOADING = "نُحضّر بيانات المادة، لحظات قليلة…";
+  var TITLE_SOFT = "ما زال التحميل مستمرًا";
+  var TITLE_ERROR = "تعذّر تحميل البيانات";
+  var MSG_ERROR = "تحقّق من اتصالك بالإنترنت، ثم أعد المحاولة.";
 
   var STYLE = [
     ".azh-ls{position:fixed;inset:0;z-index:2147483000;display:flex;align-items:center;justify-content:center;padding:20px;",
@@ -42,6 +51,18 @@
     ".azh-ls__btn:focus-visible{outline:3px solid var(--gold,#d4af37);outline-offset:2px}",
     ".azh-ls--err .azh-ls__spin{display:none}",
     ".azh-ls--err .azh-ls__title{color:var(--danger,#b02a37)}",
+    /* الشريط السفلي: لا يحجب الصفحة */
+    ".azh-ls--soft{align-items:flex-end;justify-content:center;padding:0 10px calc(10px + env(safe-area-inset-bottom,0px));background:transparent;pointer-events:none}",
+    ".azh-ls--soft .azh-ls__card{pointer-events:auto;display:flex;flex-wrap:wrap;align-items:center;gap:10px 12px;max-width:520px;width:100%;padding:10px 14px;text-align:start;border-radius:18px}",
+    ".azh-ls--soft .azh-ls__spin{width:22px;height:22px;margin:0;border-width:3px;flex:0 0 auto}",
+    ".azh-ls__txt{flex:1 1 170px;min-width:0}",
+    ".azh-ls--soft .azh-ls__title{margin:0;font-size:.92rem}",
+    ".azh-ls--soft .azh-ls__msg,.azh-ls--soft .azh-ls__slow{display:none}",
+    ".azh-ls--soft .azh-ls__time{margin:2px 0 0;font-size:.75rem}",
+    ".azh-ls--soft .azh-ls__actions{margin:0 0 0 auto;gap:6px;flex-wrap:nowrap;flex:0 0 auto}",
+    ".azh-ls--soft .azh-ls__btn{min-height:36px;padding:.35rem .75rem;font-size:.82rem}",
+    ".azh-ls--softerr .azh-ls__spin{display:none}",
+    ".azh-ls--softerr .azh-ls__title{color:var(--danger,#b02a37)}",
     "@media (prefers-reduced-motion:reduce){.azh-ls__spin{animation-duration:2.4s}}"
   ].join("\n");
 
@@ -78,9 +99,21 @@
 
   function applyState() {
     if (!overlay) return;
-    q(".azh-ls__slow").hidden = !wantSlow;
-    q("[data-act='retry']").hidden = !wantSlow;
-    q("[data-act='skip']").hidden = !wantGiveUp;
+    var soft = mode === "soft" || mode === "softerr";
+    var errorish = mode === "error" || mode === "softerr";
+    var card = mode === "card";
+
+    overlay.classList.toggle("azh-ls--soft", soft);
+    overlay.classList.toggle("azh-ls--softerr", mode === "softerr");
+    overlay.classList.toggle("azh-ls--err", errorish);
+
+    q(".azh-ls__title").textContent = errorish ? TITLE_ERROR : (soft ? TITLE_SOFT : TITLE_LOADING);
+    q(".azh-ls__msg").textContent = errorish ? MSG_ERROR : MSG_LOADING;
+    q(".azh-ls__slow").hidden = !(card && slowShown);
+    q("[data-act='skip']").hidden = !(card && slowShown);
+    q("[data-act='retry']").hidden = !((card && slowShown) || errorish || soft);
+    q("[data-act='close']").hidden = !(soft || errorish);
+    q(".azh-ls__time").hidden = mode === "error" || mode === "softerr";
   }
 
   function cancelTimers() {
@@ -98,23 +131,23 @@
     overlay.innerHTML =
       '<div class="azh-ls__card">' +
         '<div class="azh-ls__spin" aria-hidden="true"></div>' +
-        '<h2 class="azh-ls__title" role="status">جارٍ تحميل بنك الأسئلة</h2>' +
-        '<p class="azh-ls__msg">نُحضّر بيانات المادة، لحظات قليلة…</p>' +
-        '<p class="azh-ls__slow" hidden>الاتصال أبطأ من المعتاد، ما زلنا نحمّل البيانات.</p>' +
-        '<p class="azh-ls__time"></p>' +
+        '<div class="azh-ls__txt">' +
+          '<h2 class="azh-ls__title" role="status"></h2>' +
+          '<p class="azh-ls__msg"></p>' +
+          '<p class="azh-ls__slow" hidden>الاتصال أبطأ من المعتاد، ما زلنا نحمّل البيانات.</p>' +
+          '<p class="azh-ls__time"></p>' +
+        '</div>' +
         '<div class="azh-ls__actions">' +
           '<button type="button" class="azh-ls__btn" data-act="retry" hidden>إعادة المحاولة</button>' +
-          '<button type="button" class="azh-ls__btn azh-ls__btn--ghost" data-act="skip" hidden>المتابعة بدون انتظار</button>' +
+          '<button type="button" class="azh-ls__btn azh-ls__btn--ghost" data-act="skip" hidden>متابعة بدون انتظار</button>' +
+          '<button type="button" class="azh-ls__btn azh-ls__btn--ghost" data-act="close" hidden>إخفاء</button>' +
         '</div>' +
       '</div>';
     overlay.addEventListener("click", function (e) {
       var act = e.target && e.target.getAttribute && e.target.getAttribute("data-act");
       if (act === "retry") location.reload();
-      if (act === "skip") {
-        done = true;
-        cancelTimers();
-        hide();
-      }
+      if (act === "skip") enterSoft();
+      if (act === "close") dismiss();
     });
     document.body.appendChild(overlay);
     applyState();
@@ -140,20 +173,35 @@
     setTimeout(function () { el.remove(); }, 320);
   }
 
+  function dismiss() {
+    done = true;
+    cancelTimers();
+    hide();
+  }
+
+  function enterSlow() {
+    if (done) return;
+    slowShown = true;
+    applyState();
+  }
+
+  function enterSoft() {
+    if (done) return;
+    if (mode === "card") mode = "soft";
+    applyState();
+  }
+
   function showError() {
     whenBodyReady(function () {
       mount();
-      if (!overlay) return;
+      mode = (mode === "soft") ? "softerr" : "error";
+      applyState();
       clearInterval(clock);
       clock = null;
-      overlay.classList.add("azh-ls--err");
-      q(".azh-ls__title").textContent = "تعذّر تحميل البيانات";
-      q(".azh-ls__msg").textContent = "تحقّق من اتصالك بالإنترنت، ثم أعد المحاولة.";
-      q(".azh-ls__time").textContent = "";
-      q(".azh-ls__slow").hidden = true;
-      q("[data-act='skip']").hidden = true;
-      q("[data-act='retry']").hidden = false;
-      q("[data-act='retry']").focus();
+      if (mode === "error") {
+        var btn = q("[data-act='retry']");
+        if (btn) btn.focus();
+      }
     });
   }
 
@@ -171,18 +219,6 @@
     else showError();
   }
 
-  function enterSlow() {
-    if (done) return;
-    wantSlow = true;
-    applyState();
-  }
-
-  function enterGiveUp() {
-    if (done) return;
-    wantGiveUp = true;
-    applyState();
-  }
-
   window.addEventListener("azhar:bootstrapdone", finish);
 
   if (window.__AZHAR_DB_BOOT_DONE__) {
@@ -190,6 +226,7 @@
   } else {
     timers.push(setTimeout(show, cfg.showDelay));
     timers.push(setTimeout(enterSlow, cfg.slowAfter));
-    timers.push(setTimeout(enterGiveUp, cfg.giveUpAfter));
+    timers.push(setTimeout(enterSoft, cfg.softAfter));
+    timers.push(setTimeout(finish, cfg.hardStopAfter));
   }
 })();

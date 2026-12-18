@@ -174,12 +174,22 @@
     }
   }
 
+  function fetchWithTimeout(url, ms) {
+    if (typeof AbortController === "undefined") return fetch(url);
+    var ctrl = new AbortController();
+    var timer = setTimeout(function () { ctrl.abort(); }, ms || 12000);
+    return fetch(url, { signal: ctrl.signal }).then(
+      function (res) { clearTimeout(timer); return res; },
+      function (err) { clearTimeout(timer); throw err; }
+    );
+  }
+
   async function loadGradeChunk(gradeKey) {
     const key = resolveGradeAlias(gradeKey) || (ALL_KEYS.includes(gradeKey) ? gradeKey : "prep1");
     if (loadedChunks.has(key)) return true;
     if (inflight.has(key)) return inflight.get(key);
 
-    const p = fetch(`${BASE}database/grades/${key}.json`)
+    const p = fetchWithTimeout(`${BASE}database/grades/${key}.json`)
       .then((res) => {
         if (!res.ok) throw new Error("Chunk HTTP " + res.status);
         return res.json();
@@ -210,7 +220,7 @@
     let targetKey = detectSavedGradeKey();
 
     try {
-      const res = await fetch(`${BASE}database/grades/grades-index.json`);
+      const res = await fetchWithTimeout(`${BASE}database/grades/grades-index.json`, 5000);
       if (res.ok) {
         const idx = await res.json();
         window.AZHAR_GRADES_INDEX = idx;
