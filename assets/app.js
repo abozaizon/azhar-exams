@@ -1227,7 +1227,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     document.body.classList.add("exam-focus-active");
 
     // تفعيل التحذير عند الخروج فقط في الامتحان الرسمي وبعد أن يجيب الطالب على سؤال واحد على الأقل
-    window.addEventListener("beforeunload", function (e) {
+    window.addEventListener("beforeunload", function (e) { if (window.__AZHAR_SKIP_BEFOREUNLOAD) return;
       if (!isOfficialExam || examSubmitted) return;
       const hasAnswers = document.querySelector(".option-btn.selected, .option-btn[aria-pressed='true'], input[type='radio']:checked");
       if (!hasAnswers) return;
