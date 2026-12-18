@@ -130,6 +130,8 @@
         };
       }
       grouped[key].questions.push({
+        lessonId: q["الدرس_id"] || q.lessonId || q.lesson_id || "",
+        lesson: les["اسم_الدرس"] || les["العنوان"] || les.title || q["الدرس"] || q.lesson || "",
         id: q.id,
         type: q["نوع_السؤال"] || q.type || "mcq",
         q: q["نص_السؤال"] || q.q || "",
@@ -302,40 +304,11 @@
   }
 
   function applyOfficialBlueprintIfExamMode() {
-    const isRunner = /runner\.html/i.test(window.location.pathname);
-    const params = new URLSearchParams(window.location.search);
-    if (!isRunner || params.get("mode") !== "exam") return;
-
-    const examParam = params.get("exam") || params.get("id") || "";
-    const exam = window.AZHAR_FIND_EXAM ? window.AZHAR_FIND_EXAM(examParam) : null;
-    if (!exam || !Array.isArray(exam.questions) || exam.__blueprintApplied) return;
-
-    const spec = STAGE_SPECS[exam.gradeKey] || { count: 20, durationMin: 90 };
-    const dbExams = (window.AZHAR_RELATIONAL_DB && Array.isArray(window.AZHAR_RELATIONAL_DB.exams))
-      ? window.AZHAR_RELATIONAL_DB.exams
-      : [];
-    const matchedDbSpec = dbExams.find((row) =>
-      row && ((row["الصف"] && exam.grade && exam.grade.includes(row["الصف"])) || (row["المرحلة"] && exam.stage && exam.stage.includes(row["المرحلة"])))
-    );
-
-    const targetCount = Number((matchedDbSpec && matchedDbSpec["عدد_الأسئلة"]) || spec.count);
-    const targetMins = Number((matchedDbSpec && matchedDbSpec["الزمن_بالدقائق"]) || spec.durationMin);
-
-    if (exam.questions.length > targetCount) {
-      // سحب عينة متوازنة من كامل وحدات المنهج مع الحفاظ على التوزيع النسبي
-      const step = exam.questions.length / targetCount;
-      const picked = [];
-      for (let i = 0; i < targetCount; i++) {
-        const idx = Math.min(exam.questions.length - 1, Math.floor(i * step));
-        picked.push(shuffleOptionsSafely(exam.questions[idx]));
-      }
-      exam.questions = picked;
-    } else {
-      exam.questions = exam.questions.map(shuffleOptionsSafely);
+    var isRunner = /runner\.html/i.test(window.location.pathname || "");
+    if (!isRunner) return;
+    if (typeof window.AZHAR_V41_NORMALIZE === "function" && Array.isArray(window.EXAMS_DATA)) {
+      window.AZHAR_V41_NORMALIZE(window.EXAMS_DATA);
     }
-
-    exam.durationMin = targetMins;
-    exam.__blueprintApplied = true;
   }
 
   if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
