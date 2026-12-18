@@ -1,3 +1,7 @@
+/*==SVG==*/
+window.__SVG54="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 230\" style=\"max-width:320px;width:100%;height:auto;display:block;margin:10px auto;background:#f8fafc;border:1px solid #d9e2ec;border-radius:10px\" dir=\"ltr\"><line x1=\"30\" y1=\"40\" x2=\"290\" y2=\"40\" stroke=\"#0f5c4c\" stroke-width=\"2.5\"/><line x1=\"30\" y1=\"200\" x2=\"290\" y2=\"200\" stroke=\"#0f5c4c\" stroke-width=\"2.5\"/><polyline points=\"208,35 215,40 208,45\" fill=\"none\" stroke=\"#0f5c4c\" stroke-width=\"2\"/><polyline points=\"216,35 223,40 216,45\" fill=\"none\" stroke=\"#0f5c4c\" stroke-width=\"2\"/><polyline points=\"208,195 215,200 208,205\" fill=\"none\" stroke=\"#0f5c4c\" stroke-width=\"2\"/><polyline points=\"216,195 223,200 216,205\" fill=\"none\" stroke=\"#0f5c4c\" stroke-width=\"2\"/><polyline points=\"70,40 149,134 70,200\" fill=\"none\" stroke=\"#1d4ed8\" stroke-width=\"2.5\"/><path d=\"M 96 40 A 26 26 0 0 1 86.7 59.9\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><path d=\"M 96 200 A 26 26 0 0 0 89.9 183.3\" fill=\"none\" stroke=\"#dc2626\" stroke-width=\"1.8\"/><path d=\"M 136.1 118.7 A 20 20 0 0 0 133.7 146.8\" fill=\"none\" stroke=\"#0f5c4c\" stroke-width=\"1.8\"/><circle cx=\"70\" cy=\"40\" r=\"3.5\" fill=\"#0f5c4c\"/><circle cx=\"270\" cy=\"40\" r=\"3.5\" fill=\"#0f5c4c\"/><circle cx=\"70\" cy=\"200\" r=\"3.5\" fill=\"#0f5c4c\"/><circle cx=\"270\" cy=\"200\" r=\"3.5\" fill=\"#0f5c4c\"/><circle cx=\"149\" cy=\"134\" r=\"3.5\" fill=\"#1d4ed8\"/><text x=\"58\" y=\"30\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#132238\">A</text><text x=\"265\" y=\"30\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#132238\">B</text><text x=\"58\" y=\"220\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#132238\">C</text><text x=\"265\" y=\"220\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#132238\">D</text><text x=\"159\" y=\"139\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#1d4ed8\">E</text><text x=\"103\" y=\"57\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">50°</text><text x=\"103\" y=\"189\" font-family=\"sans-serif\" font-size=\"12\" font-weight=\"700\" fill=\"#dc2626\">40°</text><text x=\"115\" y=\"139\" font-family=\"sans-serif\" font-size=\"14\" font-weight=\"700\" fill=\"#0f5c4c\">?</text></svg>";
+window.renderAzharQSvg=function(q){if(!q)return '';var w=function(s){return '<div class="azhar-q-svg" style="display:block;flex-basis:100%;margin:.65rem auto;text-align:center">'+s+'</div>';};if(typeof q.svg==='string'&&/^<svg/.test(q.svg.trim()))return w(q.svg);var t=String(q.q||q['نص_السؤال']||'');return(q.id==='QST-M1-MTH-054'||(t.indexOf('AB // CD')>-1&&t.indexOf('50°')>-1))?w(window.__SVG54):'';};
+/*==/SVG==*/
 /* === AZHAR_MATH_LTR_V33 === */
 window.formatAzharMath = function (raw) {
   const s = String(raw == null ? "" : raw);
@@ -773,7 +777,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               <div class="card" style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
                   <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
-                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}
+                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
                   </h3>
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
@@ -803,7 +807,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                 <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
                   <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span>
                   <span class="badge badge-track" style="margin-inline-end:0.35rem;">سؤال مقالي</span>
-                  ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}
+                  ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
                 </h3>
                 <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
               </div>
@@ -981,7 +985,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               : (q.modelAnswer || "");
             return `
               <div style="padding:0.75rem 0; border-top:1px solid var(--border);">
-                <div style="font-weight:700; margin-bottom:0.35rem;">${(i + 1).toLocaleString("en-US")}. ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}</div>
+                <div style="font-weight:700; margin-bottom:0.35rem;">${(i + 1).toLocaleString("en-US")}. ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}</div>
                 <div style="color:#198754; font-weight:800; font-size:0.92rem;">✅ الإجابة الصحيحة: ${esc(correctText)}</div>
                 <div style="color:var(--text-muted); font-size:0.88rem; margin-top:0.2rem;">💡 التعليل: ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>
               </div>
