@@ -424,3 +424,91 @@
     setTimeout(syncEverything, 700);
   });
 })();
+
+/*==AZHAR_RUNNER_GRADE_FIX_V42==*/
+(function () {
+  if (typeof window === "undefined") return;
+  var pathNorm = (window.location.pathname || "").replace(/\\/g, "/");
+  if (!/runner\.html/i.test(pathNorm)) return;
+
+  var BASE = pathNorm.indexOf("/exams/") !== -1 ? "../" : "./";
+
+  function findCurrentExam() {
+    var sp = new URLSearchParams(window.location.search || "");
+    var rawId = sp.get("exam") || sp.get("id") || "";
+    if (!rawId || !Array.isArray(window.EXAMS_DATA)) return null;
+    var clean = rawId.replace(/^EXM-/i, "");
+    for (var i = 0; i < window.EXAMS_DATA.length; i++) {
+      var ex = window.EXAMS_DATA[i];
+      if (!ex) continue;
+      if (ex.id === rawId || ex.id === clean || String(ex.id || "").replace(/^EXM-/i, "") === clean) return ex;
+    }
+    return null;
+  }
+
+  function showExamGradeNotice() {
+    var banner = document.getElementById("azharGlobalActiveGradeBanner");
+    if (!banner || !window.AzharGradeLock) return;
+    var ex = findCurrentExam();
+    var activeKey = window.AzharGradeLock.getGrade();
+    var note = document.getElementById("azharRunnerGradeMismatchNote");
+    if (ex && ex.gradeKey && ex.gradeKey !== activeKey) {
+      var exMeta = window.AzharGradeLock.getMeta(ex.gradeKey);
+      var activeMeta = window.AzharGradeLock.getMeta(activeKey);
+      if (!note) {
+        note = document.createElement("div");
+        note.id = "azharRunnerGradeMismatchNote";
+        note.style.cssText = "margin-top:0.55rem; padding:0.5rem 0.7rem; border-radius:8px; background:rgba(245,158,11,0.14); border:1px solid rgba(245,158,11,0.5); font-size:0.84rem; font-weight:700; display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.45rem;";
+        banner.appendChild(note);
+      }
+      note.innerHTML = "";
+      var span = document.createElement("span");
+      span.textContent = "الامتحان المفتوح يتبع «" + (exMeta && exMeta.title ? exMeta.title : ex.gradeKey) + "» بينما الصف المفعّل هو «" + (activeMeta && activeMeta.title ? activeMeta.title : activeKey) + "».";
+      var link = document.createElement("a");
+      link.href = BASE + "exams.html?grade=" + encodeURIComponent(activeKey) + "&v=42";
+      link.className = "btn btn-primary btn-sm";
+      link.textContent = "فتح اختبارات " + (activeMeta && activeMeta.title ? activeMeta.title : "الصف المفعّل");
+      link.addEventListener("click", function () {
+        window.__AZHAR_SKIP_BEFOREUNLOAD = true;
+        window.onbeforeunload = null;
+      });
+      note.appendChild(span);
+      note.appendChild(link);
+    } else if (note) {
+      note.remove();
+    }
+  }
+
+  if (window.AzharGradeLock && typeof window.AzharGradeLock.setGrade === "function" && !window.AzharGradeLock.__runnerV42) {
+    var origSet = window.AzharGradeLock.setGrade;
+    window.AzharGradeLock.setGrade = function (newKey) {
+      var targetMeta = window.AzharGradeLock.getMeta(newKey);
+      var ex = findCurrentExam();
+      var currentExamKey = ex && ex.gradeKey ? ex.gradeKey : "";
+      if (currentExamKey && newKey === currentExamKey) {
+        var drawer = document.getElementById("azharGlobalSwitchDrawer");
+        if (drawer) drawer.style.display = "none";
+        var res = origSet.apply(this, arguments);
+        setTimeout(showExamGradeNotice, 50);
+        return res;
+      }
+      var label = targetMeta && targetMeta.title ? targetMeta.title : newKey;
+      var ok = window.confirm("سيتم الخروج من الامتحان الحالي والانتقال إلى اختبارات «" + label + "». هل تريد المتابعة؟");
+      if (!ok) return;
+      origSet.apply(this, arguments);
+      window.__AZHAR_SKIP_BEFOREUNLOAD = true;
+      window.onbeforeunload = null;
+      window.location.href = BASE + "exams.html?grade=" + encodeURIComponent(window.AzharGradeLock.getGrade()) + "&v=42";
+    };
+    window.AzharGradeLock.__runnerV42 = true;
+  }
+
+  document.addEventListener("DOMContentLoaded", function () {
+    setTimeout(showExamGradeNotice, 250);
+    setTimeout(showExamGradeNotice, 900);
+  });
+  window.addEventListener("azhar:dbloaded", function () {
+    setTimeout(showExamGradeNotice, 100);
+  });
+})();
+/*==/AZHAR_RUNNER_GRADE_FIX_V42==*/
