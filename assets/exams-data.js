@@ -651,39 +651,37 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
     var pickedByLesson = {};
     var pickedCount = 0;
 
-    while (pickedCount < targetCount) {
-      var progressed = false;
-      for (var i = 0; i < keys.length && pickedCount < targetCount; i++) {
-        var lk = keys[i];
-        var b = buckets[lk];
-        var order = [0, 1, 2].sort(function (a, c) {
-          var pa = prioOf(b[a]), pc = prioOf(b[c]);
-          if (pa !== pc) return pc - pa;
-          return (quotas[c] - got[c]) - (quotas[a] - got[a]);
-        });
-        for (var r = 0; r < 3; r++) {
-          var t = order[r];
-          if (b[t].length > 0) {
-            if (!pickedByLesson[lk]) pickedByLesson[lk] = [];
-            pickedByLesson[lk].push(b[t].pop());
-            got[t]++;
-            pickedCount++;
-            progressed = true;
-            break;
-          }
+    // 3 strict priority passes: 2=unseen, 1=seenNotLast, 0=lastUsed
+    for (var minPrio = 2; minPrio >= 0 && pickedCount < targetCount; minPrio--) {
+      while (pickedCount < targetCount) {
+        var progressed = false;
+        for (var i = 0; i < keys.length && pickedCount < targetCount; i++) {
+          var lk = keys[i];
+          var b = buckets[lk];
+          var cand = [0, 1, 2].filter(function (t) { return prioOf(b[t]) === minPrio; });
+          if (!cand.length) continue;
+          cand.sort(function (a, c) {
+            return (quotas[c] - got[c]) - (quotas[a] - got[a]);
+          });
+          var ch = cand[0];
+          if (!pickedByLesson[lk]) pickedByLesson[lk] = [];
+          pickedByLesson[lk].push(b[ch].pop());
+          got[ch]++;
+          pickedCount++;
+          progressed = true;
         }
+        if (!progressed) break;
       }
-      if (!progressed) break;
     }
 
-    // Reorder topics according to shuffled keys (first topic guaranteed different when >1 topic)
+    var usedKeys = keys.filter(function (lk) { return pickedByLesson[lk] && pickedByLesson[lk].length > 0; });
+    if (usedKeys.length > 1 && hist.lastFirstLesson && usedKeys[0] === hist.lastFirstLesson) {
+      var swIdx = 1 + Math.floor(Math.random() * (usedKeys.length - 1));
+      var tmpK = usedKeys[0]; usedKeys[0] = usedKeys[swIdx]; usedKeys[swIdx] = tmpK;
+    }
     var ordered = [];
-    var usedKeys = [];
-    keys.forEach(function (lk) {
-      if (pickedByLesson[lk] && pickedByLesson[lk].length) {
-        usedKeys.push(lk);
-        ordered = ordered.concat(shuffle(pickedByLesson[lk]).map(shuffleOpts));
-      }
+    usedKeys.forEach(function (lk) {
+      ordered = ordered.concat(shuffle(pickedByLesson[lk]).map(shuffleOpts));
     });
 
     return {

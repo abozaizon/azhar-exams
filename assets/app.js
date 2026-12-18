@@ -926,9 +926,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       const retryBtn = document.getElementById("retryQuizBtn");
       if (retryBtn) {
         retryBtn.addEventListener("click", () => {
-          userAnswers.fill(null);
-          submitted = false;
-          renderQuiz();
+          window.__AZHAR_SKIP_BEFOREUNLOAD = true;
+      window.onbeforeunload = null;
+      window.location.reload();
         });
       }
       const shareBtn = document.getElementById("shareExamBtn");
