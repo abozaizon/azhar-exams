@@ -442,50 +442,53 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
   }
 })();
 
-/*==BAL_M1_V38==*/
+/*==BAL_MATH_V40==*/
 (function(){
   if (typeof window === "undefined") return;
-  window.AZHAR_BALANCE_MATH_M1 = function(questions, targetCount) {
+  window.AZHAR_BALANCE_MATH_ALL = function(questions, targetCount) {
     if (!Array.isArray(questions) || questions.length <= targetCount) return questions;
-    var groups = { "LES-M1-MTH-01": [], "LES-M1-MTH-02": [], "LES-M1-MTH-03": [] };
-    var other = [];
+    var groups = {}, order = [];
     questions.forEach(function(q){
-      var lid = (q && (q.lessonId || q.lesson_id || q["الدرس_id"])) || "";
-      if (groups[lid]) groups[lid].push(q);
-      else other.push(q);
+      var lid = String((q && (q.lessonId || q.lesson_id || q["الدرس_id"])) || "__none__");
+      if (!groups[lid]) { groups[lid] = []; order.push(lid); }
+      groups[lid].push(q);
     });
-    if (groups["LES-M1-MTH-01"].length < 6 || groups["LES-M1-MTH-02"].length < 6 || groups["LES-M1-MTH-03"].length < 6) {
-      return questions.slice(0, targetCount);
-    }
+    if (order.length <= 1) return questions.slice(0, targetCount);
+    var per = Math.floor(targetCount / order.length);
+    var rem = targetCount % order.length;
     var picked = [];
-    ["LES-M1-MTH-01", "LES-M1-MTH-02", "LES-M1-MTH-03"].forEach(function(k){
+    order.forEach(function(k, idx){
       var arr = groups[k];
-      var step = arr.length / 6;
-      for (var i = 0; i < 6; i++) {
+      var take = Math.min(arr.length, per + (idx < rem ? 1 : 0));
+      var step = arr.length / Math.max(1, take);
+      for (var i = 0; i < take; i++) {
         picked.push(arr[Math.min(arr.length - 1, Math.floor(i * step))]);
       }
     });
     return picked.slice(0, targetCount);
   };
   var origReg = window.AZHAR_REGISTER_BANK;
-  if (typeof origReg === "function" && !origReg.__balM1V38) {
+  if (typeof origReg === "function" && !origReg.__balMathV40) {
     var wrapped = function() {
       var res = origReg.apply(this, arguments);
       var isExam = /runner\.html/i.test(location.pathname) && new URLSearchParams(location.search).get("mode") === "exam";
       if (isExam && Array.isArray(window.EXAMS_DATA)) {
         window.EXAMS_DATA.forEach(function(ex){
-          if (ex && (ex.id === "rel-SUB-M1-MTH" || (ex.subject && ex.subject.indexOf("الرياضيات") > -1 && ex.gradeKey === "prep1"))) {
-            if (!ex.__balM1Applied && Array.isArray(ex.questions) && ex.questions.length > 18) {
-              ex.questions = window.AZHAR_BALANCE_MATH_M1(ex.questions, 18);
-              ex.__balM1Applied = true;
-            }
+          if (!ex || ex.__balMathApplied || !Array.isArray(ex.questions)) return;
+          var isMath = /MTH|MATH|AMH|PMH/i.test(String(ex.id || "")) || /رياضيات|math/i.test(String(ex.subject || ""));
+          if (!isMath) return;
+          var g = String(ex.gradeKey || "");
+          var target = /^prim[1-3]$/.test(g) ? 15 : (/^prim[4-6]$/.test(g) ? 16 : (/^prep[1-2]$/.test(g) ? 18 : 20));
+          if (ex.questions.length > target) {
+            ex.questions = window.AZHAR_BALANCE_MATH_ALL(ex.questions, target);
+            ex.__balMathApplied = true;
           }
         });
       }
       return res;
     };
-    wrapped.__balM1V38 = true;
+    wrapped.__balMathV40 = true;
     window.AZHAR_REGISTER_BANK = wrapped;
   }
 })();
-/*==/BAL_M1_V38==*/
+/*==/BAL_MATH_V40==*/
