@@ -1,4 +1,3 @@
 User-agent: *
 Allow: /
-
 Sitemap: https://abozaizon.github.io/azhar-exams/sitemap.xml
