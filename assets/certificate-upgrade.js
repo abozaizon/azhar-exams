@@ -64,14 +64,14 @@
     document.body.classList.remove("print-exam-only");
     document.body.classList.add("print-cert-only");
     window.print();
-    setTimeout(cleanupPrintClasses, 1000);
+    if (window.__azPrintFn) window.removeEventListener("afterprint", window.__azPrintFn); window.__azPrintFn = () => { clearTimeout(window.__azPrintT); cleanupPrintClasses(); }; window.addEventListener("afterprint", window.__azPrintFn, { once: true }); clearTimeout(window.__azPrintT); window.__azPrintT = setTimeout(window.__azPrintFn, 30000);
   }
 
   function printExamOnly() {
     document.body.classList.remove("print-cert-only");
     document.body.classList.add("print-exam-only");
     window.print();
-    setTimeout(cleanupPrintClasses, 1000);
+    if (window.__azPrintFn) window.removeEventListener("afterprint", window.__azPrintFn); window.__azPrintFn = () => { clearTimeout(window.__azPrintT); cleanupPrintClasses(); }; window.addEventListener("afterprint", window.__azPrintFn, { once: true }); clearTimeout(window.__azPrintT); window.__azPrintT = setTimeout(window.__azPrintFn, 30000);
   }
 
   function parseCertData(box) {
