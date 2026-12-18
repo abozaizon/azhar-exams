@@ -6,3 +6,6 @@ __pycache__/
 _azhar_upgrade_staging/
 _tmp_*/
 Thumbs.db
+
+classify_sec1.py
+other_questions.txt
