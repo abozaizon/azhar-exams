@@ -441,3 +441,51 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
     window.AZHAR_REGISTER_BANK.__wrappedV23 = true;
   }
 })();
+
+/*==BAL_M1_V38==*/
+(function(){
+  if (typeof window === "undefined") return;
+  window.AZHAR_BALANCE_MATH_M1 = function(questions, targetCount) {
+    if (!Array.isArray(questions) || questions.length <= targetCount) return questions;
+    var groups = { "LES-M1-MTH-01": [], "LES-M1-MTH-02": [], "LES-M1-MTH-03": [] };
+    var other = [];
+    questions.forEach(function(q){
+      var lid = (q && (q.lessonId || q.lesson_id || q["الدرس_id"])) || "";
+      if (groups[lid]) groups[lid].push(q);
+      else other.push(q);
+    });
+    if (groups["LES-M1-MTH-01"].length < 6 || groups["LES-M1-MTH-02"].length < 6 || groups["LES-M1-MTH-03"].length < 6) {
+      return questions.slice(0, targetCount);
+    }
+    var picked = [];
+    ["LES-M1-MTH-01", "LES-M1-MTH-02", "LES-M1-MTH-03"].forEach(function(k){
+      var arr = groups[k];
+      var step = arr.length / 6;
+      for (var i = 0; i < 6; i++) {
+        picked.push(arr[Math.min(arr.length - 1, Math.floor(i * step))]);
+      }
+    });
+    return picked.slice(0, targetCount);
+  };
+  var origReg = window.AZHAR_REGISTER_BANK;
+  if (typeof origReg === "function" && !origReg.__balM1V38) {
+    var wrapped = function() {
+      var res = origReg.apply(this, arguments);
+      var isExam = /runner\.html/i.test(location.pathname) && new URLSearchParams(location.search).get("mode") === "exam";
+      if (isExam && Array.isArray(window.EXAMS_DATA)) {
+        window.EXAMS_DATA.forEach(function(ex){
+          if (ex && (ex.id === "rel-SUB-M1-MTH" || (ex.subject && ex.subject.indexOf("الرياضيات") > -1 && ex.gradeKey === "prep1"))) {
+            if (!ex.__balM1Applied && Array.isArray(ex.questions) && ex.questions.length > 18) {
+              ex.questions = window.AZHAR_BALANCE_MATH_M1(ex.questions, 18);
+              ex.__balM1Applied = true;
+            }
+          }
+        });
+      }
+      return res;
+    };
+    wrapped.__balM1V38 = true;
+    window.AZHAR_REGISTER_BANK = wrapped;
+  }
+})();
+/*==/BAL_M1_V38==*/
