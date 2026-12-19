@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-seo-202612181920";
+const CACHE_NAME = "azhar-exams-seo-fix-20261219";
 const CORE_ASSETS = [
   "./assets/loading-screen.js",
   "./",
