@@ -4,7 +4,7 @@
 
 ## أبرز الإضافات والتحسينات في هذه الحزمة
 1. **إضافة المرحلة الابتدائية الأزهرية كاملة (الصفوف 1–6 ابتدائي):**
-   - ملفات بنوك مستقلة: `assets/bank/prim1.js` إلى `assets/bank/prim6.js` مع مراعاة إلغاء كتب «اكتشف» للصفوف 1–3 ابتدائي في خطة 2026/2027.
+   - بيانات الصفوف في `database/grades/prim1.json` إلى `database/grades/prim6.json`، وتُحمَّل عند الطلب عبر `assets/lazy-db-loader.js`، مع مراعاة إلغاء كتب «اكتشف» للصفوف 1–3 ابتدائي في خطة 2026/2027.
 2. **قاعدة الأسئلة العلائقية الموحدة (5 جداول مترابطة):**
    - متوفرة بصيغ: `assets/azhar-relational-db.js`، `database/azhar_relational_db.json`، `database/schema.sql`، و`database/azhar_questions_bank_2027.csv`.
    - الجداول الخمسة: **الصفوف (`grades`)**، **المواد (`subjects`)**، **الدروس/الوحدات (`lessons`)**، **الأسئلة (`questions`)**، **الاختبارات/النماذج (`exams`)**.
