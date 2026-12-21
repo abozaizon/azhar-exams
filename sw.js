@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-seo-fix-20261219-cf-v3";
+const CACHE_NAME = "azhar-exams-seo-fix-20261219-cf-v4";
 const CORE_ASSETS = [
   "./assets/loading-screen.js",
   "./",
@@ -45,10 +45,39 @@ const CORE_ASSETS = [
   "./assets/icon-512.png"
 ];
 
+async function toCleanCacheResponse(res) {
+  if (!res || !res.redirected) return res;
+  const headers = new Headers(res.headers);
+  headers.delete("content-encoding");
+  headers.delete("content-length");
+  const body = await res.blob();
+  return new Response(body, {
+    status: res.status,
+    statusText: res.statusText,
+    headers
+  });
+}
+
+async function cacheCoreAsset(cache, rawUrl) {
+  try {
+    const res = await fetch(rawUrl, { cache: "no-cache" });
+    if (!res || res.status !== 200 || res.type !== "basic") return;
+    if (res.redirected && res.url && new URL(res.url).origin !== self.location.origin) return;
+    const cleanRes = await toCleanCacheResponse(res);
+    const targetUrl = res.redirected && res.url ? res.url : rawUrl;
+    if (targetUrl !== rawUrl) {
+      await cache.put(targetUrl, cleanRes.clone());
+      await cache.put(rawUrl, cleanRes);
+    } else {
+      await cache.put(rawUrl, cleanRes);
+    }
+  } catch (e) {}
+}
+
 self.addEventListener("install", (event) => {
   event.waitUntil(
     caches.open(CACHE_NAME)
-      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cache.add(url))))
+      .then((cache) => Promise.allSettled(CORE_ASSETS.map((url) => cacheCoreAsset(cache, url))))
       .then(() => self.skipWaiting())
   );
 });
@@ -65,6 +94,7 @@ self.addEventListener("fetch", (event) => {
   const req = event.request;
   if (req.method !== "GET") return;
   const url = new URL(req.url);
+  if (url.protocol !== "http:" && url.protocol !== "https:") return;
 
   if (
     url.hostname.includes("script.google.com") ||
@@ -77,12 +107,33 @@ self.addEventListener("fetch", (event) => {
   event.respondWith(
     fetch(req)
       .then((res) => {
-        if (res && res.status === 200 && url.origin === self.location.origin) {
+        if (
+          res &&
+          res.status === 200 &&
+          !res.redirected &&
+          res.type === "basic" &&
+          url.origin === self.location.origin
+        ) {
           const copy = res.clone();
           caches.open(CACHE_NAME).then((cache) => cache.put(req, copy));
         }
         return res;
       })
-      .catch(() => caches.match(req).then((cached) => cached || Response.error()))
+      .catch(async () => {
+        const exact = await caches.match(req);
+        if (exact) return exact;
+        if (req.mode === "navigate" && url.origin === self.location.origin) {
+          const byPath = await caches.match(url.pathname, { ignoreSearch: true });
+          if (byPath) return byPath;
+          const cleanPath = url.pathname.replace(/\/index\.html$/, "/").replace(/\.html$/, "");
+          if (cleanPath && cleanPath !== url.pathname) {
+            const byClean = await caches.match(cleanPath, { ignoreSearch: true });
+            if (byClean) return byClean;
+          }
+          const home = await caches.match("./");
+          if (home) return home;
+        }
+        return Response.error();
+      })
   );
 });
