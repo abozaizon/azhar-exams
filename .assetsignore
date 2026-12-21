@@ -1,0 +1,17 @@
+/.git
+/.github
+/.devcontainer
+/node_modules
+/__pycache__
+/*.zip
+/*.py
+/*.sh
+/wrangler.jsonc
+/README.md
+/.gitignore
+/.nojekyll
+/.assetsignore
+/_headers
+/_redirects
+/_worker.js
+**/.DS_Store
