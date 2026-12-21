@@ -1,8 +1,12 @@
 /.git
 /.github
 /.devcontainer
+/google-apps-script
+/scripts
 /node_modules
 /__pycache__
+/database/schema.sql
+/database/v7-audit-report.md
 /*.zip
 /*.py
 /*.sh
