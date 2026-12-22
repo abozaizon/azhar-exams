@@ -702,12 +702,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       if (mode !== "exam") {
         exam.questions = bank.slice();
       } else {
-        const g = String(exam.gradeKey || gradeKey || "");
-        let count = 20;
-        if (/^prim[1-3]$/.test(g)) count = 15;
-        else if (/^prim[4-6]$/.test(g)) count = 16;
-        else if (/^prep[1-2]$/.test(g)) count = 18;
-        count = Math.min(count, bank.length);
+        const spec = typeof window.getAzharOfficialSpec === "function"
+          ? window.getAzharOfficialSpec(exam)
+          : { officialCount: 20 };
+        const count = Math.min(spec.officialCount, bank.length);
         exam.officialCount = count;
         exam.questions = typeof window.buildBalancedAzharQuestions === "function"
           ? window.buildBalancedAzharQuestions(bank, count)
