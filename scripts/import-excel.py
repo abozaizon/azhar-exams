@@ -1,10 +1,11 @@
 #!/usr/bin/env python3
 """
-استيراد أسئلة بصيغة Excel (.xls / .xlsx) أو CSV وتوليد قالب جاهز:
+استيراد أسئلة بصيغة Excel (.xls / .xlsx) أو CSV وتوليد قالب متوافق مع scripts/add-questions.py:
   python3 scripts/import-excel.py --make-template
   python3 scripts/import-excel.py database/additions/questions.xls --dry-run
   python3 scripts/import-excel.py database/additions/questions.xlsx --apply
 """
+import ast
 import csv
 import datetime
 import json
@@ -48,6 +49,50 @@ def cell_to_str(val):
         return str(int(val)) if val.is_integer() else str(val).strip()
     return str(val).strip()
 
+def _preserve_order(vals, preferred):
+    val_set = set(vals)
+    ordered = [x for x in preferred if x in val_set]
+    ordered.extend(sorted(val_set - set(ordered)))
+    return ordered
+
+def load_add_rules():
+    """قراءة VALID_TYPES وVALID_BLOOM وVALID_DIFF مباشرة من scripts/add-questions.py."""
+    rules = {
+        "types": ["اختيار من متعدد", "صواب وخطأ", "أكمل", "توصيل", "ترتيب", "مقالي"],
+        "bloom": ["تذكر", "فهم", "تطبيق", "تحليل", "تقويم"],
+        "diff": ["متوسط", "جيد", "متميز"],
+    }
+    if not ADD_SCRIPT.is_file():
+        return rules
+    try:
+        tree = ast.parse(ADD_SCRIPT.read_text(encoding="utf-8"))
+    except Exception:
+        return rules
+    mapping = {"VALID_TYPES": "types", "VALID_BLOOM": "bloom", "VALID_DIFF": "diff"}
+    for node in tree.body:
+        if isinstance(node, ast.Assign):
+            for target in node.targets:
+                if isinstance(target, ast.Name) and target.id in mapping:
+                    try:
+                        val = ast.literal_eval(node.value)
+                        if isinstance(val, (set, list, tuple)) and val:
+                            rules[mapping[target.id]] = [str(x) for x in val]
+                    except Exception:
+                        pass
+    rules["types"] = _preserve_order(
+        rules["types"],
+        ["اختيار من متعدد", "صواب وخطأ", "أكمل", "توصيل", "ترتيب", "مقالي", "مقالي قصير"]
+    )
+    rules["bloom"] = _preserve_order(
+        rules["bloom"],
+        ["تذكر", "فهم", "تطبيق", "تحليل", "تقويم"]
+    )
+    rules["diff"] = _preserve_order(
+        rules["diff"],
+        ["متوسط", "جيد", "متميز"]
+    )
+    return rules
+
 def load_db():
     if JSON_DB_PATH.is_file():
         return json.loads(JSON_DB_PATH.read_text(encoding="utf-8-sig"))
@@ -60,14 +105,27 @@ def load_db():
         return db
     raise SystemExit("لم يُعثر على database/azhar_relational_db.json ولا assets/azhar-relational-db.js")
 
-def normalize_type(raw_t):
+def normalize_type(raw_t, valid_types):
     t = str(raw_t or "اختيار من متعدد").strip()
+    if t in valid_types:
+        return t
     low = t.lower()
-    if low in ("mcq", "multiple_choice") or "اختيار" in t: return "اختيار من متعدد"
-    if low in ("true_false", "tf") or "صواب" in t or "صح" in t: return "صواب وخطأ"
-    if low in ("complete", "fill") or "أكمل" in t or "اكمل" in t: return "أكمل"
-    if low in ("essay", "short_essay") or "مقالي" in t: return "مقالي قصير"
-    if low in ("matching", "match") or "توصيل" in t or "مزاوجة" in t: return "توصيل"
+    candidates = []
+    if low in ("mcq", "multiple_choice") or "اختيار" in t:
+        candidates = ["اختيار من متعدد"]
+    elif low in ("true_false", "tf") or "صواب" in t or "صح" in t:
+        candidates = ["صواب وخطأ"]
+    elif low in ("complete", "fill") or "أكمل" in t or "اكمل" in t:
+        candidates = ["أكمل"]
+    elif low in ("matching", "match") or "توصيل" in t or "مزاوجة" in t:
+        candidates = ["توصيل"]
+    elif low in ("order", "ordering", "sort") or "ترتيب" in t:
+        candidates = ["ترتيب"]
+    elif low in ("essay", "short_essay") or "مقالي" in t:
+        candidates = ["مقالي", "مقالي قصير"]
+    for c in candidates:
+        if c in valid_types:
+            return c
     return t
 
 def get_val(row, *keys, default=""):
@@ -83,15 +141,14 @@ def parse_options(row):
             try:
                 arr = json.loads(raw)
                 if isinstance(arr, list):
-                    return [str(x).strip() for x in arr if x is not None and str(x).strip() != ""]
+                    return [str(x).strip() if x is not None else "" for x in arr]
             except ValueError:
                 pass
-        return [p.strip() for p in raw.split("|") if p.strip()]
+        return [p.strip() for p in raw.split("|")]
     cols = []
     for k in ("خيار_1", "خيار_2", "خيار_3", "خيار_4", "option1", "option2", "option3", "option4", "opt1", "opt2", "opt3", "opt4"):
-        v = get_val(row, k)
-        if v:
-            cols.append(v)
+        if k in row and str(row[k]).strip() != "":
+            cols.append(str(row[k]).strip())
     return cols
 
 def is_sec2_sci_biology(sub):
@@ -181,6 +238,7 @@ def make_template(out_path: Path):
     except ImportError:
         raise SystemExit("لتوليد قالب XLSX نفّذ: python3 -m pip install openpyxl")
 
+    rules = load_add_rules()
     db = load_db()
     subjects = [s for s in db.get("subjects", []) if not is_sec2_sci_biology(s)]
     lessons = db.get("lessons", [])
@@ -202,47 +260,56 @@ def make_template(out_path: Path):
         cell.alignment = Alignment(horizontal="center", vertical="center")
         ws.column_dimensions[openpyxl.utils.get_column_letter(c_idx)].width = 24 if c_idx in (3, 5, 7, 8, 12) else 17
 
+    default_type = "اختيار من متعدد" if "اختيار من متعدد" in rules["types"] else rules["types"][0]
+    default_bloom = "فهم" if "فهم" in rules["bloom"] else rules["bloom"][0]
+    default_diff = "متوسط" if "متوسط" in rules["diff"] else rules["diff"][0]
+
     ws.append([
         sample_sub.get("id", "SUB-P1-QUR"),
         sample_les.get("id", ""),
         "مثال: اكتب نص السؤال هنا (احذف هذا الصف قبل الرفع)",
-        "اختيار من متعدد",
+        default_type,
         "الخيار الأول|الخيار الثاني|الخيار الثالث|الخيار الرابع",
         0,
         "الخيار الأول",
         "اكتب سبب الإجابة أو الدليل هنا",
-        "فهم",
-        "سهل",
+        default_bloom,
+        default_diff,
         1,
         "قطاع المعاهد الأزهرية 2026/2027",
         ""
     ])
     ws.freeze_panes = "A2"
 
-    dv_type = DataValidation(type="list", formula1='"اختيار من متعدد,صواب وخطأ,أكمل,مقالي قصير,توصيل"', allow_blank=False)
-    dv_bloom = DataValidation(type="list", formula1='"تذكر,فهم,تطبيق,تحليل,تقويم"', allow_blank=True)
-    dv_diff = DataValidation(type="list", formula1='"سهل,متوسط,صعب"', allow_blank=True)
-    ws.add_data_validation(dv_type)
-    ws.add_data_validation(dv_bloom)
-    ws.add_data_validation(dv_diff)
-    dv_type.add("D2:D500")
-    dv_bloom.add("I2:I500")
-    dv_diff.add("J2:J500")
+    for col_range, items, allow_blank in (
+        ("D2:D500", rules["types"], False),
+        ("I2:I500", rules["bloom"], True),
+        ("J2:J500", rules["diff"], True),
+    ):
+        formula_inner = ",".join(items)
+        if len(formula_inner) <= 250:
+            dv = DataValidation(type="list", formula1=f'"{formula_inner}"', allow_blank=allow_blank)
+            ws.add_data_validation(dv)
+            dv.add(col_range)
 
     guide = wb.create_sheet("دليل_التعبئة")
     guide.views.sheetView[0].rightToLeft = True
     for gr in [
         ("الحقل", "التوضيح"),
         ("المادة_id", "إلزامي — انسخه من تبويب المواد_المتاحة (الأحياء محذوفة من الثاني الثانوي العلمي)."),
-        ("الدرس_id", "اختياري لكن يفضّل نسخه من تبويب الدروس_المتاحة."),
-        ("الاختيارات", "افصل الخيارات بعلامة | مثل: أ|ب|ج|د. للأسئلة المقالية اتركها فارغة."),
-        ("فهرس_الصحيح", "رقم يبدأ من 0 (0 = أول خيار) أو اكتب نص الإجابة المطابق تماماً."),
+        ("الدرس_id", "انسخه من تبويب الدروس_المتاحة (يتحقق add-questions.py من مطابقته)."),
+        ("نوع_السؤال", "القيم المعتمدة: " + " | ".join(rules["types"])),
+        ("الاختيارات", "4 خيارات غير فارغة وغير مكررة مفصولة بـ | لجميع الأنواع، و«صواب|خطأ» تحديداً لأسئلة صواب وخطأ."),
+        ("فهرس_الصحيح", "عدد صحيح يبدأ من 0 (0 = أول خيار) أو نص مطابق تماماً لأحد الخيارات."),
+        ("مستوى_بلوم", "القيم المعتمدة: " + " | ".join(rules["bloom"])),
+        ("الصعوبة", "القيم المعتمدة: " + " | ".join(rules["diff"])),
+        ("الدرجة", "رقم موجب أكبر من 0."),
         ("الأرقام", "يفضّل الأرقام الغربية (0-9) لـ فهرس_الصحيح والدرجة وتُحوَّل تلقائياً إن كُتبت عربية."),
-        ("id", "اتركه فارغاً لتوليد المعرّف تلقائياً (QST-XXXX)."),
+        ("id", "اتركه فارغاً لتوليد المعرّف تلقائياً."),
     ]:
         guide.append(list(gr))
     guide.column_dimensions["A"].width = 20
-    guide.column_dimensions["B"].width = 75
+    guide.column_dimensions["B"].width = 80
 
     sub_ws = wb.create_sheet("المواد_المتاحة")
     sub_ws.views.sheetView[0].rightToLeft = True
@@ -263,6 +330,8 @@ def make_template(out_path: Path):
     out_path.parent.mkdir(parents=True, exist_ok=True)
     wb.save(str(out_path))
     print(f"OK | تم إنشاء قالب Excel: {out_path} ({len(subjects)} مادة، {len(lessons)} درس)")
+    print(f"OK | أنواع الأسئلة: {', '.join(rules['types'])}")
+    print(f"OK | الصعوبة: {', '.join(rules['diff'])} | بلوم: {', '.join(rules['bloom'])}")
 
 def main():
     args = sys.argv[1:]
@@ -279,6 +348,14 @@ def main():
     files = [a for a in args if not a.startswith("--")]
     if not files:
         raise SystemExit("حدد مسار ملف .xls أو .xlsx أو .csv")
+
+    rules = load_add_rules()
+    valid_types = set(rules["types"])
+    valid_bloom = set(rules["bloom"])
+    valid_diff = set(rules["diff"])
+    default_bloom = "فهم" if "فهم" in valid_bloom else rules["bloom"][0]
+    default_diff = "متوسط" if "متوسط" in valid_diff else rules["diff"][0]
+
     src = Path(files[0])
     rows = load_rows(src)
     db = load_db()
@@ -297,18 +374,23 @@ def main():
         sid = get_val(row, "المادة_id", "subjectId", "subject_id")
         lid = get_val(row, "الدرس_id", "lessonId", "lesson_id")
         qtext = get_val(row, "نص_السؤال", "q", "question", "السؤال")
-        qtype = normalize_type(get_val(row, "نوع_السؤال", "type", default="اختيار من متعدد"))
-        bloom = get_val(row, "مستوى_بلوم", "bloom", default="فهم")
-        diff = get_val(row, "الصعوبة", "difficulty", default="متوسط")
+        qtype = normalize_type(get_val(row, "نوع_السؤال", "type", default="اختيار من متعدد"), valid_types)
+        bloom = get_val(row, "مستوى_بلوم", "bloom", default=default_bloom)
+        diff = get_val(row, "الصعوبة", "difficulty", default=default_diff)
         model_ans = get_val(row, "الإجابة_النموذجية", "modelAnswer", "الإجابة", "answer_text")
         rationale = get_val(row, "سبب_الإجابة", "rationale", "التعليل")
         source = get_val(row, "المصدر", "source", "المرجع", default="قطاع المعاهد الأزهرية 2026/2027")
         qid = get_val(row, "id")
+        raw_marks = to_ascii_digits(get_val(row, "الدرجة", "marks", default="1"))
         try:
-            rm = float(to_ascii_digits(get_val(row, "الدرجة", "marks", default="1")))
-            marks = int(rm) if rm.is_integer() else rm
+            rm = float(raw_marks)
         except ValueError:
-            marks = 1
+            errors.append(f"صف {idx}: الدرجة غير صالحة ({raw_marks})")
+            continue
+        if rm <= 0:
+            errors.append(f"صف {idx}: الدرجة يجب أن تكون أكبر من 0 ({raw_marks})")
+            continue
+        marks = int(rm) if rm.is_integer() else rm
 
         if sid not in subject_map:
             errors.append(f"صف {idx}: المادة_id غير موجود ({sid})")
@@ -322,6 +404,15 @@ def main():
         if not qtext:
             errors.append(f"صف {idx}: نص السؤال فارغ")
             continue
+        if qtype not in valid_types:
+            errors.append(f"صف {idx}: نوع_السؤال غير معتمد ({qtype}) — المتاح: {', '.join(rules['types'])}")
+            continue
+        if bloom not in valid_bloom:
+            errors.append(f"صف {idx}: مستوى_بلوم غير معتمد ({bloom}) — المتاح: {', '.join(rules['bloom'])}")
+            continue
+        if diff not in valid_diff:
+            errors.append(f"صف {idx}: الصعوبة غير معتمدة ({diff}) — المتاح: {', '.join(rules['diff'])}")
+            continue
 
         dkey = (sid, norm_ar(qtext))
         if dkey in existing_norm or dkey in seen_local:
@@ -329,31 +420,42 @@ def main():
             continue
 
         opts = parse_options(row)
+        expected_len = 2 if qtype == "صواب وخطأ" else 4
+        if qtype == "صواب وخطأ" and not opts:
+            opts = ["صواب", "خطأ"]
+        if len(opts) != expected_len or any(not str(o).strip() for o in opts):
+            errors.append(f"صف {idx}: الاختيارات يجب أن تحتوي {expected_len} عناصر غير فارغة مفصولة بـ |")
+            continue
+        opts = [str(o).strip() for o in opts]
+        if len({norm_ar(o) for o in opts}) != len(opts):
+            errors.append(f"صف {idx}: توجد خيارات مكررة في الاختيارات")
+            continue
+        if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
+            errors.append(f"صف {idx}: اختيارات «صواب وخطأ» يجب أن تكون حرفياً: صواب|خطأ")
+            continue
+
         raw_ans = get_val(row, "فهرس_الصحيح", "answer", "correct")
         ans_idx = None
-        if qtype in ("اختيار من متعدد", "صواب وخطأ"):
-            if qtype == "صواب وخطأ" and not opts:
-                opts = ["صواب", "خطأ"]
-            if len(opts) < 2:
-                errors.append(f"صف {idx}: يلزم خياران على الأقل في الاختيارات")
-                continue
-            if raw_ans != "":
-                try:
-                    ans_idx = int(float(to_ascii_digits(raw_ans)))
-                except ValueError:
-                    ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(raw_ans)), None)
-            elif model_ans:
-                ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(model_ans)), None)
-            if not isinstance(ans_idx, int) or ans_idx < 0 or ans_idx >= len(opts):
-                errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
-                continue
-            model_ans = model_ans or opts[ans_idx]
+        if raw_ans != "":
+            try:
+                f_ans = float(to_ascii_digits(raw_ans))
+                ans_idx = int(f_ans) if f_ans.is_integer() else None
+            except ValueError:
+                ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(raw_ans)), None)
+        elif model_ans:
+            ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(model_ans)), None)
+        if not isinstance(ans_idx, int) or isinstance(ans_idx, bool) or not (0 <= ans_idx < len(opts)):
+            errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
+            continue
 
+        model_ans = model_ans or opts[ans_idx]
         obj = {
             "المادة_id": sid,
             "الدرس_id": lid,
             "نص_السؤال": qtext,
             "نوع_السؤال": qtype,
+            "الاختيارات": opts,
+            "فهرس_الصحيح": ans_idx,
             "مستوى_بلوم": bloom,
             "الصعوبة": diff,
             "الدرجة": marks,
@@ -363,9 +465,6 @@ def main():
         }
         if qid:
             obj["id"] = qid
-        if qtype in ("اختيار من متعدد", "صواب وخطأ"):
-            obj["الاختيارات"] = opts
-            obj["فهرس_الصحيح"] = ans_idx
 
         batch.append(obj)
         seen_local.add(dkey)
