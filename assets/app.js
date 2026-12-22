@@ -694,6 +694,26 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
     let exam = all.find((e) => String(e.id).toLowerCase() === String(examId || '').toLowerCase()) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
     if (exam && typeof window.AZHAR_APPLY_SINGLE_SPEC === "function") { window.AZHAR_APPLY_SINGLE_SPEC(exam); }
+    // ضمان نهائي: في الاختبار الرسمي يُختار عدد عشوائي (حسب مواصفات الأزهر) من بنك المادة كاملاً،
+    // وفي التدريب يُعرض البنك كاملاً. هذا يلغي أي اختلاف بين مسارات التطبيع السابقة.
+    if (exam) {
+      const bank = Array.isArray(exam.fullQuestions) && exam.fullQuestions.length ? exam.fullQuestions : (exam.questions || []);
+      exam.fullQuestions = bank.slice();
+      if (mode !== "exam") {
+        exam.questions = bank.slice();
+      } else {
+        const g = String(exam.gradeKey || gradeKey || "");
+        let count = 20;
+        if (/^prim[1-3]$/.test(g)) count = 15;
+        else if (/^prim[4-6]$/.test(g)) count = 16;
+        else if (/^prep[1-2]$/.test(g)) count = 18;
+        count = Math.min(count, bank.length);
+        exam.officialCount = count;
+        exam.questions = typeof window.buildBalancedAzharQuestions === "function"
+          ? window.buildBalancedAzharQuestions(bank, count)
+          : bank.slice().sort(() => Math.random() - 0.5).slice(0, count);
+      }
+    }
 
     if (!exam) {
       mount.innerHTML = `<div class="card">لم يتم العثور على الاختبار المطلوب. <a href="${BASE}exams.html">العودة لبنك الاختبارات</a></div>`;
