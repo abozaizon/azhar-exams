@@ -30,12 +30,14 @@ TEMPLATE_HEADERS = [
     "مستوى_بلوم", "الصعوبة", "الدرجة", "المصدر", "id"
 ]
 
-def norm_ar(text):
+def norm_ar_core(text):
     s = str(text or "").strip().lower()
     s = AR_DIACRITICS.sub("", s)
     s = re.sub(r"[أإآٱ]", "ا", s)
-    s = AR_PUNCT.sub(" ", s.replace("ى", "ي").replace("ة", "ه"))
-    return re.sub(r"\s+", " ", s).strip()
+    return re.sub(r"\s+", " ", s.replace("ى", "ي").replace("ة", "ه"))
+
+def norm_ar(text):
+    return re.sub(r"\s+", " ", AR_PUNCT.sub(" ", norm_ar_core(text))).strip()
 
 def to_ascii_digits(text):
     return str(text or "").translate(AR_DIGITS).strip()
@@ -301,6 +303,8 @@ def make_template(out_path: Path):
         ("نوع_السؤال", "القيم المعتمدة: " + " | ".join(rules["types"])),
         ("الاختيارات", "4 خيارات غير فارغة وغير مكررة مفصولة بـ | لجميع الأنواع، و«صواب|خطأ» تحديداً لأسئلة صواب وخطأ."),
         ("فهرس_الصحيح", "عدد صحيح يبدأ من 0 (0 = أول خيار) أو نص مطابق تماماً لأحد الخيارات."),
+        ("الإجابة_النموذجية", "يجب أن تطابق الاختيارات[فهرس_الصحيح] تماماً بعد التطبيع (أو تُترك فارغة لتُنسخ تلقائياً)."),
+        ("سبب_الإجابة", "إلزامي في add-questions.py؛ يُنسخ نص الإجابة تلقائياً إذا تُرك فارغاً."),
         ("مستوى_بلوم", "القيم المعتمدة: " + " | ".join(rules["bloom"])),
         ("الصعوبة", "القيم المعتمدة: " + " | ".join(rules["diff"])),
         ("الدرجة", "رقم موجب أكبر من 0."),
@@ -367,7 +371,7 @@ def main():
         for q in db.get("questions", [])
     }
 
-    batch, skipped, errors = [], [], []
+    batch, skipped, warnings, errors = [], [], [], []
     seen_local = set()
 
     for idx, row in enumerate(rows, start=2):
@@ -398,9 +402,16 @@ def main():
         if is_sec2_sci_biology(subject_map[sid]):
             errors.append(f"صف {idx}: مرفوض حسب ضوابط 2026/2027 (الأحياء محذوفة من الثاني الثانوي العلمي)")
             continue
-        if lid and lid not in lesson_map:
-            errors.append(f"صف {idx}: الدرس_id غير موجود ({lid})")
-            continue
+        if lid:
+            if lid not in lesson_map:
+                errors.append(f"صف {idx}: الدرس_id غير موجود ({lid})")
+                continue
+            les_sid = str(lesson_map[lid].get("المادة_id") or lesson_map[lid].get("subjectId") or "").strip()
+            if les_sid and les_sid != sid:
+                errors.append(f"صف {idx}: الدرس_id '{lid}' يتبع المادة '{les_sid}' لا '{sid}'")
+                continue
+        else:
+            warnings.append(f"صف {idx}: الدرس_id فارغ (تأكد أن add-questions.py يقبله فارغاً)")
         if not qtext:
             errors.append(f"صف {idx}: نص السؤال فارغ")
             continue
@@ -448,7 +459,16 @@ def main():
             errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
             continue
 
-        model_ans = model_ans or opts[ans_idx]
+        if model_ans:
+            if norm_ar_core(model_ans) != norm_ar_core(opts[ans_idx]):
+                errors.append(f"صف {idx}: الإجابة_النموذجية لا تطابق الاختيارات[{ans_idx}] ({model_ans} != {opts[ans_idx]})")
+                continue
+        else:
+            model_ans = opts[ans_idx]
+        if not rationale:
+            warnings.append(f"صف {idx}: سبب_الإجابة فارغ — سيُستخدم نص الإجابة النموذجية تلقائياً")
+        if not get_val(row, "المصدر", "source", "المرجع"):
+            warnings.append(f"صف {idx}: المصدر فارغ — سيُستخدم المصدر الافتراضي 2026/2027")
         obj = {
             "المادة_id": sid,
             "الدرس_id": lid,
@@ -471,6 +491,8 @@ def main():
 
     print(f"=== فحص ملف Excel ({src.name}) ===")
     print(f"• إجمالي الصفوف المقروءة: {len(rows)} | جاهز: {len(batch)} | مكرر (تم تخطيه): {len(skipped)} | أخطاء: {len(errors)}")
+    for w in warnings[:10]:
+        print("  [WARN]", w)
     for s in skipped[:10]:
         print("  [SKIP]", s)
     for e in errors[:15]:
