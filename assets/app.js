@@ -1371,6 +1371,8 @@ window.addEventListener("azhar:dbloaded", function () {
   function normalizeQuestionType(q) {
     const t = String((q && (q.type || q["نوع_السؤال"])) || "").toLowerCase();
     if (t.includes("essay") || t.includes("مقالي")) return "essay";
+    // الترتيب والتوصيل لا يُصحَّحان آلياً بالفهرس (تسلسل وليس خياراً واحداً)، فيُعرضان للتحقق الذاتي
+    if (t.includes("ترتيب") || t.includes("توصيل") || t.includes("order") || t.includes("match")) return "essay";
     if (t.includes("true") || t.includes("صواب") || t.includes("صح")) return "true_false";
     if (t.includes("complete") || t.includes("اكمل") || t.includes("أكمل")) return "complete";
     if (t.includes("match") || t.includes("توصيل")) return "matching";
