@@ -25,10 +25,41 @@ jobs:
       - name: Setup Pages
         uses: actions/configure-pages@v5
 
+      - name: Prepare slim Pages site
+        run: |
+          set -euo pipefail
+          STAGE="$(mktemp -d)"
+          tar \
+            --exclude='./.git' \
+            --exclude='./.github' \
+            --exclude='./_site' \
+            --exclude='./scripts' \
+            --exclude='./wrangler.jsonc' \
+            --exclude='./database/azhar_relational_db.json' \
+            --exclude='./database/review-sheet-2027.csv' \
+            --exclude='./database/azhar_questions_bank_2027.csv' \
+            --exclude='./clean-old-files.sh' \
+            --exclude='./deploy.sh' \
+            --exclude='./fix_01_answer_positions.py' \
+            --exclude='./install_loading_screen.py' \
+            --exclude='./redeploy-all.sh' \
+            --exclude='./start.sh' \
+            --exclude='./update-db.sh' \
+            -cf - . | tar -xf - -C "$STAGE"
+          rm -rf _site
+          mv "$STAGE" _site
+          chmod 755 _site
+          test -f _site/index.html
+          test -f _site/.nojekyll
+          test -f _site/404.html
+          test -f _site/sw.js
+          test -f _site/assets/azhar-relational-db.js
+          test -f _site/database/grades/grades-index.json
+          echo "SITE_FILES=$(find _site -type f | wc -l) SITE_SIZE=$(du -sh _site | cut -f1)"
       - name: Upload artifact
         uses: actions/upload-pages-artifact@v3
         with:
-          path: "."
+          path: "_site"
 
   deploy:
     environment:
