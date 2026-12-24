@@ -19,3 +19,7 @@
 /_redirects
 /_worker.js
 **/.DS_Store
+/reports
+/review-sheet-2027.csv
+/schema-report.txt
+/database/review-sheet-2027.csv

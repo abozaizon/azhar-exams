@@ -38,6 +38,9 @@ jobs:
             --exclude='./database/azhar_relational_db.json' \
             --exclude='./database/review-sheet-2027.csv' \
             --exclude='./database/azhar_questions_bank_2027.csv' \
+            --exclude='./reports' \
+            --exclude='./schema-report.txt' \
+            --exclude='./review-sheet-2027.csv' \
             --exclude='./clean-old-files.sh' \
             --exclude='./deploy.sh' \
             --exclude='./fix_01_answer_positions.py' \
