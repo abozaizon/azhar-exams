@@ -1,7 +1,7 @@
 {
-  "version": "f58acfdacb95",
+  "version": "40fefc09d3ca",
   "totalSubjects": 192,
-  "totalQuestions": 13994,
+  "totalQuestions": 13987,
   "grades": [
     {
       "key": "prim1",
@@ -23,7 +23,7 @@
       "key": "prim3",
       "id": "prim3",
       "subjectsCount": 7,
-      "questionsCount": 571,
+      "questionsCount": 570,
       "sizeKB": 430.9,
       "chunkUrl": "database/grades/prim3.json"
     },
@@ -31,7 +31,7 @@
       "key": "prim4",
       "id": "prim4",
       "subjectsCount": 11,
-      "questionsCount": 855,
+      "questionsCount": 854,
       "sizeKB": 669.6,
       "chunkUrl": "database/grades/prim4.json"
     },
@@ -47,7 +47,7 @@
       "key": "prim6",
       "id": "prim6",
       "subjectsCount": 11,
-      "questionsCount": 818,
+      "questionsCount": 817,
       "sizeKB": 657.2,
       "chunkUrl": "database/grades/prim6.json"
     },
@@ -79,7 +79,7 @@
       "key": "sec1",
       "id": "sec1",
       "subjectsCount": 22,
-      "questionsCount": 1630,
+      "questionsCount": 1627,
       "sizeKB": 1436.8,
       "chunkUrl": "database/grades/sec1.json"
     },
@@ -103,7 +103,7 @@
       "key": "sec3_sci",
       "id": "sec3_sci",
       "subjectsCount": 19,
-      "questionsCount": 1346,
+      "questionsCount": 1345,
       "sizeKB": 1164.2,
       "chunkUrl": "database/grades/sec3_sci.json"
     },
