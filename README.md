@@ -18,9 +18,9 @@
 
 ## حالة البيانات والتوثيق
 <!-- AUTO_DOCS_START -->
-- **آخر مزامنة (UTC):** `2026-12-25T21:22:25Z`
-- **بصمة الكاش / النسخة:** `azhar-exams-pwa-db-71c8c4b6b197`
+- **آخر مزامنة (UTC):** `2026-12-25T21:31:48Z`
+- **بصمة الكاش / النسخة:** `azhar-exams-pwa-db-53c02bbadbcc`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
-- **الإحصاءات الحالية:** 192 مادة | 498 درس | 12333 سؤال نشط
+- **الإحصاءات الحالية:** 192 مادة | 498 درس | 12352 سؤال نشط
 - **المرجع التفصيلي:** [docs/PLATFORM_DOCUMENTATION.md](docs/PLATFORM_DOCUMENTATION.md)
 <!-- AUTO_DOCS_END -->
