@@ -1,8 +1,8 @@
 {
-  "version": "f4933c2954f4",
-  "updatedAt": "2026-12-25T12:28:03Z",
-  "sha256": "f4933c2954f4",
+  "version": "8fff07a25f43",
+  "updatedAt": "2026-12-25T12:30:14Z",
+  "sha256": "8fff07a25f43",
   "subjectsCount": 192,
-  "questionsCount": 12464,
+  "questionsCount": 12488,
   "sourceFile": "assets/azhar-relational-db.js"
 }

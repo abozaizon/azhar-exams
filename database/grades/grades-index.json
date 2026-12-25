@@ -1,7 +1,7 @@
 {
-  "version": "f4933c2954f4",
+  "version": "8fff07a25f43",
   "totalSubjects": 192,
-  "totalQuestions": 12464,
+  "totalQuestions": 12488,
   "grades": [
     {
       "key": "prim1",
@@ -63,8 +63,8 @@
       "key": "prep2",
       "id": "prep2",
       "subjectsCount": 15,
-      "questionsCount": 791,
-      "sizeKB": 664.6,
+      "questionsCount": 797,
+      "sizeKB": 669.8,
       "chunkUrl": "database/grades/prep2.json"
     },
     {
@@ -79,24 +79,24 @@
       "key": "sec1",
       "id": "sec1",
       "subjectsCount": 22,
-      "questionsCount": 1517,
-      "sizeKB": 1354.9,
+      "questionsCount": 1520,
+      "sizeKB": 1357.5,
       "chunkUrl": "database/grades/sec1.json"
     },
     {
       "key": "sec2_sci",
       "id": "sec2_sci",
       "subjectsCount": 21,
-      "questionsCount": 1299,
-      "sizeKB": 1134.2,
+      "questionsCount": 1305,
+      "sizeKB": 1139.2,
       "chunkUrl": "database/grades/sec2_sci.json"
     },
     {
       "key": "sec2_art",
       "id": "sec2_art",
       "subjectsCount": 15,
-      "questionsCount": 861,
-      "sizeKB": 788.5,
+      "questionsCount": 870,
+      "sizeKB": 796.6,
       "chunkUrl": "database/grades/sec2_art.json"
     },
     {
