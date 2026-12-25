@@ -1,6 +1,6 @@
 {
   "meta": {
-    "title": "قاعدة الأسئلة العلائقية الموحدة لمنصة الأزهر الشريف 2026/2027 (v16 — 192 مادة / 12,221 سؤالاً مراجعةً شاملةً)",
+    "title": "قاعدة الأسئلة العلائقية الموحدة لمنصة الأزهر الشريف 2026/2027 (v16 — 192 مادة / 12,237 سؤالاً مراجعةً شاملةً)",
     "version": "2027.16.0",
     "stages": [
       "ابتدائي",
@@ -229452,6 +229452,288 @@
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متميز",
       "سبب_الإجابة": "Past Simple passive: plural object ('Twenty trees') + were + past participle ('planted').",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-066",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Choose the correct answer: Omar usually .......... up at 6 a.m. every day.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "gets",
+        "get",
+        "got",
+        "getting"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "gets",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "We use the Present Simple with 'usually' for daily routines; with 'Omar' (he), we add -s.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-067",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Choose the correct answer: Yesterday, my family .......... to Alexandria by train.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "went",
+        "go",
+        "goes",
+        "going"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "went",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'Yesterday' refers to the past, so we use the Past Simple form of 'go', which is 'went'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-068",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Choose the correct comparative: A cheetah is .......... than a horse.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "faster",
+        "fast",
+        "fastest",
+        "more fast"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "faster",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "For short adjectives like 'fast', we add -er + 'than' to compare two things.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-069",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Choose the correct answer: This book is .......... interesting than the one I read last week.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "more",
+        "most",
+        "much",
+        "very"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "more",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "For long adjectives like 'interesting', we use 'more + adjective + than'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-070",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Choose the correct question word: '.......... do you go to school?' — 'At 7:30 a.m.'",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "When",
+        "Where",
+        "Who",
+        "Why"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "When",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'When' asks about time.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-071",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "In the Past Simple tense, we use 'didn't' followed by the base (infinitive) form of the verb.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "صواب",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Correct: Negative Past Simple structure is 'subject + didn't + infinitive'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-072",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "The comparative form of the irregular adjective 'good' is 'gooder'.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "خطأ",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'Good' is an irregular adjective; its comparative form is 'better'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-073",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "We use the Present Simple tense to talk about daily routines and habits.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "صواب",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Habits, facts, and daily routines are expressed in the Present Simple.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-074",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "To form the Past Simple of regular verbs, we always add '-ing' to the verb.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "خطأ",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "We add '-ed' (or '-d' / '-ied') to regular verbs in the Past Simple, not '-ing'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-075",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Complete with the correct form: Did you .......... (visit) your grandparents last Friday?",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "visit",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "After 'Did' in Past Simple questions, we use the infinitive verb 'visit'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-076",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Complete with the comparative form: Mount Everest is .......... (high) than Mount Sinai.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "higher",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Short adjective 'high' becomes 'higher' before 'than'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-077",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Complete with the correct form: Sara .......... (study) English every evening.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "studies",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "With third-person singular 'Sara', change 'y' after a consonant to '-ies' -> 'studies'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-078",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Complete with the correct comparative form: Today's weather is .......... (bad) than yesterday's.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "worse",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "'Bad' is irregular; its comparative form is 'worse'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-079",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Rearrange the words to make a correct Past Simple sentence:",
+      "نوع_السؤال": "ترتيب",
+      "الاختيارات": [
+        "We",
+        "watched",
+        "a documentary",
+        "last night."
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "We watched a documentary last night.",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Correct order: Subject + past verb + object + time expression.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-080",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Change the sentence into the negative form: 'Ali played football after school yesterday.'",
+      "نوع_السؤال": "مقالي",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "Ali didn't play football after school yesterday.",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Past Simple negative uses 'didn't' + base form ('play').",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M2-ENG-081",
+      "الدرس_id": "LES-M2-ENG-01",
+      "المادة_id": "SUB-M2-ENG",
+      "نص_السؤال": "Write a short comparison sentence between a car and a bicycle using the adjective 'expensive'.",
+      "نوع_السؤال": "مقالي",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "A car is more expensive than a bicycle.",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متميز",
+      "سبب_الإجابة": "'Expensive' is a long adjective, so we use 'more expensive than'.",
       "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
     }
   ],
