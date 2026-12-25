@@ -1,7 +1,7 @@
 {
-  "version": "e81dfacd9891",
+  "version": "717fa5544160",
   "totalSubjects": 192,
-  "totalQuestions": 12366,
+  "totalQuestions": 12386,
   "grades": [
     {
       "key": "prim1",
@@ -71,8 +71,8 @@
       "key": "prep3",
       "id": "prep3",
       "subjectsCount": 16,
-      "questionsCount": 858,
-      "sizeKB": 741.3,
+      "questionsCount": 868,
+      "sizeKB": 750.2,
       "chunkUrl": "database/grades/prep3.json"
     },
     {
@@ -95,8 +95,8 @@
       "key": "sec2_art",
       "id": "sec2_art",
       "subjectsCount": 15,
-      "questionsCount": 834,
-      "sizeKB": 765.4,
+      "questionsCount": 844,
+      "sizeKB": 774.6,
       "chunkUrl": "database/grades/sec2_art.json"
     },
     {
