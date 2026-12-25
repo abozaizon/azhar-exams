@@ -14645,6 +14645,293 @@
       "الصعوبة": "متميز",
       "سبب_الإجابة": "تطبيق مباشر لقانون العجلة المنتظمة مع ذكر وحدة القياس ونوع العجلة.",
       "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-066",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Choose the correct answer: I have lived in Cairo .......... ten years.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "for",
+        "since",
+        "ago",
+        "already"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "for",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "We use 'for' with a duration of time (ten years) in the Present Perfect tense.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-067",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Choose the correct passive form: Thousands of tourists .......... the Pyramids every year.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "are visited",
+        "visit",
+        "visited",
+        "were visited"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "visit",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "The sentence is active ('tourists' do the action) in the Present Simple tense.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-068",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Choose the correct answer: Has Omar .......... his homework yet?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "finish",
+        "finished",
+        "finishing",
+        "finishes"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "finished",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Present Perfect questions use: Has/Have + subject + past participle (finished).",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-069",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Choose the correct passive sentence: 'They clean the library every morning.'",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "The library is cleaned every morning.",
+        "The library was cleaned every morning.",
+        "The library cleans every morning.",
+        "The library has cleaned every morning."
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "The library is cleaned every morning.",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "Present Simple passive structure: object + is/are + past participle.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-070",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "A person who travels for pleasure to visit famous places is called a .......... .",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "tourist",
+        "mechanic",
+        "carpenter",
+        "baker"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "tourist",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "A tourist travels to different places for sightseeing and pleasure.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-071",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "We use 'since' with a specific point in time such as '2020' or 'Monday'.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "صواب",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'Since' introduces the starting point of an action in the Present Perfect.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-072",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "In the Present Perfect tense, 'yet' is usually used in affirmative statements.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "خطأ",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'Yet' is used at the end of negative sentences and questions, not affirmative ones.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-073",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "In passive voice sentences, the main verb is always in the past participle (P.P.) form.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "صواب",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "All passive voice forms use: verb 'to be' + past participle.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-074",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "A 'platform' is the place at an airport where planes land.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "صواب",
+        "خطأ"
+      ],
+      "فهرس_الصحيح": 1,
+      "الإجابة_النموذجية": "خطأ",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "A platform is at a train station; planes land on a runway at an airport.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-075",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Complete with the correct form: My father has .......... (work) at this institute since 2015.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "worked",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Present Perfect uses has/have + past participle ('worked').",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-076",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Complete with 'since' or 'for': We haven't visited Alexandria .......... last summer.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "since",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "'Last summer' is a specific point in time, so we use 'since'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-077",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Complete in the passive voice: Arabic is .......... (speak) by millions of people around the world.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "spoken",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "The past participle of 'speak' is 'spoken'.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-078",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Complete: Have you .......... (never / ever) been to Aswan?",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "ever",
+      "الدرجة": 1,
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "We use 'ever' in Present Perfect questions to ask about life experiences.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-079",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Rearrange the words to make a correct Present Perfect sentence:",
+      "نوع_السؤال": "ترتيب",
+      "الاختيارات": [
+        "She",
+        "has already",
+        "booked",
+        "her train ticket."
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "She has already booked her train ticket.",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "Correct word order: Subject + has + already + P.P. + object.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-080",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Rearrange the words to make a correct passive voice sentence:",
+      "نوع_السؤال": "ترتيب",
+      "الاختيارات": [
+        "The old castle",
+        "was built",
+        "hundreds of years",
+        "ago."
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "The old castle was built hundreds of years ago.",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "جيد",
+      "سبب_الإجابة": "Correct passive order: Subject + was/were + P.P. + time expression.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    },
+    {
+      "id": "QST-M3-ENG-081",
+      "الدرس_id": "LES-M3-ENG-01",
+      "المادة_id": "SUB-M3-ENG",
+      "نص_السؤال": "Rewrite the sentence in the passive voice: 'The students planted twenty trees in the school garden.'",
+      "نوع_السؤال": "مقالي",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "Twenty trees were planted in the school garden (by the students).",
+      "الدرجة": 2,
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متميز",
+      "سبب_الإجابة": "Past Simple passive: plural object ('Twenty trees') + were + past participle ('planted').",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
     }
   ],
   "exams": [
