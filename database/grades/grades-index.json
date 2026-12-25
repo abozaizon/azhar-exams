@@ -1,14 +1,14 @@
 {
-  "version": "769858390716",
+  "version": "2027-t1fix-07e2f5",
   "totalSubjects": 192,
-  "totalQuestions": 12488,
+  "totalQuestions": 12540,
   "grades": [
     {
       "key": "prim1",
       "id": "prim1",
       "subjectsCount": 7,
-      "questionsCount": 519,
-      "sizeKB": 392.4,
+      "questionsCount": 528,
+      "sizeKB": 326.5,
       "chunkUrl": "database/grades/prim1.json"
     },
     {
@@ -23,8 +23,8 @@
       "key": "prim3",
       "id": "prim3",
       "subjectsCount": 7,
-      "questionsCount": 513,
-      "sizeKB": 397.1,
+      "questionsCount": 522,
+      "sizeKB": 332.6,
       "chunkUrl": "database/grades/prim3.json"
     },
     {
@@ -47,8 +47,8 @@
       "key": "prim6",
       "id": "prim6",
       "subjectsCount": 11,
-      "questionsCount": 735,
-      "sizeKB": 607.4,
+      "questionsCount": 769,
+      "sizeKB": 539.4,
       "chunkUrl": "database/grades/prim6.json"
     },
     {

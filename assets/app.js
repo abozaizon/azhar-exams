@@ -1446,7 +1446,7 @@ window.addEventListener("azhar:dbloaded", function () {
     ["easy", "medium", "hard"].forEach((b) => {
       const byLesson = new Map();
       shuffleInPlace(byBucket[b].slice()).forEach((q) => {
-        const k = q.lessonId || q.lesson_id || q["الدرس"] || "_all";
+        const k = q.lessonId || q.lesson_id || q["الدرس_id"] || q["الدرس"] || "_all";
         if (!byLesson.has(k)) byLesson.set(k, []);
         byLesson.get(k).push(q);
       });
