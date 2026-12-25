@@ -1,0 +1,618 @@
+[
+  {
+    "id": "LES-M2-FQH-02",
+    "المادة_id": "SUB-M2-FQH",
+    "عنوان_الدرس": "كتاب الإجارة والعارية والوديعة والشفعة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-USL-02",
+    "المادة_id": "SUB-M2-USL",
+    "عنوان_الدرس": "الغزوات النبوية والأخلاق الإسلامية في السنة",
+    "الترم": "الترم الثاني",
+    "الشهر": "أبريل",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-NHW-02",
+    "المادة_id": "SUB-M2-NHW",
+    "عنوان_الدرس": "الميزان الصرفي والفعل المجرد والمزيد والصحيح والمعتل",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-SOC-02",
+    "المادة_id": "SUB-M2-SOC",
+    "عنوان_الدرس": "الدولة الإسلامية في عهد الخلفاء الراشدين والدول المستقلة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-MTH-02",
+    "المادة_id": "SUB-M2-MTH",
+    "عنوان_الدرس": "الهندسة: متوسطات المثلث والمثلث المتساوي الساقين والتشابه",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-SCI-02",
+    "المادة_id": "SUB-M2-SCI",
+    "عنوان_الدرس": "الحركة الاهتزازية والموجية والضوء والصوت والتكاثر",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-ENG-02",
+    "المادة_id": "SUB-M2-ENG",
+    "عنوان_الدرس": "Unit 4–6: Future Plans, Passive Voice & Environment",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-FQH-02",
+    "المادة_id": "SUB-M3-FQH",
+    "عنوان_الدرس": "الجنايات والحدود والأيمان والنذور والأطعمة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-USL-02",
+    "المادة_id": "SUB-M3-USL",
+    "عنوان_الدرس": "السيرة النبوية بعد فتح مكة وحجة الوداع ووفاة النبي ﷺ",
+    "الترم": "الترم الثاني",
+    "الشهر": "أبريل",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-CUL-02",
+    "المادة_id": "SUB-M3-CUL",
+    "عنوان_الدرس": "المواطنة والتعايش السلمي ومواجهة التطرف والشائعات",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-NHW-02",
+    "المادة_id": "SUB-M3-NHW",
+    "عنوان_الدرس": "المشتقات واسم التفضيل والإعلال والإبدال",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-MTH-02",
+    "المادة_id": "SUB-M3-MTH",
+    "عنوان_الدرس": "حل معادلتين في متغيرين والدائرة والزوايا والاحتمالات",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-SCI-02",
+    "المادة_id": "SUB-M3-SCI",
+    "عنوان_الدرس": "التفاعلات الكيميائية والكهرباء والوراثة والهرمونات",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-ENG-02",
+    "المادة_id": "SUB-M3-ENG",
+    "عنوان_الدرس": "Units 4–6: Environment, Conditionals & Reported Speech",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P1-MTH-EN-03",
+    "المادة_id": "SUB-P1-MTH-EN",
+    "عنوان_الدرس": "2D Shapes, Time & Place Value (Tens/Ones)",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P2-MTH-EN-03",
+    "المادة_id": "SUB-P2-MTH-EN",
+    "عنوان_الدرس": "Arrays, Fractions (1/2, 1/3, 1/4) & Measurement",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P3-MTH-EN-03",
+    "المادة_id": "SUB-P3-MTH-EN",
+    "عنوان_الدرس": "Perimeter, Area & Fractions",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P4-MTH-EN-03",
+    "المادة_id": "SUB-P4-MTH-EN",
+    "عنوان_الدرس": "Fractions, Decimals & Geometry Angles",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P5-MTH-EN-03",
+    "المادة_id": "SUB-P5-MTH-EN",
+    "عنوان_الدرس": "Fractions Operations, Coordinate Plane & Volume",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P6-MTH-EN-03",
+    "المادة_id": "SUB-P6-MTH-EN",
+    "عنوان_الدرس": "Ratios, Proportions, Percentages & Geometry Area/Volume",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P4-SCI-EN-03",
+    "المادة_id": "SUB-P4-SCI-EN",
+    "عنوان_الدرس": "Fuels, Renewable Energy & Earth Surface Changes",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P5-SCI-EN-03",
+    "المادة_id": "SUB-P5-SCI-EN",
+    "عنوان_الدرس": "Hydrosphere, Gravity, Earth's Rotation & Space",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P6-SCI-EN-03",
+    "المادة_id": "SUB-P6-SCI-EN",
+    "عنوان_الدرس": "Water Cycle, Weather, Climate & Soil",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-MTH-EN-03",
+    "المادة_id": "SUB-M1-MTH-EN",
+    "عنوان_الدرس": "Geometry: Angles, Parallelism, Triangles & Polygons",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-SCI-EN-03",
+    "المادة_id": "SUB-M1-SCI-EN",
+    "عنوان_الدرس": "Living Organisms, Cell Division & Earth/Solar System",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-MTH-EN-02",
+    "المادة_id": "SUB-M2-MTH-EN",
+    "عنوان_الدرس": "Factorization & Algebraic Equations",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-SCI-EN-03",
+    "المادة_id": "SUB-M2-SCI-EN",
+    "عنوان_الدرس": "Oscillatory & Wave Motion, Sound & Light",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-MTH-EN-03",
+    "المادة_id": "SUB-M3-MTH-EN",
+    "عنوان_الدرس": "Quadratic Equations, Algebraic Fractions & Circle Theorems",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-SCI-EN-03",
+    "المادة_id": "SUB-M3-SCI-EN",
+    "عنوان_الدرس": "Cell Division, Chemical Reactions, Electricity & Genetics",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-MTH-EN-03",
+    "المادة_id": "SUB-S1-MTH-EN",
+    "عنوان_الدرس": "Trigonometry, Matrices & Vectors",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-ISC-EN-03",
+    "المادة_id": "SUB-S1-ISC-EN",
+    "عنوان_الدرس": "Energy Resources, Sustainability & Biodiversity",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-PMH-EN-03",
+    "المادة_id": "SUB-S2S-PMH-EN",
+    "عنوان_الدرس": "Derivatives, Integration & Sequences/Series",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-AMH-EN-03",
+    "المادة_id": "SUB-S2S-AMH-EN",
+    "عنوان_الدرس": "Dynamics: Uniform Acceleration, Free Fall & Probability",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-PHY-EN-03",
+    "المادة_id": "SUB-S2S-PHY-EN",
+    "عنوان_الدرس": "Fluid Pressure, Pascal's Principle & Gas Laws",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-CHM-EN-03",
+    "المادة_id": "SUB-S2S-CHM-EN",
+    "عنوان_الدرس": "Chemical Bonding, Hybridization & Representative Elements",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P4-ICT-03",
+    "المادة_id": "SUB-P4-ICT",
+    "عنوان_الدرس": "توثيق المعلومات والعروض",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P6-ICT-03",
+    "المادة_id": "SUB-P6-ICT",
+    "عنوان_الدرس": "الأمن السيبراني وتحليل البيانات",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-ICT-03",
+    "المادة_id": "SUB-M1-ICT",
+    "عنوان_الدرس": "تصميم المواقع بـ HTML و CSS",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-ICT-03",
+    "المادة_id": "SUB-M2-ICT",
+    "عنوان_الدرس": "أمن المعلومات والشبكات المتقدمة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-ICT-03",
+    "المادة_id": "SUB-M3-ICT",
+    "عنوان_الدرس": "الأمان الرقمي والتفكير الخوارزمي",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-MTL-03",
+    "المادة_id": "SUB-M2-MTL",
+    "عنوان_الدرس": "الإنشاء والتعبير: فن المقال والرسالة والتلخيص",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-MTL-03",
+    "المادة_id": "SUB-M3-MTL",
+    "عنوان_الدرس": "الإنشاء: الخطابة والتقرير والمناظرة والإملاء",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-FQH-SHF-03",
+    "المادة_id": "SUB-M1-FQH-SHF",
+    "عنوان_الدرس": "كتاب الصلاة: الأوقات والأركان والسنن",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-FQH-MLK-03",
+    "المادة_id": "SUB-M1-FQH-MLK",
+    "عنوان_الدرس": "كتاب الصلاة: الشروط والفرائض والسنن",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-FQH-SHF-03",
+    "المادة_id": "SUB-M2-FQH-SHF",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-FQH-MLK-03",
+    "المادة_id": "SUB-M2-FQH-MLK",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-FQH-SHF-03",
+    "المادة_id": "SUB-M3-FQH-SHF",
+    "عنوان_الدرس": "الأطعمة والذبائح والصيد والأضحية",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-FQH-MLK-03",
+    "المادة_id": "SUB-M3-FQH-MLK",
+    "عنوان_الدرس": "الأطعمة والذبائح والصيد والأضحية",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-FQH-SHF-03",
+    "المادة_id": "SUB-S1-FQH-SHF",
+    "عنوان_الدرس": "كتاب الصوم والاعتكاف والحج",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-FQH-MLK-03",
+    "المادة_id": "SUB-S1-FQH-MLK",
+    "عنوان_الدرس": "كتاب الصوم والاعتكاف والحج",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-FQH-SHF-03",
+    "المادة_id": "SUB-S2S-FQH-SHF",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-FQH-MLK-03",
+    "المادة_id": "SUB-S2S-FQH-MLK",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-FQH-SHF-03",
+    "المادة_id": "SUB-S2A-FQH-SHF",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-FQH-MLK-03",
+    "المادة_id": "SUB-S2A-FQH-MLK",
+    "عنوان_الدرس": "الشفعة والإجارة والعارية والغصب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-TFS-03",
+    "المادة_id": "SUB-S2S-TFS",
+    "عنوان_الدرس": "التفسير التحليلي والموضوعي",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-HDT-03",
+    "المادة_id": "SUB-S2S-HDT",
+    "عنوان_الدرس": "الحديث المعلّق والشاذ والموضوع",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-BLG-03",
+    "المادة_id": "SUB-S2S-BLG",
+    "عنوان_الدرس": "المحسنات البديعية المعنوية واللفظية",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-ADB-03",
+    "المادة_id": "SUB-S2S-ADB",
+    "عنوان_الدرس": "الأدب الحديث والمطالعة الأزهرية",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-TFS-03",
+    "المادة_id": "SUB-S2A-TFS",
+    "عنوان_الدرس": "تفسير آيات الأحكام والقيم",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-HDT-03",
+    "المادة_id": "SUB-S2A-HDT",
+    "عنوان_الدرس": "الحديث الضعيف والموضوع والجرح والتعديل",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-TWH-03",
+    "المادة_id": "SUB-S2A-TWH",
+    "عنوان_الدرس": "النبوات والرسالات والمعجزات والكتب السماوية والملائكة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-NHW-03",
+    "المادة_id": "SUB-S2A-NHW",
+    "عنوان_الدرس": "الصرف: المشتقات والإعلال والنسب",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-ADB-03",
+    "المادة_id": "SUB-S2A-ADB",
+    "عنوان_الدرس": "المدارس الأدبية الحديثة والمطالعة",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-FRN-03",
+    "المادة_id": "SUB-S1-FRN",
+    "عنوان_الدرس": "Le passé composé et le futur proche",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-HST-03",
+    "المادة_id": "SUB-S2A-HST",
+    "عنوان_الدرس": "الدولة العباسية والأندلس وحماية الشرق",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2A-ENG-03",
+    "المادة_id": "SUB-S2A-ENG",
+    "عنوان_الدرس": "Writing, Translation & Critical Reading",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P1-ENG-AL-03",
+    "المادة_id": "SUB-P1-ENG-AL",
+    "عنوان_الدرس": "Prepositions, Demonstratives & Guided Sentences",
+    "الترم": "الترم الثاني",
+    "الشهر": "فبراير",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P2-ENG-AL-03",
+    "المادة_id": "SUB-P2-ENG-AL",
+    "عنوان_الدرس": "Story Elements (Characters & Setting) & Guided Routine",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P3-ENG-AL-03",
+    "المادة_id": "SUB-P3-ENG-AL",
+    "عنوان_الدرس": "Morals, Paragraph Structure & Guided Narrative",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P4-ENG-AL-03",
+    "المادة_id": "SUB-P4-ENG-AL",
+    "عنوان_الدرس": "Drama Basics, Essay Structure & Environmental Writing",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P5-ENG-AL-03",
+    "المادة_id": "SUB-P5-ENG-AL",
+    "عنوان_الدرس": "Novel Elements (Conflict/Simile) & Comparison Essays",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-P6-ENG-AL-03",
+    "المادة_id": "SUB-P6-ENG-AL",
+    "عنوان_الدرس": "Literary Devices (Metaphor/Irony) & Persuasive Essays",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M1-ENG-AL-03",
+    "المادة_id": "SUB-M1-ENG-AL",
+    "عنوان_الدرس": "Unit 5-6: First Conditional, Phrasal Verbs & Guided Paragraph",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M2-ENG-AL-03",
+    "المادة_id": "SUB-M2-ENG-AL",
+    "عنوان_الدرس": "Unit 5-6: Gerunds/Infinitives, Idioms & Reading Comprehension",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-M3-ENG-AL-03",
+    "المادة_id": "SUB-M3-ENG-AL",
+    "عنوان_الدرس": "Unit 5-6: Academic Vocabulary, Essay Writing & Translation Skills",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S1-ENG-AL-03",
+    "المادة_id": "SUB-S1-ENG-AL",
+    "عنوان_الدرس": "Academic Writing, Rhetoric & Advanced Translation",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  },
+  {
+    "id": "LES-S2S-ENG-AL-03",
+    "المادة_id": "SUB-S2S-ENG-AL",
+    "عنوان_الدرس": "Academic Writing, Rhetoric & Advanced Translation",
+    "الترم": "الترم الثاني",
+    "الشهر": "مارس",
+    "_archiveReason": "PURE_T2_LESSON"
+  }
+]
