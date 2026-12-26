@@ -659,6 +659,8 @@
           }
         }
         render(mount);
+        var legacyMount = document.getElementById("scheduleMount");
+        if (legacyMount) legacyMount.classList.add("ads-hidden");
       });
     });
 
@@ -825,12 +827,22 @@
       })
       .catch(function () {
         mount.innerHTML = '<div class="ads-card"><div class="ads-alert ads-alert-err">تعذّر تحميل ملف الجداول التفصيلية الآن. تأكد من الاتصال بالإنترنت أو تحديث الصفحة.</div></div>';
+        var legacyFallback = document.getElementById("scheduleMount");
+        if (legacyFallback) legacyFallback.classList.remove("ads-hidden");
       });
 
-    window.addEventListener("azhar:grade-changed", function (e) {
+    window.addEventListener("azhar:gradechange", function (e) {
       const gKey = e && e.detail && e.detail.gradeKey;
-      if (DATA && gKey && getActiveGradeKeys().indexOf(gKey) !== -1) {
+      if (!DATA || !gKey) return;
+      const merged = getMergedSchedules();
+      if (getActiveGradeKeys().indexOf(gKey) !== -1) {
+        if (state.stageFilter !== "all" && merged[gKey] && merged[gKey].stage !== state.stageFilter) {
+          state.stageFilter = "all";
+        }
         selectTab(gKey, false);
+      } else if (PRIORITY_MISSING_KEYS.indexOf(gKey) !== -1) {
+        state.stageFilter = "all";
+        selectTab("missing", false);
       }
     });
   }
