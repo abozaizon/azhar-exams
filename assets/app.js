@@ -633,8 +633,13 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         }
         if (trackVal && trackVal !== "all") {
           const nt = norm(trackVal);
-          const hayT = norm([ex.track, ex.subject, ex.grade, ex.title].join(" "));
-          if (!hayT.includes(nt)) return false;
+          const hayT = norm([ex.track, ex.subject, ex.grade, ex.title, ex.stage].join(" "));
+          const trackOk =
+            hayT.includes(nt) ||
+            (nt.includes("عربي") && (hayT.includes("عربي") || hayT.includes("شرع") || hayT.includes("نحو") || hayT.includes("بلاغ"))) ||
+            (nt.includes("لغات") && (hayT.includes("لغات") || hayT.includes("انجليز") || hayT.includes("فرنس"))) ||
+            (nt.includes("بكالوريا") && (hayT.includes("بكالوريا") || String(ex.gradeKey || "").startsWith("sec1")));
+          if (!trackOk) return false;
         }
         if (queryNorm) {
           const hay = norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" "));
