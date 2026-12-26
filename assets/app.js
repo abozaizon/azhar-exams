@@ -764,208 +764,214 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
     function renderQuiz() {
       try {
-      const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
-      const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
-      const certDate = new Date().toLocaleDateString("en-GB");
+        try {
+        const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
+        const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
+        const certDate = new Date().toLocaleDateString("en-GB");
 
-      mount.innerHTML = `
-        <div class="card" style="margin-bottom:1.1rem;">
-          <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; align-items:center;">
-            <div>
-              <span class="badge badge-grade">${esc(exam.grade)}</span>
-              <span class="badge badge-track">${mode === "exam" ? "وضع الاختبار النهائي" : "وضع التدريب التفاعلي"}</span>
-              <h1 style="font-size:1.35rem; font-weight:800; margin:0.45rem 0 0.2rem;">${esc(exam.title)}</h1>
+        mount.innerHTML = `
+          <div class="card" style="margin-bottom:1.1rem;">
+            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; align-items:center;">
+              <div>
+                <span class="badge badge-grade">${esc(exam.grade)}</span>
+                <span class="badge badge-track">${mode === "exam" ? "وضع الاختبار النهائي" : "وضع التدريب التفاعلي"}</span>
+                <h1 style="font-size:1.35rem; font-weight:800; margin:0.45rem 0 0.2rem;">${esc(exam.title)}</h1>
+              </div>
+              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
+                <a class="btn btn-outline btn-sm" href="${BASE}exams.html">جميع الاختبارات</a>
+                <button type="button" id="shareExamBtn" class="btn btn-gold btn-sm">🔗 مشاركة الاختبار</button>
+              </div>
             </div>
-            <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
-              <a class="btn btn-outline btn-sm" href="${BASE}exams.html">جميع الاختبارات</a>
-              <button type="button" id="shareExamBtn" class="btn btn-gold btn-sm">🔗 مشاركة الاختبار</button>
+            <div style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-muted);">
+              تمت الإجابة عن <strong>${answeredCount.toLocaleString("en-US")}</strong> من أصل <strong>${exam.questions.length.toLocaleString("en-US")}</strong> سؤال
             </div>
           </div>
-          <div style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-muted);">
-            تمت الإجابة عن <strong>${answeredCount.toLocaleString("en-US")}</strong> من أصل <strong>${exam.questions.length.toLocaleString("en-US")}</strong> سؤال
-          </div>
-        </div>
 
-        ${exam.questions.map((q, qi) => {
-          const hasOptions = Array.isArray(q.options) && q.options.length > 0;
-          const picked = userAnswers[qi];
+          ${exam.questions.map((q, qi) => {
+            const hasOptions = Array.isArray(q.options) && q.options.length > 0;
+            const picked = userAnswers[qi];
 
-          if (hasOptions) {
-            const showResult = (mode === "training" && picked !== null) || submitted;
+            if (hasOptions) {
+              const showResult = (mode === "training" && picked !== null) || submitted;
+              return `
+                <div class="card" style="margin-bottom:1rem;">
+                  <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
+                    <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
+                      <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
+                    </h3>
+                    <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
+                  </div>
+                  <div>
+                    ${(Array.isArray(q.options) ? q.options : []).map((opt, oi) => {
+                      let cls = "option-btn";
+                      if (showResult) {
+                        if (oi === q.answer) cls += " correct";
+                        else if (oi === picked && picked !== q.answer) cls += " wrong";
+                      } else if (oi === picked) {
+                        cls += " selected";
+                      }
+                      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${window.formatAzharMath ? window.formatAzharMath(opt) : esc(opt)}</button>`;
+                    }).join("")}
+                  </div>
+                  ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
+                </div>
+              `;
+            }
+
+            // عرض تفاعلي للأسئلة غير المصحَّحة آلياً (مقالي / توصيل / ترتيب)
+            const qType = normalizeQuestionType(q);
+            const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : "سؤال مقالي");
+            const essayState = picked || { text: "", revealed: false, selfCorrect: null };
+            const showModel = (mode === "training" && essayState.revealed) || submitted;
             return `
               <div class="card" style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
                   <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
-                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
+                    <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span>
+                    <span class="badge badge-track" style="margin-inline-end:0.35rem;">${esc(typeLabel)}</span>
+                    ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
                   </h3>
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
-                <div>
-                  ${(Array.isArray(q.options) ? q.options : []).map((opt, oi) => {
-                    let cls = "option-btn";
-                    if (showResult) {
-                      if (oi === q.answer) cls += " correct";
-                      else if (oi === picked && picked !== q.answer) cls += " wrong";
-                    } else if (oi === picked) {
-                      cls += " selected";
-                    }
-                    return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${window.formatAzharMath ? window.formatAzharMath(opt) : esc(opt)}</button>`;
-                  }).join("")}
-                </div>
-                ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
+                <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك المقالية هنا ثم قارنها بالإجابة النموذجية..." ${submitted ? "readonly" : ""}>${esc(essayState.text)}</textarea>
+                ${!submitted && mode === "training" && !essayState.revealed ? `
+                  <div style="margin-top:0.6rem;">
+                    <button type="button" class="btn btn-outline btn-sm" data-reveal-essay="${qi}">👁️ عرض الإجابة النموذجية للتقييم</button>
+                  </div>
+                ` : ""}
+                ${showModel ? `
+                  <div class="rationale-box">
+                    <div style="color:#0f5132; font-weight:800; margin-bottom:0.35rem;">✅ الإجابة النموذجية: ${esc(q.modelAnswer || q.rationale || "")}</div>
+                    ${q.rationale && q.rationale !== q.modelAnswer ? `<div><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
+                    ${!submitted ? `
+                      <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;" class="no-print">
+                        <button type="button" class="btn btn-sm ${essayState.selfCorrect === true ? "btn-primary" : "btn-outline"}" data-self-grade="${qi}" data-val="1">✅ إجابتي مطابقة (صحيحة)</button>
+                        <button type="button" class="btn btn-sm ${essayState.selfCorrect === false ? "btn-gold" : "btn-outline"}" data-self-grade="${qi}" data-val="0">❌ أحتاج لمراجعة الإجابة</button>
+                      </div>
+                    ` : ""}
+                  </div>
+                ` : ""}
               </div>
             `;
-          }
+          }).join("")}
 
-          // عرض تفاعلي للأسئلة غير المصحَّحة آلياً (مقالي / توصيل / ترتيب)
-          const qType = normalizeQuestionType(q);
-          const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : "سؤال مقالي");
-          const essayState = picked || { text: "", revealed: false, selfCorrect: null };
-          const showModel = (mode === "training" && essayState.revealed) || submitted;
-          return `
-            <div class="card" style="margin-bottom:1rem;">
-              <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
-                <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
-                  <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span>
-                  <span class="badge badge-track" style="margin-inline-end:0.35rem;">${esc(typeLabel)}</span>
-                  ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
-                </h3>
-                <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
-              </div>
-              <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك المقالية هنا ثم قارنها بالإجابة النموذجية..." ${submitted ? "readonly" : ""}>${esc(essayState.text)}</textarea>
-              ${!submitted && mode === "training" && !essayState.revealed ? `
-                <div style="margin-top:0.6rem;">
-                  <button type="button" class="btn btn-outline btn-sm" data-reveal-essay="${qi}">👁️ عرض الإجابة النموذجية للتقييم</button>
-                </div>
-              ` : ""}
-              ${showModel ? `
-                <div class="rationale-box">
-                  <div style="color:#0f5132; font-weight:800; margin-bottom:0.35rem;">✅ الإجابة النموذجية: ${esc(q.modelAnswer || q.rationale || "")}</div>
-                  ${q.rationale && q.rationale !== q.modelAnswer ? `<div><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
-                  ${!submitted ? `
-                    <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;" class="no-print">
-                      <button type="button" class="btn btn-sm ${essayState.selfCorrect === true ? "btn-primary" : "btn-outline"}" data-self-grade="${qi}" data-val="1">✅ إجابتي مطابقة (صحيحة)</button>
-                      <button type="button" class="btn btn-sm ${essayState.selfCorrect === false ? "btn-gold" : "btn-outline"}" data-self-grade="${qi}" data-val="0">❌ أحتاج لمراجعة الإجابة</button>
-                    </div>
-                  ` : ""}
-                </div>
-              ` : ""}
-            </div>
-          `;
-        }).join("")}
-
-        <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-          <button type="button" id="finishQuizBtn" class="btn btn-primary">اعتماد النتيجة وإصدار الشهادة</button>
-          <button type="button" id="retryQuizBtn" class="btn btn-outline">إعادة المحاولة</button>
-        </div>
-
-        ${submitted ? `
-          <div class="certificate-box">
-            <div style="margin:0.65rem 0;" class="no-print">
-              <input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي لطباعته في الشهادة..." style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />
-            </div>
-            <div id="certStudentNameDisplay" style="font-size:1.15rem;font-weight:900;color:#0f5132;margin-bottom:0.35rem;"></div>
-            <div style="font-size:2.2rem;">🏆</div>
-            <h2 style="margin:0.35rem 0; color:#0f5132;">شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</h2>
-            <p style="margin:0.35rem 0;"><strong>المادة / النموذج:</strong> ${esc(exam.title)}</p>
-            <p style="font-size:1.25rem; font-weight:800; color:#0a3622;">
-              النتيجة المحققة: ${score.toLocaleString("en-US")} / ${exam.questions.length.toLocaleString("en-US")}
-              (${Math.round((score / Math.max(1, exam.questions.length)) * 100).toLocaleString("en-US")}%)
-            </p>
-            <p style="font-size:0.9rem; color:#52615a;">تاريخ الإصدار: ${certDate}</p>
-            <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+          <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
+            <button type="button" id="finishQuizBtn" class="btn btn-primary">اعتماد النتيجة وإصدار الشهادة</button>
+            <button type="button" id="retryQuizBtn" class="btn btn-outline">إعادة المحاولة</button>
           </div>
-        ` : ""}
-      `;
 
-      mount.querySelectorAll(".option-btn").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          if (submitted) return;
-          const qi = Number(btn.getAttribute("data-q"));
-          const oi = Number(btn.getAttribute("data-o"));
-          userAnswers[qi] = oi;
-          const isCorrect = oi === exam.questions[qi].answer;
-          if (window.AzharSpacedReview) {
-            window.AzharSpacedReview.recordResult(exam.questions[qi].id, isCorrect);
-          }
-          renderQuiz();
-        });
-      });
+          ${submitted ? `
+            <div class="certificate-box">
+              <div style="margin:0.65rem 0;" class="no-print">
+                <input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي لطباعته في الشهادة..." style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />
+              </div>
+              <div id="certStudentNameDisplay" style="font-size:1.15rem;font-weight:900;color:#0f5132;margin-bottom:0.35rem;"></div>
+              <div style="font-size:2.2rem;">🏆</div>
+              <h2 style="margin:0.35rem 0; color:#0f5132;">شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</h2>
+              <p style="margin:0.35rem 0;"><strong>المادة / النموذج:</strong> ${esc(exam.title)}</p>
+              <p style="font-size:1.25rem; font-weight:800; color:#0a3622;">
+                النتيجة المحققة: ${score.toLocaleString("en-US")} / ${exam.questions.length.toLocaleString("en-US")}
+                (${Math.round((score / Math.max(1, exam.questions.length)) * 100).toLocaleString("en-US")}%)
+              </p>
+              <p style="font-size:0.9rem; color:#52615a;">تاريخ الإصدار: ${certDate}</p>
+              <button type="button" class="btn btn-primary btn-sm no-print" onclick="window.print()">🖨️ طباعة / حفظ الشهادة PDF</button>
+            </div>
+          ` : ""}
+        `;
 
-      mount.querySelectorAll("[data-essay-input]").forEach((ta) => {
-        ta.addEventListener("input", () => {
-          const qi = Number(ta.getAttribute("data-essay-input"));
-          const prev = userAnswers[qi] || { text: "", revealed: false, selfCorrect: null };
-          userAnswers[qi] = { ...prev, text: ta.value };
+        mount.querySelectorAll(".option-btn").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            if (submitted) return;
+            const qi = Number(btn.getAttribute("data-q"));
+            const oi = Number(btn.getAttribute("data-o"));
+            userAnswers[qi] = oi;
+            const isCorrect = oi === exam.questions[qi].answer;
+            if (window.AzharSpacedReview) {
+              window.AzharSpacedReview.recordResult(exam.questions[qi].id, isCorrect);
+            }
+            renderQuiz();
+          });
         });
-      });
 
-      mount.querySelectorAll("[data-reveal-essay]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qi = Number(btn.getAttribute("data-reveal-essay"));
-          const prev = userAnswers[qi] || { text: "", revealed: false, selfCorrect: null };
-          userAnswers[qi] = { ...prev, revealed: true };
-          renderQuiz();
+        mount.querySelectorAll("[data-essay-input]").forEach((ta) => {
+          ta.addEventListener("input", () => {
+            const qi = Number(ta.getAttribute("data-essay-input"));
+            const prev = userAnswers[qi] || { text: "", revealed: false, selfCorrect: null };
+            userAnswers[qi] = { ...prev, text: ta.value };
+          });
         });
-      });
 
-      mount.querySelectorAll("[data-self-grade]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qi = Number(btn.getAttribute("data-self-grade"));
-          const isCorrect = btn.getAttribute("data-val") === "1";
-          const prev = userAnswers[qi] || { text: "", revealed: true, selfCorrect: null };
-          userAnswers[qi] = { ...prev, revealed: true, selfCorrect: isCorrect };
-          if (window.AzharSpacedReview) {
-            window.AzharSpacedReview.recordResult(exam.questions[qi].id, isCorrect);
-          }
-          renderQuiz();
+        mount.querySelectorAll("[data-reveal-essay]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.getAttribute("data-reveal-essay"));
+            const prev = userAnswers[qi] || { text: "", revealed: false, selfCorrect: null };
+            userAnswers[qi] = { ...prev, revealed: true };
+            renderQuiz();
+          });
         });
-      });
 
-      mount.querySelectorAll("[data-speak]").forEach((btn) => {
-        btn.addEventListener("click", () => {
-          const qi = Number(btn.getAttribute("data-speak"));
-          if (window.speakQuestion) window.speakQuestion(exam.questions[qi].q);
+        mount.querySelectorAll("[data-self-grade]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.getAttribute("data-self-grade"));
+            const isCorrect = btn.getAttribute("data-val") === "1";
+            const prev = userAnswers[qi] || { text: "", revealed: true, selfCorrect: null };
+            userAnswers[qi] = { ...prev, revealed: true, selfCorrect: isCorrect };
+            if (window.AzharSpacedReview) {
+              window.AzharSpacedReview.recordResult(exam.questions[qi].id, isCorrect);
+            }
+            renderQuiz();
+          });
         });
-      });
 
-      const certInput = document.getElementById("certStudentNameInput");
-      const certDisplay = document.getElementById("certStudentNameDisplay");
-      if (certInput && certDisplay) {
-        certInput.addEventListener("input", () => {
-          certDisplay.textContent = certInput.value.trim() ? "تُمنح هذه الشهادة للطالب/ة: " + certInput.value.trim() : "";
+        mount.querySelectorAll("[data-speak]").forEach((btn) => {
+          btn.addEventListener("click", () => {
+            const qi = Number(btn.getAttribute("data-speak"));
+            if (window.speakQuestion) window.speakQuestion(exam.questions[qi].q);
+          });
         });
-      }
 
-      const finishBtn = document.getElementById("finishQuizBtn");
-      if (finishBtn) {
-        finishBtn.addEventListener("click", () => {
-          submitted = true;
-          renderQuiz();
-        });
-      }
-      const retryBtn = document.getElementById("retryQuizBtn");
-      if (retryBtn) {
-        retryBtn.addEventListener("click", () => {
-          window.__AZHAR_SKIP_BEFOREUNLOAD = true;
-      window.onbeforeunload = null;
-      window.location.reload();
-        });
-      }
-      const shareBtn = document.getElementById("shareExamBtn");
-      if (shareBtn) {
-        shareBtn.addEventListener("click", () => {
-          if (navigator.share) {
-            navigator.share({ title: exam.title, url: window.location.href }).catch(() => {});
-          } else if (navigator.clipboard) {
-            navigator.clipboard.writeText(window.location.href).catch(() => {});
-            shareBtn.textContent = "✅ تم نسخ الرابط";
-          }
-        });
-      }
+        const certInput = document.getElementById("certStudentNameInput");
+        const certDisplay = document.getElementById("certStudentNameDisplay");
+        if (certInput && certDisplay) {
+          certInput.addEventListener("input", () => {
+            certDisplay.textContent = certInput.value.trim() ? "تُمنح هذه الشهادة للطالب/ة: " + certInput.value.trim() : "";
+          });
+        }
+
+        const finishBtn = document.getElementById("finishQuizBtn");
+        if (finishBtn) {
+          finishBtn.addEventListener("click", () => {
+            submitted = true;
+            renderQuiz();
+          });
+        }
+        const retryBtn = document.getElementById("retryQuizBtn");
+        if (retryBtn) {
+          retryBtn.addEventListener("click", () => {
+            window.__AZHAR_SKIP_BEFOREUNLOAD = true;
+        window.onbeforeunload = null;
+        window.location.reload();
+          });
+        }
+        const shareBtn = document.getElementById("shareExamBtn");
+        if (shareBtn) {
+          shareBtn.addEventListener("click", () => {
+            if (navigator.share) {
+              navigator.share({ title: exam.title, url: window.location.href }).catch(() => {});
+            } else if (navigator.clipboard) {
+              navigator.clipboard.writeText(window.location.href).catch(() => {});
+              shareBtn.textContent = "✅ تم نسخ الرابط";
+            }
+          });
+        }
+        } catch (err) {
+          console.error("renderQuiz error:", err);
+          mount.innerHTML = `<div class="card" style="border-color:#b91c1c;">تعذر عرض الأسئلة: ${esc(err && err.message ? err.message : String(err))}</div>`;
+        }
       } catch (err) {
-        console.error("renderQuiz error:", err);
-        mount.innerHTML = `<div class="card" style="border-color:#b91c1c;">تعذر عرض الأسئلة: ${esc(err && err.message ? err.message : String(err))}</div>`;
+        console.error('renderQuiz error:', err);
+        const msg = (err && (err.stack || err.message)) ? String(err.message || err) : String(err);
+        mount.innerHTML = '<div class="card" style="border-color:#b91c1c;"><strong>تعذر رسم الأسئلة:</strong> ' + (typeof esc === 'function' ? esc(msg) : msg) + '</div>';
       }
     }
 
