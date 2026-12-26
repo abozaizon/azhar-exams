@@ -1713,24 +1713,19 @@ window.addEventListener('azhar:dbloaded', function() {
 
 /* === AZHAR_EXAM_FILTER_RESYNC_V53 === */
 (function () {
-  var busy = false;
-  function resyncFilters() {
-    if (busy) return;
+  var ran = false;
+  function resyncOnce() {
+    if (ran) return;
     var grid = document.getElementById("examsGrid");
     if (!grid) return;
-    if (grid.querySelector(".card, .exam-card, .gh-card")) return;
-    busy = true;
-    try {
-      var searchEl = document.getElementById("filterSearch");
-      var trackEl = document.getElementById("filterTrack");
-      if (trackEl && trackEl.value && trackEl.value !== "all") {
-        trackEl.dispatchEvent(new Event("change", { bubbles: true }));
-      } else if (searchEl && searchEl.value) {
-        searchEl.dispatchEvent(new Event("input", { bubbles: true }));
-      }
-    } finally {
-      setTimeout(function () { busy = false; }, 250);
+    if (grid.querySelector(".card, .exam-card, .gh-card")) {
+      ran = true;
+      return;
+    }
+    if (typeof window.initExamsPage === "function") {
+      ran = true;
+      try { window.initExamsPage(); } catch (e) {}
     }
   }
-  window.addEventListener("azhar:dbloaded", function () { setTimeout(resyncFilters, 180); });
+  window.addEventListener("azhar:dbloaded", function () { setTimeout(resyncOnce, 220); }, { once: true });
 })();
