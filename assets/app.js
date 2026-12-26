@@ -607,8 +607,16 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
       const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
       const filtered = all.filter((ex) => {
-        if (stageVal !== "all" && norm(ex.stage) !== norm(stageVal)) return false;
-        if (gradeVal !== "all" && ex.gradeKey !== gradeVal && !norm(ex.grade).includes(norm(gradeVal))) return false;
+        if (stageVal && stageVal !== "all") {
+          const ns = norm(stageVal);
+          const hayS = norm([ex.stage, ex.gradeKey, ex.grade].join(" "));
+          if (!hayS.includes(ns) && !(ns.includes("prep") && hayS.includes("اعدادي")) && !(ns.includes("sec") && hayS.includes("ثانوي")) && !(ns.includes("prim") && hayS.includes("ابتدائي"))) return false;
+        }
+        if (gradeVal && gradeVal !== "all") {
+          const ng = norm(gradeVal);
+          const hayG = norm([ex.gradeKey, ex.grade, ex.stage].join(" "));
+          if (ex.gradeKey !== gradeVal && !hayG.includes(ng)) return false;
+        }
         if (trackVal !== "all" && !norm(ex.track).includes(norm(trackVal)) && !norm(ex.subject).includes(norm(trackVal))) return false;
         if (queryNorm) {
           const hay = norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" "));
