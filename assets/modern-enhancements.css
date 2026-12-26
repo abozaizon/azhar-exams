@@ -1246,7 +1246,7 @@ html {
   }
 }
 
-#azharMobileNavBtn, #mobileNavToggle { display: none !important; }
+
 
 
 /* === AZHAR_MODERN_UX_LAYER_2027 === */
@@ -1682,3 +1682,8 @@ html {
 
 /* === AZHAR_MATH_LTR_V33 === */
 .math-ltr { direction: ltr; unicode-bidi: isolate; display: inline; }
+
+/* AZHAR_HEADER_VISIBILITY_FIX */
+#siteHeader { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative; z-index: 40; }
+#siteHeader > header, .site-header { display: block !important; visibility: visible !important; opacity: 1 !important; }
+#siteHeader .nav-inner, #siteHeader .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 0.5rem; }
