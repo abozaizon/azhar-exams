@@ -316,3 +316,14 @@
   }
   window.addEventListener("azhar:dbloaded", applyOfficialBlueprintIfExamMode);
 })();
+
+/* AZHAR_LOAD_BANK_BRIDGE_V40 */
+if (typeof window.loadAzharBankScript !== 'function') {
+  window.loadAzharBankScript = async function (gradeKey) {
+    if (!gradeKey) return false;
+    if (window.AzharLazyDB && typeof window.AzharLazyDB.loadGradeChunk === 'function') {
+      return await window.AzharLazyDB.loadGradeChunk(gradeKey);
+    }
+    return false;
+  };
+}
