@@ -1713,14 +1713,24 @@ window.addEventListener('azhar:dbloaded', function() {
 
 /* === AZHAR_EXAM_FILTER_RESYNC_V53 === */
 (function () {
+  var busy = false;
   function resyncFilters() {
-    var searchEl = document.getElementById("filterSearch");
-    var gradeEl = document.getElementById("filterGrade");
-    var trackEl = document.getElementById("filterTrack");
-    if (searchEl) searchEl.dispatchEvent(new Event("input", { bubbles: true }));
-    if (trackEl) trackEl.dispatchEvent(new Event("change", { bubbles: true }));
-    if (gradeEl && !gradeEl.disabled) gradeEl.dispatchEvent(new Event("change", { bubbles: true }));
+    if (busy) return;
+    var grid = document.getElementById("examsGrid");
+    if (!grid) return;
+    if (grid.querySelector(".card, .exam-card, .gh-card")) return;
+    busy = true;
+    try {
+      var searchEl = document.getElementById("filterSearch");
+      var trackEl = document.getElementById("filterTrack");
+      if (trackEl && trackEl.value && trackEl.value !== "all") {
+        trackEl.dispatchEvent(new Event("change", { bubbles: true }));
+      } else if (searchEl && searchEl.value) {
+        searchEl.dispatchEvent(new Event("input", { bubbles: true }));
+      }
+    } finally {
+      setTimeout(function () { busy = false; }, 250);
+    }
   }
-  window.addEventListener("azhar:dbloaded", function () { setTimeout(resyncFilters, 60); });
-  window.addEventListener("azhar:gradechange", function () { setTimeout(resyncFilters, 60); });
+  window.addEventListener("azhar:dbloaded", function () { setTimeout(resyncFilters, 180); });
 })();
