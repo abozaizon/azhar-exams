@@ -1,7 +1,7 @@
 {
-  "version": "df8445c7b81e",
+  "version": "ec2e74e97ccd",
   "totalSubjects": 192,
-  "totalQuestions": 12423,
+  "totalQuestions": 12427,
   "grades": [
     {
       "key": "prim1",
@@ -23,7 +23,7 @@
       "key": "prim3",
       "id": "prim3",
       "subjectsCount": 7,
-      "questionsCount": 502,
+      "questionsCount": 506,
       "sizeKB": 314.5,
       "chunkUrl": "database/grades/prim3.json"
     },
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "df8445c7b81e",
-  "updatedAt": "2026-12-26T19:33:47Z",
+  "sha256": "ec2e74e97ccd",
+  "updatedAt": "2026-12-26T19:41:33Z",
   "subjectsCount": 192,
-  "questionsCount": 12423
+  "questionsCount": 12427
 }
