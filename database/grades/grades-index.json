@@ -1,7 +1,7 @@
 {
-  "version": "2027-db-fe96d8",
+  "version": "1852ad839ed2",
   "totalSubjects": 192,
-  "totalQuestions": 12354,
+  "totalQuestions": 12364,
   "grades": [
     {
       "key": "prim1",
@@ -31,7 +31,7 @@
       "key": "prim4",
       "id": "prim4",
       "subjectsCount": 11,
-      "questionsCount": 763,
+      "questionsCount": 765,
       "sizeKB": 611.8,
       "chunkUrl": "database/grades/prim4.json"
     },
@@ -39,7 +39,7 @@
       "key": "prim5",
       "id": "prim5",
       "subjectsCount": 11,
-      "questionsCount": 730,
+      "questionsCount": 732,
       "sizeKB": 591.0,
       "chunkUrl": "database/grades/prim5.json"
     },
@@ -47,7 +47,7 @@
       "key": "prim6",
       "id": "prim6",
       "subjectsCount": 11,
-      "questionsCount": 755,
+      "questionsCount": 757,
       "sizeKB": 648.9,
       "chunkUrl": "database/grades/prim6.json"
     },
@@ -55,7 +55,7 @@
       "key": "prep1",
       "id": "prep1",
       "subjectsCount": 15,
-      "questionsCount": 952,
+      "questionsCount": 954,
       "sizeKB": 687.1,
       "chunkUrl": "database/grades/prep1.json"
     },
@@ -63,7 +63,7 @@
       "key": "prep2",
       "id": "prep2",
       "subjectsCount": 15,
-      "questionsCount": 801,
+      "questionsCount": 803,
       "sizeKB": 566.0,
       "chunkUrl": "database/grades/prep2.json"
     },
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "fde03d7dd92c",
-  "updatedAt": "2026-12-26T13:39:33Z",
+  "sha256": "1852ad839ed2",
+  "updatedAt": "2026-12-26T14:11:35Z",
   "subjectsCount": 192,
-  "questionsCount": 12354
+  "questionsCount": 12364
 }
