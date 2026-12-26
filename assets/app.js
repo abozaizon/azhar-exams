@@ -1567,6 +1567,9 @@ window.addEventListener("azhar:dbloaded", function () {
   });
 })();
 
+}
+}
+
 /*==AZHAR_V43_BIND==*/
 (function () {
   if (typeof window !== "undefined" && typeof window.AZHAR_V43_NORMALIZE === "function") {
@@ -1585,11 +1588,19 @@ window.addEventListener("azhar:dbloaded", function () {
 
 /* === AZHAR_HEADER_SAFE_BOOT === */
 (function () {
+  function buildFallbackHeader(mount) {
+    mount.innerHTML = '<header class="site-header"><div class="container nav-inner"><a class="brand" href="./index.html"><span class="brand-badge">🕌</span><span>بوابة اختبارات الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./exams.html">بنك الاختبارات</a><a href="./review.html">المراجعة والتعليلات</a><a href="./schedule.html">الجدول</a></nav></div></header>';
+  }
   function ensureHeader() {
     var mount = document.getElementById("siteHeader");
     if (!mount) return;
-    if (mount.children.length === 0 && typeof renderHeader === "function") {
-      try { renderHeader(); } catch (e) { console.error("renderHeader guard:", e); }
+    if (mount.children.length === 0) {
+      if (typeof window.renderHeader === "function") {
+        try { window.renderHeader(); } catch (e) { console.error("renderHeader guard:", e); }
+      }
+      if (mount.children.length === 0) {
+        buildFallbackHeader(mount);
+      }
     }
   }
   if (document.readyState === "loading") {
