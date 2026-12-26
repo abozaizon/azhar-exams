@@ -764,6 +764,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
     function renderQuiz() {
       try {
+      try {
         try {
         const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
         const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
@@ -972,6 +973,13 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         console.error('renderQuiz error:', err);
         const msg = (err && (err.stack || err.message)) ? String(err.message || err) : String(err);
         mount.innerHTML = '<div class="card" style="border-color:#b91c1c;"><strong>تعذر رسم الأسئلة:</strong> ' + (typeof esc === 'function' ? esc(msg) : msg) + '</div>';
+      }
+    
+      } catch (renderErr) {
+        console.error('renderQuiz error:', renderErr);
+        const msg = (renderErr && (renderErr.stack || renderErr.message)) ? String(renderErr.message || renderErr) : String(renderErr);
+        const safeMsg = typeof esc === 'function' ? esc(msg) : msg;
+        mount.innerHTML = '<div class="card" style="border-color:#b91c1c;"><strong>تعذر عرض الأسئلة:</strong> ' + safeMsg + '</div>';
       }
     }
 
