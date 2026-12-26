@@ -134,8 +134,8 @@
         bar.querySelectorAll("[data-quick-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.getAttribute("data-quick-sub") || "";
-        const live = document.getElementById("filterSearch")
-          || document.querySelector("input[type='search']:not(#ghQuickSearch):not(#gh-lesson-search), input[placeholder*='مادة'], input[placeholder*='درس']");
+        const isExamsPage = /exams\.html$/i.test(window.location.pathname) || !!document.getElementById("examsCatalogList") || !!document.getElementById("filterSearch");
+        const live = isExamsPage ? document.getElementById("filterSearch") : null;
         if (live && live.getClientRects().length > 0) {
           live.value = live.value === val ? "" : val;
           live.dispatchEvent(new Event("input", { bubbles: true }));
