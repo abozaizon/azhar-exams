@@ -1610,3 +1610,63 @@ window.addEventListener("azhar:dbloaded", function () {
   }
   window.addEventListener("load", ensureHeader, { once: true });
 })();
+
+/* AZHAR_EXAMS_GRADE_JSON_FALLBACK_V36 */
+(function () {
+  if (document.body && document.body.getAttribute('data-page') !== 'exams' && !document.getElementById('examsGrid')) return;
+  function getGradeKey() {
+    try {
+      var p = new URLSearchParams(window.location.search).get('grade');
+      if (p) return p;
+      var sel = document.getElementById('filterGrade') || document.getElementById('gradeSelect');
+      if (sel && sel.value) return sel.value;
+      var lock = window.AzharGradeLock && typeof window.AzharGradeLock.getGrade === 'function' ? window.AzharGradeLock.getGrade() : '';
+      return lock || localStorage.getItem('azhar_selected_grade_v2') || 'prim3';
+    } catch (e) { return 'prim3'; }
+  }
+  function renderFromGradeJson(gKey, data) {
+    var grid = document.getElementById('examsGrid');
+    if (!grid) return;
+    var rows = Array.isArray(data) ? data : (Array.isArray(data && data.exams) ? data.exams : []);
+    if (!rows.length && data && Array.isArray(data.subjects)) {
+      rows = data.subjects.map(function (s, i) {
+        var sid = s.id || s.subject_id || ('sub-' + i);
+        return {
+          id: 'rel-' + sid,
+          gradeKey: gKey,
+          grade: s['الصف'] || s.grade || gKey,
+          subject: s['اسم_المادة'] || s.name || s.subject || 'مادة أزهرية',
+          title: (s['اسم_المادة'] || s.name || 'اختبار') + ' — ' + (s['الصف'] || gKey),
+          durationMin: 20,
+          questions: Array.isArray(s.questions) ? s.questions : []
+        };
+      });
+    }
+    if (!rows.length) return;
+    var badge = document.getElementById('catalogSummaryBadge');
+    if (badge) badge.textContent = rows.length + ' نموذج متاح';
+    grid.innerHTML = rows.slice(0, 60).map(function (ex) {
+      var id = encodeURIComponent(ex.id || '');
+      var gk = encodeURIComponent(ex.gradeKey || gKey);
+      var qLen = Array.isArray(ex.questions) ? ex.questions.length : (ex.qCount || 0);
+      return '<article class="exam-card"><div><span class="badge">' + (ex.grade || gKey) + '</span>' +
+        '<h3>' + (ex.title || ex.subject || 'اختبار') + '</h3>' +
+        '<p>' + (ex.subject || '') + ' • ' + qLen + ' سؤال</p></div>' +
+        '<div style="display:flex;gap:.45rem;flex-wrap:wrap;">' +
+        '<a class="btn btn-primary btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=training">تدريب بالتعليل</a>' +
+        '<a class="btn btn-outline btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=exam">اختبار بمؤقت</a>' +
+        '</div></article>';
+    }).join('');
+  }
+  window.addEventListener('load', function () {
+    setTimeout(function () {
+      var grid = document.getElementById('examsGrid');
+      if (!grid || grid.querySelector('.exam-card, .gh-card')) return;
+      var gKey = getGradeKey();
+      fetch('./database/grades/' + encodeURIComponent(gKey) + '.json', { cache: 'no-store' })
+        .then(function (r) { return r.ok ? r.json() : null; })
+        .then(function (data) { if (data) renderFromGradeJson(gKey, data); })
+        .catch(function () {});
+    }, 1400);
+  });
+})();
