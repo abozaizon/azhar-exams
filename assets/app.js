@@ -1382,7 +1382,8 @@ window.addEventListener("azhar:dbloaded", function () {
   }
 
   function scoreQuestion(q, userValue) {
-    if (normalizeQuestionType(q) === "essay") {
+    const qType = normalizeQuestionType(q);
+    if (qType === "essay" || qType === "matching" || qType === "ordering") {
       return { graded: false, correct: null, needsSelfCheck: true };
     }
     const ans = q && (q.answer != null ? q.answer : q["فهرس_الصحيح"] != null ? q["فهرس_الصحيح"] : q["فهرس_الإجابة"]);
