@@ -71,6 +71,26 @@
   <a href="#mainContent" class="skip-link">تخطي إلى المحتوى الرئيسي</a>
 
   <div id="siteHeader"></div>
+  <!-- AZHAR_INLINE_HEADER_BOOT -->
+  <script>
+  (function(){
+    function mountHeader(){
+      var el = document.getElementById('siteHeader');
+      if(!el || el.dataset.azharReady === '1') return;
+      if(typeof window.renderHeader === 'function'){
+        try{ window.renderHeader(); }catch(e){}
+      }
+      if(!el.querySelector('.header-inner, header, nav')){
+        el.innerHTML = '<div class="header-inner"><a class="brand-box" href="./index.html"><span class="brand-emblem">🕌</span><span>بوابة اختبارات الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a class="nav-link active" href="./index.html">الرئيسية</a><a class="nav-link" href="./exams.html">بنك الاختبارات</a><a class="nav-link" href="./review.html">المراجعة والتعليلات</a><a class="nav-link" href="./schedule.html">خطة الدراسة 2027</a></nav><div class="header-tools"><button type="button" class="btn btn-ghost-light btn-sm" onclick="window.toggleAzharTheme && window.toggleAzharTheme()" title="تبديل الوضع الليلي">🌓</button></div></div>';
+      }
+      el.dataset.azharReady = '1';
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountHeader);
+    else mountHeader();
+    window.addEventListener('load', mountHeader, { once: true });
+  })();
+  </script>
+
 
   <main id="mainContent" class="container home-main">
     <!-- 1. قسم الترحيب والانطلاق السريع -->
