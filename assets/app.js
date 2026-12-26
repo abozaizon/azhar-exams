@@ -1581,3 +1581,21 @@ window.addEventListener("azhar:dbloaded", function () {
   }
 })();
 /*==/AZHAR_V43_BIND==*/
+
+
+/* === AZHAR_HEADER_SAFE_BOOT === */
+(function () {
+  function ensureHeader() {
+    var mount = document.getElementById("siteHeader");
+    if (!mount) return;
+    if (mount.children.length === 0 && typeof renderHeader === "function") {
+      try { renderHeader(); } catch (e) { console.error("renderHeader guard:", e); }
+    }
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(ensureHeader, 0); });
+  } else {
+    setTimeout(ensureHeader, 0);
+  }
+  window.addEventListener("load", ensureHeader, { once: true });
+})();
