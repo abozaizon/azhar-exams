@@ -125,7 +125,7 @@
   function renderChunk(gk,data){
     var grid=document.getElementById('examsGrid');
     var badge=document.getElementById('catalogSummaryBadge');
-    if(!grid||grid.querySelector('.card, .exam-card'))return;
+    if(!grid||grid.children.length>0)return;
     var subs=(data&&Array.isArray(data.subjects))?data.subjects:[];
     var qs=(data&&Array.isArray(data.questions))?data.questions:[];
     if(!subs.length)return;
@@ -182,7 +182,7 @@
   function hydrateGrid(){
     var grid = document.getElementById('examsGrid');
     var badge = document.getElementById('catalogSummaryBadge');
-    if (!grid || grid.querySelector('.card, .exam-card')) return;
+    if (!grid || grid.children.length > 0) return;
     var gk = gradeKey();
     fetch('./database/grades/' + encodeURIComponent(gk) + '.json', { cache: 'no-store' })
       .then(function(r){ return r.ok ? r.json() : null; })
