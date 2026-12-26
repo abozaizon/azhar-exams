@@ -1680,3 +1680,33 @@ window.addEventListener('azhar:dbloaded', function() {
     }
   } catch (e) {}
 });
+
+/* AZHAR_EXAMS_FINAL_SYNC_V38 */
+(function () {
+  var done = false;
+  function syncExamsCatalog() {
+    var grid = document.getElementById('examsGrid');
+    var badge = document.getElementById('catalogSummaryBadge');
+    if (!grid) return;
+    var hasCards = Boolean(grid.querySelector('.exam-card, .gh-card, .card'));
+    var list = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    if (!hasCards && list.length && typeof initExamsPage === 'function') {
+      try { initExamsPage(); } catch (e) {}
+    }
+    if (badge && /جاري تحميل النماذج/.test(badge.textContent || '') && list.length) {
+      var qTotal = list.reduce(function (acc, ex) { return acc + (Array.isArray(ex.questions) ? ex.questions.length : 0); }, 0);
+      badge.textContent = list.length.toLocaleString('en-US') + ' نموذج • ' + qTotal.toLocaleString('en-US') + ' سؤال';
+    }
+    if (!grid.querySelector('.exam-card, .gh-card, .card') && window.AzharLazyDB && typeof window.AzharLazyDB.loadGradeChunk === 'function') {
+      var p = new URLSearchParams(window.location.search).get('grade') || localStorage.getItem('azhar_selected_grade_v2') || 'prim3';
+      window.AzharLazyDB.loadGradeChunk(p).then(function () {
+        if (!done && typeof initExamsPage === 'function') { done = true; try { initExamsPage(); } catch (e) {} }
+      }).catch(function () {});
+    }
+  }
+  window.addEventListener('azhar:dbloaded', syncExamsCatalog);
+  if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === 'function') {
+    window.AZHAR_DB_READY.then(syncExamsCatalog).catch(function () {});
+  }
+  setTimeout(syncExamsCatalog, 900);
+})();
