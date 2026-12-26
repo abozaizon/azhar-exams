@@ -782,8 +782,6 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
     function renderQuiz() {
       try {
-      try {
-        try {
         const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
         const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
         const certDate = new Date().toLocaleDateString("en-GB");
@@ -1597,9 +1595,6 @@ window.addEventListener("azhar:dbloaded", function () {
     obs.observe(document.body, { childList: true, subtree: true });
   });
 })();
-
-}
-}
 
 /*==AZHAR_V43_BIND==*/
 (function () {
