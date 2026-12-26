@@ -43,20 +43,7 @@ window.formatAzharMath = function (raw) {
   window.__AZHAR_SYNC_GATE_V31__ = true;
   const origDocAdd = document.addEventListener.bind(document);
   function gateDomReady(type, listener, options) {
-    if (type === "DOMContentLoaded" && window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
-      const runAfterDb = () => {
-        window.AZHAR_DB_READY.then(() => {
-          if (typeof listener === "function") listener.call(document, new Event("DOMContentLoaded"));
-          else if (listener && typeof listener.handleEvent === "function") listener.handleEvent(new Event("DOMContentLoaded"));
-        });
-      };
-      if (document.readyState === "loading") {
-        origDocAdd("DOMContentLoaded", runAfterDb, { once: true });
-      } else {
-        runAfterDb();
-      }
-      return;
-    }
+    if (type === "DOMContentLoaded") { return origDocAdd(type, listener, options); }
     return origDocAdd(type, listener, options);
   }
   document.addEventListener = gateDomReady;
