@@ -155,5 +155,56 @@
   window.addEventListener('load',function(){setTimeout(run,1500);});
 })();
 </script>
+
+<!-- AZHAR_EXAMS_SAFE_BOOT_V44 -->
+<script>
+(function(){
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function mountCompactNav(){
+    var h = document.getElementById('siteHeader');
+    if (!h) return;
+    if (typeof window.renderHeader === 'function' && !h.querySelector('.header-inner')) {
+      try { window.renderHeader(); } catch (e) {}
+    }
+    if (!h.querySelector('.nav-links')) {
+      h.innerHTML = '<div class="header-inner"><a class="brand-box" href="./index.html"><span class="brand-emblem">🕌</span><span>بوابة الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a class="nav-link" href="./index.html">الرئيسية</a><a class="nav-link active" href="./exams.html">الاختبارات</a><a class="nav-link" href="./review.html">المراجعة</a><a class="nav-link" href="./schedule.html">الجدول</a><a class="nav-link" href="./resources.html">المقترحات</a></nav></div>';
+    }
+  }
+  function gradeKey(){
+    try{
+      var u = new URLSearchParams(location.search).get('grade');
+      if (u) return u;
+      var sel = document.getElementById('filterGrade');
+      if (sel && sel.value && sel.value !== 'all') return sel.value;
+      return localStorage.getItem('azhar_selected_grade_v2') || 'prep1';
+    }catch(e){return 'prep1';}
+  }
+  function hydrateGrid(){
+    var grid = document.getElementById('examsGrid');
+    var badge = document.getElementById('catalogSummaryBadge');
+    if (!grid || grid.querySelector('.card, .exam-card')) return;
+    var gk = gradeKey();
+    fetch('./database/grades/' + encodeURIComponent(gk) + '.json', { cache: 'no-store' })
+      .then(function(r){ return r.ok ? r.json() : null; })
+      .then(function(data){
+        if (!data || !Array.isArray(data.subjects) || !data.subjects.length) return;
+        var qs = Array.isArray(data.questions) ? data.questions : [];
+        var counts = {};
+        qs.forEach(function(q){ var sid = q.المادة_id || q.subjectId || ''; if (sid) counts[sid] = (counts[sid] || 0) + 1; });
+        grid.innerHTML = data.subjects.map(function(s){
+          var sid = s.id || '';
+          var name = s.اسم_المادة || s.name || 'مادة دراسية';
+          var qn = counts[sid] || 0;
+          var eid = encodeURIComponent('rel-' + String(sid).toLowerCase());
+          var gq = encodeURIComponent(gk);
+          return '<div class="card"><h3>' + esc(name) + '</h3><p>الأسئلة: <strong>' + qn + '</strong></p><div style="display:flex;gap:.45rem;flex-wrap:wrap;"><a class="btn btn-primary btn-sm" href="./exams/runner.html?exam=' + eid + '&grade=' + gq + '&mode=training">تدريب بالتعليل</a><a class="btn btn-outline btn-sm" href="./exams/runner.html?exam=' + eid + '&grade=' + gq + '&mode=exam">اختبار بمؤقت</a></div></div>';
+        }).join('');
+        if (badge) badge.textContent = data.subjects.length + ' مادة • ' + qs.length + ' سؤال';
+      }).catch(function(){});
+  }
+  mountCompactNav();
+  window.addEventListener('load', function(){ mountCompactNav(); setTimeout(hydrateGrid, 1200); });
+})();
+</script>
 </body>
 </html>
