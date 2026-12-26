@@ -605,7 +605,21 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       const trackVal = trackSel ? trackSel.value : "all";
       const queryNorm = norm(searchInput ? searchInput.value : "");
 
-      const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+      let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+      if (!all.length && window.AZHAR_RELATIONAL_DB && Array.isArray(window.AZHAR_RELATIONAL_DB.subjects) && window.AZHAR_RELATIONAL_DB.subjects.length) {
+        all = window.AZHAR_RELATIONAL_DB.subjects.map((s) => ({
+          id: "rel-" + String(s.id || "").toLowerCase(),
+          title: (s["اسم_المادة"] || s.name || "مادة دراسية") + (s["الصف"] ? " — " + s["الصف"] : ""),
+          subject: s["اسم_المادة"] || s.name || "",
+          grade: s["الصف"] || "",
+          gradeKey: s.gradeKey || "",
+          stage: s["المرحلة"] || "",
+          track: s["النوع"] || "عام",
+          durationMin: 30,
+          description: "بنك أسئلة أزهري معتمد",
+          questions: (window.AZHAR_RELATIONAL_DB.questions || []).filter((q) => (q["المادة_id"] || q.subjectId) === s.id)
+        }));
+      }
       const filtered = all.filter((ex) => {
         if (stageVal && stageVal !== "all") {
           const ns = norm(stageVal);
@@ -617,7 +631,11 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           const hayG = norm([ex.gradeKey, ex.grade, ex.stage].join(" "));
           if (ex.gradeKey !== gradeVal && !hayG.includes(ng)) return false;
         }
-        if (trackVal !== "all" && !norm(ex.track).includes(norm(trackVal)) && !norm(ex.subject).includes(norm(trackVal))) return false;
+        if (trackVal && trackVal !== "all") {
+          const nt = norm(trackVal);
+          const hayT = norm([ex.track, ex.subject, ex.grade, ex.title].join(" "));
+          if (!hayT.includes(nt)) return false;
+        }
         if (queryNorm) {
           const hay = norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" "));
           if (!hay.includes(queryNorm)) return false;
