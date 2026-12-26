@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-db-f016108894a3";
+const CACHE_NAME = "azhar-exams-pwa-db-sched-20261226-v1";
 const CORE_ASSETS = [
   "./assets/loading-screen.js",
   "./",
@@ -32,6 +32,10 @@ const CORE_ASSETS = [
   "./assets/exams-data.js",
   "./assets/lazy-db-loader.js",
   "./assets/schedule-data.js",
+  "./database/azhar-schedules-2027.json",
+  "./database/azhar-schedules-missing-grades-template-2027.json",
+  "./assets/schedule-detailed.css",
+  "./assets/schedule-detailed.js",
   "./assets/extra-data.js",
   "./assets/extra.js",
   "./assets/grade-hub.js",

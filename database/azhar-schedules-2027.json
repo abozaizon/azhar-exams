@@ -1,0 +1,2112 @@
+{
+  "schemaVersion": "2027.1",
+  "source": "https://www.almasryalyoum.com/news/details/4436753",
+  "title": "جدول امتحانات الأزهر الشريف الترم الأول 2027 لجميع الصفوف والمراحل التعليمية",
+  "academicYear": "2026/2027",
+  "term": "الفصل الدراسي الأول",
+  "timezone": "Africa/Cairo",
+  "cleanedAt": "2026-12-17T15:19:23Z",
+  "header": [
+    "اليوم",
+    "التاريخ",
+    "المادة",
+    "من",
+    "إلى",
+    "زمن الإجابة"
+  ],
+  "formats": {
+    "date": "YYYY-MM-DD (ISO 8601)",
+    "dateDisplay": "DD/MM/YYYY",
+    "time": "HH:MM (24-hour, Africa/Cairo)",
+    "timeDisplay": "12-hour Arabic (ص/م)",
+    "durationMinutes": "integer (minutes)"
+  },
+  "validation": {
+    "validTablesCount": 6,
+    "totalSessionsCount": 79,
+    "excludedCorruptedTablesCount": 7,
+    "flaggedSessionsForVerification": 2,
+    "weekdayDateMismatches": 0,
+    "durationArithmeticErrors": 0,
+    "overlappingSessions": 0,
+    "holidayConflicts": 0,
+    "notes": "تم التحقق من مطابقة الأيام للتواريخ في تقويم ديسمبر 2026 ويناير 2027، وتخطي أيام الجمعة وعطلة 7 يناير 2027، وصحة حساب (من + زمن الإجابة = إلى) لجميع الصفوف الـ 79."
+  },
+  "examWindows": [
+    {
+      "gradeKey": "prim4",
+      "stageGroup": "الصف الرابع الابتدائي الأزهري",
+      "period": "السبت 26/12/2026 — الأربعاء 30/12/2026",
+      "periodStart": "2026-12-26",
+      "periodEnd": "2026-12-30"
+    },
+    {
+      "gradeKey": "prim5",
+      "stageGroup": "الصف الخامس الابتدائي الأزهري",
+      "period": "السبت 26/12/2026 — الأربعاء 30/12/2026",
+      "periodStart": "2026-12-26",
+      "periodEnd": "2026-12-30"
+    },
+    {
+      "gradeKey": "prim6",
+      "stageGroup": "الشهادة الابتدائية الأزهرية (الصف السادس الابتدائي)",
+      "period": "الأربعاء 13/1/2027 — الثلاثاء 19/1/2027",
+      "periodStart": "2027-01-13",
+      "periodEnd": "2027-01-19"
+    },
+    {
+      "gradeKey": "prep3",
+      "stageGroup": "الشهادة الإعدادية الأزهرية (الصف الثالث الإعدادي)",
+      "period": "الأربعاء 13/1/2027 — الأربعاء 20/1/2027",
+      "periodStart": "2027-01-13",
+      "periodEnd": "2027-01-20"
+    },
+    {
+      "gradeKey": "sec1",
+      "stageGroup": "الصف الأول الثانوي الأزهري (نظام البكالوريا)",
+      "period": "الخميس 31/12/2026 — الاثنين 11/1/2027",
+      "periodStart": "2026-12-31",
+      "periodEnd": "2027-01-11"
+    },
+    {
+      "gradeKey": "sec2_sci",
+      "stageGroup": "الصف الثاني الثانوي الأزهري (القسم العلمي)",
+      "period": "الخميس 31/12/2026 — الاثنين 11/1/2027",
+      "periodStart": "2026-12-31",
+      "periodEnd": "2027-01-11"
+    }
+  ],
+  "schedules": {
+    "prim4": {
+      "gradeKey": "prim4",
+      "title": "الصف الرابع الابتدائي الأزهري",
+      "stage": "ابتدائي",
+      "system": "عام",
+      "track": "عام (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2026-12-26",
+      "periodEnd": "2026-12-30",
+      "periodLabel": "السبت 26/12/2026 — الأربعاء 30/12/2026",
+      "sessionsCount": 10,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "السبت",
+          "2026-12-26",
+          "القرآن الكريم وتجويده",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "السبت",
+          "2026-12-26",
+          "الدراسات الاجتماعية",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2026-12-27",
+          "التربية الإسلامية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2026-12-27",
+          "العلوم",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2026-12-28",
+          "اللغة العربية والخط والإملاء",
+          "09:00",
+          "11:30",
+          "ساعتان ونصف"
+        ],
+        [
+          "الاثنين",
+          "2026-12-28",
+          "المستوى الرفيع (لغة ثانية)",
+          "12:00",
+          "13:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2026-12-29",
+          "الرياضيات",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2026-12-29",
+          "تكنولوجيا المعلومات والاتصالات",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2026-12-30",
+          "اللغة الإنجليزية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2026-12-30",
+          "اللغة الإنجليزية (المستوى الرفيع)",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "السبت",
+          "date": "2026-12-26",
+          "dateDisplay": "26/12/2026",
+          "subject": "القرآن الكريم وتجويده",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2026-12-26",
+          "dateDisplay": "26/12/2026",
+          "subject": "الدراسات الاجتماعية",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2026-12-27",
+          "dateDisplay": "27/12/2026",
+          "subject": "التربية الإسلامية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2026-12-27",
+          "dateDisplay": "27/12/2026",
+          "subject": "العلوم",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2026-12-28",
+          "dateDisplay": "28/12/2026",
+          "subject": "اللغة العربية والخط والإملاء",
+          "startTime": "09:00",
+          "endTime": "11:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:30 ص",
+          "durationText": "ساعتان ونصف",
+          "durationMinutes": 150,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2026-12-28",
+          "dateDisplay": "28/12/2026",
+          "subject": "المستوى الرفيع (لغة ثانية)",
+          "startTime": "12:00",
+          "endTime": "13:30",
+          "startDisplay": "12:00 م",
+          "endDisplay": "01:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": true,
+          "needsVerification": true,
+          "verificationNote": "يُرجى التحقق من صورة الجدول الأصلية لأن البند يرد إلى جانب اللغة الإنجليزية (المستوى الرفيع) ولا نظير له في الصف الخامس."
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2026-12-29",
+          "dateDisplay": "29/12/2026",
+          "subject": "الرياضيات",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2026-12-29",
+          "dateDisplay": "29/12/2026",
+          "subject": "تكنولوجيا المعلومات والاتصالات",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2026-12-30",
+          "dateDisplay": "30/12/2026",
+          "subject": "اللغة الإنجليزية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2026-12-30",
+          "dateDisplay": "30/12/2026",
+          "subject": "اللغة الإنجليزية (المستوى الرفيع)",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": true,
+          "needsVerification": false
+        }
+      ],
+      "notes": [
+        "يمتحن التلاميذ المبصرون شفهياً في حفظ القرآن الكريم.",
+        "يمتحن التلاميذ المكفوفون شفهياً في المواد المقررة عليهم.",
+        "تُعقد امتحانات المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط."
+      ],
+      "reviewFlags": [
+        "يرجى مراجعة صورة الجدول الرسمية للتحقق من بند «المستوى الرفيع (لغة ثانية)» يوم 2026-12-28 (12:00–13:30)، إذ يظهر إلى جانب «اللغة الإنجليزية (المستوى الرفيع)» ولا يظهر مثيله في جدول الصف الخامس الابتدائي."
+      ],
+      "examUrl": "./exams.html?grade=prim4"
+    },
+    "prim5": {
+      "gradeKey": "prim5",
+      "title": "الصف الخامس الابتدائي الأزهري",
+      "stage": "ابتدائي",
+      "system": "عام",
+      "track": "عام (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2026-12-26",
+      "periodEnd": "2026-12-30",
+      "periodLabel": "السبت 26/12/2026 — الأربعاء 30/12/2026",
+      "sessionsCount": 9,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "السبت",
+          "2026-12-26",
+          "القرآن الكريم وتجويده",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "السبت",
+          "2026-12-26",
+          "الدراسات الاجتماعية",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2026-12-27",
+          "التربية الإسلامية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2026-12-27",
+          "العلوم",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2026-12-28",
+          "اللغة العربية والخط والإملاء",
+          "09:00",
+          "11:30",
+          "ساعتان ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2026-12-29",
+          "الرياضيات",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2026-12-29",
+          "تكنولوجيا المعلومات والاتصالات",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2026-12-30",
+          "اللغة الإنجليزية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2026-12-30",
+          "اللغة الإنجليزية (المستوى الرفيع)",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "السبت",
+          "date": "2026-12-26",
+          "dateDisplay": "26/12/2026",
+          "subject": "القرآن الكريم وتجويده",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2026-12-26",
+          "dateDisplay": "26/12/2026",
+          "subject": "الدراسات الاجتماعية",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2026-12-27",
+          "dateDisplay": "27/12/2026",
+          "subject": "التربية الإسلامية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2026-12-27",
+          "dateDisplay": "27/12/2026",
+          "subject": "العلوم",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2026-12-28",
+          "dateDisplay": "28/12/2026",
+          "subject": "اللغة العربية والخط والإملاء",
+          "startTime": "09:00",
+          "endTime": "11:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:30 ص",
+          "durationText": "ساعتان ونصف",
+          "durationMinutes": 150,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2026-12-29",
+          "dateDisplay": "29/12/2026",
+          "subject": "الرياضيات",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2026-12-29",
+          "dateDisplay": "29/12/2026",
+          "subject": "تكنولوجيا المعلومات والاتصالات",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2026-12-30",
+          "dateDisplay": "30/12/2026",
+          "subject": "اللغة الإنجليزية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2026-12-30",
+          "dateDisplay": "30/12/2026",
+          "subject": "اللغة الإنجليزية (المستوى الرفيع)",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": true,
+          "needsVerification": false
+        }
+      ],
+      "notes": [
+        "يمتحن التلاميذ المبصرون شفهياً في حفظ القرآن الكريم.",
+        "يمتحن التلاميذ المكفوفون شفهياً في المواد المقررة عليهم.",
+        "تُعقد امتحانات المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط."
+      ],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=prim5"
+    },
+    "prim6": {
+      "gradeKey": "prim6",
+      "title": "الشهادة الابتدائية الأزهرية (الصف السادس الابتدائي)",
+      "stage": "ابتدائي",
+      "system": "عام",
+      "track": "شهادة (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2027-01-13",
+      "periodEnd": "2027-01-19",
+      "periodLabel": "الأربعاء 13/1/2027 — الثلاثاء 19/1/2027",
+      "sessionsCount": 9,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "الأربعاء",
+          "2027-01-13",
+          "القرآن الكريم وتجويده",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "الخميس",
+          "2027-01-14",
+          "التربية الإسلامية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الخميس",
+          "2027-01-14",
+          "الدراسات الاجتماعية",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-16",
+          "اللغة العربية والخط والإملاء",
+          "09:00",
+          "11:30",
+          "ساعتان ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-17",
+          "الرياضيات",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-17",
+          "تكنولوجيا المعلومات والاتصالات",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-18",
+          "العلوم",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-18",
+          "اللغة الإنجليزية",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-19",
+          "اللغة الإنجليزية (المستوى الرفيع)",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-13",
+          "dateDisplay": "13/01/2027",
+          "subject": "القرآن الكريم وتجويده",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2027-01-14",
+          "dateDisplay": "14/01/2027",
+          "subject": "التربية الإسلامية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2027-01-14",
+          "dateDisplay": "14/01/2027",
+          "subject": "الدراسات الاجتماعية",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-16",
+          "dateDisplay": "16/01/2027",
+          "subject": "اللغة العربية والخط والإملاء",
+          "startTime": "09:00",
+          "endTime": "11:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:30 ص",
+          "durationText": "ساعتان ونصف",
+          "durationMinutes": 150,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-17",
+          "dateDisplay": "17/01/2027",
+          "subject": "الرياضيات",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-17",
+          "dateDisplay": "17/01/2027",
+          "subject": "تكنولوجيا المعلومات والاتصالات",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-18",
+          "dateDisplay": "18/01/2027",
+          "subject": "العلوم",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-18",
+          "dateDisplay": "18/01/2027",
+          "subject": "اللغة الإنجليزية",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-19",
+          "dateDisplay": "19/01/2027",
+          "subject": "اللغة الإنجليزية (المستوى الرفيع)",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": true,
+          "needsVerification": false
+        }
+      ],
+      "notes": [
+        "يمتحن التلاميذ المبصرون شفهياً في حفظ القرآن الكريم.",
+        "يمتحن التلاميذ المكفوفون شفهياً في المواد المقررة عليهم.",
+        "تُعقد مادة اللغة الإنجليزية (المستوى الرفيع) لطلاب المعاهد النموذجية والخاصة فقط."
+      ],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=prim6"
+    },
+    "prep3": {
+      "gradeKey": "prep3",
+      "title": "الشهادة الإعدادية الأزهرية (الصف الثالث الإعدادي)",
+      "stage": "إعدادي",
+      "system": "عام",
+      "track": "شهادة (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2027-01-13",
+      "periodEnd": "2027-01-20",
+      "periodLabel": "الأربعاء 13/1/2027 — الأربعاء 20/1/2027",
+      "sessionsCount": 14,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "الأربعاء",
+          "2027-01-13",
+          "الفقه",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-13",
+          "اللغة العربية (ورقة أولى) (النحو والصرف)",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الخميس",
+          "2027-01-14",
+          "أصول الدين (ورقة أولى) (الحديث والسيرة)",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الخميس",
+          "2027-01-14",
+          "العلوم العامة والصحة",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-16",
+          "اللغة العربية (ورقة ثانية) (المطالعة والنصوص وفنون الكتابة)",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-16",
+          "التربية الفنية",
+          "11:00",
+          "12:00",
+          "ساعة واحدة"
+        ],
+        [
+          "الأحد",
+          "2027-01-17",
+          "أصول الدين (ورقة ثانية) (التفسير والتوحيد)",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-17",
+          "الدراسات الاجتماعية",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-18",
+          "القرآن الكريم وتجويده",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-18",
+          "الكمبيوتر وتكنولوجيا المعلومات والاتصالات",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-19",
+          "الثقافة الإسلامية",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-19",
+          "الرياضيات",
+          "11:00",
+          "13:00",
+          "ساعتان"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-20",
+          "اللغة الأجنبية",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-20",
+          "المستوى الرفيع",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-13",
+          "dateDisplay": "13/01/2027",
+          "subject": "الفقه",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-13",
+          "dateDisplay": "13/01/2027",
+          "subject": "اللغة العربية (ورقة أولى) (النحو والصرف)",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2027-01-14",
+          "dateDisplay": "14/01/2027",
+          "subject": "أصول الدين (ورقة أولى) (الحديث والسيرة)",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2027-01-14",
+          "dateDisplay": "14/01/2027",
+          "subject": "العلوم العامة والصحة",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-16",
+          "dateDisplay": "16/01/2027",
+          "subject": "اللغة العربية (ورقة ثانية) (المطالعة والنصوص وفنون الكتابة)",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-16",
+          "dateDisplay": "16/01/2027",
+          "subject": "التربية الفنية",
+          "startTime": "11:00",
+          "endTime": "12:00",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:00 م",
+          "durationText": "ساعة واحدة",
+          "durationMinutes": 60,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-17",
+          "dateDisplay": "17/01/2027",
+          "subject": "أصول الدين (ورقة ثانية) (التفسير والتوحيد)",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-17",
+          "dateDisplay": "17/01/2027",
+          "subject": "الدراسات الاجتماعية",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-18",
+          "dateDisplay": "18/01/2027",
+          "subject": "القرآن الكريم وتجويده",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-18",
+          "dateDisplay": "18/01/2027",
+          "subject": "الكمبيوتر وتكنولوجيا المعلومات والاتصالات",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-19",
+          "dateDisplay": "19/01/2027",
+          "subject": "الثقافة الإسلامية",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-19",
+          "dateDisplay": "19/01/2027",
+          "subject": "الرياضيات",
+          "startTime": "11:00",
+          "endTime": "13:00",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-20",
+          "dateDisplay": "20/01/2027",
+          "subject": "اللغة الأجنبية",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-20",
+          "dateDisplay": "20/01/2027",
+          "subject": "المستوى الرفيع",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": true,
+          "needsVerification": true,
+          "verificationNote": "ورد الزمن ساعة ونصف هنا مقابل ساعتين في النسخة التالفة، ولم يُحدد نوع اللغة."
+        }
+      ],
+      "notes": [
+        "يمتحن الطلاب المبصرون شفهياً في القرآن الكريم وتجويده والمطالعة والنصوص.",
+        "يمتحن الطلاب المكفوفون شفهياً في المواد المقررة عليهم.",
+        "تُعقد مادة المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط.",
+        "تُعقد مادة الدراسات الاجتماعية موحّدة (جغرافيا وتاريخ معاً) وفق خطة 2026/2027."
+      ],
+      "reviewFlags": [
+        "يرجى التحقق من الزمن الرسمي لمادة «المستوى الرفيع» يوم 2027-01-20 وتحديد اللغة المقصودة؛ إذ ورد الزمن ساعة ونصف (11:30–13:00) في النسخة النظيفة مقابل ساعتين في النسخة التالفة."
+      ],
+      "examUrl": "./prep3-social-2027.html",
+      "catalogUrl": "./exams.html?grade=prep3"
+    },
+    "sec1": {
+      "gradeKey": "sec1",
+      "title": "الصف الأول الثانوي الأزهري (نظام البكالوريا)",
+      "stage": "ثانوي",
+      "system": "بكالوريا",
+      "track": "بكالوريا (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2026-12-31",
+      "periodEnd": "2027-01-11",
+      "periodLabel": "الخميس 31/12/2026 — الاثنين 11/1/2027",
+      "sessionsCount": 18,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "الخميس",
+          "2026-12-31",
+          "الفقه",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الخميس",
+          "2026-12-31",
+          "الجبر وحساب المثلثات",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-02",
+          "اللغة الأجنبية (الأولى)",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "السبت",
+          "2027-01-02",
+          "الثقافة الإسلامية",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-03",
+          "القرآن الكريم",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-03",
+          "الصرف",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-04",
+          "التفسير وعلومه",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-04",
+          "النحو",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-05",
+          "الحديث وعلومه",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-05",
+          "الفلسفة والمنطق",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-06",
+          "الأدب وفنون الكتابة",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-06",
+          "الهندسة",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-09",
+          "العلوم المتكاملة",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "السبت",
+          "2027-01-09",
+          "التوحيد والمنطق القديم",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-10",
+          "البلاغة",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-10",
+          "التاريخ المصري",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-11",
+          "البرمجة والذكاء الاصطناعي",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-11",
+          "المستوى الرفيع",
+          "11:00",
+          "13:00",
+          "ساعتان"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "الخميس",
+          "date": "2026-12-31",
+          "dateDisplay": "31/12/2026",
+          "subject": "الفقه",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2026-12-31",
+          "dateDisplay": "31/12/2026",
+          "subject": "الجبر وحساب المثلثات",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-02",
+          "dateDisplay": "02/01/2027",
+          "subject": "اللغة الأجنبية (الأولى)",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-02",
+          "dateDisplay": "02/01/2027",
+          "subject": "الثقافة الإسلامية",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-03",
+          "dateDisplay": "03/01/2027",
+          "subject": "القرآن الكريم",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-03",
+          "dateDisplay": "03/01/2027",
+          "subject": "الصرف",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-04",
+          "dateDisplay": "04/01/2027",
+          "subject": "التفسير وعلومه",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-04",
+          "dateDisplay": "04/01/2027",
+          "subject": "النحو",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-05",
+          "dateDisplay": "05/01/2027",
+          "subject": "الحديث وعلومه",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-05",
+          "dateDisplay": "05/01/2027",
+          "subject": "الفلسفة والمنطق",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-06",
+          "dateDisplay": "06/01/2027",
+          "subject": "الأدب وفنون الكتابة",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-06",
+          "dateDisplay": "06/01/2027",
+          "subject": "الهندسة",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-09",
+          "dateDisplay": "09/01/2027",
+          "subject": "العلوم المتكاملة",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-09",
+          "dateDisplay": "09/01/2027",
+          "subject": "التوحيد والمنطق القديم",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-10",
+          "dateDisplay": "10/01/2027",
+          "subject": "البلاغة",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-10",
+          "dateDisplay": "10/01/2027",
+          "subject": "التاريخ المصري",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-11",
+          "dateDisplay": "11/01/2027",
+          "subject": "البرمجة والذكاء الاصطناعي",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-11",
+          "dateDisplay": "11/01/2027",
+          "subject": "المستوى الرفيع",
+          "startTime": "11:00",
+          "endTime": "13:00",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": true,
+          "needsVerification": false
+        }
+      ],
+      "notes": [
+        "يمتحن الطلاب المبصرون شفهياً في القرآن الكريم والحديث.",
+        "يمتحن الطلاب المكفوفون شفهياً في المواد المقررة عليهم.",
+        "تُعقد مادة المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط."
+      ],
+      "reviewFlags": [
+        "لا يظهر امتحان اللغة الأجنبية الثانية ضمن هذا الجدول؛ يُرجى التحقق من وضعها الرسمي أو إن كانت لها لجنة منفصلة.",
+        "الجدول خاص بنظام البكالوريا؛ يُرجى التحقق إن كان للصف الأول الثانوي بالنظام العام جدول مستقل."
+      ],
+      "examUrl": "./exams.html?grade=sec1"
+    },
+    "sec2_sci": {
+      "gradeKey": "sec2_sci",
+      "title": "الصف الثاني الثانوي الأزهري (القسم العلمي)",
+      "stage": "ثانوي",
+      "system": "عام",
+      "track": "علمي (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "periodStart": "2026-12-31",
+      "periodEnd": "2027-01-11",
+      "periodLabel": "الخميس 31/12/2026 — الاثنين 11/1/2027",
+      "sessionsCount": 19,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [
+        [
+          "الخميس",
+          "2026-12-31",
+          "الفقه",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الخميس",
+          "2026-12-31",
+          "الرياضيات البحتة",
+          "11:00",
+          "13:00",
+          "ساعتان"
+        ],
+        [
+          "السبت",
+          "2027-01-02",
+          "الحديث",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-02",
+          "الصرف",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-03",
+          "القرآن الكريم",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-03",
+          "الفيزياء",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-04",
+          "اللغة الأجنبية",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ],
+        [
+          "الاثنين",
+          "2027-01-04",
+          "التربية الفنية",
+          "11:30",
+          "13:00",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-05",
+          "التفسير",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الثلاثاء",
+          "2027-01-05",
+          "التاريخ",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-06",
+          "الأدب والنصوص",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأربعاء",
+          "2027-01-06",
+          "الكيمياء",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-09",
+          "النحو",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-09",
+          "التوحيد",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "السبت",
+          "2027-01-09",
+          "المستوى الرفيع",
+          "13:00",
+          "15:00",
+          "ساعتان"
+        ],
+        [
+          "الأحد",
+          "2027-01-10",
+          "البلاغة",
+          "09:00",
+          "10:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-10",
+          "المطالعة والإنشاء",
+          "11:00",
+          "12:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الأحد",
+          "2027-01-10",
+          "تكنولوجيا المعلومات والاتصالات",
+          "13:00",
+          "14:30",
+          "ساعة ونصف"
+        ],
+        [
+          "الاثنين",
+          "2027-01-11",
+          "تطبيقات الرياضيات",
+          "09:00",
+          "11:00",
+          "ساعتان"
+        ]
+      ],
+      "sessions": [
+        {
+          "day": "الخميس",
+          "date": "2026-12-31",
+          "dateDisplay": "31/12/2026",
+          "subject": "الفقه",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الخميس",
+          "date": "2026-12-31",
+          "dateDisplay": "31/12/2026",
+          "subject": "الرياضيات البحتة",
+          "startTime": "11:00",
+          "endTime": "13:00",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-02",
+          "dateDisplay": "02/01/2027",
+          "subject": "الحديث",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-02",
+          "dateDisplay": "02/01/2027",
+          "subject": "الصرف",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-03",
+          "dateDisplay": "03/01/2027",
+          "subject": "القرآن الكريم",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-03",
+          "dateDisplay": "03/01/2027",
+          "subject": "الفيزياء",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-04",
+          "dateDisplay": "04/01/2027",
+          "subject": "اللغة الأجنبية",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-04",
+          "dateDisplay": "04/01/2027",
+          "subject": "التربية الفنية",
+          "startTime": "11:30",
+          "endTime": "13:00",
+          "startDisplay": "11:30 ص",
+          "endDisplay": "01:00 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-05",
+          "dateDisplay": "05/01/2027",
+          "subject": "التفسير",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الثلاثاء",
+          "date": "2027-01-05",
+          "dateDisplay": "05/01/2027",
+          "subject": "التاريخ",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-06",
+          "dateDisplay": "06/01/2027",
+          "subject": "الأدب والنصوص",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأربعاء",
+          "date": "2027-01-06",
+          "dateDisplay": "06/01/2027",
+          "subject": "الكيمياء",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-09",
+          "dateDisplay": "09/01/2027",
+          "subject": "النحو",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-09",
+          "dateDisplay": "09/01/2027",
+          "subject": "التوحيد",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "السبت",
+          "date": "2027-01-09",
+          "dateDisplay": "09/01/2027",
+          "subject": "المستوى الرفيع",
+          "startTime": "13:00",
+          "endTime": "15:00",
+          "startDisplay": "01:00 م",
+          "endDisplay": "03:00 م",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": true,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-10",
+          "dateDisplay": "10/01/2027",
+          "subject": "البلاغة",
+          "startTime": "09:00",
+          "endTime": "10:30",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "10:30 ص",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-10",
+          "dateDisplay": "10/01/2027",
+          "subject": "المطالعة والإنشاء",
+          "startTime": "11:00",
+          "endTime": "12:30",
+          "startDisplay": "11:00 ص",
+          "endDisplay": "12:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الأحد",
+          "date": "2027-01-10",
+          "dateDisplay": "10/01/2027",
+          "subject": "تكنولوجيا المعلومات والاتصالات",
+          "startTime": "13:00",
+          "endTime": "14:30",
+          "startDisplay": "01:00 م",
+          "endDisplay": "02:30 م",
+          "durationText": "ساعة ونصف",
+          "durationMinutes": 90,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        },
+        {
+          "day": "الاثنين",
+          "date": "2027-01-11",
+          "dateDisplay": "11/01/2027",
+          "subject": "تطبيقات الرياضيات",
+          "startTime": "09:00",
+          "endTime": "11:00",
+          "startDisplay": "09:00 ص",
+          "endDisplay": "11:00 ص",
+          "durationText": "ساعتان",
+          "durationMinutes": 120,
+          "modelInstitutesOnly": false,
+          "needsVerification": false
+        }
+      ],
+      "notes": [
+        "تُعقد مادة المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط.",
+        "يدرج الجدول مادة التاريخ بدلاً من الأحياء وفق تحديث مناهج القسم العلمي 2026/2027."
+      ],
+      "reviewFlags": [
+        "لم ترد ملاحظات سفلية (الامتحانات الشفهية للمبصرين والمكفوفين) لهذا الجدول في المصدر الأصلي؛ يُرجى استكمالها من الصورة الرسمية.",
+        "لا يظهر امتحان اللغة الأجنبية الثانية ضمن هذا الجدول؛ يُرجى التحقق من وضعها الرسمي."
+      ],
+      "examUrl": "./exams.html?grade=sec2_sci"
+    }
+  },
+  "excludedTables": [
+    {
+      "title": "الصف الثالث الابتدائي",
+      "rows": 5,
+      "status": "تالف بلا نسخة بديلة",
+      "reason": "سنوات خاطئة (2021)، عمود إلى فارغ، أوقات مشوّهة، غياب مادة الرياضيات، ووجود صف يتيم «المطالعات»."
+    },
+    {
+      "title": "الصف الثاني الإعدادي",
+      "rows": 10,
+      "status": "تالف بلا نسخة بديلة",
+      "reason": "سنوات خاطئة (2021/2022)، تضارب أيام مع تواريخ وتكرار 1/4، امتحان يوم 7/1، وغياب النحو والصرف والرياضيات والعلوم والدراسات."
+    },
+    {
+      "title": "الصف الخامس الابتدائي",
+      "rows": 7,
+      "status": "تالف ومكرر",
+      "reason": "أعمدة التاريخ والمادة وإلى فارغة بالكامل؛ تم استبداله بجدول prim5 السليم."
+    },
+    {
+      "title": "الصف الأول الثانوي (بكالوريا)",
+      "rows": 13,
+      "status": "تالف ومكرر",
+      "reason": "سنوات 2017/2019، دمج مواد، تحريف «الفقه» إلى «اللغة» وإدراج «مدير عام شئون الامتحانات» كمادة؛ تم استبداله بجدول sec1 السليم."
+    },
+    {
+      "title": "الصف الرابع الابتدائي",
+      "rows": 10,
+      "status": "تالف ومكرر",
+      "reason": "تواريخ مستحيلة (32–35 ديسمبر 2021)، واستبدال العلوم بعبارة إدارية؛ تم استبداله بجدول prim4 السليم."
+    },
+    {
+      "title": "إتمام المرحلة الابتدائية",
+      "rows": 9,
+      "status": "تالف ومكرر",
+      "reason": "سنة 2537 وخطأ مطابقة الجمعة 22/1 كيوم أحد وأوقات مشوّهة؛ تم استبداله بجدول prim6 السليم."
+    },
+    {
+      "title": "الشهادة الإعدادية",
+      "rows": 8,
+      "status": "تالف ومكرر",
+      "reason": "سنة 407، انعكاس التسلسل الزمني، دمج مواد وغياب الفنية والدراسات وأصول الدين (ورقة ثانية)؛ تم استبداله بجدول prep3 السليم."
+    }
+  ],
+  "missingGrades": [
+    {
+      "gradeKey": "prim1",
+      "label": "الصف الأول الابتدائي",
+      "status": "غير وارد بالمصدر",
+      "note": "يُتحقق إن كان يخضع لتقييمات صفية دون جدول تحريري موحد."
+    },
+    {
+      "gradeKey": "prim2",
+      "label": "الصف الثاني الابتدائي",
+      "status": "غير وارد بالمصدر",
+      "note": "يُتحقق إن كان يخضع لتقييمات صفية دون جدول تحريري موحد."
+    },
+    {
+      "gradeKey": "prim3",
+      "label": "الصف الثالث الابتدائي",
+      "status": "مطلوب من المصدر الرسمي",
+      "note": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل ولا تصلح للنشر."
+    },
+    {
+      "gradeKey": "prep1",
+      "label": "الصف الأول الإعدادي",
+      "status": "مفقود تماماً",
+      "note": "لم يرد له جدول في المصدر الأصلي."
+    },
+    {
+      "gradeKey": "prep2",
+      "label": "الصف الثاني الإعدادي",
+      "status": "مطلوب من المصدر الرسمي",
+      "note": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل ولا تصلح للنشر."
+    },
+    {
+      "gradeKey": "sec1_general",
+      "label": "الصف الأول الثانوي (النظام العام)",
+      "status": "يُتحقق من وضعه",
+      "note": "المتاح في الملف هو نظام البكالوريا فقط (sec1)."
+    },
+    {
+      "gradeKey": "sec2_art",
+      "label": "الصف الثاني الثانوي (القسم الأدبي)",
+      "status": "مفقود تماماً",
+      "note": "مدرج في خطة الدراسة للفترة من 31 ديسمبر 2026 حتى 11 يناير 2027."
+    },
+    {
+      "gradeKey": "sec3_sci",
+      "label": "الشهادة الثانوية (علمي)",
+      "status": "غير مشمول بالترم الأول",
+      "note": "تُعقد في جدول نهاية العام الدراسي المنفصل."
+    },
+    {
+      "gradeKey": "sec3_art",
+      "label": "الشهادة الثانوية (أدبي)",
+      "status": "غير مشمول بالترم الأول",
+      "note": "تُعقد في جدول نهاية العام الدراسي المنفصل."
+    }
+  ]
+}
