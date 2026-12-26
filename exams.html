@@ -108,5 +108,52 @@
   <script src="./assets/grade-hub.js"></script>
   <script defer src="./assets/grade-lock.js?v=42"></script>
   <script defer src="./assets/grade-axis-nav.js?v=36"></script>
+
+<!-- AZHAR_EXAMS_HYDRATOR_V42 -->
+<script>
+(function(){
+  function esc(v){return String(v==null?'':v).replace(/[&<>"']/g,function(c){return({'&':'&amp;','<':'&lt;','>':'&gt;','"':'&quot;',"'":'&#39;'})[c];});}
+  function gradeKey(){
+    try{
+      var u=new URLSearchParams(location.search).get('grade');
+      if(u)return u;
+      var sel=document.getElementById('filterGrade');
+      if(sel&&sel.value&&sel.value!=='all')return sel.value;
+      return localStorage.getItem('azhar_selected_grade_v2')||'prep1';
+    }catch(e){return 'prep1';}
+  }
+  function renderChunk(gk,data){
+    var grid=document.getElementById('examsGrid');
+    var badge=document.getElementById('catalogSummaryBadge');
+    if(!grid||grid.querySelector('.card, .exam-card'))return;
+    var subs=(data&&Array.isArray(data.subjects))?data.subjects:[];
+    var qs=(data&&Array.isArray(data.questions))?data.questions:[];
+    if(!subs.length)return;
+    var counts={};
+    qs.forEach(function(q){var sid=q.المادة_id||q.subjectId||'';if(sid)counts[sid]=(counts[sid]||0)+1;});
+    grid.innerHTML=subs.map(function(s){
+      var sid=s.id||'';
+      var name=s.اسم_المادة||s.name||'مادة دراسية';
+      var stg=s.المرحلة||'';
+      var trk=s.النوع||'عام';
+      var nq=counts[sid]||0;
+      var eid=encodeURIComponent('rel-'+String(sid).toLowerCase());
+      var gq=encodeURIComponent(gk);
+      return '<div class="card" style="display:flex;flex-direction:column;justify-content:space-between;">'+
+        '<div><div style="display:flex;gap:.4rem;flex-wrap:wrap;margin-bottom:.45rem;"><span class="badge badge-grade">'+esc(stg)+'</span><span class="badge badge-track">'+esc(trk)+'</span></div>'+
+        '<h3 style="font-size:1.06rem;font-weight:800;margin:0 0 .45rem;">'+esc(name)+'</h3>'+
+        '<p style="font-size:.85rem;color:var(--text-muted);">الأسئلة: <strong>'+nq+'</strong></p></div>'+
+        '<div style="display:flex;gap:.45rem;flex-wrap:wrap;margin-top:.65rem;">'+
+        '<a class="btn btn-primary btn-sm" href="./exams/runner.html?exam='+eid+'&grade='+gq+'&mode=training">تدريب بالتعليل</a>'+
+        '<a class="btn btn-outline btn-sm" href="./exams/runner.html?exam='+eid+'&grade='+gq+'&mode=exam">وضع الاختبار</a>'+
+        '</div></div>';
+    }).join('');
+    if(badge)badge.textContent=subs.length+' مادة • '+qs.length+' سؤال';
+  }
+  function run(){var g=gradeKey();fetch('./database/grades/'+encodeURIComponent(g)+'.json',{cache:'no-store'}).then(function(r){return r.ok?r.json():null;}).then(function(d){if(d)renderChunk(g,d);}).catch(function(){});}
+  window.addEventListener('azhar:dbloaded',function(){setTimeout(run,120);});
+  window.addEventListener('load',function(){setTimeout(run,1500);});
+})();
+</script>
 </body>
 </html>
