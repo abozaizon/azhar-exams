@@ -1,5 +1,5 @@
 {
-  "version": "2027-db-9c27eb",
+  "version": "2027-db-fe96d8",
   "totalSubjects": 192,
   "totalQuestions": 12354,
   "grades": [
@@ -56,7 +56,7 @@
       "id": "prep1",
       "subjectsCount": 15,
       "questionsCount": 952,
-      "sizeKB": 678.4,
+      "sizeKB": 687.1,
       "chunkUrl": "database/grades/prep1.json"
     },
     {
