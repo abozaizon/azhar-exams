@@ -763,6 +763,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     }
 
     function renderQuiz() {
+      try {
       const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
       const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
       const certDate = new Date().toLocaleDateString("en-GB");
@@ -961,6 +962,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             shareBtn.textContent = "✅ تم نسخ الرابط";
           }
         });
+      }
+      } catch (err) {
+        console.error("renderQuiz error:", err);
+        mount.innerHTML = `<div class="card" style="border-color:#b91c1c;">تعذر عرض الأسئلة: ${esc(err && err.message ? err.message : String(err))}</div>`;
       }
     }
 
