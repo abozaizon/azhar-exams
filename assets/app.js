@@ -1670,3 +1670,13 @@ window.addEventListener("azhar:dbloaded", function () {
     }, 1400);
   });
 })();
+
+/* AZHAR_EXAMS_REBIND_V36 */
+window.addEventListener('azhar:dbloaded', function() {
+  try {
+    var grid = document.getElementById('examsGrid');
+    if (grid && !grid.querySelector('.exam-card, .gh-card, .card') && typeof initExamsPage === 'function') {
+      initExamsPage();
+    }
+  } catch (e) {}
+});
