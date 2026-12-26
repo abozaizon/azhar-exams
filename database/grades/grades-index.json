@@ -1,7 +1,7 @@
 {
-  "version": "a49bfcfd6fb5",
+  "version": "21ce0be65df7",
   "totalSubjects": 192,
-  "totalQuestions": 12430,
+  "totalQuestions": 12409,
   "grades": [
     {
       "key": "prim1",
@@ -71,7 +71,7 @@
       "key": "prep3",
       "id": "prep3",
       "subjectsCount": 16,
-      "questionsCount": 943,
+      "questionsCount": 922,
       "sizeKB": 631.8,
       "chunkUrl": "database/grades/prep3.json"
     },
