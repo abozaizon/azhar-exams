@@ -1,7 +1,7 @@
 {
-  "version": "a32604182378",
+  "version": "b326b781e39b",
   "totalSubjects": 192,
-  "totalQuestions": 12368,
+  "totalQuestions": 12378,
   "grades": [
     {
       "key": "prim1",
@@ -71,7 +71,7 @@
       "key": "prep3",
       "id": "prep3",
       "subjectsCount": 16,
-      "questionsCount": 872,
+      "questionsCount": 882,
       "sizeKB": 631.8,
       "chunkUrl": "database/grades/prep3.json"
     },
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "a32604182378",
-  "updatedAt": "2026-12-26T14:19:21Z",
+  "sha256": "b326b781e39b",
+  "updatedAt": "2026-12-26T14:22:51Z",
   "subjectsCount": 192,
-  "questionsCount": 12368
+  "questionsCount": 12378
 }
