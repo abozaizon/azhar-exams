@@ -816,7 +816,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             `;
           }
 
-          // عرض تفاعلي للأسئلة المقالية (مقالي)
+          // عرض تفاعلي للأسئلة غير المصحَّحة آلياً (مقالي / توصيل / ترتيب)
+          const qType = normalizeQuestionType(q);
+          const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : "سؤال مقالي");
           const essayState = picked || { text: "", revealed: false, selfCorrect: null };
           const showModel = (mode === "training" && essayState.revealed) || submitted;
           return `
@@ -824,7 +826,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
                 <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
                   <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span>
-                  <span class="badge badge-track" style="margin-inline-end:0.35rem;">سؤال مقالي</span>
+                  <span class="badge badge-track" style="margin-inline-end:0.35rem;">${esc(typeLabel)}</span>
                   ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
                 </h3>
                 <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
