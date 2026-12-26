@@ -29,15 +29,17 @@
   <meta name="twitter:title" content="خطة الدراسة وجداول الامتحانات 2026/2027 — بوابة الأزهر">
   <meta name="twitter:description" content="خطة الدراسة وجداول الامتحانات الأزهرية 2026/2027 لجميع المراحل الابتدائية والإعدادية والثانوية ومسار اللغات، لتنظيم المذاكرة ومتابعة مواعيد الاختبارات.">
   <meta name="twitter:image" content="https://azhar-exams.zaizon.workers.dev/assets/og-banner.jpg">
+  <link rel="stylesheet" href="./assets/schedule-detailed.css" />
 </head>
 <body data-page="schedule">
   <header id="siteHeader" class="site-header"></header>
   <main class="container">
     <div id="scheduleMount"></div>
+    <section id="azharDetailedSchedules" class="ads-root" aria-live="polite"></section>
   
   <section id="azharScheduleCountdown" class="card" style="margin-top:1rem; text-align:center; border:2px solid #c9a227;">
     <h2 style="margin:0 0 0.4rem 0; font-size:1.15rem; color:var(--primary);">⏳ العدّ التنازلي لامتحانات الفصل الدراسي الأول 2026/2027</h2>
-    <p id="azharCountdownLabel" style="margin:0 0 0.65rem 0; color:var(--text-muted); font-size:0.9rem;">الوقت المتبقي على انطلاق امتحانات النقل والشهادات الأزهرية</p>
+    <p id="azharCountdownLabel" style="margin:0 0 0.65rem 0; color:var(--text-muted); font-size:0.9rem;">الوقت المتبقي على انطلاق امتحانات النقل الإعدادي والثانوي (31 ديسمبر 2026) — بدأت امتحانات الرابع والخامس الابتدائي اليوم 26 ديسمبر</p>
     <div id="azharCountdownDigits" style="font-size:1.35rem; font-weight:900; color:var(--primary); direction:ltr;">--d : --h : --m : --s</div>
   </section>
   <script>
@@ -75,5 +77,6 @@
   <script src="./assets/schedule-data.js"></script>
   <script defer src="./assets/grade-lock.js?v=42"></script>
   <script defer src="./assets/grade-axis-nav.js?v=36"></script>
+  <script defer src="./assets/schedule-detailed.js"></script>
 </body>
 </html>

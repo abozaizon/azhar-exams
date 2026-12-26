@@ -1,0 +1,163 @@
+{
+  "schemaVersion": "2027.1",
+  "templateFor": "azhar-schedules-2027.json",
+  "purpose": "قالب JSON فارغ لاستكمال جداول الصفوف الأربعة غير المتوفرة بنسخة سليمة (الثالث الابتدائي، الأول الإعدادي، الثاني الإعدادي، الثاني الثانوي الأدبي)",
+  "academicYear": "2026/2027",
+  "term": "الفصل الدراسي الأول",
+  "timezone": "Africa/Cairo",
+  "source": "",
+  "verifiedAt": "",
+  "header": [
+    "اليوم",
+    "التاريخ",
+    "المادة",
+    "من",
+    "إلى",
+    "زمن الإجابة"
+  ],
+  "formats": {
+    "date": "YYYY-MM-DD (ISO 8601)",
+    "dateDisplay": "DD/MM/YYYY",
+    "time": "HH:MM (24-hour, Africa/Cairo)",
+    "timeDisplay": "12-hour Arabic (ص/م)",
+    "durationMinutes": "integer (minutes)"
+  },
+  "_instructions": [
+    "املأ بيانات كل صف من صورة الجدول الرسمية المعتمدة من قطاع المعاهد الأزهرية.",
+    "استخدم التنسيق YYYY-MM-DD للتاريخ (periodStart / periodEnd / date) و HH:MM بنظام 24 ساعة للأوقات (startTime / endTime).",
+    "أضف كل لجنة داخل مصفوفة sessions ككائن مستقل، واملأ مصفوفة rows بنفس الترتيب بصيغة: [اليوم, YYYY-MM-DD, اسم المادة, HH:MM, HH:MM, نص زمن الإجابة].",
+    "حدّث sessionsCount ليطابق عدد عناصر sessions.",
+    "ضع true في modelInstitutesOnly للجان المعاهد النموذجية والخاصة فقط (مثل المستوى الرفيع).",
+    "ضع true في needsVerification مع تعبئة verificationNote لأي لجنة تحتاج مراجعة إضافية.",
+    "بعد التعبئة يمكنك معاينة الملف مباشرة داخل صفحة schedule.html من تبويب «الصفوف قيد الاستكمال» ثم دمجه وتصديره."
+  ],
+  "_sessionItemTemplate": {
+    "day": "مثال: السبت",
+    "date": "YYYY-MM-DD",
+    "dateDisplay": "DD/MM/YYYY",
+    "subject": "اسم المادة الرسمية",
+    "startTime": "09:00",
+    "endTime": "10:30",
+    "startDisplay": "09:00 ص",
+    "endDisplay": "10:30 ص",
+    "durationText": "ساعة ونصف",
+    "durationMinutes": 90,
+    "modelInstitutesOnly": false,
+    "needsVerification": false,
+    "verificationNote": ""
+  },
+  "_rowItemFormat": [
+    "اليوم (مثال: السبت)",
+    "التاريخ (YYYY-MM-DD)",
+    "اسم المادة",
+    "وقت البداية (HH:MM)",
+    "وقت النهاية (HH:MM)",
+    "زمن الإجابة بالعربية (مثال: ساعة ونصف)"
+  ],
+  "schedules": {
+    "prim3": {
+      "gradeKey": "prim3",
+      "title": "الصف الثالث الابتدائي الأزهري",
+      "stage": "ابتدائي",
+      "system": "عام",
+      "track": "عام (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "status": "مطلوب من المصدر الرسمي",
+      "_sourceStatusNote": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل (سنوات 2021 وأوقات مشوّهة وغياب الرياضيات) ولا تصلح للنشر.",
+      "periodStart": "",
+      "periodEnd": "",
+      "periodLabel": "",
+      "sessionsCount": 0,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [],
+      "sessions": [],
+      "notes": [],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=prim3"
+    },
+    "prep1": {
+      "gradeKey": "prep1",
+      "title": "الصف الأول الإعدادي الأزهري",
+      "stage": "إعدادي",
+      "system": "عام",
+      "track": "عام (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "status": "مفقود تماماً",
+      "_sourceStatusNote": "لم يرد له جدول في المصدر الأصلي.",
+      "periodStart": "",
+      "periodEnd": "",
+      "periodLabel": "",
+      "sessionsCount": 0,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [],
+      "sessions": [],
+      "notes": [],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=prep1"
+    },
+    "prep2": {
+      "gradeKey": "prep2",
+      "title": "الصف الثاني الإعدادي الأزهري",
+      "stage": "إعدادي",
+      "system": "عام",
+      "track": "عام (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "status": "مطلوب من المصدر الرسمي",
+      "_sourceStatusNote": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل (سنوات 2021/2022 وامتحان يوم 7/1 وغياب مواد أساسية) ولا تصلح للنشر.",
+      "periodStart": "",
+      "periodEnd": "",
+      "periodLabel": "",
+      "sessionsCount": 0,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [],
+      "sessions": [],
+      "notes": [],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=prep2"
+    },
+    "sec2_art": {
+      "gradeKey": "sec2_art",
+      "title": "الصف الثاني الثانوي الأزهري (القسم الأدبي)",
+      "stage": "ثانوي",
+      "system": "عام",
+      "track": "أدبي (مع إضافة المستوى الرفيع للنموذجي والخاص)",
+      "status": "مفقود تماماً",
+      "_sourceStatusNote": "لم يرد له جدول في المصدر الأصلي؛ مدرج في خطة الدراسة للفترة من الخميس 31 ديسمبر 2026 حتى الاثنين 11 يناير 2027 — يُرجى التحقق من الصورة الرسمية قبل التعبئة.",
+      "periodStart": "",
+      "periodEnd": "",
+      "periodLabel": "",
+      "sessionsCount": 0,
+      "header": [
+        "اليوم",
+        "التاريخ",
+        "المادة",
+        "من",
+        "إلى",
+        "زمن الإجابة"
+      ],
+      "rows": [],
+      "sessions": [],
+      "notes": [],
+      "reviewFlags": [],
+      "examUrl": "./exams.html?grade=sec2_art"
+    }
+  }
+}
