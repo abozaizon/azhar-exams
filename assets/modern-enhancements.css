@@ -2069,3 +2069,23 @@ body[data-page="runner"] .azhar-grade-context-pill button {
     font-size: 1rem !important;
   }
 }
+
+/* ===== الرأس على الهاتف: اسم البوابة يلتف بدل أن يُقطع ===== */
+@media (max-width: 900px) {
+  #siteHeader .header-inner {
+    display: flex !important;
+    align-items: center !important;
+    gap: 0.5rem !important;
+    flex-wrap: nowrap !important;
+    overflow: visible !important;
+  }
+  #siteHeader .brand-box {
+    flex: 1 1 0 !important;
+    min-width: 0 !important;
+    max-width: none !important;
+    overflow: visible !important;
+    white-space: normal !important;
+    font-size: 0.95rem !important;
+    line-height: 1.25 !important;
+  }
+}
