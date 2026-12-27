@@ -5,8 +5,8 @@
   const JSON_URL = "./database/azhar-schedules-2027.json";
   const TEMPLATE_URL = "./database/azhar-schedules-missing-grades-template-2027.json";
   const STORAGE_GRADE_KEY = "azhar_selected_grade_v2";
-  const VALID_ORDER = ["prim4", "prim5", "prim6", "prep3", "sec1", "sec2_sci"];
-  const PRIORITY_MISSING_KEYS = ["prim3", "prep1", "prep2", "sec2_art"];
+  const VALID_ORDER = ["prim3", "prim4", "prim5", "prim6", "prep1", "prep2", "prep3", "prep_qualifying", "sec1", "sec2_sci", "sec2_art"];
+  const PRIORITY_MISSING_KEYS = [];
   const WD_AR = ["الاحد", "الاثنين", "الثلاثاء", "الاربعاء", "الخميس", "الجمعه", "السبت"];
 
   const SHORT_LABELS = {
