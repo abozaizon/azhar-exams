@@ -21,6 +21,18 @@ window.formatAzharMath = function (raw) {
       ? '<bdi dir="ltr" class="math-ltr">' + escFn(s) + '</bdi>'
       : escFn(s);
   }
+  // LTR_RUN: كل مقطع يحوي أرقاماً أو عمليات داخل نص عربي يُعرض كاتجاه إنجليزي معزول
+  {
+    const LTR_RUN = /[0-9A-Za-z²³√π+\-×÷*\/^=<>≤≥≠(),.\[\]{}%]+(?:\s+[0-9A-Za-z²³√π+\-×÷*\/^=<>≤≥≠(),.\[\]{}%]+)*/g;
+    let outL = "", lastL = 0, mL;
+    while ((mL = LTR_RUN.exec(s)) !== null) {
+      const run = mL[0];
+      if (!/[0-9A-Za-z]/.test(run) && !/[+\-×÷=]/.test(run)) continue;
+      outL += escFn(s.slice(lastL, mL.index)) + '<bdi dir="ltr" class="math-ltr">' + escFn(run) + '</bdi>';
+      lastL = mL.index + run.length;
+    }
+    if (lastL > 0) return outL + escFn(s.slice(lastL));
+  }
   if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return escFn(s);
   const re = /(\{\s*\([^({}\u0600-\u06FF]+\)(?:\s*,\s*\([^(){}\u0600-\u06FF]+\))*\s*\}|[\(\[][^\(\)\[\]{}\u0600-\u06FF]+,[^\(\)\[\]{}\u0600-\u06FF]+[\)\]]|\b(?:sin|cos|tan|cot|sec|csc|log|ln|lim)[²³]?\s*(?:\([^)\u0600-\u06FF]+\)|[A-Za-z0-9°θ]+)|[A-Za-z0-9²³√π\(\)\[\]{}]+(?:\s*[+\-×÷*/^=<>≤≥≠∈∉⊂⊄∪∩]\s*[A-Za-z0-9²³√π\(\)\[\]{}]+)+|\b[A-Za-z]{1,2}\d*[+\-*]?)/gi;
   let out = "", last = 0, m;
