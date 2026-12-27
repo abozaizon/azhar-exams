@@ -150,10 +150,7 @@
         return;
       }
       try {
-        const res = await fetch(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "action=getAll", {
-          method: "GET",
-          cache: "no-store"
-        });
+        const res = await fetch(scriptUrl + (scriptUrl.includes("?") ? "&" : "?") + "action=getAll&t=" + Date.now(), { method: "GET" });
         if (!res.ok) return;
         const data = await res.json();
         if (Array.isArray(data.suggestions)) {
@@ -195,9 +192,10 @@
         const dateStr = new Date().toISOString().slice(0, 10);
         const status = "قيد المراجعة";
 
+        const pendingId = "sug_pending_" + Date.now();
         const current = loadAllLocal();
         current.unshift({
-          id: "sug_pending_" + Date.now(),
+          id: pendingId,
           date: dateStr,
           grade,
           text,
@@ -205,40 +203,48 @@
         });
         saveAllLocal(current);
 
+        let shouldReset = true;
         const scriptUrl = getScriptUrl();
         if (scriptUrl) {
           if (submitBtn) submitBtn.disabled = true;
           if (feedback) feedback.textContent = "جاري حفظ المقترح في Google Sheets...";
           try {
-            await fetch(scriptUrl, {
+            const res = await fetch(scriptUrl, {
               method: "POST",
-              mode: "no-cors",
               headers: { "Content-Type": "text/plain;charset=utf-8" },
               body: JSON.stringify({
                 action: "addSuggestion",
                 "التاريخ": dateStr,
                 "المرحلة الدراسية": grade,
                 "نص المقترح": text,
-                "الحالة": status,
                 date: dateStr,
                 grade: grade,
-                text: text,
-                status: status
+                text: text
               })
             });
-            if (feedback) {
-              feedback.textContent = "تم إرسال مقترحك وحفظه في جدول «مقترحات بوابة الأزهر» بحالة (قيد المراجعة).";
+            if (!res.ok) throw new Error("HTTP " + res.status);
+            const data = await res.json();
+            if (!data || data.ok !== true) {
+              const reason = data && data.error === "busy"
+                ? "الخادم مشغول حالياً، حاول بعد لحظات."
+                : "رفض الخادم الطلب (" + String((data && data.error) || "unknown") + ").";
+              saveAllLocal(loadAllLocal().filter((item) => item && item.id !== pendingId));
+              shouldReset = false;
+              if (feedback) feedback.textContent = "تعذر الحفظ في Google Sheets: " + reason;
+            } else if (feedback) {
+              feedback.textContent = "تم حفظ مقترحك وتأكيده في جدول «مقترحات بوابة الأزهر» بحالة (" + String(data.status || status) + ").";
             }
           } catch (err) {
+            shouldReset = false;
             if (feedback) {
-              feedback.textContent = "تم حفظ المقترح محلياً، تعذر الاتصال الفوري بـ Google Sheets.";
+              feedback.textContent = "تم حفظ المقترح محلياً فقط، وتعذر تأكيد الاستلام من Google Sheets. حاول مجدداً عند استقرار الاتصال.";
             }
           } finally {
             if (submitBtn) submitBtn.disabled = false;
           }
         }
 
-        form.reset();
+        if (shouldReset) form.reset();
         renderApproved();
       });
     }
