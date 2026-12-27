@@ -161,23 +161,31 @@ def main():
         if isinstance(pts, bool) or not isinstance(pts, (int, float)) or pts <= 0:
             errors.append(f"#{i}: invalid الدرجة '{pts}'")
             continue
-        expected_len = 2 if qtype == "صواب وخطأ" else 4
-        if not isinstance(opts, list) or len(opts) != expected_len or any(not str(o).strip() for o in opts):
-            errors.append(f"#{i}: الاختيارات must have {expected_len} non-empty items")
-            continue
-        opts = [str(o).strip() for o in opts]
-        if len({norm_ar(o) for o in opts}) != len(opts):
-            errors.append(f"#{i}: duplicate choices in الاختيارات")
-            continue
-        if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
-            errors.append(f"#{i}: صواب وخطأ choices must be ['صواب', 'خطأ']")
-            continue
-        if isinstance(idx, bool) or not isinstance(idx, int) or not (0 <= idx < len(opts)):
-            errors.append(f"#{i}: invalid فهرس_الصحيح '{idx}'")
-            continue
-        if norm_ar(model_ans) != norm_ar(opts[idx]):
-            errors.append(f"#{i}: الإجابة_النموذجية does not match الاختيارات[{idx}]")
-            continue
+        if "مقالي" in qtype:
+            if opts is None or opts == "" or opts == [] or (isinstance(opts, list) and not any(str(o).strip() for o in opts)):
+                opts = []
+            else:
+                errors.append(f"#{i}: {qtype} must not have choices in الاختيارات")
+                continue
+            idx = None
+        else:
+            expected_len = 2 if qtype == "صواب وخطأ" else 4
+            if not isinstance(opts, list) or len(opts) != expected_len or any(not str(o).strip() for o in opts):
+                errors.append(f"#{i}: الاختيارات must have {expected_len} non-empty items")
+                continue
+            opts = [str(o).strip() for o in opts]
+            if len({norm_ar(o) for o in opts}) != len(opts):
+                errors.append(f"#{i}: duplicate choices in الاختيارات")
+                continue
+            if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
+                errors.append(f"#{i}: صواب وخطأ choices must be ['صواب', 'خطأ']")
+                continue
+            if isinstance(idx, bool) or not isinstance(idx, int) or not (0 <= idx < len(opts)):
+                errors.append(f"#{i}: invalid فهرس_الصحيح '{idx}'")
+                continue
+            if norm_ar(model_ans) != norm_ar(opts[idx]):
+                errors.append(f"#{i}: الإجابة_النموذجية does not match الاختيارات[{idx}]")
+                continue
 
         nq = norm_ar(qtxt)
         if nq in seen_by_sub[sid]:
