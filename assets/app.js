@@ -1228,7 +1228,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     }
 
     const schedMain = document.querySelector('[data-page="schedule"] main, body[data-page="schedule"] .container');
-    if (schedMain && !document.getElementById("liveExamCountdownBar")) {
+    if (schedMain && !document.getElementById("liveExamCountdownBar") && !document.getElementById("azharScheduleCountdown")) {
       const targetDate = new Date("2027-01-13T09:00:00+02:00").getTime();
       const box = document.createElement("div");
       box.id = "liveExamCountdownBar";
