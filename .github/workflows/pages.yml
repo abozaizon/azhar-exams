@@ -36,6 +36,8 @@ jobs:
             --exclude='./scripts' \
             --exclude='./wrangler.jsonc' \
             --exclude='./database/azhar_relational_db.json' \
+            --exclude='./database/archive' \
+            --exclude='./database/additions' \
             --exclude='./database/review-sheet-2027.csv' \
             --exclude='./database/azhar_questions_bank_2027.csv' \
             --exclude='./reports' \

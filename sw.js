@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-db-7a3ca5c09147-ui11";
+const CACHE_NAME = "azhar-exams-pwa-db-7a3ca5c09147-ui12";
 const CORE_ASSETS = [
   "./assets/loading-screen.js",
   "./",
