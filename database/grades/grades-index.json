@@ -1,13 +1,13 @@
 {
  "version": "6d4391c00c3c",
  "totalSubjects": 192,
- "totalQuestions": 12515,
+ "totalQuestions": 12488,
  "grades": [
   {
    "key": "prim1",
    "id": "prim1",
    "subjectsCount": 7,
-   "questionsCount": 526,
+   "questionsCount": 517,
    "sizeKB": 323.8,
    "chunkUrl": "database/grades/prim1.json"
   },
@@ -15,7 +15,7 @@
    "key": "prim2",
    "id": "prim2",
    "subjectsCount": 7,
-   "questionsCount": 522,
+   "questionsCount": 520,
    "sizeKB": 328.6,
    "chunkUrl": "database/grades/prim2.json"
   },
@@ -23,7 +23,7 @@
    "key": "prim3",
    "id": "prim3",
    "subjectsCount": 7,
-   "questionsCount": 546,
+   "questionsCount": 543,
    "sizeKB": 403.0,
    "chunkUrl": "database/grades/prim3.json"
   },
@@ -31,7 +31,7 @@
    "key": "prim4",
    "id": "prim4",
    "subjectsCount": 11,
-   "questionsCount": 768,
+   "questionsCount": 765,
    "sizeKB": 507.9,
    "chunkUrl": "database/grades/prim4.json"
   },
@@ -47,7 +47,7 @@
    "key": "prim6",
    "id": "prim6",
    "subjectsCount": 11,
-   "questionsCount": 763,
+   "questionsCount": 761,
    "sizeKB": 530.4,
    "chunkUrl": "database/grades/prim6.json"
   },
@@ -55,7 +55,7 @@
    "key": "prep1",
    "id": "prep1",
    "subjectsCount": 15,
-   "questionsCount": 992,
+   "questionsCount": 991,
    "sizeKB": 695.4,
    "chunkUrl": "database/grades/prep1.json"
   },
@@ -63,7 +63,7 @@
    "key": "prep2",
    "id": "prep2",
    "subjectsCount": 15,
-   "questionsCount": 803,
+   "questionsCount": 801,
    "sizeKB": 567.4,
    "chunkUrl": "database/grades/prep2.json"
   },
@@ -71,7 +71,7 @@
    "key": "prep3",
    "id": "prep3",
    "subjectsCount": 16,
-   "questionsCount": 923,
+   "questionsCount": 922,
    "sizeKB": 679.8,
    "chunkUrl": "database/grades/prep3.json"
   },
@@ -87,7 +87,7 @@
    "key": "sec2_sci",
    "id": "sec2_sci",
    "subjectsCount": 21,
-   "questionsCount": 1272,
+   "questionsCount": 1271,
    "sizeKB": 931.5,
    "chunkUrl": "database/grades/sec2_sci.json"
   },
@@ -103,7 +103,7 @@
    "key": "sec3_sci",
    "id": "sec3_sci",
    "subjectsCount": 19,
-   "questionsCount": 1293,
+   "questionsCount": 1291,
    "sizeKB": 954.6,
    "chunkUrl": "database/grades/sec3_sci.json"
   },
@@ -111,7 +111,7 @@
    "key": "sec3_art",
    "id": "sec3_art",
    "subjectsCount": 15,
-   "questionsCount": 1022,
+   "questionsCount": 1021,
    "sizeKB": 805.0,
    "chunkUrl": "database/grades/sec3_art.json"
   }
@@ -710,5 +710,5 @@
  "sha256": "6d4391c00c3c",
  "updatedAt": "2026-12-27T15:44:12Z",
  "subjectsCount": 192,
- "questionsCount": 12515
+ "questionsCount": 12488
 }
