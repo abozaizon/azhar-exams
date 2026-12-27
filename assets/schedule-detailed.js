@@ -232,21 +232,6 @@
     return res;
   }
 
-  function renderHeaderStatsHtml() {
-    const merged = getMergedSchedules();
-    const activeKeys = getActiveGradeKeys();
-    const totalSessions = activeKeys.reduce(function (acc, k) {
-      return acc + (Array.isArray(merged[k].sessions) ? merged[k].sessions.length : 0);
-    }, 0);
-    const pendingCount = getPendingKeys().length;
-
-    return [
-      '<div class="ads-stat"><strong>' + activeKeys.length + "</strong><span>جداول سليمة مدمجة</span></div>",
-      '<div class="ads-stat"><strong>' + totalSessions + "</strong><span>" + esc(formatSessionsAr(totalSessions).replace(/^\d+\s*/, "")) + " مدققة</span></div>",
-      '<div class="ads-stat"><strong>' + pendingCount + "</strong><span>صفوف قيد الاستكمال</span></div>"
-    ].join("");
-  }
-
   function renderTabsHtml() {
     const merged = getMergedSchedules();
     const activeKeys = getActiveGradeKeys();
@@ -722,7 +707,7 @@
 
     mount.innerHTML =
       '<div class="ads-card">' +
-        '<div class="ads-stats">' + renderHeaderStatsHtml() + "</div>" +
+        '' + "" +
         '<div class="ads-filters ads-no-print" aria-label="تصفية حسب المرحلة">' + pills + "</div>" +
         '<div class="ads-tabs ads-no-print" role="tablist" aria-label="جداول الصفوف">' + renderTabsHtml() + "</div>" +
         '<div role="tabpanel">' + panelHtml + "</div>" +
