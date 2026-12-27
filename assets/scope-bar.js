@@ -46,12 +46,14 @@
   function stripAl(s) {
     return norm(s)
       .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
-      .replace(/(^|\s)(ال|و|وال|بال|لل)/g, "$1")
+      .replace(/(^|\s)(وال|بال|فال|كال|ال)(?=\S{2,})/g, "$1")
+      .replace(/(^|\s)لل(?=\S{3,})/g, "$1")
       .replace(/\s+/g, " ").trim();
   }
   function subjectMatches(text, subject) {
     if (!subject) return true;
     var nt = norm(text), ns = norm(subject);
+    if (!nt) return false;
     if (nt.indexOf(ns) !== -1 || ns.indexOf(nt) !== -1) return true;
     var st = stripAl(text), ss = stripAl(subject);
     if (ss && (st.indexOf(ss) !== -1 || ss.indexOf(st) !== -1)) return true;
