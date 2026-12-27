@@ -251,17 +251,13 @@
     const flaggedCount = activeKeys.reduce(function (acc, k) {
       return acc + (Array.isArray(merged[k].sessions) ? merged[k].sessions.filter(function (s) { return s.needsVerification; }).length : 0);
     }, 0);
-    const excludedCount = (DATA.validation && DATA.validation.excludedCorruptedTablesCount) != null
-      ? DATA.validation.excludedCorruptedTablesCount
-      : (DATA.excludedTables || []).length;
     const pendingCount = getPendingKeys().length;
 
     return [
       '<div class="ads-stat"><strong>' + activeKeys.length + "</strong><span>جداول سليمة مدمجة</span></div>",
       '<div class="ads-stat"><strong>' + totalSessions + "</strong><span>" + esc(formatSessionsAr(totalSessions).replace(/^\d+\s*/, "")) + " مدققة</span></div>",
       '<div class="ads-stat"><strong>' + flaggedCount + "</strong><span>بنود تحتاج مراجعة</span></div>",
-      '<div class="ads-stat"><strong>' + pendingCount + "</strong><span>صفوف قيد الاستكمال</span></div>",
-      '<div class="ads-stat"><strong>' + excludedCount + "</strong><span>جداول تالفة مستبعدة</span></div>"
+      '<div class="ads-stat"><strong>' + pendingCount + "</strong><span>صفوف قيد الاستكمال</span></div>"
     ].join("");
   }
 
@@ -532,36 +528,6 @@
     );
   }
 
-  function renderAuditHtml() {
-    const val = DATA.validation || {};
-    const excluded = DATA.excludedTables || [];
-    const srcHref = safeHref(DATA.source);
-
-    return (
-      '<details class="ads-card ads-audit">' +
-        "<summary>سجل التدقيق والجداول المستبعدة (" + esc(excluded.length) + " جداول تالفة ومكررة)</summary>" +
-        '<p class="ads-sub" style="margin-top:0.5rem;">' +
-          esc(val.notes || "") +
-          (srcHref ? ' — <a href="' + esc(srcHref) + '" target="_blank" rel="noopener noreferrer">رابط المصدر المرجعي</a>' : "") +
-        "</p>" +
-        '<div class="ads-table-wrap" style="margin-top:0.65rem;"><table class="ads-table ads-responsive"><thead><tr>' +
-          "<th>الجدول المستبعد</th><th>الصفوف</th><th>الحالة</th><th>سبب الاستبعاد</th>" +
-        "</tr></thead><tbody>" +
-        excluded.map(function (item) {
-          return (
-            "<tr>" +
-              '<td data-label="الجدول"><strong>' + esc(item.title) + "</strong></td>" +
-              '<td data-label="الصفوف">' + esc(item.rows) + "</td>" +
-              '<td data-label="الحالة"><span class="ads-badge ads-badge-warn">' + esc(item.status) + "</span></td>" +
-              '<td data-label="السبب">' + esc(item.reason) + "</td>" +
-            "</tr>"
-          );
-        }).join("") +
-        "</tbody></table></div>" +
-      "</details>"
-    );
-  }
-
   function exportMergedJson() {
     const merged = getMergedSchedules();
     const mergedKeys = Object.keys(merged);
@@ -793,8 +759,7 @@
         '<div class="ads-filters ads-no-print" aria-label="تصفية حسب المرحلة">' + pills + "</div>" +
         '<div class="ads-tabs ads-no-print" role="tablist" aria-label="جداول الصفوف">' + renderTabsHtml() + "</div>" +
         '<div role="tabpanel">' + panelHtml + "</div>" +
-      "</div>" +
-      renderAuditHtml();
+      "</div>";
 
     bindEvents(mount);
   }
