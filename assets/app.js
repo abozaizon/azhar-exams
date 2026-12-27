@@ -21,15 +21,69 @@ window.formatAzharMath = function (raw) {
       ? '<bdi dir="ltr" class="math-ltr">' + escFn(s) + '</bdi>'
       : escFn(s);
   }
-  // LTR_RUN: كل مقطع يحوي أرقاماً أو عمليات داخل نص عربي يُعرض كاتجاه إنجليزي معزول
+  // LTR_RUN_V2: عزل المقاطع الرقمية/الرياضية مع موازنة الأقواس والفترات ومنع كسر الصيغ العربية
   {
-    const LTR_RUN = /[0-9A-Za-z²³√π+\-×÷*\/^=<>≤≥≠(),.\[\]{}%]+(?:\s+[0-9A-Za-z²³√π+\-×÷*\/^=<>≤≥≠(),.\[\]{}%]+)*/g;
+    const LTR_RUN = /[0-9A-Za-z²³√πθ°+\-−×÷*\/^=<>≤≥≠∈∉⊂⊄∪∩⇌(),.\[\]{}%]+(?:\s+[0-9A-Za-z²³√πθ°+\-−×÷*\/^=<>≤≥≠∈∉⊂⊄∪∩⇌(),.\[\]{}%]+)*/g;
+    const isArCh = (ch) => /[\u0600-\u06FF]/.test(ch || "");
+    const trimBounds = (rawRun, startIdx) => {
+      let l = 0, r = rawRun.length;
+      const hasPrevAr = () => {
+        const before = s.slice(0, startIdx + l).replace(/[\s)}\]]+$/, "");
+        return before.length > 0 && isArCh(before[before.length - 1]);
+      };
+      const hasNextAr = () => {
+        const after = s.slice(startIdx + r).replace(/^[\s({\[]+/, "");
+        return after.length > 0 && isArCh(after[0]);
+      };
+      const badBrackets = (str) => {
+        const stP = [], stB = [];
+        const unOpen = new Set(), unClose = new Set();
+        for (let i = 0; i < str.length; i++) {
+          const c = str[i];
+          if (c === "(" || c === "[") stP.push(i);
+          else if (c === ")" || c === "]") {
+            if (stP.length) stP.pop(); else unClose.add(i);
+          } else if (c === "{") stB.push(i);
+          else if (c === "}") {
+            if (stB.length) stB.pop(); else unClose.add(i);
+          }
+        }
+        stP.forEach((i) => unOpen.add(i));
+        stB.forEach((i) => unOpen.add(i));
+        return { unOpen, unClose };
+      };
+      for (let step = 0; step < 24 && l < r; step++) {
+        const ol = l, or = r;
+        while (l < r && /\s/.test(rawRun[l])) l++;
+        while (r > l && /\s/.test(rawRun[r - 1])) r--;
+        if (l >= r) break;
+        const cur = rawRun.slice(l, r);
+        const { unOpen, unClose } = badBrackets(cur);
+        if (unClose.has(0)) { l++; continue; }
+        if (unOpen.has(cur.length - 1)) { r--; continue; }
+        // ترك علامات الترقيم المفردة خارج LTR مع إبقاء الفراغات (..........)
+        if (/^[.,;:]/.test(cur) && !/^\.{2,}/.test(cur)) { l++; continue; }
+        if (/[.,;:]$/.test(cur) && !/\.{2,}$/.test(cur)) { r--; continue; }
+        // منع فصل عامل مثل (= أو × أو ⇌) عن نص عربي ملاصق أو داخل أقواس
+        if (/^[+\-−×÷*\/^=<>≤≥≠∈∉⊂⊄∪∩⇌]/.test(cur) && hasPrevAr()) {
+          if (!(cur[0] === "-" && /^-[0-9A-Za-z(\[]/.test(cur))) { l++; continue; }
+        }
+        if (/[+\-−×÷*\/^=<>≤≥≠∈∉⊂⊄∪∩⇌]$/.test(cur) && hasNextAr()) {
+          r--; continue;
+        }
+        if (l === ol && r === or) break;
+      }
+      return [startIdx + l, startIdx + r];
+    };
     let outL = "", lastL = 0, mL;
     while ((mL = LTR_RUN.exec(s)) !== null) {
-      const run = mL[0];
-      if (!/[0-9A-Za-z]/.test(run) && !/[+\-×÷=]/.test(run)) continue;
-      outL += escFn(s.slice(lastL, mL.index)) + '<bdi dir="ltr" class="math-ltr">' + escFn(run) + '</bdi>';
-      lastL = mL.index + run.length;
+      const [a, b] = trimBounds(mL[0], mL.index);
+      if (a >= b) continue;
+      const run = s.slice(a, b);
+      if (!/[0-9A-Za-z]/.test(run)) continue;
+      if (a < lastL) continue;
+      outL += escFn(s.slice(lastL, a)) + '<bdi dir="ltr" class="math-ltr">' + escFn(run) + '</bdi>';
+      lastL = b;
     }
     if (lastL > 0) return outL + escFn(s.slice(lastL));
   }
