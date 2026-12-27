@@ -538,7 +538,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       <div class="header-inner">
         <a class="brand-box" href="${BASE}index.html">
           <span class="brand-emblem">🕌</span>
-          <span>بوابة اختبارات الأزهر 2027</span>
+          <span>الاختبارات التفاعلية</span>
         </a>
         <nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي">
           ${navItems.map((it) => `<a class="nav-link ${it.key === page ? "active" : ""}" href="${it.href}">${it.label}</a>`).join("")}
@@ -557,7 +557,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     footer.innerHTML = `
       <div class="footer-inner">
         <div>
-          <strong>بوابة اختبارات الأزهر الشريف التفاعلية — 2026 / 2027</strong>
+          <strong>الاختبارات التفاعلية — الأزهر الشريف — 2026 / 2027</strong>
           <div style="font-size:0.84rem; opacity:0.9;">مطابقة لمقررات قطاع المعاهد الأزهرية (ابتدائي • إعدادي • ثانوي • بكالوريا • لغات)</div>
         </div>
         <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
@@ -901,7 +901,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               </div>
               <div id="certStudentNameDisplay" style="font-size:1.15rem;font-weight:900;color:#0f5132;margin-bottom:0.35rem;"></div>
               <div style="font-size:2.2rem;">🏆</div>
-              <h2 style="margin:0.35rem 0; color:#0f5132;">شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</h2>
+              <h2 style="margin:0.35rem 0; color:#0f5132;">شهادة اجتياز اختبار إلكتروني — الأزهر الشريف</h2>
               <p style="margin:0.35rem 0;"><strong>المادة / النموذج:</strong> ${esc(exam.title)}</p>
               <p style="font-size:1.25rem; font-weight:800; color:#0a3622;">
                 النتيجة المحققة: ${score.toLocaleString("en-US")} / ${exam.questions.length.toLocaleString("en-US")}
@@ -1662,7 +1662,7 @@ window.addEventListener("azhar:dbloaded", function () {
 /* === AZHAR_HEADER_SAFE_BOOT === */
 (function () {
   function buildFallbackHeader(mount) {
-    mount.innerHTML = '<header class="site-header"><div class="container nav-inner"><a class="brand" href="./index.html"><span class="brand-badge">🕌</span><span>بوابة اختبارات الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./exams.html">الاختبارات</a><a href="./review.html">المراجعة</a><a href="./schedule.html">الجدول</a></nav></div></header>';
+    mount.innerHTML = '<header class="site-header"><div class="container nav-inner"><a class="brand" href="./index.html"><span class="brand-badge">🕌</span><span>الاختبارات التفاعلية</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./exams.html">الاختبارات</a><a href="./review.html">المراجعة</a><a href="./schedule.html">الجدول</a></nav></div></header>';
   }
   function ensureHeader() {
     var mount = document.getElementById("siteHeader");

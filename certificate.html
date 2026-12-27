@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شهادة اجتياز اختبار إلكتروني — بوابة اختبارات الأزهر 2027</title>
+  <title>شهادة اجتياز اختبار إلكتروني — الأزهر الشريف</title>
   <meta name="theme-color" content="#0f5132" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -408,7 +408,7 @@
     }
   </style>
 
-  <meta name="description" content="إنشاء شهادة اجتياز الاختبار الإلكتروني في بوابة اختبارات الأزهر الشريف." />
+  <meta name="description" content="إنشاء شهادة اجتياز الاختبار الإلكتروني في الاختبارات التفاعلية — الأزهر الشريف." />
   <link rel="canonical" href="https://azhar-exams.zaizon.workers.dev/certificate">
   <meta property="og:url" content="https://azhar-exams.zaizon.workers.dev/certificate"><meta property="og:type" content="website">
 <meta name="robots" content="noindex, follow" />
@@ -451,16 +451,16 @@
           </svg>
           <span class="emblem-line"></span>
         </div>
-        <div class="portal-kicker">الأزهر الشريف • بوابة الاختبارات التفاعلية</div>
+        <div class="portal-kicker">الأزهر الشريف • الاختبارات التفاعلية</div>
         <h1 class="cert-title" id="certTitle">شهادة اجتياز وتقدير</h1>
       </header>
 
       <div class="cert-body">
-        <p class="cert-lead">تشهد بوابة اختبارات الأزهر الشريف التفاعلية بأن:</p>
+        <p class="cert-lead">تشهد الاختبارات التفاعلية — الأزهر الشريف بأن:</p>
         <div class="student-name" id="certStudent">طالب / طالبة الأزهر الشريف</div>
         <p class="exam-desc">
           قد أتمَّ <span id="certModeText">الاختبار الإلكتروني</span> بنجاح في مادة / نموذج:<br />
-          <span class="exam-title" id="certExam">اختبار إلكتروني — بوابة اختبارات الأزهر</span>
+          <span class="exam-title" id="certExam">اختبار إلكتروني — الأزهر الشريف</span>
         </p>
         <div class="grade-pill" id="certGrade" style="display:none;"></div>
 
@@ -487,13 +487,13 @@
         </div>
 
         <div class="seal-badge" aria-label="ختم التحقق الرقمي">
-          <span class="seal-top">تحقق رقمي<br />بوابة اختبارات الأزهر</span>
+          <span class="seal-top">تحقق رقمي<br />الاختبارات التفاعلية</span>
           <span class="seal-code"><bdi dir="ltr" id="certSerial">AZH-2026</bdi></span>
         </div>
 
         <div class="foot-left">
           <div class="foot-label">الجهة المصدرة</div>
-          <div class="foot-strong">بوابة اختبارات الأزهر التفاعلية</div>
+          <div class="foot-strong">الاختبارات التفاعلية التفاعلية</div>
           <div style="font-size:0.75rem; color:var(--muted);">العام الدراسي <bdi dir="ltr">2026 / 2027</bdi></div>
         </div>
       </footer>
@@ -553,7 +553,7 @@
 
         return {
           name: (params.get("name") || saved.name || savedName || "").trim(),
-          exam: (params.get("exam") || saved.exam || "اختبار إلكتروني — بوابة اختبارات الأزهر").trim(),
+          exam: (params.get("exam") || saved.exam || "اختبار إلكتروني — الأزهر الشريف").trim(),
           grade: (params.get("grade") || saved.grade || "").trim(),
           mode: (params.get("mode") || saved.mode || "الاختبار الإلكتروني").trim(),
           score,
@@ -613,7 +613,7 @@
         document.getElementById("certDate").textContent = state.date;
         document.getElementById("certSerial").textContent = serial;
         document.getElementById("btnBack").setAttribute("href", state.ret);
-        document.title = `${app.title} — ${state.name || "بوابة اختبارات الأزهر"}`;
+        document.title = `${app.title} — ${state.name || "الاختبارات التفاعلية"}`;
 
         try {
           localStorage.setItem(STORE_LAST, JSON.stringify(state));
@@ -679,7 +679,7 @@
 
           ctx.fillStyle = "#4b5e54";
           ctx.font = '800 28px "Cairo", Tahoma, sans-serif';
-          ctx.fillText("الأزهر الشريف • بوابة الاختبارات التفاعلية", 800, 195);
+          ctx.fillText("الأزهر الشريف • الاختبارات التفاعلية", 800, 195);
 
           ctx.fillStyle = "#093520";
           ctx.font = '700 68px "Amiri", "Cairo", serif';
@@ -687,7 +687,7 @@
 
           ctx.fillStyle = "#4b5e54";
           ctx.font = '600 30px "Cairo", Tahoma, sans-serif';
-          ctx.fillText("تشهد بوابة اختبارات الأزهر الشريف التفاعلية بأن:", 800, 385);
+          ctx.fillText("تشهد الاختبارات التفاعلية — الأزهر الشريف بأن:", 800, 385);
 
           const stuName = state.name || "طالب / طالبة الأزهر الشريف";
           ctx.fillStyle = "#0f5132";
@@ -746,7 +746,7 @@
           ctx.textAlign = "right";
           ctx.fillText("تاريخ الإصدار", 1450, 955);
           ctx.textAlign = "left";
-          ctx.fillText("بوابة اختبارات الأزهر التفاعلية", 150, 955);
+          ctx.fillText("الاختبارات التفاعلية التفاعلية", 150, 955);
 
           ctx.fillStyle = "#093520";
           ctx.font = '800 26px "Cairo", Tahoma, sans-serif';
