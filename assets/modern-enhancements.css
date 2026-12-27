@@ -1901,7 +1901,7 @@ body[data-page="runner"] .azhar-grade-context-pill button {
   line-height: 1.85;
 }
 .has-tashkeel {
-  font-family: "Amiri", "Cairo", Georgia, serif !important;
+  font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
   font-weight: 700 !important;
   line-height: 2.05 !important;
 }
@@ -2135,6 +2135,38 @@ body[data-page="runner"] .azhar-grade-context-pill button {
 .opt-body.has-tashkeel,
 .option-btn .opt-body.has-tashkeel {
   font-family: "Cairo", Tahoma, sans-serif !important;
+  font-weight: 600 !important;
+  line-height: 1.8 !important;
+}
+
+/* === AZHAR_UNIFIED_FONT_CAIRO === */
+.has-tashkeel,
+.q-stem,
+.q-stem.has-tashkeel,
+.q-card h3,
+.question-text,
+.reading-text,
+.rationale-text {
+  font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
+  line-height: 1.9 !important;
+}
+
+.q-stem,
+.q-stem.has-tashkeel,
+.q-card h3,
+.question-text {
+  font-size: clamp(1.02rem, 2.5vw, 1.12rem) !important;
+  font-weight: 700 !important;
+}
+
+.opt-body,
+.opt-body.has-tashkeel,
+.option-btn,
+.option-btn .opt-body,
+.option-btn .opt-body.has-tashkeel,
+.essay-answer-box {
+  font-family: "Cairo", system-ui, -apple-system, sans-serif !important;
+  font-size: 0.98rem !important;
   font-weight: 600 !important;
   line-height: 1.8 !important;
 }
