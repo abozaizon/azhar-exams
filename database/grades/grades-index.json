@@ -1,7 +1,7 @@
 {
  "version": "6d4391c00c3c",
  "totalSubjects": 192,
- "totalQuestions": 12517,
+ "totalQuestions": 12515,
  "grades": [
   {
    "key": "prim1",
@@ -55,7 +55,7 @@
    "key": "prep1",
    "id": "prep1",
    "subjectsCount": 15,
-   "questionsCount": 994,
+   "questionsCount": 992,
    "sizeKB": 695.4,
    "chunkUrl": "database/grades/prep1.json"
   },
@@ -710,5 +710,5 @@
  "sha256": "6d4391c00c3c",
  "updatedAt": "2026-12-27T15:44:12Z",
  "subjectsCount": 192,
- "questionsCount": 12517
+ "questionsCount": 12515
 }
