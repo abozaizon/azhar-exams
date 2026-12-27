@@ -2109,3 +2109,24 @@ body[data-page="runner"] .azhar-grade-context-pill button {
     margin-inline: 0 !important;
   }
 }
+
+/* ===== الرأس على الهاتف: اسم المنصة على سطر واحد في كل الصفحات ===== */
+@media (max-width: 900px) {
+  #siteHeader,
+  #siteHeader .header-inner,
+  #siteHeader .nav-inner {
+    margin-inline: 0 !important;
+  }
+  #siteHeader .header-inner,
+  #siteHeader .nav-inner {
+    padding-inline: 0.35rem !important;
+  }
+  #siteHeader .brand-box {
+    white-space: nowrap !important;
+    overflow: visible !important;
+    font-size: clamp(0.8rem, 3.4vw, 0.95rem) !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    gap: 0.3rem !important;
+  }
+}
