@@ -46,7 +46,7 @@
   function findTrackSelect() {
     const byId = document.getElementById("filterTrack") || document.getElementById("trackSelect") || document.getElementById("branchSelect");
     if (byId) return byId;
-    const selects = Array.from(document.querySelectorAll("select"));
+    const selects = Array.from(document.querySelectorAll("select")).filter((s) => !/^scope/.test(s.id) && !s.classList.contains("scope-gold"));
     return selects.find((s) => {
       const txt = norm(s.textContent);
       return txt.includes("بكالوريا") || txt.includes("شعبه") || txt.includes("مسار") || txt.includes("لغات");
