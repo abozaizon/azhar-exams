@@ -1701,11 +1701,20 @@ window.addEventListener("azhar:dbloaded", function () {
     var grid = document.getElementById('examsGrid');
     if (!grid) return;
     var rows = Array.isArray(data) ? data : (Array.isArray(data && data.exams) ? data.exams : []);
+    /* عدد أسئلة كل مادة من ملف الصف المحمّل نفسه (يظهر على البطاقة بدل 0) */
+    var qCountBy = {};
+    if (data && Array.isArray(data.questions)) {
+      data.questions.forEach(function (q) {
+        var k = q && q['المادة_id'];
+        if (k) qCountBy[k] = (qCountBy[k] || 0) + 1;
+      });
+    }
     if (!rows.length && data && Array.isArray(data.subjects)) {
       rows = data.subjects.map(function (s, i) {
         var sid = s.id || s.subject_id || ('sub-' + i);
         return {
           id: 'rel-' + sid,
+          qCount: qCountBy[sid] || 0,
           gradeKey: gKey,
           grade: s['الصف'] || s.grade || gKey,
           subject: s['اسم_المادة'] || s.name || s.subject || 'مادة أزهرية',
@@ -1721,7 +1730,7 @@ window.addEventListener("azhar:dbloaded", function () {
     grid.innerHTML = rows.slice(0, 60).map(function (ex) {
       var id = encodeURIComponent(ex.id || '');
       var gk = encodeURIComponent(ex.gradeKey || gKey);
-      var qLen = Array.isArray(ex.questions) && ex.questions.length ? ex.questions.length : (ex.qCount || (typeof window.relQCount === "function" ? window.relQCount(ex) : 0));
+      var qLen = Array.isArray(ex.questions) && ex.questions.length ? ex.questions.length : (ex.qCount || 0);
       return '<article class="exam-card"><div><span class="badge">' + (ex.grade || gKey) + '</span>' +
         '<h3>' + (ex.title || ex.subject || 'اختبار') + '</h3>' +
         '<p>' + (ex.subject || '') + (qLen ? ' • ' + qLen + ' سؤال' : '') + '</p></div>' +
