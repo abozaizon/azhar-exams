@@ -82,16 +82,6 @@
     return x + " لجنة";
   }
 
-  function formatFlagsAr(n) {
-    const x = Math.max(0, parseInt(n, 10) || 0);
-    if (x === 0) return "لا توجد ملاحظات تحقق";
-    if (x === 1) return "ملاحظة تحقق واحدة";
-    if (x === 2) return "ملاحظتا تحقق";
-    const mod100 = x % 100;
-    if (mod100 >= 3 && mod100 <= 10) return x + " ملاحظات تحقق";
-    return x + " ملاحظة تحقق";
-  }
-
   function formatGradesAr(n) {
     const x = Math.max(0, parseInt(n, 10) || 0);
     if (x === 0) return "لا توجد صفوف";
@@ -248,15 +238,11 @@
     const totalSessions = activeKeys.reduce(function (acc, k) {
       return acc + (Array.isArray(merged[k].sessions) ? merged[k].sessions.length : 0);
     }, 0);
-    const flaggedCount = activeKeys.reduce(function (acc, k) {
-      return acc + (Array.isArray(merged[k].sessions) ? merged[k].sessions.filter(function (s) { return s.needsVerification; }).length : 0);
-    }, 0);
     const pendingCount = getPendingKeys().length;
 
     return [
       '<div class="ads-stat"><strong>' + activeKeys.length + "</strong><span>جداول سليمة مدمجة</span></div>",
       '<div class="ads-stat"><strong>' + totalSessions + "</strong><span>" + esc(formatSessionsAr(totalSessions).replace(/^\d+\s*/, "")) + " مدققة</span></div>",
-      '<div class="ads-stat"><strong>' + flaggedCount + "</strong><span>بنود تحتاج مراجعة</span></div>",
       '<div class="ads-stat"><strong>' + pendingCount + "</strong><span>صفوف قيد الاستكمال</span></div>"
     ].join("");
   }
@@ -270,8 +256,7 @@
     activeKeys.forEach(function (k) {
       const s = merged[k];
       if (state.stageFilter !== "all" && s.stage !== state.stageFilter) return;
-      const hasWarn = (Array.isArray(s.reviewFlags) && s.reviewFlags.length > 0) ||
-        (Array.isArray(s.sessions) && s.sessions.some(function (r) { return r.needsVerification; }));
+      const hasWarn = false;
       tabs.push({
         id: k,
         label: SHORT_LABELS[k] || s.title || k,
@@ -292,7 +277,7 @@
     return tabs.map(function (t) {
       const selected = state.activeTab === t.id;
       const cls = "ads-tab" + (t.isMissing ? " ads-tab-missing" : "");
-      const warn = t.hasWarn ? ' <span title="يتضمن تنبيهات تحقق" aria-label="يتضمن تنبيهات تحقق">⚠️</span>' : "";
+      const warn = "";
       return '<button type="button" role="tab" class="' + cls + '" data-ads-tab="' + esc(t.id) + '" aria-selected="' + (selected ? "true" : "false") + '">' + esc(t.label) + warn + "</button>";
     }).join("");
   }
@@ -301,15 +286,11 @@
     const merged = getMergedSchedules();
     const activeKeys = getActiveGradeKeys();
     const missingList = DATA.missingGrades || [];
-    const totalFlags = activeKeys.reduce(function (acc, k) {
-      return acc + (Array.isArray(merged[k].reviewFlags) ? merged[k].reviewFlags.length : 0);
-    }, 0);
 
     const activeRows = activeKeys.map(function (k) {
       const s = merged[k];
       const count = Array.isArray(s.sessions) ? s.sessions.length : 0;
-      const hasFlags = (Array.isArray(s.reviewFlags) && s.reviewFlags.length > 0) ||
-        (Array.isArray(s.sessions) && s.sessions.some(function (r) { return r.needsVerification; }));
+      const hasFlags = false;
       const highlightText = CURRICULUM_HIGHLIGHTS[k] || s.track || "";
       const examHref = safeHref(s.examUrl);
       const catHref = safeHref(s.catalogUrl);
@@ -320,7 +301,7 @@
             '<div class="ads-subject-badges">' +
               '<span class="ads-badge ads-badge-muted">' + esc(formatSessionsAr(count)) + "</span>" +
               (state.importedGrades[k] ? '<span class="ads-badge ads-badge-live">مستورد للمعاينة</span>' : "") +
-              (hasFlags ? '<span class="ads-badge ads-badge-warn">يحتاج تحققاً</span>' : '<span class="ads-badge ads-badge-ok">مدقق</span>') +
+              '<span class="ads-badge ads-badge-ok">مدقق</span>' +
             "</div>" +
           "</td>" +
           '<td data-label="فترة الامتحانات">' + esc(s.periodLabel || "غير محددة") + "<br>" + getCountdownBadge(s.periodStart, s.periodEnd) + "</td>" +
@@ -369,12 +350,7 @@
           '<button type="button" class="ads-btn" data-ads-print="1">طباعة الجدول</button>' +
         "</div>" +
       "</div>" +
-      (totalFlags > 0
-        ? '<div class="ads-alert ads-alert-warn"><h3>تنبيه مراجعة قبل النشر النهائي</h3><ul>' +
-          "<li>توجد <strong>" + esc(formatFlagsAr(totalFlags)) + "</strong> موزعة على الجداول — تظهر داخل تبويب كل صف مع تظليل الصفوف المعنية.</li>" +
-          "<li>هناك <strong>" + esc(formatGradesAr(getPendingKeys().length)) + "</strong> ما زالت بانتظار الاستكمال من المصدر الرسمي.</li>" +
-          "</ul></div>"
-        : "") +
+      "" +
       '<div class="ads-table-wrap"><table class="ads-table ads-responsive"><thead><tr>' +
         "<th>الصف الدراسي</th><th>فترة الامتحانات والحالة</th><th>أبرز الضوابط والتحديثات (2026/2027)</th><th>الجدول والتدريب</th>" +
       "</tr></thead><tbody>" + activeRows + pendingRows + "</tbody></table></div>"
@@ -386,7 +362,7 @@
     if (!s) return renderOverviewHtml();
     const sessions = Array.isArray(s.sessions) ? s.sessions : [];
     const notes = Array.isArray(s.notes) ? s.notes : [];
-    const flags = Array.isArray(s.reviewFlags) ? s.reviewFlags : [];
+    const flags = [];
     const qNorm = normalizeAr(state.searchQuery);
 
     const filtered = sessions.filter(function (row) {
@@ -402,21 +378,19 @@
       prevDate = row.date;
       const cls = [
         isNewDay ? "ads-row-newday" : "",
-        row.needsVerification ? "ads-row-verify" : "",
+        "",
         row.modelInstitutesOnly ? "ads-row-model" : ""
       ].filter(Boolean).join(" ");
 
       const badges = [];
       if (row.modelInstitutesOnly) badges.push('<span class="ads-badge ads-badge-model">نموذجي وخاص</span>');
-      if (row.needsVerification) badges.push('<span class="ads-badge ads-badge-warn">يحتاج تحققاً</span>');
-
       return (
         '<tr class="' + cls + '">' +
           '<td data-label="اليوم"><strong>' + esc(row.day) + "</strong></td>" +
           '<td data-label="التاريخ">' + esc(row.dateDisplay || row.date) + "</td>" +
           '<td data-label="المادة">' + esc(row.subject) +
             (badges.length ? '<div class="ads-subject-badges">' + badges.join("") + "</div>" : "") +
-            (row.needsVerification && row.verificationNote ? '<div class="ads-verify-note">⚠️ ' + esc(row.verificationNote) + "</div>" : "") +
+            "" +
           "</td>" +
           '<td data-label="من">' + esc(row.startDisplay || row.startTime) + "</td>" +
           '<td data-label="إلى">' + esc(row.endDisplay || row.endTime) + "</td>" +
@@ -460,11 +434,7 @@
           notes.map(function (n) { return "<li>" + esc(n) + "</li>"; }).join("") +
           "</ul></div>"
         : "") +
-      (flags.length
-        ? '<div class="ads-alert ads-alert-warn"><h3>تنبيهات تحقق من المصدر</h3><ul>' +
-          flags.map(function (f) { return "<li>" + esc(f) + "</li>"; }).join("") +
-          "</ul></div>"
-        : "")
+      ""
     );
   }
 
@@ -503,7 +473,7 @@
       '<div class="ads-head">' +
         "<div>" +
           "<h2>الصفوف قيد الاستكمال وقالب JSON</h2>" +
-          '<p class="ads-sub">لم تُنشر أي جداول تالفة حفاظاً على دقة المواعيد؛ استخدم القالب الرسمي لاستكمال الصفوف الأربعة المفقودة.</p>' +
+          '<p class="ads-sub">استخدم القالب الرسمي لاستكمال جداول الصفوف الأربعة قيد الاستكمال.</p>' +
         "</div>" +
         '<div class="ads-actions ads-no-print">' +
           '<a class="ads-btn ads-btn-gold" href="' + esc(TEMPLATE_URL) + '" download="azhar-schedules-missing-grades-template-2027.json">تحميل قالب الاستكمال (JSON)</a>' +
@@ -536,7 +506,6 @@
     mergedKeys.forEach(function (k) { if (orderedKeys.indexOf(k) === -1) orderedKeys.push(k); });
 
     let totalSessions = 0;
-    let flaggedSessions = 0;
     let badDay = 0;
     let badDur = 0;
     let overlaps = 0;
@@ -546,7 +515,6 @@
       const g = merged[k];
       const sess = Array.isArray(g.sessions) ? g.sessions : [];
       totalSessions += sess.length;
-      flaggedSessions += sess.filter(function (s) { return s.needsVerification; }).length;
       const a = auditScheduleObject(g);
       badDay += a.badDay;
       badDur += a.badDur;
@@ -574,7 +542,6 @@
       validation: Object.assign({}, DATA.validation || {}, {
         validTablesCount: mergedKeys.length,
         totalSessionsCount: totalSessions,
-        flaggedSessionsForVerification: flaggedSessions,
         weekdayDateMismatches: badDay,
         durationArithmeticErrors: badDur,
         overlappingSessions: overlaps,

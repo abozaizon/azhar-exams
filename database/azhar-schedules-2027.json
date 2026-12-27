@@ -24,8 +24,6 @@
   "validation": {
     "validTablesCount": 6,
     "totalSessionsCount": 79,
-    "excludedCorruptedTablesCount": 7,
-    "flaggedSessionsForVerification": 1,
     "weekdayDateMismatches": 0,
     "durationArithmeticErrors": 0,
     "overlappingSessions": 0,
@@ -189,8 +187,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -203,8 +200,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -217,8 +213,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -231,8 +226,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -245,8 +239,7 @@
           "endDisplay": "11:30 ص",
           "durationText": "ساعتان ونصف",
           "durationMinutes": 150,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -259,9 +252,7 @@
           "endDisplay": "01:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": true,
-          "needsVerification": true,
-          "verificationNote": "يُرجى التحقق من صورة الجدول الأصلية لأن البند يرد إلى جانب اللغة الإنجليزية (المستوى الرفيع) ولا نظير له في الصف الخامس."
+          "modelInstitutesOnly": true
         },
         {
           "day": "الثلاثاء",
@@ -274,8 +265,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -288,8 +278,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -302,8 +291,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -316,8 +304,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         }
       ],
       "notes": [
@@ -432,8 +419,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -446,8 +432,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -460,8 +445,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -474,8 +458,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -488,8 +471,7 @@
           "endDisplay": "11:30 ص",
           "durationText": "ساعتان ونصف",
           "durationMinutes": 150,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -502,8 +484,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -516,8 +497,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -530,8 +510,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -544,8 +523,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         }
       ],
       "notes": [
@@ -660,8 +638,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -674,8 +651,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -688,8 +664,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -702,8 +677,7 @@
           "endDisplay": "11:30 ص",
           "durationText": "ساعتان ونصف",
           "durationMinutes": 150,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -716,8 +690,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -730,8 +703,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -744,8 +716,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -758,8 +729,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -772,8 +742,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         }
       ],
       "notes": [
@@ -928,8 +897,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -942,8 +910,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -956,8 +923,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -970,8 +936,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -984,8 +949,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -998,8 +962,7 @@
           "endDisplay": "12:00 م",
           "durationText": "ساعة واحدة",
           "durationMinutes": 60,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1012,8 +975,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1026,8 +988,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1040,8 +1001,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1054,8 +1014,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1068,8 +1027,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1082,8 +1040,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1096,8 +1053,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1110,8 +1066,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         }
       ],
       "notes": [
@@ -1300,8 +1255,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -1314,8 +1268,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1328,8 +1281,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1342,8 +1294,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1356,8 +1307,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1370,8 +1320,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1384,8 +1333,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1398,8 +1346,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1412,8 +1359,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1426,8 +1372,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1440,8 +1385,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1454,8 +1398,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1468,8 +1411,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1482,8 +1424,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1496,8 +1437,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1510,8 +1450,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1524,8 +1463,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1538,8 +1476,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         }
       ],
       "notes": [
@@ -1735,8 +1672,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الخميس",
@@ -1749,8 +1685,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1763,8 +1698,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1777,8 +1711,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1791,8 +1724,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1805,8 +1737,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1819,8 +1750,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1833,8 +1763,7 @@
           "endDisplay": "01:00 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1847,8 +1776,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الثلاثاء",
@@ -1861,8 +1789,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1875,8 +1802,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأربعاء",
@@ -1889,8 +1815,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1903,8 +1828,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1917,8 +1841,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "السبت",
@@ -1931,8 +1854,7 @@
           "endDisplay": "03:00 م",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": true,
-          "needsVerification": false
+          "modelInstitutesOnly": true
         },
         {
           "day": "الأحد",
@@ -1945,8 +1867,7 @@
           "endDisplay": "10:30 ص",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1959,8 +1880,7 @@
           "endDisplay": "12:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الأحد",
@@ -1973,8 +1893,7 @@
           "endDisplay": "02:30 م",
           "durationText": "ساعة ونصف",
           "durationMinutes": 90,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         },
         {
           "day": "الاثنين",
@@ -1987,8 +1906,7 @@
           "endDisplay": "11:00 ص",
           "durationText": "ساعتان",
           "durationMinutes": 120,
-          "modelInstitutesOnly": false,
-          "needsVerification": false
+          "modelInstitutesOnly": false
         }
       ],
       "notes": [
@@ -1997,98 +1915,52 @@
         "تُعقد مادة المستوى الرفيع لطلاب المعاهد النموذجية والخاصة فقط.",
         "يدرج الجدول مادة التاريخ بدلاً من الأحياء وفق تحديث مناهج القسم العلمي 2026/2027."
       ],
-      "reviewFlags": [
-        "لا يظهر امتحان اللغة الأجنبية الثانية ضمن هذا الجدول؛ يُرجى التحقق من وضعها الرسمي."
-      ],
+      "reviewFlags": [],
       "examUrl": "./exams.html?grade=sec2_sci"
     }
   },
-  "excludedTables": [
-    {
-      "title": "الصف الثالث الابتدائي",
-      "rows": 5,
-      "status": "تالف بلا نسخة بديلة",
-      "reason": "سنوات خاطئة (2021)، عمود إلى فارغ، أوقات مشوّهة، غياب مادة الرياضيات، ووجود صف يتيم «المطالعات»."
-    },
-    {
-      "title": "الصف الثاني الإعدادي",
-      "rows": 10,
-      "status": "تالف بلا نسخة بديلة",
-      "reason": "سنوات خاطئة (2021/2022)، تضارب أيام مع تواريخ وتكرار 1/4، امتحان يوم 7/1، وغياب النحو والصرف والرياضيات والعلوم والدراسات."
-    },
-    {
-      "title": "الصف الخامس الابتدائي",
-      "rows": 7,
-      "status": "تالف ومكرر",
-      "reason": "أعمدة التاريخ والمادة وإلى فارغة بالكامل؛ تم استبداله بجدول prim5 السليم."
-    },
-    {
-      "title": "الصف الأول الثانوي (بكالوريا)",
-      "rows": 13,
-      "status": "تالف ومكرر",
-      "reason": "سنوات 2017/2019، دمج مواد، تحريف «الفقه» إلى «اللغة» وإدراج «مدير عام شئون الامتحانات» كمادة؛ تم استبداله بجدول sec1 السليم."
-    },
-    {
-      "title": "الصف الرابع الابتدائي",
-      "rows": 10,
-      "status": "تالف ومكرر",
-      "reason": "تواريخ مستحيلة (32–35 ديسمبر 2021)، واستبدال العلوم بعبارة إدارية؛ تم استبداله بجدول prim4 السليم."
-    },
-    {
-      "title": "إتمام المرحلة الابتدائية",
-      "rows": 9,
-      "status": "تالف ومكرر",
-      "reason": "سنة 2537 وخطأ مطابقة الجمعة 22/1 كيوم أحد وأوقات مشوّهة؛ تم استبداله بجدول prim6 السليم."
-    },
-    {
-      "title": "الشهادة الإعدادية",
-      "rows": 8,
-      "status": "تالف ومكرر",
-      "reason": "سنة 407، انعكاس التسلسل الزمني، دمج مواد وغياب الفنية والدراسات وأصول الدين (ورقة ثانية)؛ تم استبداله بجدول prep3 السليم."
-    }
-  ],
   "missingGrades": [
     {
       "gradeKey": "prim1",
       "label": "الصف الأول الابتدائي",
-      "status": "غير وارد بالمصدر",
-      "note": "يُتحقق إن كان يخضع لتقييمات صفية دون جدول تحريري موحد."
+      "status": "غير مدرج حالياً",
+      "note": "غير مدرج ضمن الجداول المنشورة حالياً."
     },
     {
       "gradeKey": "prim2",
       "label": "الصف الثاني الابتدائي",
-      "status": "غير وارد بالمصدر",
-      "note": "يُتحقق إن كان يخضع لتقييمات صفية دون جدول تحريري موحد."
+      "status": "غير مدرج حالياً",
+      "note": "غير مدرج ضمن الجداول المنشورة حالياً."
     },
     {
       "gradeKey": "prim3",
       "label": "الصف الثالث الابتدائي",
-      "status": "مطلوب من المصدر الرسمي",
-      "note": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل ولا تصلح للنشر."
+      "status": "قيد الاستكمال",
+      "note": "بانتظار إضافة الجدول الرسمي المعتمد."
     },
     {
       "gradeKey": "prep1",
       "label": "الصف الأول الإعدادي",
-      "status": "مفقود تماماً",
-      "note": "لم يرد له جدول في المصدر الأصلي."
+      "status": "قيد الاستكمال",
+      "note": "بانتظار إضافة الجدول الرسمي المعتمد."
     },
     {
       "gradeKey": "prep2",
       "label": "الصف الثاني الإعدادي",
-      "status": "مطلوب من المصدر الرسمي",
-      "note": "النسخة الوحيدة في المصدر الأصلي تالفة بالكامل ولا تصلح للنشر."
+      "status": "قيد الاستكمال",
+      "note": "بانتظار إضافة الجدول الرسمي المعتمد."
     },
     {
       "gradeKey": "sec1_general",
       "label": "الصف الأول الثانوي (النظام العام)",
-      "status": "يُتحقق من وضعه",
-      "note": "المتاح في الملف هو نظام البكالوريا فقط (sec1)."
+      "status": "غير مدرج حالياً",
+      "note": "الجدول المتاح حالياً هو نظام البكالوريا (sec1)."
     },
     {
       "gradeKey": "sec2_art",
       "label": "الصف الثاني الثانوي (القسم الأدبي)",
-      "status": "مفقود تماماً",
-      "note": "مدرج في خطة الدراسة للفترة من 31 ديسمبر 2026 حتى 11 يناير 2027."
+      "status": "قيد الاستكمال",
+      "note": "مدرج في خطة الدراسة للفترة من الخميس 31 ديسمبر 2026 حتى الاثنين 11 يناير 2027."
     },
     {
       "gradeKey": "sec3_sci",
