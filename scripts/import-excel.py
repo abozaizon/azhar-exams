@@ -431,40 +431,50 @@ def main():
             continue
 
         opts = parse_options(row)
-        expected_len = 2 if qtype == "صواب وخطأ" else 4
-        if qtype == "صواب وخطأ" and not opts:
-            opts = ["صواب", "خطأ"]
-        if len(opts) != expected_len or any(not str(o).strip() for o in opts):
-            errors.append(f"صف {idx}: الاختيارات يجب أن تحتوي {expected_len} عناصر غير فارغة مفصولة بـ |")
-            continue
-        opts = [str(o).strip() for o in opts]
-        if len({norm_ar(o) for o in opts}) != len(opts):
-            errors.append(f"صف {idx}: توجد خيارات مكررة في الاختيارات")
-            continue
-        if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
-            errors.append(f"صف {idx}: اختيارات «صواب وخطأ» يجب أن تكون حرفياً: صواب|خطأ")
-            continue
-
-        raw_ans = get_val(row, "فهرس_الصحيح", "answer", "correct")
-        ans_idx = None
-        if raw_ans != "":
-            try:
-                f_ans = float(to_ascii_digits(raw_ans))
-                ans_idx = int(f_ans) if f_ans.is_integer() else None
-            except ValueError:
-                ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(raw_ans)), None)
-        elif model_ans:
-            ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(model_ans)), None)
-        if not isinstance(ans_idx, int) or isinstance(ans_idx, bool) or not (0 <= ans_idx < len(opts)):
-            errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
-            continue
-
-        if model_ans:
-            if norm_ar_core(model_ans) != norm_ar_core(opts[ans_idx]):
-                errors.append(f"صف {idx}: الإجابة_النموذجية لا تطابق الاختيارات[{ans_idx}] ({model_ans} != {opts[ans_idx]})")
+        if "مقالي" in qtype:
+            if any(str(o).strip() for o in opts):
+                errors.append(f"صف {idx}: الأسئلة المقالية يجب أن تكون بدون اختيارات")
                 continue
+            if not model_ans:
+                errors.append(f"صف {idx}: الإجابة_النموذجية إلزامية للسؤال المقالي")
+                continue
+            opts = []
+            ans_idx = 0
         else:
-            model_ans = opts[ans_idx]
+            expected_len = 2 if qtype == "صواب وخطأ" else 4
+            if qtype == "صواب وخطأ" and not opts:
+                opts = ["صواب", "خطأ"]
+            if len(opts) != expected_len or any(not str(o).strip() for o in opts):
+                errors.append(f"صف {idx}: الاختيارات يجب أن تحتوي {expected_len} عناصر غير فارغة مفصولة بـ |")
+                continue
+            opts = [str(o).strip() for o in opts]
+            if len({norm_ar(o) for o in opts}) != len(opts):
+                errors.append(f"صف {idx}: توجد خيارات مكررة في الاختيارات")
+                continue
+            if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
+                errors.append(f"صف {idx}: اختيارات «صواب وخطأ» يجب أن تكون حرفياً: صواب|خطأ")
+                continue
+
+            raw_ans = get_val(row, "فهرس_الصحيح", "answer", "correct")
+            ans_idx = None
+            if raw_ans != "":
+                try:
+                    f_ans = float(to_ascii_digits(raw_ans))
+                    ans_idx = int(f_ans) if f_ans.is_integer() else None
+                except ValueError:
+                    ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(raw_ans)), None)
+            elif model_ans:
+                ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(model_ans)), None)
+            if not isinstance(ans_idx, int) or isinstance(ans_idx, bool) or not (0 <= ans_idx < len(opts)):
+                errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
+                continue
+
+            if model_ans:
+                if norm_ar_core(model_ans) != norm_ar_core(opts[ans_idx]):
+                    errors.append(f"صف {idx}: الإجابة_النموذجية لا تطابق الاختيارات[{ans_idx}] ({model_ans} != {opts[ans_idx]})")
+                    continue
+            else:
+                model_ans = opts[ans_idx]
         if not rationale:
             warnings.append(f"صف {idx}: سبب_الإجابة فارغ — سيُستخدم نص الإجابة النموذجية تلقائياً")
         if not get_val(row, "المصدر", "source", "المرجع"):

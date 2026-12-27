@@ -167,7 +167,7 @@ def main():
             else:
                 errors.append(f"#{i}: {qtype} must not have choices in الاختيارات")
                 continue
-            idx = None
+            idx = 0
         else:
             expected_len = 2 if qtype == "صواب وخطأ" else 4
             if not isinstance(opts, list) or len(opts) != expected_len or any(not str(o).strip() for o in opts):
