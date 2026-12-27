@@ -44,7 +44,10 @@
     try { return storage.getItem(KEY_LOCK) || ""; } catch (e) { return ""; }
   }
   function stripAl(s) {
-    return norm(s).replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ").replace(/\bال/g, "").replace(/\s+/g, " ").trim();
+    return norm(s)
+      .replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ")
+      .replace(/(^|\s)(ال|و|وال|بال|لل)/g, "$1")
+      .replace(/\s+/g, " ").trim();
   }
   function subjectMatches(text, subject) {
     if (!subject) return true;
