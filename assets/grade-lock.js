@@ -196,7 +196,7 @@
           </div>
           <div style="display:flex; gap:0.5rem; flex-wrap:wrap;">
             <a class="btn btn-primary btn-sm" href="${BASE}exams.html?grade=${encodeURIComponent(gradeKey)}">بنك اختبارات الصف</a>
-            <a class="btn btn-outline btn-sm" href="${BASE}review.html?grade=${encodeURIComponent(gradeKey)}">المراجعة والتعليلات</a>
+            <a class="btn btn-outline btn-sm" href="${BASE}review.html?grade=${encodeURIComponent(gradeKey)}">المراجعة</a>
             <button type="button" id="azharChangeGradeHomeBtn" class="btn btn-gold btn-sm">🔄 تغيير الصف</button>
           </div>
         </div>

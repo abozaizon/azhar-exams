@@ -561,7 +561,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           <div style="font-size:0.84rem; opacity:0.9;">مطابقة لمقررات قطاع المعاهد الأزهرية (ابتدائي • إعدادي • ثانوي • بكالوريا • لغات)</div>
         </div>
         <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
-          <a style="color:#f5d061;" href="${BASE}exams.html">بنك الاختبارات</a>
+          <a style="color:#f5d061;" href="${BASE}exams.html">الاختبارات</a>
           <a style="color:#f5d061;" href="${BASE}schedule.html">الخريطة الزمنية</a>
           <a style="color:#f5d061;" href="${BASE}index.html#suggestionsSection">المقترحات</a>
         </div>
@@ -732,7 +732,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     }
 
     if (!exam) {
-      mount.innerHTML = `<div class="card">لم يتم العثور على الاختبار المطلوب. <a href="${BASE}exams.html">العودة لبنك الاختبارات</a></div>`;
+      mount.innerHTML = `<div class="card">لم يتم العثور على الاختبار المطلوب. <a href="${BASE}exams.html">العودة للاختبارات</a></div>`;
       return;
     }
 
@@ -1615,7 +1615,7 @@ window.addEventListener("azhar:dbloaded", function () {
 /* === AZHAR_HEADER_SAFE_BOOT === */
 (function () {
   function buildFallbackHeader(mount) {
-    mount.innerHTML = '<header class="site-header"><div class="container nav-inner"><a class="brand" href="./index.html"><span class="brand-badge">🕌</span><span>بوابة اختبارات الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./exams.html">بنك الاختبارات</a><a href="./review.html">المراجعة والتعليلات</a><a href="./schedule.html">الجدول</a></nav></div></header>';
+    mount.innerHTML = '<header class="site-header"><div class="container nav-inner"><a class="brand" href="./index.html"><span class="brand-badge">🕌</span><span>بوابة اختبارات الأزهر 2027</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a href="./index.html">الرئيسية</a><a href="./exams.html">الاختبارات</a><a href="./review.html">المراجعة</a><a href="./schedule.html">الجدول</a></nav></div></header>';
   }
   function ensureHeader() {
     var mount = document.getElementById("siteHeader");
