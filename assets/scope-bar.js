@@ -193,9 +193,20 @@
       empty.hidden = true;
       mount.parentNode.insertBefore(empty, mount.nextSibling);
     }
-    var hasCards = mount.children.length > 0;
-    empty.textContent = "لا توجد مراجعات مطابقة للمادة المختارة. جرّب مادة أخرى أو اختر «كل المواد».";
-    empty.hidden = !(scope.subject && hasCards && visible === 0);
+    /* تشخيص ظاهر على الهاتف: المراجعات المحمّلة لهذا الصف وأسماء موادها */
+    var loaded = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+    var forGrade = loaded.filter(function (e) { return e && e.gradeKey === scope.grade; });
+    var names = uniq(forGrade.map(function (e) { return e.subject || e.title || ""; }));
+    var msg;
+    if (!forGrade.length) {
+      msg = "لم تُحمَّل مراجعات هذا الصف بعد. أعد تحميل الصفحة. (عدد العناصر المحمّلة الآن: " + loaded.length + ")";
+    } else {
+      msg = "لا توجد مراجعات مطابقة لـ «" + (scope.subject || "المادة") + "». " +
+            "المواد التي لها مراجعات في هذا الصف: " + (names.length ? names.join("، ") : "لا شيء") +
+            ". (عدد العناصر المحمّلة: " + loaded.length + ")";
+    }
+    empty.textContent = msg;
+    empty.hidden = !(scope.subject && visible === 0);
   }
 
   /* المسار لم يعد فلتراً مستقلاً: الصف والمادة يحددان النتائج.
