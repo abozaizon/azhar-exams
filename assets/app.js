@@ -1721,10 +1721,10 @@ window.addEventListener("azhar:dbloaded", function () {
     grid.innerHTML = rows.slice(0, 60).map(function (ex) {
       var id = encodeURIComponent(ex.id || '');
       var gk = encodeURIComponent(ex.gradeKey || gKey);
-      var qLen = Array.isArray(ex.questions) ? ex.questions.length : (ex.qCount || 0);
+      var qLen = Array.isArray(ex.questions) && ex.questions.length ? ex.questions.length : (ex.qCount || (typeof window.relQCount === "function" ? window.relQCount(ex) : 0));
       return '<article class="exam-card"><div><span class="badge">' + (ex.grade || gKey) + '</span>' +
         '<h3>' + (ex.title || ex.subject || 'اختبار') + '</h3>' +
-        '<p>' + (ex.subject || '') + ' • ' + qLen + ' سؤال</p></div>' +
+        '<p>' + (ex.subject || '') + (qLen ? ' • ' + qLen + ' سؤال' : '') + '</p></div>' +
         '<div style="display:flex;gap:.45rem;flex-wrap:wrap;">' +
         '<a class="btn btn-primary btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=training">تدريب بالتعليل</a>' +
         '<a class="btn btn-outline btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=exam">اختبار بمؤقت</a>' +
