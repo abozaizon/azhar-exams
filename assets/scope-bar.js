@@ -156,12 +156,19 @@
     if (els.subjectName) els.subjectName.textContent = subjectLabel;
   }
 
+  function escAttr(s) {
+    return String(s || "")
+      .replace(/&/g, "&amp;")
+      .replace(/"/g, "&quot;")
+      .replace(/</g, "&lt;")
+      .replace(/>/g, "&gt;");
+  }
   function fillSubjects(list) {
     var sel = els.subject;
     var html = !scope.grade
       ? '<option value="">اختر الصف أولاً</option>'
       : '<option value="">كل المواد</option>' + list.map(function (n) {
-          return '<option value="' + n.replace(/"/g, "&quot;") + '">' + n + "</option>";
+          return '<option value="' + escAttr(n) + '">' + escAttr(n) + "</option>";
         }).join("");
     sel.innerHTML = html;
     sel.disabled = !scope.grade;
@@ -183,7 +190,8 @@
       applyExamScope();
     } else if (mode === "review") {
       var rg = document.getElementById("reviewGradeFilter");
-      if (rg && rg.value !== scope.grade) { rg.value = scope.grade; fire(rg, "change"); }
+      var rgTarget = scope.grade || "all";
+        if (rg && rg.value !== rgTarget) { rg.value = rgTarget; fire(rg, "change"); }
       applyReviewScope();
     }
   }
@@ -191,11 +199,16 @@
   function applyReviewScope() {
     var mount = document.getElementById("reviewMount");
     if (!mount) return;
+    var cards = Array.prototype.filter.call(mount.children, function (c) {
+      return !!(c.querySelector("h2") || c.getAttribute("data-subject"));
+    });
     var visible = 0;
-    Array.prototype.forEach.call(mount.children, function (card) {
+    cards.forEach(function (card) {
       var h = card.querySelector("h2");
-      var hay = (h ? h.textContent : "") + " " + (card.getAttribute("data-subject") || "");
-      var ok = subjectMatches(hay.trim() || card.textContent, scope.subject);
+      var ds = card.getAttribute("data-subject") || "";
+      var dg = card.getAttribute("data-grade") || "";
+      var gradeOk = !scope.grade || scope.grade === "all" || !dg || dg === scope.grade;
+      var ok = gradeOk && (ds ? subjectMatches(ds, scope.subject) : subjectMatches((h ? h.textContent : card.textContent), scope.subject));
       card.style.display = ok ? "" : "none";
       if (ok) visible++;
     });
@@ -207,20 +220,22 @@
       empty.hidden = true;
       mount.parentNode.insertBefore(empty, mount.nextSibling);
     }
-    /* تشخيص ظاهر على الهاتف: المراجعات المحمّلة لهذا الصف وأسماء موادها */
     var loaded = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
     var forGrade = loaded.filter(function (e) { return e && e.gradeKey === scope.grade; });
     var names = uniq(forGrade.map(function (e) { return e.subject || e.title || ""; }));
-    var msg;
-    if (!forGrade.length) {
-      msg = "لم تُحمَّل مراجعات هذا الصف بعد. أعد تحميل الصفحة. (عدد العناصر المحمّلة الآن: " + loaded.length + ")";
+    var isLoading = mount.children.length === 0;
+    if (isLoading) {
+      empty.textContent = "جارٍ تحميل مراجعات هذا الصف... (عدد العناصر المحمّلة الآن: " + loaded.length + ")";
+      empty.hidden = false;
+    } else if (!forGrade.length && scope.grade && scope.grade !== "all") {
+      empty.textContent = "لم تُحمَّل مراجعات هذا الصف بعد. أعد تحميل الصفحة. (عدد العناصر المحمّلة الآن: " + loaded.length + ")";
+      empty.hidden = !(scope.subject && visible === 0 && cards.length > 0);
     } else {
-      msg = "لا توجد مراجعات مطابقة لـ «" + (scope.subject || "المادة") + "». " +
-            "المواد التي لها مراجعات في هذا الصف: " + (names.length ? names.join("، ") : "لا شيء") +
-            ". (عدد العناصر المحمّلة: " + loaded.length + ")";
+      empty.textContent = "لا توجد مراجعات مطابقة لـ «" + (scope.subject || "المادة") + "». " +
+        "المواد التي لها مراجعات في هذا الصف: " + (names.length ? names.join("، ") : "لا شيء") +
+        ". (بطاقات: " + cards.length + " | محمّلة: " + loaded.length + ")";
+      empty.hidden = !(scope.subject && visible === 0 && cards.length > 0);
     }
-    empty.textContent = msg;
-    empty.hidden = !(scope.subject && visible === 0);
   }
 
   /* المسار لم يعد فلتراً مستقلاً: الصف والمادة يحددان النتائج.

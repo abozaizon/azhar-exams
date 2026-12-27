@@ -1001,30 +1001,54 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     const qGrade = getQueryParam("grade");
     if (qGrade && gradeFilter) gradeFilter.value = qGrade;
 
-    if (typeof window.loadAllAzharBanks === "function") {
-      await window.loadAllAzharBanks(BASE);
+    let loadingAll = false;
+    function ensureReviewData(targetGrade) {
+      const target = targetGrade || "all";
+      const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
+      if (target === "all") {
+        if (!loadingAll && typeof window.loadAllAzharBanks === "function") {
+          loadingAll = true;
+          Promise.resolve(window.loadAllAzharBanks(BASE))
+            .then(() => { loadingAll = false; render(); })
+            .catch(() => { loadingAll = false; });
+        }
+        return;
+      }
+      const hasGrade = all.some((ex) => ex && ex.gradeKey === target);
+      if (!hasGrade) {
+        if (typeof window.loadAzharBankScript === "function") {
+          Promise.resolve(window.loadAzharBankScript(target, BASE))
+            .then(() => { render(); })
+            .catch(() => {});
+        } else if (!loadingAll && typeof window.loadAllAzharBanks === "function") {
+          loadingAll = true;
+          Promise.resolve(window.loadAllAzharBanks(BASE))
+            .then(() => { loadingAll = false; render(); })
+            .catch(() => { loadingAll = false; });
+        }
+      }
     }
 
     function render() {
-      const gVal = gradeFilter ? gradeFilter.value : "all";
+      const gVal = (gradeFilter && gradeFilter.value) ? gradeFilter.value : "all";
       const qVal = norm(searchInput ? searchInput.value : "");
       const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
       const filtered = all.filter((ex) => {
         if (gVal !== "all" && ex.gradeKey !== gVal) return false;
         if (qVal) {
-          const block = norm(ex.title + " " + ex.questions.map((x) => x.q + " " + x.rationale + " " + (x.modelAnswer || "")).join(" "));
+          const block = norm(ex.title + " " + (Array.isArray(ex.questions) ? ex.questions : []).map((x) => x.q + " " + x.rationale + " " + (x.modelAnswer || "")).join(" "));
           if (!block.includes(qVal)) return false;
         }
         return true;
       });
 
       mount.innerHTML = filtered.map((ex) => `
-        <div class="card" style="margin-bottom:1.1rem;">
+        <div class="card" data-subject="${esc(ex.subject || "")}" data-grade="${esc(ex.gradeKey || "")}" style="margin-bottom:1.1rem;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
             <h2 style="font-size:1.12rem; font-weight:800; margin:0; color:var(--primary);">${esc(ex.title)}</h2>
             <span class="badge">${esc(ex.grade)}</span>
           </div>
-          ${ex.questions.map((q, i) => {
+          ${(Array.isArray(ex.questions) ? ex.questions : []).map((q, i) => {
             const correctText = (Array.isArray(q.options) && q.options.length > 0 && q.options[q.answer] !== undefined)
               ? q.options[q.answer]
               : (q.modelAnswer || "");
@@ -1040,9 +1064,16 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       `).join("") || `<div class="card">لا توجد نتائج مطابقة.</div>`;
     }
 
-    if (gradeFilter) gradeFilter.addEventListener("change", render);
+    if (gradeFilter) {
+      gradeFilter.addEventListener("change", () => {
+        render();
+        ensureReviewData(gradeFilter.value);
+      });
+    }
     if (searchInput) searchInput.addEventListener("input", render);
+    window.addEventListener("azhar:dbloaded", render);
     render();
+    ensureReviewData(gradeFilter ? gradeFilter.value : "all");
   }
 
   function initMistakesPage() {
