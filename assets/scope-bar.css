@@ -1,16 +1,29 @@
-/* scope-bar.css — شريط النطاق المدمج (صف واحد: الصف والمادة) */
+/* scope-bar.css — التصفية المتتالية من الخارج للداخل (2x2) */
 
 .scope-bar {
   background: var(--bg-card, #ffffff);
   border: 1px solid var(--border, #d7e2dc);
   border-right: 4px solid var(--primary, #0f5132);
   border-radius: 14px;
-  padding: 0.6rem 0.7rem;
-  margin: 0 0 0.7rem;
+  padding: 0.68rem 0.78rem;
+  margin: 0 0 0.75rem;
   box-shadow: var(--shadow-sm, 0 2px 8px rgba(15, 81, 50, 0.06));
   display: flex;
   flex-direction: column;
-  gap: 0.45rem;
+  gap: 0.5rem;
+}
+
+.scope-head-row {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+}
+
+.scope-title {
+  font-size: 0.88rem;
+  font-weight: 800;
+  color: var(--primary, #0f5132);
 }
 
 .scope-grid {
@@ -23,32 +36,32 @@
 .scope-field {
   display: flex;
   flex-direction: column;
-  gap: 0.22rem;
+  gap: 0.2rem;
   min-width: 0;
 }
 
 .scope-label {
-  font-size: 0.74rem;
+  font-size: 0.72rem;
   font-weight: 800;
   color: var(--text-muted, #52665e);
-  padding-inline: 0.15rem;
+  padding-inline: 0.12rem;
   line-height: 1.2;
 }
 
 .scope-select {
   width: 100%;
-  min-height: 40px;
+  min-height: 38px;
   border: 1px solid var(--border, #cfdcd2);
   border-radius: 10px;
-  padding: 0.42rem 0.65rem 0.42rem 1.85rem;
+  padding: 0.36rem 0.6rem 0.36rem 1.75rem;
   background-color: var(--bg-card, #ffffff);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%230f5132' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%230f5132' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
   background-repeat: no-repeat;
-  background-position: left 0.55rem center;
-  background-size: 15px 15px;
+  background-position: left 0.48rem center;
+  background-size: 14px 14px;
   color: var(--text-main, #162620);
   font-family: inherit;
-  font-size: 0.86rem;
+  font-size: 0.84rem;
   font-weight: 700;
   cursor: pointer;
   appearance: none;
@@ -58,15 +71,9 @@
   white-space: nowrap;
 }
 
-.scope-select:disabled {
-  opacity: 0.6;
-  cursor: not-allowed;
-}
-
 .scope-select:focus-visible {
   outline: 2px solid var(--primary, #0f5132);
   outline-offset: 1px;
-  border-color: var(--primary, #0f5132);
 }
 
 @supports (-webkit-touch-callout: none) {
@@ -79,26 +86,22 @@
   border-right-color: var(--primary, #2bb673);
 }
 
+[data-theme="dark"] .scope-title {
+  color: #6ee7b7;
+}
+
 [data-theme="dark"] .scope-select {
   background-color: var(--bg-soft, #1b2c25);
   color: var(--text-main, #eef5f1);
   border-color: var(--border, #273d34);
-  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='16' height='16' viewBox='0 0 24 24' fill='none' stroke='%232bb673' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
+  background-image: url("data:image/svg+xml,%3Csvg xmlns='http://www.w3.org/2000/svg' width='15' height='15' viewBox='0 0 24 24' fill='none' stroke='%232bb673' stroke-width='2.4' stroke-linecap='round' stroke-linejoin='round'%3E%3Cpolyline points='6 9 12 15 18 9'/%3E%3C/svg%3E");
 }
-
-.scope-note {
-  margin: 0.1rem 0 0;
-  font-size: 0.72rem;
-  color: var(--text-muted, #52665e);
-}
-.scope-note[hidden] { display: none; }
 
 .scope-foot {
   display: flex;
   align-items: center;
   justify-content: space-between;
-  gap: 0.45rem;
-  flex-wrap: nowrap;
+  gap: 0.4rem;
   padding-top: 0.3rem;
   border-top: 1px dashed var(--border, #d7e2dc);
 }
@@ -106,67 +109,79 @@
 .scope-crumbs {
   display: flex;
   align-items: center;
-  flex-wrap: nowrap;
-  overflow-x: auto;
-  scrollbar-width: none;
-  gap: 0.15rem;
-  font-size: 0.76rem;
+  flex-wrap: wrap;
+  gap: 0.14rem;
+  font-size: 0.74rem;
   color: var(--text-muted, #52665e);
   min-width: 0;
-  flex: 1 1 auto;
-  white-space: nowrap;
 }
-.scope-crumbs::-webkit-scrollbar { display: none; }
-.scope-crumbs > span[aria-hidden="true"] {
-  opacity: 0.5;
-  padding-inline: 0.08rem;
-  flex-shrink: 0;
-}
-.scope-crumbs a {
-  color: var(--primary, #0f5132);
-  text-decoration: none;
-  font-weight: 700;
-  flex-shrink: 0;
-}
+
+.scope-crumbs a,
 .scope-crumbs button {
   background: none;
   border: 0;
   color: var(--primary, #0f5132);
   font: inherit;
   font-weight: 700;
-  padding: 0.15rem 0.28rem;
-  min-height: 26px;
+  padding: 0.12rem 0.22rem;
   border-radius: 6px;
+  text-decoration: none;
   cursor: pointer;
-  white-space: nowrap;
-  flex-shrink: 0;
-}
-.scope-crumbs button:hover,
-.scope-crumbs button:focus-visible {
-  background: rgba(15, 81, 50, 0.08);
 }
 
 .scope-reset {
   min-height: 28px;
-  padding: 0 0.6rem;
+  padding: 0 0.58rem;
   border-radius: 8px;
   border: 1px solid var(--border, #cfdcd2);
   background: transparent;
   color: var(--text-main, #162620);
   font-family: inherit;
-  font-size: 0.76rem;
+  font-size: 0.74rem;
   font-weight: 700;
   cursor: pointer;
   white-space: nowrap;
-  flex-shrink: 0;
 }
-.scope-reset:hover {
-  border-color: var(--primary, #0f5132);
-  color: var(--primary, #0f5132);
-}
+
 [data-theme="dark"] .scope-reset {
   color: var(--text-main, #eef5f1);
   border-color: var(--border, #273d34);
+}
+
+.scope-active-chips {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  padding-top: 0.1rem;
+}
+
+.scope-active-chips[hidden] { display: none; }
+
+.scope-chip {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.3rem;
+  padding: 0.2rem 0.6rem;
+  border-radius: 999px;
+  border: 1px solid rgba(15, 81, 50, 0.24);
+  background: rgba(15, 81, 50, 0.08);
+  color: var(--primary, #0f5132);
+  font-family: inherit;
+  font-size: 0.75rem;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+.scope-chip[data-clear="subject"] {
+  border-color: rgba(197, 155, 39, 0.45);
+  background: rgba(197, 155, 39, 0.14);
+  color: #6b4f00;
+}
+
+[data-theme="dark"] .scope-chip {
+  background: rgba(43, 182, 115, 0.16);
+  color: #6ee7b7;
+  border-color: rgba(110, 231, 183, 0.28);
 }
 
 /* إخفاء الأدوات المكررة وعناصر البطاقة القديمة */
@@ -176,24 +191,6 @@
 #azharGlobalSwitchDrawer,
 #azharChangeGradeHomeBtn { display: none !important; }
 
-/* رسالة عدم وجود نتائج */
-.scope-empty {
-  margin: 0.5rem 0 1rem;
-  padding: 1rem;
-  border-radius: 14px;
-  border: 1px dashed var(--border, #cfdcd2);
-  text-align: center;
-  opacity: 0.85;
-}
-.scope-empty[hidden] { display: none; }
-
-main { transition: opacity 0.2s ease; }
-main.scope-switching { opacity: 0.35; }
-
-@media (max-width: 360px) {
+@media (max-width: 340px) {
   .scope-grid { grid-template-columns: 1fr; }
-}
-
-@media (prefers-reduced-motion: reduce) {
-  main, main.scope-switching { transition: none; }
 }

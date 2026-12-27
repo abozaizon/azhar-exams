@@ -1957,3 +1957,19 @@ body[data-page="runner"] .azhar-grade-context-pill button {
   background: rgba(43, 182, 115, 0.16);
   color: #6ee7b7;
 }
+
+
+/* === AZHAR_HEADER_SINGLE_ROW_V55 === */
+@media (max-width: 860px) {
+  #siteHeader .header-inner {
+    flex-wrap: nowrap !important;
+    overflow: hidden !important;
+  }
+  #siteHeader .brand-box {
+    font-size: 0.82rem !important;
+  }
+  #siteHeader #pwaInstallBtn {
+    font-size: 0.68rem !important;
+    padding: 0.2rem 0.42rem !important;
+  }
+}
