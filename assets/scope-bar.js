@@ -245,9 +245,7 @@
   }
 
   function populateGrades() {
-    var filtered = GRADES_META.filter(function (g) {
-      return state.stage === "all" || g.stage === state.stage;
-    });
+    var filtered = GRADES_META.slice();
     var html = '<option value="all">جميع الصفوف</option>' + filtered.map(function (g) {
       return '<option value="' + esc(g.value) + '">' + esc(g.label) + '</option>';
     }).join("");
@@ -313,6 +311,9 @@
       if (gm && gm.stage !== state.stage) {
         state.stage = gm.stage;
         els.stage.value = state.stage;
+      } else if (!gm) {
+        state.stage = "all";
+        els.stage.value = "all";
       }
       state.subject = "";
       populateSubjects();
