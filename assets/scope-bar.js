@@ -104,20 +104,24 @@
       return '<option value="' + o.value + '">' + o.label + "</option>";
     }).join("");
     bar.innerHTML =
-      '<div class="scope-bar__row">' +
-        '<div class="scope-field"><label for="scopeGrade">الصف الدراسي</label>' +
-          '<select id="scopeGrade">' + gradeOptsHtml + "</select></div>" +
-        '<div class="scope-field"><label for="scopeSubject">المادة الدراسية</label>' +
-          '<select id="scopeSubject" disabled><option value="">اختر الصف أولاً</option></select></div>' +
-        '<button type="button" id="scopeReset" class="scope-reset">إعادة ضبط</button>' +
+      '<div class="scope-line scope-line--grade">' +
+        '<span class="scope-pill">الصف المفعّل</span>' +
+        '<select id="scopeGrade" aria-label="الصف الدراسي">' + gradeOptsHtml + "</select>" +
       "</div>" +
       '<p id="scopeLockNote" class="scope-note" hidden>الصف مُثبَّت على حسابك</p>' +
-      '<nav class="scope-crumbs" aria-label="مسار الصفحة">' +
-        '<a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>' +
-        '<span id="scopePage"></span><span aria-hidden="true">›</span>' +
-        '<button type="button" id="scopeCrumbGrade"></button><span aria-hidden="true">›</span>' +
-        '<button type="button" id="scopeCrumbSubject"></button>' +
-      "</nav>";
+      '<div class="scope-line scope-line--subject">' +
+        '<label for="scopeSubject">المادة الدراسية</label>' +
+        '<select id="scopeSubject" disabled><option value="">اختر الصف أولاً</option></select>' +
+      "</div>" +
+      '<div class="scope-foot">' +
+        '<nav class="scope-crumbs" aria-label="مسار الصفحة">' +
+          '<a href="index.html">الرئيسية</a><span aria-hidden="true">›</span>' +
+          '<span id="scopePage"></span><span aria-hidden="true">›</span>' +
+          '<button type="button" id="scopeCrumbGrade"></button><span aria-hidden="true">›</span>' +
+          '<button type="button" id="scopeCrumbSubject"></button>' +
+        "</nav>" +
+        '<button type="button" id="scopeReset" class="scope-reset">إعادة ضبط</button>' +
+      "</div>";
     return bar;
   }
 
@@ -146,13 +150,12 @@
     if (mode === "exams") {
       var g = document.getElementById("filterGrade");
       var st = document.getElementById("filterStage");
-      var q = document.getElementById("filterSearch");
       if (st) st.value = "all";
       if (g && g.value !== scope.grade) {
         g.value = scope.grade;
         fire(g, "change");
       }
-      if (q && q.value !== scope.subject) { q.value = scope.subject; fire(q, "input"); }
+      applyExamScope();
     } else if (mode === "review") {
       var rg = document.getElementById("reviewGradeFilter");
       if (rg && rg.value !== scope.grade) { rg.value = scope.grade; fire(rg, "change"); }
@@ -181,6 +184,32 @@
     var hasCards = mount.children.length > 0;
     empty.textContent = "لا توجد مراجعات مطابقة للمادة المختارة. جرّب مادة أخرى أو اختر «كل المواد».";
     empty.hidden = !(scope.subject && hasCards && visible === 0);
+  }
+
+  function applyExamScope() {
+    var grid = document.getElementById("examsGrid");
+    if (!grid) return;
+    var visible = 0, total = 0;
+    Array.prototype.forEach.call(grid.children, function (card) {
+      var h = card.querySelector("h3");
+      if (!h) return;
+      total++;
+      var ok = subjectMatches(h.textContent, scope.subject);
+      card.style.display = ok ? "" : "none";
+      if (ok) visible++;
+    });
+    var badge = document.getElementById("catalogSummaryBadge");
+    if (badge && total) badge.textContent = visible + " نموذج متاح";
+    var empty = document.getElementById("scopeExamEmpty");
+    if (!empty) {
+      empty = document.createElement("p");
+      empty.id = "scopeExamEmpty";
+      empty.className = "scope-empty";
+      empty.hidden = true;
+      grid.parentNode.insertBefore(empty, grid.nextSibling);
+    }
+    empty.textContent = "لا توجد نماذج مطابقة لهذه المادة أو البحث. جرّب كلمة أخرى أو اختر مادة أخرى.";
+    empty.hidden = !(total > 0 && visible === 0);
   }
 
   function setScope(next, opts) {
@@ -228,10 +257,20 @@
 
     /* إخفاء الأدوات المكررة في صفحة الاختبارات */
     if (mode === "exams") {
-      ["filterGrade", "filterStage", "filterSearch", "resetFiltersBtn"].forEach(function (id) {
+      ["filterGrade", "filterStage", "resetFiltersBtn"].forEach(function (id) {
         var el = document.getElementById(id);
         if (el && el.parentElement) el.parentElement.classList.add("scope-hidden");
       });
+      var es = document.getElementById("filterSearch");
+      if (es) {
+        es.placeholder = "ابحث عن درس أو موضوع أو سؤال...";
+        var elab = document.querySelector('label[for="filterSearch"]');
+        if (elab) elab.textContent = "بحث في الدروس والأسئلة";
+      }
+      var grid = document.getElementById("examsGrid");
+      if (grid && window.MutationObserver) {
+        new MutationObserver(applyExamScope).observe(grid, { childList: true });
+      }
     } else {
       var rg = document.getElementById("reviewGradeFilter");
       if (rg && rg.parentElement) rg.parentElement.classList.add("scope-hidden");

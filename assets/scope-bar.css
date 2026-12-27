@@ -1,5 +1,10 @@
 /* scope-bar.css — شريط الصف والمادة وتنسيقات المسار والانتقالات */
+
+/* الشريط: سطر للصف وسطر للمادة */
 .scope-bar {
+  display: flex;
+  flex-direction: column;
+  gap: 0.7rem;
   background: var(--bg, #fff);
   border: 1px solid var(--border, #dde7df);
   border-radius: 18px;
@@ -7,52 +12,58 @@
   margin: 0 0 1.1rem;
   box-shadow: 0 6px 18px rgba(10, 60, 40, 0.06);
 }
-.scope-bar__row {
-  display: grid;
-  grid-template-columns: 1fr 1fr auto;
-  gap: 0.75rem;
-  align-items: end;
+.scope-line { display: flex; align-items: center; gap: 0.6rem; flex-wrap: wrap; }
+.scope-pill {
+  padding: 0.3rem 0.85rem;
+  border-radius: 999px;
+  background: rgba(11, 93, 59, 0.1);
+  color: var(--primary, #0b5d3b);
+  font-weight: 800;
+  font-size: 0.9rem;
+  white-space: nowrap;
 }
-.scope-field { display: flex; flex-direction: column; gap: 0.3rem; min-width: 0; }
-.scope-field label { font-weight: 700; font-size: 0.92rem; color: var(--primary, #0b5d3b); }
-.scope-field select {
-  width: 100%;
+.scope-line--subject label {
+  font-weight: 700;
+  font-size: 0.92rem;
+  color: var(--primary, #0b5d3b);
+  min-width: 6.5rem;
+}
+.scope-line select {
+  flex: 1 1 14rem;
+  min-width: 0;
   min-height: 46px;
-  font-size: 1rem;           /* يمنع التكبير التلقائي على iOS */
+  font-size: 1rem;            /* يمنع التكبير التلقائي على iOS */
+  font-weight: 700;
   border-radius: 12px;
   padding: 0.5rem 0.75rem;
-  border: 1px solid var(--border, #cfdcd2);
+  border: 1.5px solid var(--primary, #0b5d3b);
   background: var(--bg, #fff);
   color: inherit;
 }
-.scope-field select:disabled { opacity: 0.55; }
-.scope-reset {
-  min-height: 46px;
-  padding: 0 1rem;
-  border-radius: 12px;
-  border: 1px solid var(--border, #cfdcd2);
-  background: transparent;
-  font-weight: 700;
-  cursor: pointer;
-  white-space: nowrap;
-}
-.scope-note { margin: 0.5rem 0 0; font-size: 0.85rem; opacity: 0.75; }
+.scope-line select:disabled { opacity: 0.55; border-color: var(--border, #cfdcd2); }
+.scope-note { margin: 0; font-size: 0.85rem; opacity: 0.75; }
 .scope-note[hidden] { display: none; }
+
+/* الصف السفلي: المسار وإعادة الضبط */
+.scope-foot {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.5rem;
+  flex-wrap: wrap;
+}
 .scope-crumbs {
   display: flex;
+  align-items: center;
   flex-wrap: nowrap;
   overflow-x: auto;
   white-space: nowrap;
-  align-items: center;
   gap: 0.25rem;
-  margin-top: 0.7rem;
   font-size: 0.88rem;
-  color: inherit;
-  opacity: 0.75;
+  opacity: 0.9;
+  min-width: 0;
 }
 .scope-crumbs a { color: var(--primary, #0b5d3b); text-decoration: none; font-weight: 700; }
-.scope-crumbs #scopeCrumbGrade,
-.scope-crumbs #scopeCrumbSubject { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
 .scope-crumbs button {
   background: none;
   border: 0;
@@ -64,31 +75,28 @@
   border-radius: 8px;
   cursor: pointer;
 }
+.scope-crumbs #scopeCrumbGrade,
+.scope-crumbs #scopeCrumbSubject { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
 .scope-crumbs button:hover,
 .scope-crumbs button:focus-visible { background: rgba(11, 93, 59, 0.08); }
+.scope-reset {
+  min-height: 40px;
+  padding: 0 0.9rem;
+  border-radius: 12px;
+  border: 1px solid var(--border, #cfdcd2);
+  background: transparent;
+  font-weight: 700;
+  cursor: pointer;
+}
+
+/* إخفاء الأدوات المكررة وعناصر البطاقة القديمة */
 .scope-hidden { display: none !important; }
 #azharGradeQuickSubjectsBar,
 #azharGlobalActiveGradeBanner,
 #azharGlobalSwitchDrawer,
 #azharChangeGradeHomeBtn { display: none !important; }
 
-/* انتقال ناعم عند تبديل الصف أو المادة دون إعادة تحميل الصفحة */
-main { transition: opacity 0.2s ease; }
-main.scope-switching { opacity: 0.35; }
-
-/* الهاتف: عمود واحد، وشريط غير لاصق حتى لا يغطي المحتوى */
-@media (max-width: 640px) {
-  .scope-bar { padding: 0.8rem; }
-  .scope-bar__row { grid-template-columns: 1fr 1fr; }
-  .scope-reset { grid-column: 1 / -1; width: 100%; }
-}
-@media (max-width: 380px) {
-  .scope-bar__row { grid-template-columns: 1fr; }
-}
-@media (prefers-reduced-motion: reduce) {
-  main, main.scope-switching { transition: none; }
-}
-
+/* رسالة عدم وجود نتائج */
 .scope-empty {
   margin: 0.5rem 0 1rem;
   padding: 1rem;
@@ -98,3 +106,16 @@ main.scope-switching { opacity: 0.35; }
   opacity: 0.85;
 }
 .scope-empty[hidden] { display: none; }
+
+/* انتقال ناعم عند تبديل الصف أو المادة دون إعادة تحميل الصفحة */
+main { transition: opacity 0.2s ease; }
+main.scope-switching { opacity: 0.35; }
+
+/* الهاتف: الشريط غير لاصق حتى لا يغطي المحتوى */
+@media (max-width: 640px) {
+  .scope-bar { padding: 0.8rem; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  main, main.scope-switching { transition: none; }
+}
