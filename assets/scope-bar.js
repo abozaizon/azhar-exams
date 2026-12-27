@@ -43,9 +43,17 @@
   function readLock(storage) {
     try { return storage.getItem(KEY_LOCK) || ""; } catch (e) { return ""; }
   }
+  function stripAl(s) {
+    return norm(s).replace(/[^\u0600-\u06FFa-z0-9\s]/g, " ").replace(/\bال/g, "").replace(/\s+/g, " ").trim();
+  }
   function subjectMatches(text, subject) {
     if (!subject) return true;
-    return norm(text).indexOf(norm(subject)) !== -1;
+    var nt = norm(text), ns = norm(subject);
+    if (nt.indexOf(ns) !== -1 || ns.indexOf(nt) !== -1) return true;
+    var st = stripAl(text), ss = stripAl(subject);
+    if (ss && (st.indexOf(ss) !== -1 || ss.indexOf(st) !== -1)) return true;
+    var tokens = ss.split(" ").filter(function (w) { return w.length >= 3; });
+    return tokens.length > 0 && tokens.every(function (w) { return st.indexOf(w) !== -1; });
   }
 
   /* ---------- بيانات المواد ---------- */
@@ -181,7 +189,8 @@
     var visible = 0;
     Array.prototype.forEach.call(mount.children, function (card) {
       var h = card.querySelector("h2");
-      var ok = subjectMatches(h ? h.textContent : card.textContent, scope.subject);
+      var hay = (h ? h.textContent : "") + " " + (card.getAttribute("data-subject") || "");
+      var ok = subjectMatches(hay.trim() || card.textContent, scope.subject);
       card.style.display = ok ? "" : "none";
       if (ok) visible++;
     });
