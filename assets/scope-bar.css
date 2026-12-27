@@ -40,7 +40,9 @@
 .scope-note[hidden] { display: none; }
 .scope-crumbs {
   display: flex;
-  flex-wrap: wrap;
+  flex-wrap: nowrap;
+  overflow-x: auto;
+  white-space: nowrap;
   align-items: center;
   gap: 0.25rem;
   margin-top: 0.7rem;
@@ -49,6 +51,8 @@
   opacity: 0.75;
 }
 .scope-crumbs a { color: var(--primary, #0b5d3b); text-decoration: none; font-weight: 700; }
+.scope-crumbs #scopeCrumbGrade,
+.scope-crumbs #scopeCrumbSubject { max-width: 42vw; overflow: hidden; text-overflow: ellipsis; }
 .scope-crumbs button {
   background: none;
   border: 0;
@@ -63,7 +67,10 @@
 .scope-crumbs button:hover,
 .scope-crumbs button:focus-visible { background: rgba(11, 93, 59, 0.08); }
 .scope-hidden { display: none !important; }
-#azharGradeQuickSubjectsBar { display: none !important; }
+#azharGradeQuickSubjectsBar,
+#azharGlobalActiveGradeBanner,
+#azharGlobalSwitchDrawer,
+#azharChangeGradeHomeBtn { display: none !important; }
 
 /* انتقال ناعم عند تبديل الصف أو المادة دون إعادة تحميل الصفحة */
 main { transition: opacity 0.2s ease; }

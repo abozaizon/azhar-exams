@@ -19,26 +19,25 @@
       .replace(/\s+/g, " ").trim().toLowerCase();
   }
   function readScope(storage) {
-    var grade = "all", subject = "";
+    var grade = readLock(storage), subject = "";
     try {
+      if (!grade) grade = storage.getItem(KEY_GRADE) || "";
       var raw = storage.getItem(KEY_SCOPE);
       if (raw) {
         var v = JSON.parse(raw);
-        if (v && typeof v.grade === "string") grade = v.grade;
-        if (v && typeof v.subject === "string") subject = v.subject;
-      } else {
-        grade = storage.getItem(KEY_GRADE) || "all";
+        if (v && v.grade === grade && typeof v.subject === "string") subject = v.subject;
       }
     } catch (e) { /* تخزين معطّل: نستخدم القيم الافتراضية */ }
-    var lock = readLock(storage);
-    if (lock && lock !== grade) { grade = lock; subject = ""; }
-    if (grade === "all") subject = "";
     return { grade: grade, subject: subject };
+  }
+  function activeGrade() {
+    var L = window.AzharGradeLock;
+    return L && typeof L.getGrade === "function" ? (L.getGrade() || "") : "";
   }
   function writeScope(storage, scope) {
     try {
       storage.setItem(KEY_SCOPE, JSON.stringify(scope));
-      if (scope.grade && scope.grade !== "all") storage.setItem(KEY_GRADE, scope.grade);
+      if (scope.grade) storage.setItem(KEY_GRADE, scope.grade);
     } catch (e) { /* تجاهل */ }
   }
   function readLock(storage) {
@@ -101,7 +100,7 @@
     bar.id = "scopeBar";
     bar.className = "scope-bar";
     bar.setAttribute("aria-label", "نطاق العرض");
-    var gradeOptsHtml = '<option value="all">كل الصفوف</option>' + gradeOpts.map(function (o) {
+    var gradeOptsHtml = gradeOpts.map(function (o) {
       return '<option value="' + o.value + '">' + o.label + "</option>";
     }).join("");
     bar.innerHTML =
@@ -123,7 +122,7 @@
   }
 
   function renderCrumbs() {
-    var gradeLabel = labelOf(els.gradeOpts, scope.grade) || "كل الصفوف";
+    var gradeLabel = labelOf(els.gradeOpts, scope.grade) || "—";
     els.page.textContent = PAGE_LABEL[mode] || "";
     els.crumbGrade.textContent = "الصف: " + gradeLabel;
     els.crumbSubject.textContent = "المادة: " + (scope.subject || "كل المواد");
@@ -131,13 +130,13 @@
 
   function fillSubjects(list) {
     var sel = els.subject;
-    var html = scope.grade === "all"
+    var html = !scope.grade
       ? '<option value="">اختر الصف أولاً</option>'
       : '<option value="">كل المواد</option>' + list.map(function (n) {
           return '<option value="' + n.replace(/"/g, "&quot;") + '">' + n + "</option>";
         }).join("");
     sel.innerHTML = html;
-    sel.disabled = scope.grade === "all";
+    sel.disabled = !scope.grade;
     sel.value = list.indexOf(scope.subject) !== -1 ? scope.subject : "";
     scope.subject = sel.value;
   }
@@ -150,8 +149,7 @@
       var q = document.getElementById("filterSearch");
       if (st) st.value = "all";
       if (g && g.value !== scope.grade) {
-        g.value = Array.prototype.some.call(g.options, function (o) { return o.value === scope.grade; })
-          ? scope.grade : "all";
+        g.value = scope.grade;
         fire(g, "change");
       }
       if (q && q.value !== scope.subject) { q.value = scope.subject; fire(q, "input"); }
@@ -188,6 +186,10 @@
   function setScope(next, opts) {
     scope = next;
     writeScope(localStorage, scope);
+    var L = window.AzharGradeLock;
+    if (L && typeof L.setGrade === "function" && scope.grade && activeGrade() !== scope.grade) {
+      L.setGrade(scope.grade);
+    }
     renderCrumbs();
     var main = document.querySelector("main") || document.body;
     main.classList.add("scope-switching");
@@ -241,9 +243,10 @@
       }
     }
 
-    /* الحالة الأولية */
+    /* الحالة الأولية: المصدر الموحّد هو الصف المفعّل في النظام */
     var lock = readLock(localStorage);
     scope = readScope(localStorage);
+    if (!scope.grade) scope.grade = activeGrade() || (gradeOpts[0] ? gradeOpts[0].value : "");
     els.grade.value = scope.grade;
     if (lock) {
       els.grade.disabled = true;
@@ -258,8 +261,17 @@
       setScope({ grade: scope.grade, subject: els.subject.value });
     });
     document.getElementById("scopeReset").addEventListener("click", function () {
-      els.grade.value = lock || "all";
-      setScope({ grade: lock || "all", subject: "" }, { reloadSubjects: true });
+      var g = lock || activeGrade() || scope.grade;
+      els.grade.value = g;
+      setScope({ grade: g, subject: "" }, { reloadSubjects: true });
+    });
+    /* تغيّر الصف من مكان آخر في النظام ينعكس هنا فوراً */
+    window.addEventListener("azhar:gradechange", function (e) {
+      var k = e && e.detail && e.detail.gradeKey;
+      if (!k || k === scope.grade) return;
+      scope = { grade: k, subject: "" };
+      els.grade.value = k;
+      reloadSubjects();
     });
     els.crumbGrade.addEventListener("click", function () { els.grade.focus(); });
     els.crumbSubject.addEventListener("click", function () { if (!els.subject.disabled) els.subject.focus(); });
