@@ -2041,3 +2041,31 @@ body[data-page="runner"] .azhar-grade-context-pill button {
     border-color: transparent !important;
   }
 }
+
+/* ===== القائمة على الهاتف: عمود واحد مضغوط (يعمل في كل المتصفحات) ===== */
+@media (max-width: 900px) {
+  #siteHeader .nav-links.is-open,
+  #siteHeader .nav-links.open {
+    display: flex !important;
+    flex-direction: column !important;
+    flex-wrap: nowrap !important;
+    grid-template-columns: none !important;
+    align-content: start !important;
+    gap: 0.45rem !important;
+    height: auto !important;
+    padding: 0.7rem !important;
+  }
+  #siteHeader .nav-links.is-open a,
+  #siteHeader .nav-links.open a,
+  #siteHeader .nav-links.is-open .nav-btn,
+  #siteHeader .nav-links.open .nav-btn {
+    width: 100% !important;
+    flex: 0 0 auto !important;
+    height: auto !important;
+    min-height: 52px !important;
+    padding: 0.55rem 0.9rem !important;
+    justify-content: flex-start !important;
+    text-align: start !important;
+    font-size: 1rem !important;
+  }
+}
