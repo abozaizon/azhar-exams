@@ -194,3 +194,24 @@
 @media (max-width: 340px) {
   .scope-grid { grid-template-columns: 1fr; }
 }
+
+/* ===== تبسيط: الصف والمادة فقط ===== */
+.scope-field:has(#scopeStage),
+.scope-field:has(#scopeTrack),
+#scopeActiveChips,
+.scope-foot {
+  display: none !important;
+}
+.scope-bar {
+  padding: 0.9rem 1rem;
+}
+.scope-field .scope-select {
+  min-height: 52px;
+  font-size: 1.05rem;
+  font-weight: 700;
+}
+@media (max-width: 640px) {
+  .scope-grid {
+    grid-template-columns: 1fr;
+  }
+}

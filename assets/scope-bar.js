@@ -171,7 +171,7 @@
 
     bar.innerHTML =
       '<div class="scope-head-row">' +
-        '<span class="scope-title">التصفية المتتالية (من الخارج للداخل)</span>' +
+        '<span class="scope-title">اختر الصف والمادة</span>' +
         '<button type="button" id="scopeReset" class="scope-reset">↺ إعادة ضبط</button>' +
       '</div>' +
       '<div class="scope-grid">' +
