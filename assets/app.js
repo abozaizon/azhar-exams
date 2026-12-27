@@ -525,13 +525,13 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     const page = document.body.getAttribute("data-page") || "";
     const navItems = [
       { key: "home", label: "الرئيسية", href: BASE + "index.html" },
-      { key: "exams", label: "بنك الاختبارات", href: BASE + "exams.html" },
-      { key: "review", label: "المراجعة والتعليلات", href: BASE + "review.html" },
-      { key: "mistakes", label: "أخطاء شائعة", href: BASE + "mistakes.html" },
+      { key: "exams", label: "الاختبارات", href: BASE + "exams.html" },
+      { key: "review", label: "المراجعة", href: BASE + "review.html" },
+      { key: "mistakes", label: "الأخطاء الشائعة", href: BASE + "mistakes.html" },
       { key: "game", label: "العب وافهم", href: BASE + "game.html" },
-      { key: "schedule", label: "خطة الدراسة 2027", href: BASE + "schedule.html" },
+      { key: "schedule", label: "الجدول", href: BASE + "schedule.html" },
       { key: "resources", label: "الخرائط والمختبرات", href: BASE + "resources.html" },
-      { key: "suggest", label: "💡 المقترحات", href: BASE + "index.html#suggestionsSection" }
+      { key: "suggest", label: "المقترحات", href: BASE + "index.html#suggestionsSection" }
     ];
 
     header.innerHTML = `

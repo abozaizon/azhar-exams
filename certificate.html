@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-  <title>شهادة اجتياز اختبار إلكتروني — بوابة الأزهر الشريف</title>
+  <title>شهادة اجتياز اختبار إلكتروني — بوابة اختبارات الأزهر الشريف</title>
   <meta name="theme-color" content="#0f5132" />
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
@@ -408,7 +408,7 @@
     }
   </style>
 
-  <meta name="description" content="إنشاء شهادة اجتياز الاختبار الإلكتروني في بوابة امتحانات الأزهر الشريف." />
+  <meta name="description" content="إنشاء شهادة اجتياز الاختبار الإلكتروني في بوابة اختبارات الأزهر الشريف." />
   <link rel="canonical" href="https://azhar-exams.zaizon.workers.dev/certificate">
   <meta property="og:url" content="https://azhar-exams.zaizon.workers.dev/certificate"><meta property="og:type" content="website">
 <meta name="robots" content="noindex, follow" />
@@ -460,7 +460,7 @@
         <div class="student-name" id="certStudent">طالب / طالبة الأزهر الشريف</div>
         <p class="exam-desc">
           قد أتمَّ <span id="certModeText">الاختبار الإلكتروني</span> بنجاح في مادة / نموذج:<br />
-          <span class="exam-title" id="certExam">اختبار إلكتروني — بوابة الأزهر</span>
+          <span class="exam-title" id="certExam">اختبار إلكتروني — بوابة اختبارات الأزهر</span>
         </p>
         <div class="grade-pill" id="certGrade" style="display:none;"></div>
 
@@ -487,7 +487,7 @@
         </div>
 
         <div class="seal-badge" aria-label="ختم التحقق الرقمي">
-          <span class="seal-top">تحقق رقمي<br />بوابة الأزهر</span>
+          <span class="seal-top">تحقق رقمي<br />بوابة اختبارات الأزهر</span>
           <span class="seal-code"><bdi dir="ltr" id="certSerial">AZH-2026</bdi></span>
         </div>
 
@@ -553,7 +553,7 @@
 
         return {
           name: (params.get("name") || saved.name || savedName || "").trim(),
-          exam: (params.get("exam") || saved.exam || "اختبار إلكتروني — بوابة الأزهر").trim(),
+          exam: (params.get("exam") || saved.exam || "اختبار إلكتروني — بوابة اختبارات الأزهر").trim(),
           grade: (params.get("grade") || saved.grade || "").trim(),
           mode: (params.get("mode") || saved.mode || "الاختبار الإلكتروني").trim(),
           score,
@@ -613,7 +613,7 @@
         document.getElementById("certDate").textContent = state.date;
         document.getElementById("certSerial").textContent = serial;
         document.getElementById("btnBack").setAttribute("href", state.ret);
-        document.title = `${app.title} — ${state.name || "بوابة الأزهر"}`;
+        document.title = `${app.title} — ${state.name || "بوابة اختبارات الأزهر"}`;
 
         try {
           localStorage.setItem(STORE_LAST, JSON.stringify(state));

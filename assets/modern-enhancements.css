@@ -702,9 +702,6 @@ html, body {
 }
 
 /* === لمسات تحسين بصرية دقيقة للهاتف === */
-body.has-mobile-bottom-nav {
-  padding-bottom: 5.75rem !important;
-}
 
 #gradeHubSection,
 #suggestionsSection {
@@ -739,9 +736,6 @@ body.has-mobile-bottom-nav {
   color: #6ee7b7 !important;
 }
 
-body.has-mobile-bottom-nav {
-  padding-bottom: 6.2rem !important;
-}
 
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
@@ -824,9 +818,6 @@ body.has-mobile-bottom-nav {
   color: #6ee7b7 !important;
 }
 
-body.has-mobile-bottom-nav {
-  padding-bottom: 6.2rem !important;
-}
 
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
@@ -909,9 +900,6 @@ body.has-mobile-bottom-nav {
   color: #6ee7b7 !important;
 }
 
-body.has-mobile-bottom-nav {
-  padding-bottom: 6.2rem !important;
-}
 
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
@@ -989,9 +977,6 @@ footer.site-footer a {
   text-underline-offset: 4px;
 }
 
-body.has-mobile-bottom-nav {
-  padding-bottom: 5.5rem !important;
-}
 
 /* فصل كل بطاقة صف دراسي بإطار مستقل وتباعد واضح */
 #gradeHubMount div:has(> button),
