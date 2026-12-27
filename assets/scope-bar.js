@@ -114,24 +114,22 @@
     bar.className = "scope-bar";
     bar.setAttribute("aria-label", "نطاق العرض");
     var gradeOptsHtml = gradeOpts.map(function (o) {
-      return '<option value="' + o.value + '">' + o.label + "</option>";
+      var ov = String(o.value || "").replace(/"/g, "&quot;");
+      var ol = String(o.label || "").replace(/&/g, "&amp;").replace(/</g, "&lt;").replace(/>/g, "&gt;");
+      return '<option value="' + ov + '">' + ol + "</option>";
     }).join("");
     bar.innerHTML =
-      '<div class="scope-card">' +
-        '<div class="scope-card__head">' +
-          '<span class="scope-pill">الصف المفعّل</span>' +
-          '<strong class="scope-card__name" id="scopeGradeName"></strong>' +
+      '<div class="scope-grid">' +
+        '<div class="scope-field">' +
+          '<label class="scope-label" for="scopeGrade">الصف الدراسي</label>' +
+          '<select id="scopeGrade" class="scope-select" aria-label="تغيير الصف">' + gradeOptsHtml + "</select>" +
+          '<p id="scopeLockNote" class="scope-note" hidden>الصف مُثبَّت على حسابك</p>' +
         "</div>" +
-        '<select id="scopeGrade" class="scope-gold" aria-label="تغيير الصف">' + gradeOptsHtml + "</select>" +
-        '<p id="scopeLockNote" class="scope-note" hidden>الصف مُثبَّت على حسابك</p>' +
-      "</div>" +
-      '<div class="scope-card">' +
-        '<div class="scope-card__head">' +
-          '<span class="scope-pill">المادة المختارة</span>' +
-          '<strong class="scope-card__name" id="scopeSubjectName"></strong>' +
+        '<div class="scope-field">' +
+          '<label class="scope-label" for="scopeSubject">المادة</label>' +
+          '<select id="scopeSubject" class="scope-select" aria-label="تغيير المادة" disabled>' +
+            '<option value="">اختر الصف أولاً</option></select>' +
         "</div>" +
-        '<select id="scopeSubject" class="scope-gold" aria-label="تغيير المادة" disabled>' +
-          '<option value="">اختر الصف أولاً</option></select>' +
       "</div>" +
       '<div class="scope-foot">' +
         '<nav class="scope-crumbs" aria-label="مسار الصفحة">' +
@@ -150,8 +148,8 @@
     var gradeLabel = labelOf(els.gradeOpts, scope.grade) || "—";
     var subjectLabel = scope.subject || "كل المواد";
     els.page.textContent = PAGE_LABEL[mode] || "";
-    els.crumbGrade.textContent = "الصف: " + gradeLabel;
-    els.crumbSubject.textContent = "المادة: " + subjectLabel;
+    els.crumbGrade.textContent = gradeLabel.replace(/^\s*الصف\s*:\s*/, "");
+    els.crumbSubject.textContent = subjectLabel;
     if (els.gradeName) els.gradeName.textContent = gradeLabel;
     if (els.subjectName) els.subjectName.textContent = subjectLabel;
   }

@@ -1672,3 +1672,288 @@ html {
 #siteHeader { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative; z-index: 40; }
 #siteHeader > header, .site-header { display: block !important; visibility: visible !important; opacity: 1 !important; }
 #siteHeader .nav-inner, #siteHeader .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 0.5rem; }
+
+
+/* === AZHAR_UI_V54 === */
+.pwa-lbl-short { display: none; }
+
+@media (max-width: 860px) {
+  .pwa-lbl-full { display: none; }
+  .pwa-lbl-short { display: inline; }
+
+  #siteHeader .header-inner {
+    padding: 0.42rem 0.65rem !important;
+    gap: 0.35rem !important;
+    align-items: center !important;
+    flex-wrap: wrap !important;
+  }
+  #siteHeader .brand-box {
+    font-size: 0.88rem !important;
+    gap: 0.35rem !important;
+    min-width: 0 !important;
+    flex: 1 1 auto !important;
+    white-space: nowrap !important;
+    overflow: hidden !important;
+    text-overflow: ellipsis !important;
+  }
+  #siteHeader .header-tools {
+    flex: 0 0 auto !important;
+    flex-wrap: nowrap !important;
+    gap: 0.28rem !important;
+    width: auto !important;
+  }
+  #siteHeader #pwaInstallBtn {
+    padding: 0.26rem 0.5rem !important;
+    font-size: 0.72rem !important;
+    min-height: 30px !important;
+    white-space: nowrap !important;
+    width: auto !important;
+  }
+  #siteHeader .header-tools button {
+    min-height: 30px !important;
+    padding: 0.24rem 0.48rem !important;
+  }
+  #siteHeader .nav-links:not(.is-open):not(.open) {
+    display: none !important;
+  }
+  #siteHeader .nav-links.is-open,
+  #siteHeader .nav-links.open {
+    width: 100% !important;
+    display: flex !important;
+    flex-direction: column !important;
+    align-items: stretch !important;
+    padding-top: 0.45rem !important;
+  }
+
+  .hero-quick-chips {
+    display: flex !important;
+    flex-wrap: nowrap !important;
+    overflow-x: auto !important;
+    scrollbar-width: none !important;
+    -webkit-overflow-scrolling: touch;
+    gap: 0.4rem !important;
+    padding-bottom: 0.3rem !important;
+    padding-inline-end: 0.75rem !important;
+  }
+  .hero-quick-chips::-webkit-scrollbar { display: none !important; }
+  .hero-quick-chips > * { flex: 0 0 auto !important; white-space: nowrap !important; }
+
+  body.has-mobile-bottom-nav {
+    padding-bottom: calc(74px + env(safe-area-inset-bottom, 0px)) !important;
+  }
+  html {
+    scroll-padding-bottom: calc(84px + env(safe-area-inset-bottom, 0px));
+  }
+  body.has-mobile-bottom-nav main {
+    padding-bottom: 1.25rem;
+  }
+
+  .mobile-bottom-nav .mbn-ico {
+    display: inline-flex;
+    align-items: center;
+    justify-content: center;
+    line-height: 1;
+  }
+  .mobile-bottom-nav .mbn-ico svg {
+    width: 20px;
+    height: 20px;
+    display: block;
+  }
+}
+
+/* مشغّل الاختبار — تقليص الازدحام العلوي + تحسين الآيات والاختيارات */
+body[data-page="runner"] #azharGlobalActiveGradeBanner {
+  padding: 0.34rem 0.65rem !important;
+  margin-bottom: 0.42rem !important;
+  border-right-width: 4px !important;
+  box-shadow: none !important;
+}
+body[data-page="runner"] #azharGlobalActiveGradeBanner > div > div > span:not(.badge) {
+  display: none !important;
+}
+body[data-page="runner"] #azharGlobalActiveGradeBanner strong {
+  font-size: 0.85rem !important;
+}
+body[data-page="runner"] #azharToggleGlobalSwitchBtn {
+  background: transparent !important;
+  color: var(--primary, #0f5132) !important;
+  border: 1px solid var(--border, #cfdcd2) !important;
+  box-shadow: none !important;
+  font-size: 0.72rem !important;
+  padding: 0.18rem 0.5rem !important;
+  min-height: 28px !important;
+  font-weight: 700 !important;
+}
+body[data-page="runner"] .azhar-grade-context-pill button {
+  background: transparent !important;
+  color: var(--primary, #0f5132) !important;
+  border: 1px solid var(--border, #cfdcd2) !important;
+  font-size: 0.72rem !important;
+}
+@media (min-width: 861px) {
+  .azhar-runner-timer { top: 68px !important; }
+}
+
+.runner-head-card {
+  padding: 0.7rem 0.85rem !important;
+  margin-bottom: 0.65rem !important;
+}
+.runner-head-meta {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.35rem;
+  align-items: center;
+}
+.runner-head-meta .badge {
+  font-size: 0.73rem;
+  padding: 0.16rem 0.52rem;
+}
+.runner-head-title {
+  font-size: clamp(0.98rem, 2.8vw, 1.24rem);
+  font-weight: 800;
+  margin: 0.28rem 0 0.45rem;
+  line-height: 1.4;
+}
+.runner-head-actions {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.38rem;
+  align-items: center;
+}
+.runner-head-actions > a,
+.runner-head-actions > button {
+  flex: 1 1 auto;
+  min-height: 36px;
+  padding: 0.32rem 0.6rem;
+  font-size: 0.79rem;
+  justify-content: center;
+  white-space: nowrap;
+}
+.runner-head-actions .btn-gold {
+  color: #162620 !important;
+}
+.runner-progress-wrap {
+  margin-top: 0.5rem;
+}
+.runner-progress-label {
+  font-size: 0.78rem;
+  color: var(--text-muted, #52665e);
+  margin-bottom: 0.26rem;
+}
+.runner-progress-track {
+  width: 100%;
+  height: 5px;
+  border-radius: 999px;
+  background: var(--bg-soft, #e6eee9);
+  overflow: hidden;
+}
+.runner-progress-track--light {
+  background: rgba(255, 255, 255, 0.24);
+  height: 4px;
+}
+.runner-progress-fill {
+  height: 100%;
+  border-radius: 999px;
+  background: var(--primary, #0f5132);
+  transition: width 0.25s ease;
+}
+.runner-progress-fill--gold {
+  background: var(--accent, #c59b27);
+}
+[data-theme="dark"] .runner-progress-track {
+  background: var(--bg-soft, #1b2c25);
+}
+
+.q-card {
+  padding: 0.8rem 0.88rem !important;
+  margin-bottom: 0.75rem !important;
+}
+.q-card-head {
+  display: flex;
+  justify-content: space-between;
+  align-items: center;
+  gap: 0.5rem;
+  margin-bottom: 0.42rem;
+}
+.q-num-pill {
+  display: inline-flex;
+  align-items: center;
+  padding: 0.16rem 0.55rem;
+  border-radius: 999px;
+  background: var(--primary-light, #e8f5ee);
+  color: var(--primary, #0f5132);
+  font-size: 0.75rem;
+  font-weight: 800;
+}
+.q-speak-btn {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.28rem;
+  min-height: 30px !important;
+  padding: 0.18rem 0.52rem !important;
+  font-size: 0.75rem !important;
+}
+.q-stem {
+  width: 100%;
+  margin: 0 0 0.65rem !important;
+  font-size: clamp(0.99rem, 2.6vw, 1.12rem);
+  font-weight: 700;
+  line-height: 1.85;
+}
+.has-tashkeel {
+  font-family: "Amiri", "Cairo", Georgia, serif !important;
+  font-weight: 700 !important;
+  line-height: 2.05 !important;
+}
+.q-stem.has-tashkeel {
+  font-size: clamp(1.12rem, 3.2vw, 1.28rem) !important;
+}
+.q-options-list .option-btn {
+  display: flex !important;
+  align-items: center;
+  gap: 0.6rem;
+  min-height: 46px !important;
+  padding: 0.55rem 0.75rem !important;
+  margin-bottom: 0.45rem !important;
+  border-width: 1.5px !important;
+  text-align: right;
+}
+.opt-letter {
+  width: 26px;
+  height: 26px;
+  flex: 0 0 26px;
+  border-radius: 50%;
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  background: var(--primary-light, #e8f5ee);
+  color: var(--primary, #0f5132);
+  font-size: 0.82rem;
+  font-weight: 800;
+  font-family: "Cairo", system-ui, sans-serif;
+}
+.opt-body {
+  flex: 1 1 auto;
+  min-width: 0;
+  line-height: 1.55;
+}
+.opt-body.has-tashkeel {
+  font-size: 1.08rem;
+}
+.option-btn.selected .opt-letter {
+  background: var(--primary, #0f5132);
+  color: #ffffff;
+}
+.option-btn.correct .opt-letter {
+  background: #198754;
+  color: #ffffff;
+}
+.option-btn.wrong .opt-letter {
+  background: #dc3545;
+  color: #ffffff;
+}
+[data-theme="dark"] .q-num-pill,
+[data-theme="dark"] .opt-letter {
+  background: rgba(43, 182, 115, 0.16);
+  color: #6ee7b7;
+}

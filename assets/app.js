@@ -545,7 +545,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         </nav>
         <div class="header-tools">
           <button type="button" class="btn btn-ghost-light btn-sm" onclick="window.toggleAzharTheme && window.toggleAzharTheme()" title="تبديل الوضع الليلي">🌓</button>
-          <button type="button" id="pwaInstallBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="window.installAzharPwa && window.installAzharPwa()">📲 تثبيت التطبيق</button>
+          <button type="button" id="pwaInstallBtn" class="btn btn-gold btn-sm" style="display:none;" onclick="window.installAzharPwa && window.installAzharPwa()"><span class="pwa-lbl-full">📲 تثبيت التطبيق</span><span class="pwa-lbl-short">📲 تثبيت</span></button>
         </div>
       </div>
     `;
@@ -745,12 +745,24 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       let totalSec = (parseInt(getQueryParam("duration") || String(exam.durationMin || 20), 10) || 20) * 60;
       const timerBar = document.createElement("div");
       timerBar.id = "examLiveTimer";
-      timerBar.style.cssText = "position:sticky;top:64px;z-index:85;background:#0f5132;color:#fff;padding:0.55rem 1rem;border-radius:12px;margin-bottom:0.85rem;display:flex;justify-content:space-between;align-items:center;font-weight:800;box-shadow:0 4px 12px rgba(0,0,0,0.15);";
+      timerBar.classList.add("azhar-runner-timer");
+      timerBar.style.cssText = "position:sticky;top:52px;z-index:85;background:#0f5132;color:#fff;padding:0.42rem 0.78rem;border-radius:10px;margin-bottom:0.55rem;display:flex;flex-direction:column;gap:0.28rem;font-weight:800;font-size:0.88rem;box-shadow:0 3px 10px rgba(0,0,0,0.14);";
+      timerBar.innerHTML = `<div style="display:flex;justify-content:space-between;align-items:center;width:100%;gap:0.5rem;"><span>وضع الامتحان الرسمي</span><span id="azharTimerVal" dir="ltr" style="font-variant-numeric:tabular-nums;"></span></div><div class="runner-progress-track runner-progress-track--light"><div id="azharTimerProg" class="runner-progress-fill runner-progress-fill--gold" style="width:0%;"></div></div>`;
       mount.parentElement.insertBefore(timerBar, mount);
+      const syncTimerProg = () => {
+        const src = mount.querySelector(".runner-progress-fill");
+        const dst = document.getElementById("azharTimerProg");
+        if (src && dst) dst.style.width = src.style.width || "0%";
+      };
+      if (window.MutationObserver) {
+        new MutationObserver(syncTimerProg).observe(mount, { childList: true });
+      }
       const updateTimerUI = () => {
         const mm = String(Math.floor(Math.max(0, totalSec) / 60)).padStart(2, "0");
         const ss = String(Math.max(0, totalSec) % 60).padStart(2, "0");
-        timerBar.innerHTML = `<span>⏱️ وضع الامتحان الرسمي</span><span dir="ltr">${mm}:${ss}</span>`;
+        const clk = document.getElementById("azharTimerVal");
+        if (clk) clk.textContent = `⏱ ${mm}:${ss}`;
+        syncTimerProg();
       };
       updateTimerUI();
       timerInterval = setInterval(() => {
@@ -787,20 +799,21 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         const certDate = new Date().toLocaleDateString("en-GB");
 
         mount.innerHTML = `
-          <div class="card" style="margin-bottom:1.1rem;">
-            <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.6rem; align-items:center;">
-              <div>
+          <div class="card runner-head-card">
+            <div class="runner-head-top">
+              <div class="runner-head-meta">
                 <span class="badge badge-grade">${esc(exam.grade)}</span>
-                <span class="badge badge-track">${mode === "exam" ? "وضع الاختبار النهائي" : "وضع التدريب التفاعلي"}</span>
-                <h1 style="font-size:1.35rem; font-weight:800; margin:0.45rem 0 0.2rem;">${esc(exam.title)}</h1>
+                <span class="badge badge-track">${mode === "exam" ? "وضع الامتحان الرسمي" : "وضع التدريب التفاعلي"}</span>
               </div>
-              <div style="display:flex; gap:0.5rem; flex-wrap:wrap;" class="no-print">
-                <a class="btn btn-outline btn-sm" href="${BASE}exams.html">جميع الاختبارات</a>
-                <button type="button" id="shareExamBtn" class="btn btn-gold btn-sm">🔗 مشاركة الاختبار</button>
-              </div>
+              <h1 class="runner-head-title">${esc(exam.title)}</h1>
             </div>
-            <div style="margin-top:0.75rem; font-size:0.9rem; color:var(--text-muted);">
-              تمت الإجابة عن <strong>${answeredCount.toLocaleString("en-US")}</strong> من أصل <strong>${exam.questions.length.toLocaleString("en-US")}</strong> سؤال
+            <div class="runner-head-actions no-print">
+              <a class="btn btn-outline btn-sm" href="${BASE}exams.html">جميع الاختبارات</a>
+              <button type="button" id="shareExamBtn" class="btn btn-gold btn-sm"><svg width="14" height="14" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.3" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><circle cx="18" cy="5" r="3"/><circle cx="6" cy="12" r="3"/><circle cx="18" cy="19" r="3"/><line x1="8.59" y1="13.51" x2="15.42" y2="17.49"/><line x1="15.41" y1="6.51" x2="8.59" y2="10.49"/></svg><span>مشاركة الاختبار</span></button>
+            </div>
+            <div class="runner-progress-wrap">
+              <div class="runner-progress-label">تمت الإجابة عن <strong>${answeredCount.toLocaleString("en-US")}</strong> من أصل <strong>${exam.questions.length.toLocaleString("en-US")}</strong> سؤال</div>
+              <div class="runner-progress-track" role="progressbar" aria-valuenow="${Math.round((answeredCount / Math.max(1, exam.questions.length)) * 100)}" aria-valuemin="0" aria-valuemax="100"><div class="runner-progress-fill" style="width:${Math.round((answeredCount / Math.max(1, exam.questions.length)) * 100)}%;"></div></div>
             </div>
           </div>
 
@@ -810,15 +823,16 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
             if (hasOptions) {
               const showResult = (mode === "training" && picked !== null) || submitted;
+              const _hasTashkeel = /[\u064B-\u0652]/.test(String(q.q || ""));
+              const _optLetters = ["أ", "ب", "ج", "د", "هـ", "و"];
               return `
-                <div class="card" style="margin-bottom:1rem;">
-                  <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
-                    <h3 style="font-size:1.05rem; font-weight:800; margin:0;">
-                      <span style="color:var(--primary);">${(qi + 1).toLocaleString("en-US")}.</span> ${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}
-                    </h3>
-                    <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
+                <div class="card q-card">
+                  <div class="q-card-head">
+                    <span class="q-num-pill">سؤال ${(qi + 1).toLocaleString("en-US")} / ${exam.questions.length.toLocaleString("en-US")}</span>
+                    <button type="button" class="btn btn-outline btn-sm no-print q-speak-btn" data-speak="${qi}" title="قراءة صوتية" aria-label="قراءة السؤال صوتياً"><svg width="15" height="15" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.1" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><polygon points="11 5 6 9 2 9 2 15 6 15 11 19 11 5"/><path d="M15.54 8.46a5 5 0 0 1 0 7.07"/></svg><span>استماع</span></button>
                   </div>
-                  <div>
+                  <h3 class="question-text q-stem${_hasTashkeel ? " has-tashkeel" : ""}">${window.formatAzharMath ? window.formatAzharMath(q.q) : esc(q.q)}${window.renderAzharQSvg?window.renderAzharQSvg(q):""}</h3>
+                  <div class="q-options-list">
                     ${(Array.isArray(q.options) ? q.options : []).map((opt, oi) => {
                       let cls = "option-btn";
                       if (showResult) {
@@ -827,7 +841,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                       } else if (oi === picked) {
                         cls += " selected";
                       }
-                      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}">${window.formatAzharMath ? window.formatAzharMath(opt) : esc(opt)}</button>`;
+                      const _lbl = _optLetters[oi] || (oi + 1).toLocaleString("en-US");
+                      const _optCls = /[\u064B-\u0652]/.test(String(opt || "")) ? "opt-body has-tashkeel" : "opt-body";
+                      return `<button type="button" class="${cls}" data-q="${qi}" data-o="${oi}"><span class="opt-letter" aria-hidden="true">${_lbl}</span><span class="${_optCls}">${window.formatAzharMath ? window.formatAzharMath(opt) : esc(opt)}</span></button>`;
                     }).join("")}
                   </div>
                   ${showResult && q.rationale ? `<div class="rationale-box"><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
@@ -1785,4 +1801,60 @@ window.addEventListener('azhar:dbloaded', function() {
     }
   }
   window.addEventListener("azhar:dbloaded", function () { setTimeout(resyncOnce, 220); }, { once: true });
+})();
+
+
+/* === AZHAR_UI_QUICK_CHIPS_SYNC_V54 === */
+(function () {
+  if (window.__AZHAR_QUICK_CHIPS_V54__) return;
+  window.__AZHAR_QUICK_CHIPS_V54__ = true;
+  var LABELS = {
+    prim1: "1 ابتدائي", prim2: "2 ابتدائي", prim3: "3 ابتدائي",
+    prim4: "4 ابتدائي", prim5: "5 ابتدائي", prim6: "6 ابتدائي",
+    prep1: "1 إعدادي", prep2: "2 إعدادي", prep3: "3 إعدادي",
+    sec1: "1 ثانوي", sec2_sci: "2 ثانوي علمي", sec2_art: "2 ثانوي أدبي",
+    sec3_sci: "3 ثانوي علمي", sec3_art: "3 ثانوي أدبي"
+  };
+  function getActiveKey() {
+    try {
+      if (window.AzharGradeLock && typeof window.AzharGradeLock.getGrade === "function") {
+        var g = window.AzharGradeLock.getGrade();
+        if (g) return g;
+      }
+      return localStorage.getItem("azhar_locked_grade") || localStorage.getItem("azhar_selected_grade_v2") || "";
+    } catch (e) { return ""; }
+  }
+  function escChip(s) {
+    return String(s || "").replace(/[&<>"']/g, function (c) {
+      return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+    });
+  }
+  function updateChips(forcedKey) {
+    var box = document.querySelector(".hero-quick-chips");
+    if (!box) return;
+    var key = forcedKey || getActiveKey();
+    if (!key || !LABELS[key]) return;
+    var lbl = LABELS[key];
+    var qk = encodeURIComponent(key);
+    var chips = [
+      { href: "./exams.html?grade=" + qk, text: "اختبارات " + lbl },
+      { href: "./review.html?grade=" + qk, text: "مراجعة " + lbl }
+    ];
+    if (key === "prep3") chips.push({ href: "./prep3-social-2027.html", text: "الدراسات الموحدة" });
+    else if (key === "sec2_sci") chips.push({ href: "./exams.html?grade=sec2_sci&subject=" + encodeURIComponent("التاريخ"), text: "التاريخ المحدّث" });
+    else if (key === "sec1") chips.push({ href: "./exams.html?grade=sec1", text: "العلوم المتكاملة" });
+    chips.push({ href: "./mistakes.html?grade=" + qk, text: "الأخطاء الشائعة" });
+    chips.push({ href: "./schedule.html?grade=" + qk, text: "جدول الامتحانات" });
+    box.innerHTML = '<span class="chips-caption">وصول سريع:</span>' + chips.map(function (c) {
+      return '<a class="quick-chip" href="' + c.href + '">' + escChip(c.text) + "</a>";
+    }).join("");
+  }
+  if (document.readyState === "loading") {
+    document.addEventListener("DOMContentLoaded", function () { setTimeout(function () { updateChips(); }, 80); });
+  } else {
+    setTimeout(function () { updateChips(); }, 80);
+  }
+  window.addEventListener("azhar:gradechange", function (e) {
+    updateChips(e && e.detail && e.detail.gradeKey);
+  });
 })();
