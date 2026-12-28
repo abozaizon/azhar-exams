@@ -3441,14 +3441,14 @@ QST-P1-ENG-001,LES-P1-ENG-01,SUB-P1-ENG,Choose: I ______ a student.,اختيار
 QST-P1-ENG-002,LES-P1-ENG-01,SUB-P1-ENG,Choose: What is ______ name? - My name is Ali.,اختيار من متعدد,فهم,متوسط,1,your,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-003,LES-P1-ENG-01,SUB-P1-ENG,"Choose: When we meet someone in the morning, we say:",اختيار من متعدد,فهم,متوسط,1,Good morning,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-004,LES-P1-ENG-01,SUB-P1-ENG,"Choose: When we leave, we say:",اختيار من متعدد,فهم,متوسط,1,Goodbye,English for Al-Azhar – Primary One 2026/2027
-QST-P1-ENG-005,LES-P1-ENG-01,SUB-P1-ENG,The word 'Father' means الأب in Arabic.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary One 2026/2027
+QST-P1-ENG-005,LES-P1-ENG-01,SUB-P1-ENG,The word 'Father' means الأم in Arabic.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-006,LES-P1-ENG-01,SUB-P1-ENG,The word 'Mother' means الأخت in Arabic.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-007,LES-P1-ENG-01,SUB-P1-ENG,Choose the missing letter: B_ok (كتاب).,اختيار من متعدد,تذكر,متوسط,1,o,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-008,LES-P1-ENG-01,SUB-P1-ENG,Choose the missing letter: P_n (قلم جاف).,اختيار من متعدد,تذكر,متوسط,1,e,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-009,LES-P1-ENG-01,SUB-P1-ENG,Choose: This ______ my bag.,اختيار من متعدد,تطبيق,متوسط,1,is,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-010,LES-P1-ENG-01,SUB-P1-ENG,Choose: Open your ______!,اختيار من متعدد,فهم,متوسط,1,book,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-011,LES-P1-ENG-02,SUB-P1-ENG,"Choose the number after five: one, two, three, four, five, ______.",اختيار من متعدد,تذكر,متوسط,1,six,English for Al-Azhar – Primary One 2026/2027
-QST-P1-ENG-012,LES-P1-ENG-02,SUB-P1-ENG,The number 'ten' equals 10.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary One 2026/2027
+QST-P1-ENG-012,LES-P1-ENG-02,SUB-P1-ENG,The number 'ten' equals 100.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-013,LES-P1-ENG-02,SUB-P1-ENG,The color 'Red' means اللون الأخضر.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-014,LES-P1-ENG-02,SUB-P1-ENG,The color 'Blue' means اللون الأزرق.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-015,LES-P1-ENG-02,SUB-P1-ENG,Choose: A ______ says 'Meow'.,اختيار من متعدد,فهم,متوسط,1,cat,English for Al-Azhar – Primary One 2026/2027
@@ -3472,7 +3472,7 @@ QST-P1-ENG-032,LES-P1-ENG-02,SUB-P1-ENG,Choose: 'Yellow' is the color of a banan
 QST-P1-ENG-033,LES-P1-ENG-01,SUB-P1-ENG,Choose: I have two ______ (أيدي).,اختيار من متعدد,فهم,متوسط,1,hands,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-034,LES-P1-ENG-01,SUB-P1-ENG,Choose: I see with my ______.,اختيار من متعدد,فهم,متوسط,1,eyes,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-035,LES-P1-ENG-02,SUB-P1-ENG,Choose: How many pencils? - ______ pencils. (3),اختيار من متعدد,تذكر,متوسط,1,Three,English for Al-Azhar – Primary One 2026/2027
-QST-P1-ENG-036,LES-P1-ENG-02,SUB-P1-ENG,The plural of 'book' is 'books'.,صواب وخطأ,فهم,متوسط,1,صواب,English for Al-Azhar – Primary One 2026/2027
+QST-P1-ENG-036,LES-P1-ENG-02,SUB-P1-ENG,The plural of 'book' is 'bookes'.,صواب وخطأ,فهم,متوسط,1,خطأ,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-037,LES-P1-ENG-01,SUB-P1-ENG,Rearrange to make a sentence: (name / My / Omar / is).,ترتيب,تطبيق,جيد,2,My name is Omar.,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-038,LES-P1-ENG-02,SUB-P1-ENG,Rearrange to make a sentence: (am / I / seven / years / old).,ترتيب,تطبيق,جيد,2,I am seven years old.,English for Al-Azhar – Primary One 2026/2027
 QST-P1-ENG-039,LES-P1-ENG-01,SUB-P1-ENG,Match the word to its Arabic meaning: 'Classroom'.,توصيل,فهم,جيد,2,فصل دراسي,English for Al-Azhar – Primary One 2026/2027
@@ -5363,7 +5363,7 @@ QST-P3-MTH-EN-057,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,Which number is a multiple of b
 QST-P3-MTH-EN-058,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,"Explain why 0 ÷ 5 = 0, while 5 ÷ 0 is undefined.",مقالي,تقويم,متميز,2,"0 × 5 = 0, so 0 ÷ 5 = 0; no number multiplied by 0 can give 5.",Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-060,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,What is 12 × 5?,اختيار من متعدد,تطبيق,متميز,1,60,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P4-MTH-EN-001,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"The value of the digit 6 in 6,420,150 is ........",أكمل,فهم,متوسط,1,"6,000,000",Mathematics (Language Institutes) – Primary 4 – 2026/2027
-QST-P4-MTH-EN-002,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"1 milliard equals 1,000 million.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 4 – 2026/2027
+QST-P4-MTH-EN-002,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,1 milliard equals 100 million.,صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-003,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,The smallest 7-digit number is ........,أكمل,تذكر,متوسط,1,"1,000,000",Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-004,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Round 4,738,200 to the nearest million:",اختيار من متعدد,تطبيق,متوسط,1,"5,000,000",Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-005,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Compare: 5,204,100 ........ 5,240,100",اختيار من متعدد,تحليل,متوسط,1,<,Mathematics (Language Institutes) – Primary 4 – 2026/2027
@@ -5372,7 +5372,7 @@ QST-P4-MTH-EN-007,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,3 kilograms and 250 grams = ...
 QST-P4-MTH-EN-008,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,2 days and 5 hours = ........ hours.,اختيار من متعدد,تطبيق,متوسط,1,53 hours,Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-009,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,1 hour and 15 minutes = ........ minutes.,اختيار من متعدد,تطبيق,متوسط,1,75 minutes,Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-010,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Write the greatest 6-digit number formed from (3, 0, 8, 1, 5, 7):",اختيار من متعدد,تحليل,متوسط,1,"875,310",Mathematics (Language Institutes) – Primary 4 – 2026/2027
-QST-P4-MTH-EN-011,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"100,000 is the smallest 6-digit number.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 4 – 2026/2027
+QST-P4-MTH-EN-011,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"100,000 is the largest 6-digit number.",صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-012,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Arrange descending: (2,500,000; 2,050,000; 2,505,000; 2,005,000).",ترتيب,تحليل,متوسط,1,"2,505,000; 2,500,000; 2,050,000; 2,005,000",Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-013,LES-P4-MTH-EN-02,SUB-P4-MTH-EN,The only even prime number is ........,أكمل,تذكر,متوسط,1,2,Mathematics (Language Institutes) – Primary 4 – 2026/2027
 QST-P4-MTH-EN-014,LES-P4-MTH-EN-02,SUB-P4-MTH-EN,1 is a prime number.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 4 – 2026/2027
@@ -9979,7 +9979,7 @@ QST-P4-ENG-079,LES-P4-ENG-02,SUB-P4-ENG,Desert plants often have thick stems to 
 QST-P4-ENG-080,LES-P4-ENG-02,SUB-P4-ENG,Choose the correct comparative: Ahmed is ........ than Ali.,اختيار من متعدد,تطبيق,جيد,1,taller,اللغة الإنجليزية – الصف الرابع الابتدائي الأزهري 2026/2027
 QST-P4-MTH-EN-070,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"What is 5,000,000 written in words?",اختيار من متعدد,تذكر,متوسط,1,Five million,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
 QST-P4-MTH-EN-071,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,How many millions are in 1 billion?,اختيار من متعدد,تذكر,متوسط,1,"1,000",Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
-QST-P4-MTH-EN-072,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Rounding 4,678 to the nearest hundred gives 4,700.",صواب وخطأ,فهم,جيد,1,صواب,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
+QST-P4-MTH-EN-072,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,"Rounding 4,678 to the nearest hundred gives 4,600.",صواب وخطأ,فهم,جيد,1,خطأ,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
 QST-P4-MTH-EN-073,LES-P4-MTH-EN-01,SUB-P4-MTH-EN,234 × 5 = ........,أكمل,تطبيق,جيد,1,1170,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
 QST-P4-MTH-EN-074,LES-P4-MTH-EN-02,SUB-P4-MTH-EN,What is 960 ÷ 8?,اختيار من متعدد,تطبيق,جيد,1,120,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027
 QST-P4-MTH-EN-075,LES-P4-MTH-EN-02,SUB-P4-MTH-EN,Which of these is a factor of 24?,اختيار من متعدد,فهم,جيد,1,6,Mathematics (معاهد اللغات) – الصف الرابع الابتدائي الأزهري 2026/2027

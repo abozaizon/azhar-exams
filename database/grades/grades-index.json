@@ -1,5 +1,5 @@
 {
-  "version": "d8b12cebb806",
+  "version": "756b80c3b2a8",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "d8b12cebb806",
-  "updatedAt": "2026-12-28T19:59:29Z",
+  "sha256": "756b80c3b2a8",
+  "updatedAt": "2026-12-28T20:01:09Z",
   "subjectsCount": 192,
   "questionsCount": 12415
 }
