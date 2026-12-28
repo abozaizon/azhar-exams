@@ -7544,10 +7544,10 @@ QST-P1-ENG-AL-015,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,The plural of 'box' is:,اخت�
 QST-P1-ENG-AL-016,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,Choose: ________ is my father. (pointing to one man near you),اختيار من متعدد,تطبيق,متوسط,1,This,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-017,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,Choose: The cat is ________ the table (underneath).,اختيار من متعدد,تطبيق,متوسط,1,under,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-018,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,Choose: ________ she like apples?,اختيار من متعدد,تطبيق,متوسط,1,Does,English AL (Language Institutes) – Primary 1 – 2026/2027
-QST-P1-ENG-AL-019,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,The word 'sun' rhymes with 'fun'.,صواب وخطأ,تذكر,متوسط,1,صواب,English AL (Language Institutes) – Primary 1 – 2026/2027
-QST-P1-ENG-AL-020,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,The letter 'c' in 'cat' sounds like /k/.,صواب وخطأ,تذكر,متوسط,1,صواب,English AL (Language Institutes) – Primary 1 – 2026/2027
+QST-P1-ENG-AL-019,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,The word 'sun' rhymes with 'cat'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English AL (Language Institutes) – Primary 1 – 2026/2027
+QST-P1-ENG-AL-020,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,The letter 'c' in the word 'cat' sounds like /s/.,صواب وخطأ,تذكر,متوسط,1,خطأ,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-021,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,We say 'Good night' when we wake up in the morning.,صواب وخطأ,فهم,متوسط,1,خطأ,English AL (Language Institutes) – Primary 1 – 2026/2027
-QST-P1-ENG-AL-022,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,'Chair' starts with the 'ch' sound.,صواب وخطأ,تذكر,متوسط,1,صواب,English AL (Language Institutes) – Primary 1 – 2026/2027
+QST-P1-ENG-AL-022,LES-P1-ENG-AL-01,SUB-P1-ENG-AL,The word 'Chair' starts with the 'sh' sound.,صواب وخطأ,تذكر,متوسط,1,خطأ,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-023,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,The pronoun 'she' is used for a boy.,صواب وخطأ,تذكر,متوسط,1,خطأ,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-024,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,The plural of 'pen' is 'pens'.,صواب وخطأ,فهم,متوسط,1,صواب,English AL (Language Institutes) – Primary 1 – 2026/2027
 QST-P1-ENG-AL-025,LES-P1-ENG-AL-02,SUB-P1-ENG-AL,We use 'an' before the word 'umbrella'.,صواب وخطأ,تطبيق,متوسط,1,صواب,English AL (Language Institutes) – Primary 1 – 2026/2027
@@ -7851,10 +7851,10 @@ QST-S1-FQH-MLK-006,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,حكم قراءة البسم
 QST-S1-FQH-MLK-007,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,حكم قراءة الفاتحة للمأموم خلف الإمام في الصلاة الجهرية عند المالكية:,اختيار من متعدد,تذكر,متوسط,1,يتحملها الإمام عن المأموم وتُستحب في السرية,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-008,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,القنوت في صلاة الصبح عند السادة المالكية يكون:,اختيار من متعدد,تذكر,متوسط,1,سرًا قبل الركوع بعد السورة الثانية في الركعة الثانية,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-009,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,حكم الزكاة في أموال الصبي والمجنون عند السادة المالكية:,اختيار من متعدد,تذكر,متوسط,1,واجبة في أموالهما ويخرجها الولي,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
-QST-S1-FQH-MLK-015,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,يصح الوضوء عند المالكية بنية رفع الحدث، والدلك هو إمرار اليد على العضو المغسول.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
-QST-S1-FQH-MLK-016,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,الترتيب بين أعضاء الوضوء الأربعة (الوجه واليدين والرأس والرجلين) سنة مؤكدة عند المالكية لا فرض.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
+QST-S1-FQH-MLK-015,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,يصح الوضوء عند المالكية بدون نية رفع الحدث.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
+QST-S1-FQH-MLK-016,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,الترتيب بين أعضاء الوضوء الأربعة (الوجه واليدين والرأس والرجلين) فرض عند المالكية لا سنة.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-017,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,لمس المرأة الأجنبية ينقض الوضوء عند المالكية مطلقًا ولو بغير قصد اللذة.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
-QST-S1-FQH-MLK-018,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,تجوز الصلاة بالمتيمم لفريضة واحدة فقط ولا يُجمع بين فرضين بتيمم واحد عند المالكية.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
+QST-S1-FQH-MLK-018,LES-S1-FQH-MLK-01,SUB-S1-FQH-MLK,يجوز الجمع بين فرضين بتيمم واحد عند المالكية.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-019,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,سجود السهو في المذهب المالكي يكون قبل السلام في النقصان وبعد السلام في الزيادة.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-020,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,الجلسة الأولى للتشهد الأوسط في الصلاة الرباعية سنة مؤكدة عند المالكية.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
 QST-S1-FQH-MLK-021,LES-S1-FQH-MLK-02,SUB-S1-FQH-MLK,صلاة الوتر عند السادة المالكية ركعة واحدة مفردة يسبقها شفع ندبًا.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه المالكي (أقرب المسالك) – الأول الثانوي – 2026/2027
@@ -7891,10 +7891,10 @@ QST-S1-FQH-SHF-007,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,حكم قراءة الفات
 QST-S1-FQH-SHF-008,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,حكم دعاء القنوت في اعتدال الركعة الثانية من صلاة الصبح عند الشافعية:,اختيار من متعدد,تذكر,متوسط,1,سنة أبعاض يُجبر تركه بسجود السهو,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-009,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,نصاب زكاة الفضة الخالصة عند الشافعية:,اختيار من متعدد,تذكر,متوسط,1,مائتا درهم (خمس أواقٍ),الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-010,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,زكاة الفطر في المذهب الشافعي تُخرج:,اختيار من متعدد,تذكر,متوسط,1,صاعًا من غالب قوت البلد عن كل نفس,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
-QST-S1-FQH-SHF-015,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,يُشترط عند الشافعية الترتيب والموالاة في أعضاء الوضوء كركن وشرط.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
-QST-S1-FQH-SHF-016,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,لمس بشرة المرأة الأجنبية بشهوة أو بدونها ينقض الوضوء عند الشافعية في المعتمد.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
+QST-S1-FQH-SHF-015,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,لا يُشترط عند الشافعية الترتيب والموالاة في أعضاء الوضوء.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
+QST-S1-FQH-SHF-016,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,لمس بشرة المرأة الأجنبية لا ينقض الوضوء عند الشافعية مطلقاً.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-017,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,الماء المستعمل في رفع الحدث يجوز التطهر به مرة أخرى عند الشافعية.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
-QST-S1-FQH-SHF-018,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,يُسن التيامن في الوضوء وتخليل اللحية الكثيفة والأصابع عند الشافعية.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
+QST-S1-FQH-SHF-018,LES-S1-FQH-SHF-01,SUB-S1-FQH-SHF,يُكره التيامن في الوضوء وتخليل اللحية الكثيفة والأصابع عند الشافعية.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-019,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,البسملة آية كاملة من سورة الفاتحة عند السادة الشافعية وتجب قراءتها معها.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-020,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,تسقط الطمأنينة في الركوع والسجود إذا صلى المسلم منفردًا عند الشافعية.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
 QST-S1-FQH-SHF-021,LES-S1-FQH-SHF-02,SUB-S1-FQH-SHF,تُجزئ صلاة العيدين فرادى في البيوت عند الشافعية لمن لم يدركها مع الجماعة.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي (الإقناع) – الأول الثانوي – 2026/2027
@@ -7931,10 +7931,10 @@ QST-S1-FRN-007,LES-S1-FRN-02,SUB-S1-FRN,Complète avec le verbe «avoir»: «Tu 
 QST-S1-FRN-008,LES-S1-FRN-02,SUB-S1-FRN,"Pour demander le nom d'une personne poliment, on dit:",اختيار من متعدد,تذكر,متوسط,1,Comment vous appelez-vous?,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-009,LES-S1-FRN-02,SUB-S1-FRN,Choisis l'adjectif possessif correct: «C'est ________ mère.»,اختيار من متعدد,تذكر,متوسط,1,ma,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-010,LES-S1-FRN-02,SUB-S1-FRN,Le premier jour de la semaine scolaire en Égypte est:,اختيار من متعدد,تذكر,متوسط,1,samedi / dimanche,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
-QST-S1-FRN-015,LES-S1-FRN-01,SUB-S1-FRN,"En français, «au revoir» s'utilise pour prendre congé.",صواب وخطأ,فهم,متوسط,1,صواب,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
-QST-S1-FRN-016,LES-S1-FRN-01,SUB-S1-FRN,Le pronom «Ils» désigne le pluriel masculin (ou mixte).,صواب وخطأ,فهم,متوسط,1,صواب,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
+QST-S1-FRN-015,LES-S1-FRN-01,SUB-S1-FRN,"En français, «bonjour» s'utilise pour dire au revoir le soir.",صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
+QST-S1-FRN-016,LES-S1-FRN-01,SUB-S1-FRN,Le pronom «Elles» désigne le pluriel masculin.,صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-017,LES-S1-FRN-01,SUB-S1-FRN,«Une trousse» est un nom masculin singulier.,صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
-QST-S1-FRN-018,LES-S1-FRN-01,SUB-S1-FRN,"Dans «Je m'appelle Ali», «s'appeler» est un verbe pronominal.",صواب وخطأ,فهم,متوسط,1,صواب,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
+QST-S1-FRN-018,LES-S1-FRN-01,SUB-S1-FRN,"Dans «Je m'appelle Ali», «s'appeler» est un verbe du premier groupe non pronominal.",صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-019,LES-S1-FRN-02,SUB-S1-FRN,Les mois de l'année en français commencent toujours par une majuscule obligatoire.,صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-020,LES-S1-FRN-02,SUB-S1-FRN,Le verbe «aller» au présent avec «Je» est «Je vais».,صواب وخطأ,فهم,متوسط,1,صواب,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
 QST-S1-FRN-021,LES-S1-FRN-02,SUB-S1-FRN,L'article contracté «au» vient de «à + le».,صواب وخطأ,فهم,متوسط,1,صواب,اللغة الأجنبية الثانية (الفرنسية) – الأول الثانوي 2026/2027
