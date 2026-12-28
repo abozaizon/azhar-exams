@@ -207,7 +207,7 @@
         const scriptUrl = getScriptUrl();
         if (scriptUrl) {
           if (submitBtn) submitBtn.disabled = true;
-          if (feedback) feedback.textContent = "جاري حفظ المقترح في Google Sheets...";
+          if (feedback) feedback.textContent = "جارٍ حفظ المقترح...";
           try {
             const res = await fetch(scriptUrl, {
               method: "POST",
@@ -237,7 +237,7 @@
           } catch (err) {
             shouldReset = false;
             if (feedback) {
-              feedback.textContent = "تم حفظ المقترح محلياً فقط، وتعذر تأكيد الاستلام من Google Sheets. حاول مجدداً عند استقرار الاتصال.";
+              feedback.textContent = "تم حفظ المقترح على جهازك، ولم نتمكن من إرساله الآن. حاول مرة أخرى عند تحسن الاتصال.";
             }
           } finally {
             if (submitBtn) submitBtn.disabled = false;

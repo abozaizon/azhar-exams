@@ -937,7 +937,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                   </h3>
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
-                <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك المقالية هنا ثم قارنها بالإجابة النموذجية..." ${submitted ? "readonly" : ""}>${esc(essayState.text)}</textarea>
+                <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك هنا، ثم قارنها بالإجابة النموذجية." ${submitted ? "readonly" : ""}>${esc(essayState.text)}</textarea>
                 ${!submitted && mode === "training" && !essayState.revealed ? `
                   <div style="margin-top:0.6rem;">
                     <button type="button" class="btn btn-outline btn-sm" data-reveal-essay="${qi}">👁️ عرض الإجابة النموذجية للتقييم</button>
@@ -967,7 +967,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           ${submitted ? `
             <div class="certificate-box">
               <div style="margin:0.65rem 0;" class="no-print">
-                <input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي لطباعته في الشهادة..." style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />
+                <input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي كما تريده في الشهادة." style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />
               </div>
               <div id="certStudentNameDisplay" style="font-size:1.15rem;font-weight:900;color:#0f5132;margin-bottom:0.35rem;"></div>
               <div style="font-size:2.2rem;">🏆</div>
@@ -1345,7 +1345,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       box.style.cssText = "margin:0.75rem 0; padding:0.65rem; border:1px dashed #c9a227; border-radius:10px; background:rgba(201,162,39,0.08);";
       box.innerHTML = `
         <label for="azharStudentNameInput" style="display:block; font-weight:700; margin-bottom:0.3rem; font-size:0.9rem;">✍️ اسم الطالب/ة في الشهادة:</label>
-        <input type="text" id="azharStudentNameInput" value="${savedName.replace(/"/g, "&quot;")}" placeholder="اكتب اسمك الثلاثي ليظهر في الشهادة..." style="width:100%; max-width:340px; padding:0.45rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1;" />
+        <input type="text" id="azharStudentNameInput" value="${savedName.replace(/"/g, "&quot;")}" placeholder="اكتب اسمك الثلاثي كما تريده في الشهادة." style="width:100%; max-width:340px; padding:0.45rem 0.7rem; border-radius:8px; border:1px solid #cbd5e1;" />
         <div id="azharCertPrintedName" style="margin-top:0.45rem; font-size:1.1rem; font-weight:900; color:#0f3d2e;">${savedName ? "الطالب/ة: " + savedName : ""}</div>
       `;
       cert.insertBefore(box, cert.firstChild);

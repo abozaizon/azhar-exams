@@ -1,4 +1,4 @@
-/* scope-bar.js — التصفية المتتالية من الخارج للداخل (المرحلة -> الصف -> الشعبة/المسار -> المادة) */
+/* scope-bar.js — اختيار الصف والمادة (المرحلة -> الصف -> الشعبة/المسار -> المادة) */
 (function () {
   "use strict";
   if (window.__AZHAR_SCOPE_BAR_V55__) return;
@@ -167,7 +167,7 @@
     var bar = document.createElement("section");
     bar.id = "scopeBar";
     bar.className = "scope-bar";
-    bar.setAttribute("aria-label", "التصفية المتتالية من الخارج للداخل");
+    bar.setAttribute("aria-label", "اختيار الصف والمادة");
 
     bar.innerHTML =
       '<div class="scope-head-row">' +
