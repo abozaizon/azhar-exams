@@ -1,5 +1,5 @@
 {
-  "version": "12f4b3dbaf57",
+  "version": "76fc05c57c49",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -88,7 +88,7 @@
       "id": "sec2_sci",
       "subjectsCount": 21,
       "questionsCount": 1261,
-      "sizeKB": 931.6,
+      "sizeKB": 932.1,
       "chunkUrl": "database/grades/sec2_sci.json"
     },
     {
@@ -96,7 +96,7 @@
       "id": "sec2_art",
       "subjectsCount": 15,
       "questionsCount": 821,
-      "sizeKB": 641.0,
+      "sizeKB": 641.6,
       "chunkUrl": "database/grades/sec2_art.json"
     },
     {
@@ -104,7 +104,7 @@
       "id": "sec3_sci",
       "subjectsCount": 19,
       "questionsCount": 1291,
-      "sizeKB": 959.1,
+      "sizeKB": 959.3,
       "chunkUrl": "database/grades/sec3_sci.json"
     },
     {
@@ -112,7 +112,7 @@
       "id": "sec3_art",
       "subjectsCount": 15,
       "questionsCount": 1021,
-      "sizeKB": 807.2,
+      "sizeKB": 807.4,
       "chunkUrl": "database/grades/sec3_art.json"
     }
   ],
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "12f4b3dbaf57",
-  "updatedAt": "2026-12-28T20:54:05Z",
+  "sha256": "76fc05c57c49",
+  "updatedAt": "2026-12-28T20:55:32Z",
   "subjectsCount": 192,
   "questionsCount": 12415
 }
