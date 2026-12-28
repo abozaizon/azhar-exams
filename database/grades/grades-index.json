@@ -1,5 +1,5 @@
 {
-  "version": "073eb12bf7c8",
+  "version": "75b8873b41ac",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -72,7 +72,7 @@
       "id": "prep3",
       "subjectsCount": 16,
       "questionsCount": 923,
-      "sizeKB": 681.2,
+      "sizeKB": 681.3,
       "chunkUrl": "database/grades/prep3.json"
     },
     {
@@ -104,7 +104,7 @@
       "id": "sec3_sci",
       "subjectsCount": 19,
       "questionsCount": 1291,
-      "sizeKB": 957.8,
+      "sizeKB": 957.9,
       "chunkUrl": "database/grades/sec3_sci.json"
     },
     {
@@ -112,7 +112,7 @@
       "id": "sec3_art",
       "subjectsCount": 15,
       "questionsCount": 1021,
-      "sizeKB": 806.4,
+      "sizeKB": 806.5,
       "chunkUrl": "database/grades/sec3_art.json"
     }
   ],
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "073eb12bf7c8",
-  "updatedAt": "2026-12-28T18:57:40Z",
+  "sha256": "75b8873b41ac",
+  "updatedAt": "2026-12-28T19:01:55Z",
   "subjectsCount": 192,
   "questionsCount": 12415
 }
