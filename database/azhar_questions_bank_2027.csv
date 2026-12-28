@@ -5457,8 +5457,8 @@ QST-P5-MTH-EN-059,LES-P5-MTH-EN-01,SUB-P5-MTH-EN,Multiply decimal: 1.9 × 2 =,ا
 QST-P5-MTH-EN-060,LES-P5-MTH-EN-01,SUB-P5-MTH-EN,Multiply decimal: 3.6 × 2 =,اختيار من متعدد,تطبيق,متميز,1,7.2,Mathematics (Language Institutes) – Primary 5 – 2026/2027
 QST-P6-MTH-EN-001,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,Which of the following is the additive inverse of -7?,اختيار من متعدد,تذكر,متوسط,1,7,Mathematics (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-MTH-EN-002,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,The absolute value |-15| equals ........,أكمل,فهم,متوسط,1,15,Mathematics (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-MTH-EN-003,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,0 is neither positive nor negative.,صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-MTH-EN-004,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,-3 is greater than -10.,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-MTH-EN-003,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,Zero is both a positive and a negative number.,صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-MTH-EN-004,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,-3 is smaller (less than) -10.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-MTH-EN-005,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,"Arrange ascending: (-8, 3, -12, 0, -1).",ترتيب,تحليل,متوسط,1,"-12, -8, -1, 0, 3",Mathematics (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-MTH-EN-006,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,Which number is divisible by both 2 and 5?,اختيار من متعدد,فهم,متوسط,1,70,Mathematics (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-MTH-EN-007,LES-P6-MTH-EN-01,SUB-P6-MTH-EN,A number is divisible by 3 if the sum of its digits is divisible by 3.,صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 6 – 2026/2027
@@ -5818,9 +5818,9 @@ QST-M3-MTH-EN-001,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If the point (5, b - 7) lies o
 QST-M3-MTH-EN-002,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"The point (-3, 4) lies in the ........ quadrant.",اختيار من متعدد,فهم,متوسط,1,second,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-003,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If n(X) = 3 and n(Y) = 4, then n(X × Y) = ........",أكمل,تذكر,متوسط,1,12,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-004,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If f(x) = 3x - 2, then f(4) =",اختيار من متعدد,تطبيق,متوسط,1,10,Mathematics (Language Institutes) – Prep 3 – 2026/2027
-QST-M3-MTH-EN-005,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"The vertex of the parabola f(x) = x² - 4 is (0, -4).",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Prep 3 – 2026/2027
+QST-M3-MTH-EN-005,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"The vertex of the parabola f(x) = x² - 4 is (0, 4).",صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-006,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If y varies directly with x (y ∝ x) and y = 12 when x = 3, then the constant of variation is ........",أكمل,تطبيق,متوسط,1,4,Mathematics (Language Institutes) – Prep 3 – 2026/2027
-QST-M3-MTH-EN-007,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If xy = 10, then y varies inversely with x.",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Prep 3 – 2026/2027
+QST-M3-MTH-EN-007,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"If xy = 10, then y varies directly with x.",صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-008,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,"The fourth proportional to 2, 3, and 6 is:",اختيار من متعدد,تطبيق,متوسط,1,9,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-009,LES-M3-MTH-EN-01,SUB-M3-MTH-EN,The positive mean proportional between 4 and 9 is ........,أكمل,تطبيق,متوسط,1,6,Mathematics (Language Institutes) – Prep 3 – 2026/2027
 QST-M3-MTH-EN-010,LES-M3-MTH-EN-02,SUB-M3-MTH-EN,"In a right triangle, sin 30° =",اختيار من متعدد,تذكر,متوسط,1,1/2,Mathematics (Language Institutes) – Prep 3 – 2026/2027
@@ -5899,14 +5899,14 @@ QST-S1-MTH-EN-001,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,What is the value of i² in com
 QST-S1-MTH-EN-002,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,Evaluate i⁴²:,اختيار من متعدد,تطبيق,متوسط,1,-1,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-003,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,The conjugate of (3 - 4i) is ........,أكمل,فهم,متوسط,1,3 + 4i,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-004,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,Multiply: (2 + 3i)(2 - 3i) =,اختيار من متعدد,تطبيق,متوسط,1,13,Mathematics (Language Institutes) – Sec 1 – 2026/2027
-QST-S1-MTH-EN-005,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,"If the discriminant b² - 4ac = 0, the quadratic equation has two real equal roots.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Sec 1 – 2026/2027
+QST-S1-MTH-EN-005,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,"If the discriminant b² - 4ac = 0, the quadratic equation has two distinct real roots.",صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-006,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,"If b² - 4ac < 0, the quadratic equation has two complex non-real conjugate roots.",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-007,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,"For x² - 5x + 6 = 0, the sum of the two roots is ........",أكمل,تطبيق,متوسط,1,5,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-008,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,"For 2x² - 4x + 6 = 0, the product of the two roots is ........",أكمل,تطبيق,متوسط,1,3,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-009,LES-S1-MTH-EN-01,SUB-S1-MTH-EN,The solution set of x² - 4 < 0 in R is:,اختيار من متعدد,تحليل,متوسط,1,"]-2, 2[",Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-010,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,"If the ratio between two corresponding sides of similar triangles is 2 : 3, the ratio between their areas is:",اختيار من متعدد,تطبيق,متوسط,1,4 : 9,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-011,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,Two polygons are similar if their corresponding angles are equal and corresponding sides are ........,أكمل,تذكر,متوسط,1,proportional,Mathematics (Language Institutes) – Sec 1 – 2026/2027
-QST-S1-MTH-EN-012,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,All equilateral triangles are similar.,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Sec 1 – 2026/2027
+QST-S1-MTH-EN-012,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,Not all equilateral triangles are similar to each other.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-013,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,The ratio between perimeters of two similar polygons equals the ratio between their corresponding sides.,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-014,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,"By the Angle Bisector Theorem, the internal bisector divides the opposite side in the ratio of the other two sides.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-MTH-EN-015,LES-S1-MTH-EN-02,SUB-S1-MTH-EN,"If two chords AB and CD intersect inside a circle at E, then AE × EB = ........",أكمل,تذكر,متوسط,1,CE × ED,Mathematics (Language Institutes) – Sec 1 – 2026/2027

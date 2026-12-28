@@ -104567,37 +104567,37 @@
       "id": "QST-P6-MTH-EN-003",
       "المادة_id": "SUB-P6-MTH-EN",
       "الدرس_id": "LES-P6-MTH-EN-01",
-      "نص_السؤال": "0 is neither positive nor negative.",
+      "نص_السؤال": "Zero is both a positive and a negative number.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "0 is neutral."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Zero is **neither positive nor negative**; it is the neutral element."
     },
     {
       "id": "QST-P6-MTH-EN-004",
       "المادة_id": "SUB-P6-MTH-EN",
       "الدرس_id": "LES-P6-MTH-EN-01",
-      "نص_السؤال": "-3 is greater than -10.",
+      "نص_السؤال": "-3 is smaller (less than) -10.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "On the number line, -3 is to the right of -10."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ -3 is **greater than** -10 (on the number line, -3 is to the right of -10)."
     },
     {
       "id": "QST-P6-MTH-EN-005",
@@ -111474,19 +111474,19 @@
       "id": "QST-M3-MTH-EN-005",
       "المادة_id": "SUB-M3-MTH-EN",
       "الدرس_id": "LES-M3-MTH-EN-01",
-      "نص_السؤال": "The vertex of the parabola f(x) = x² - 4 is (0, -4).",
+      "نص_السؤال": "The vertex of the parabola f(x) = x² - 4 is (0, 4).",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "At x=0, f(0)=-4."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ The vertex of the parabola f(x) = x² - 4 is **(0, -4)**."
     },
     {
       "id": "QST-M3-MTH-EN-006",
@@ -111512,19 +111512,19 @@
       "id": "QST-M3-MTH-EN-007",
       "المادة_id": "SUB-M3-MTH-EN",
       "الدرس_id": "LES-M3-MTH-EN-01",
-      "نص_السؤال": "If xy = 10, then y varies inversely with x.",
+      "نص_السؤال": "If xy = 10, then y varies directly with x.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "y = 10/x -> inverse variation."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ If xy = 10, then y varies **inversely** with x (y = 10/x)."
     },
     {
       "id": "QST-M3-MTH-EN-008",
@@ -113041,19 +113041,19 @@
       "id": "QST-S1-MTH-EN-005",
       "المادة_id": "SUB-S1-MTH-EN",
       "الدرس_id": "LES-S1-MTH-EN-01",
-      "نص_السؤال": "If the discriminant b² - 4ac = 0, the quadratic equation has two real equal roots.",
+      "نص_السؤال": "If the discriminant b² - 4ac = 0, the quadratic equation has two distinct real roots.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Zero discriminant -> repeated real root."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ If the discriminant b² - 4ac = 0, the quadratic equation has **two real equal (repeated) roots**."
     },
     {
       "id": "QST-S1-MTH-EN-006",
@@ -113177,19 +113177,19 @@
       "id": "QST-S1-MTH-EN-012",
       "المادة_id": "SUB-S1-MTH-EN",
       "الدرس_id": "LES-S1-MTH-EN-02",
-      "نص_السؤال": "All equilateral triangles are similar.",
+      "نص_السؤال": "Not all equilateral triangles are similar to each other.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "All angles are 60°."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ **All equilateral triangles are similar** (they all have three 60° angles)."
     },
     {
       "id": "QST-S1-MTH-EN-013",
