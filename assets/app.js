@@ -741,8 +741,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
               عدد الأسئلة: <strong>${(ex.questions || []).length.toLocaleString("en-US")}</strong> • الزمن: <strong>${Number(ex.durationMin || 20).toLocaleString("en-US")} دقيقة</strong>
             </div>
             <div style="display:flex; gap:0.45rem; flex-wrap:wrap;">
-              <a class="btn btn-primary btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=training">تدريب بالتعليل</a>
-              <a class="btn btn-outline btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=exam">وضع الاختبار</a>
+              <a class="btn btn-primary btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=training">تدريب</a>
+              <a class="btn btn-outline btn-sm" href="${BASE}exams/runner.html?exam=${encodeURIComponent(ex.id)}&grade=${encodeURIComponent(ex.gradeKey || "")}&mode=exam">امتحان بمؤقت</a>
             </div>
           </div>
         </div>
@@ -873,7 +873,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             <div class="runner-head-top">
               <div class="runner-head-meta">
                 <span class="badge badge-grade">${esc(exam.grade)}</span>
-                <span class="badge badge-track">${mode === "exam" ? "وضع الامتحان الرسمي" : "وضع التدريب التفاعلي"}</span>
+                <span class="badge badge-track">${mode === "exam" ? "وضع الامتحان الرسمي" : "تدريب التفاعلي"}</span>
               </div>
               <h1 class="runner-head-title">${esc(exam.title)}</h1>
             </div>
@@ -1805,8 +1805,8 @@ window.addEventListener("azhar:dbloaded", function () {
         '<h3>' + (ex.title || ex.subject || 'اختبار') + '</h3>' +
         '<p>' + (ex.subject || '') + (qLen ? ' • ' + qLen + ' سؤال' : '') + '</p></div>' +
         '<div style="display:flex;gap:.45rem;flex-wrap:wrap;">' +
-        '<a class="btn btn-primary btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=training">تدريب بالتعليل</a>' +
-        '<a class="btn btn-outline btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=exam">اختبار بمؤقت</a>' +
+        '<a class="btn btn-primary btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=training">تدريب</a>' +
+        '<a class="btn btn-outline btn-sm" href="./exams/runner.html?exam=' + id + '&grade=' + gk + '&mode=exam">امتحان بمؤقت</a>' +
         '</div></article>';
     }).join('');
   }

@@ -52,7 +52,7 @@
       '<div style="flex:1;min-width:220px;">' +
         '<div class="exp-runner-banner__meta">' +
           '<span class="exp-runner-pill">امتحان متوقع 2026/2027</span>' +
-          '<span class="exp-runner-pill alt">' + (mode === "exam" ? "وضع الامتحان الرسمي بمؤقت" : "وضع التدريب بالتعليل") + '</span>' +
+          '<span class="exp-runner-pill alt">' + (mode === "exam" ? "وضع الامتحان الرسمي بمؤقت" : "تدريب") + '</span>' +
           '<span id="expRunnerStatus" class="exp-runner-pill" style="display:none;"></span>' +
         '</div>' +
         '<p id="expRunnerNote">' +

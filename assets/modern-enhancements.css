@@ -2173,3 +2173,7 @@ body[data-page="runner"] .azhar-grade-context-pill button {
 
 /* إخفاء التنبيهات والأرقام التفصيلية عن الطالب */
 #homeExpAlert, #predAlert, #predAlertBanner, .pred-kpis { display: none !important; }
+
+/* ux-pro: أهداف لمس مريحة وإخفاء عداد الزيارات من الرئيسية */
+a.btn, button.btn, .btn-touch, .mbn-item, .chip, .pill-link, .quick-link { min-height: 44px; }
+article:has(#statVisitorsHome) { display: none !important; }
