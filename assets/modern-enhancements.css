@@ -2234,3 +2234,30 @@ article:has(#statVisitorsHome) { display: none !important; }
   main.container, main { padding-top: 0.5rem !important; }
   main > .card:first-child, main > section:first-child { margin-top: 0 !important; }
 }
+
+/* ux-fix-1: تصحيحات بقياس حقيقي عند 360px */
+@media (max-width: 900px) {
+  html body #siteHeader .header-tools,
+  html body #siteHeader .mobile-nav-toggle {
+    width: 96px !important;
+    min-width: 96px !important;
+    max-width: 96px !important;
+    box-sizing: border-box !important;
+  }
+  html body #siteHeader .header-tools {
+    display: flex !important;
+    justify-content: center !important;
+    gap: 0.3rem !important;
+  }
+  html body #siteHeader .brand-box,
+  html body #siteHeader .brand-box > span:last-child {
+    font-size: 0.9rem !important;
+  }
+  html body main,
+  html body main.container {
+    padding-top: 0.5rem !important;
+  }
+  html body main > *:first-child {
+    margin-top: 0 !important;
+  }
+}

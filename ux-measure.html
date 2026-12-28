@@ -14,7 +14,7 @@ function measure(){
  var cs=function(e,p){return e?w.getComputedStyle(e)[p]:null;};
  var R=function(e){if(!e)return null;var b=e.getBoundingClientRect();return{x:Math.round(b.left),y:Math.round(b.top),w:Math.round(b.width),h:Math.round(b.height),rightGap:Math.round(w.innerWidth-b.right)};};
  var out={page:f.getAttribute('src'),viewport:w.innerWidth,header:R(q('#siteHeader')),headerInner:R(q('#siteHeader .header-inner')),toggle:R(q('#mobileNavToggle')),brand:R(q('#siteHeader .brand-box')),tools:R(q('#siteHeader .header-tools')),install:R(q('#pwaInstallBtn')),mainPadTop:cs(q('main'),'paddingTop')};
- var fb=q('main > .card:first-child, main > section:first-child');
+ var fb=q('main > *:first-child');
  out.firstBlock=R(fb); out.firstBlockMarginTop=cs(fb,'marginTop');
  if(out.firstBlock&&out.header)out.gapHeaderToFirst=Math.round(out.firstBlock.y-(out.header.y+out.header.h));
  out.kpiCols=cs(q('.kpi-bento-grid'),'gridTemplateColumns');
