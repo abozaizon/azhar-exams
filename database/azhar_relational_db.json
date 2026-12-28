@@ -96582,18 +96582,18 @@
       "id": "QST-P6-ENG-028",
       "المادة_id": "SUB-P6-ENG",
       "الدرس_id": "LES-P6-ENG-01",
-      "نص_السؤال": "Cats are independent animals and usually keep themselves clean.",
+      "نص_السؤال": "Cats are dependent animals and need constant grooming from their owners.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Cats are independent pets that regularly groom themselves to stay clean.",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "خطأ؛ Cats are **independent** animals and usually keep themselves clean.",
       "المصدر": "English for Al-Azhar – Primary Six 2026/2027"
     },
     {
