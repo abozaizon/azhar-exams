@@ -2178,17 +2178,29 @@ body[data-page="runner"] .azhar-grade-context-pill button {
 a.btn, button.btn, .btn-touch, .mbn-item, .chip, .pill-link, .quick-link { min-height: 44px; }
 article:has(#statVisitorsHome) { display: none !important; }
 
-/* ux-align: رأس متوازن وشبكة إحصاءات مرتبة على الهاتف */
+/* ux-header: رأس متماثل الهوامش على الهاتف — القائمة والأدوات عند الحافتين والاسم في المنتصف */
 @media (max-width: 900px) {
   #siteHeader .header-inner {
-    display: grid !important;
-    grid-template-columns: 1fr auto 1fr;
-    align-items: center;
+    display: flex !important;
+    justify-content: space-between !important;
+    align-items: center !important;
+    position: relative;
+    width: 100% !important;
+    max-width: 100% !important;
+    margin-inline: 0 !important;
+    padding-inline: 0.6rem !important;
     gap: 0.4rem !important;
   }
-  #siteHeader .mobile-nav-toggle { grid-column: 1; justify-self: end; }
-  #siteHeader .brand-box { grid-column: 2; justify-self: center; min-width: 0; }
-  #siteHeader .header-tools { grid-column: 3; justify-self: start; }
-  #siteHeader .nav-links { grid-column: 1 / -1; }
+  #siteHeader .mobile-nav-toggle { order: 1; margin-inline: 0 !important; }
+  #siteHeader .header-tools { order: 2; margin-inline: 0 !important; }
+  #siteHeader .brand-box {
+    position: absolute;
+    left: 50%;
+    top: 50%;
+    transform: translate(-50%, -50%);
+    margin: 0 !important;
+    white-space: nowrap;
+    order: 0;
+  }
   .kpi-bento-grid > article:last-child { grid-column: 1 / -1; }
 }
