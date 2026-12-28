@@ -776,7 +776,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       await window.loadAzharBankScript(gradeKey, BASE);
     }
     let all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-    let exam = all.find((e) => String(e.id).toLowerCase() === String(examId || '').toLowerCase()) || (gradeKey ? all.find((e) => e.gradeKey === gradeKey) : null) || all[0];
+    const __targetId = String(examId || "").toLowerCase();
+    const __stripId = (v) => String(v || "").toLowerCase().replace(/^(?:db|exam|azhar)[-_]/, "");
+    const __targetCore = __stripId(__targetId);
+    let exam = (__targetId ? (all.find((e) => e && String(e.id || "").toLowerCase() === __targetId) || all.find((e) => e && String(e.subjectId || "").toLowerCase() === __targetId) || all.find((e) => e && (__stripId(e.id) === __targetCore || __stripId(e.subjectId) === __targetCore))) : null) || (gradeKey ? all.find((e) => e && e.gradeKey === gradeKey) : null) || all[0];
     if (exam && typeof window.AZHAR_APPLY_SINGLE_SPEC === "function") { window.AZHAR_APPLY_SINGLE_SPEC(exam); }
     // ضمان نهائي: في الاختبار الرسمي يُختار عدد عشوائي (حسب مواصفات الأزهر) من بنك المادة كاملاً،
     // وفي التدريب يُعرض البنك كاملاً. هذا يلغي أي اختلاف بين مسارات التطبيع السابقة.

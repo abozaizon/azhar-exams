@@ -2,226 +2,646 @@
 <html lang="ar" dir="rtl">
 <head>
   <meta charset="utf-8">
-  <meta name="viewport" content="width=device-width,initial-scale=1">
-  <title>الامتحانات المتوقعة 2026/2027 — بوابة اختبارات الأزهر الشريف</title>
-  <meta name="description" content="الامتحانات المتوقعة للأزهر الشريف 2026/2027 لكل المراحل والصفوف الـ 14 مع نماذج تدريبية تفاعلية وتصحيح فوري وضوابط قطاع المعاهد الرسمية بدون إنترنت.">
-  <meta name="theme-color" content="#0f5132">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>الامتحانات المتوقعة 2026/2027 لكل مادة | بوابة اختبارات الأزهر الشريف</title>
+  <meta name="description" content="امتحانات متوقعة تفاعلية لمنصة الأزهر الشريف 2026/2027 لكل صف ومادة منفصلة (ابتدائي وإعدادي وثانوي) بنظام المؤقت والتدريب بالتعليل وتعمل بدون إنترنت.">
   <link rel="canonical" href="https://azhar-exams.zaizon.workers.dev/predicted-exams">
   <meta property="og:type" content="website">
+  <meta property="og:title" content="الامتحانات المتوقعة 2026/2027 لكل صف ومادة | الأزهر الشريف">
+  <meta property="og:description" content="امتحانات متوقعة تفاعلية لمنصة الأزهر الشريف 2026/2027 لكل صف ومادة منفصلة (ابتدائي وإعدادي وثانوي) بنظام المؤقت والتدريب بالتعليل وتعمل بدون إنترنت.">
   <meta property="og:url" content="https://azhar-exams.zaizon.workers.dev/predicted-exams">
-  <meta property="og:title" content="الامتحانات المتوقعة 2026/2027 — بوابة اختبارات الأزهر الشريف">
-  <meta property="og:description" content="الامتحانات المتوقعة للأزهر الشريف 2026/2027 لكل المراحل والصفوف الـ 14 مع نماذج تدريبية تفاعلية وتصحيح فوري وضوابط قطاع المعاهد الرسمية بدون إنترنت.">
   <meta property="og:image" content="https://azhar-exams.zaizon.workers.dev/assets/og-banner.png">
   <meta name="twitter:card" content="summary_large_image">
+  <meta name="twitter:title" content="الامتحانات المتوقعة 2026/2027 | بوابة اختبارات الأزهر الشريف">
+  <meta name="twitter:description" content="امتحانات متوقعة تفاعلية لمنصة الأزهر الشريف 2026/2027 لكل صف ومادة منفصلة (ابتدائي وإعدادي وثانوي) بنظام المؤقت والتدريب بالتعليل وتعمل بدون إنترنت.">
   <meta name="twitter:image" content="https://azhar-exams.zaizon.workers.dev/assets/og-banner.png">
   <link rel="manifest" href="./manifest.webmanifest">
+  <meta name="theme-color" content="#0f5132">
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
   <link rel="stylesheet" href="./assets/style.css">
+  <link rel="stylesheet" href="./assets/grade-hub.css">
+  <link rel="stylesheet" href="./assets/modern-enhancements.css">
   <style>
-    .pred-wrap { max-width: 980px; margin: 0 auto; padding: 1rem 0.9rem 5rem; }
-    .pred-top { display: flex; flex-wrap: wrap; align-items: center; justify-content: space-between; gap: 0.65rem; margin-bottom: 1rem; }
-    .pred-alert { border: 1px solid #d97706; background: #fffbeb; color: #78350f; border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1rem; line-height: 1.75; }
-    [data-theme="dark"] .pred-alert { background: rgba(217,119,6,0.16); color: #fde68a; border-color: rgba(245,158,11,0.5); }
-    .pred-controls { display: flex; flex-wrap: wrap; gap: 0.65rem; align-items: center; margin-bottom: 1rem; padding: 0.85rem; border-radius: 14px; border: 1px solid var(--border, #e5e7eb); background: var(--card, #ffffff); }
-    [data-theme="dark"] .pred-controls { background: var(--card, #1e293b); border-color: var(--border, #334155); }
-    .pred-controls select { flex: 1 1 240px; min-height: 44px; padding: 0.5rem 0.75rem; border-radius: 10px; border: 1px solid var(--border, #cbd5e1); background: var(--bg, #fff); color: var(--text, #111827); font: inherit; font-weight: 700; }
-    .pred-score { font-weight: 800; color: var(--primary, #0f5132); font-size: 0.95rem; }
-    .pred-meta { border-radius: 14px; padding: 0.9rem 1rem; margin-bottom: 1rem; border: 1px solid var(--border, #e5e7eb); background: var(--card, #ffffff); }
-    [data-theme="dark"] .pred-meta { background: var(--card, #1e293b); border-color: var(--border, #334155); }
-    .pred-card { border-radius: 14px; padding: 1rem; margin-bottom: 0.9rem; border: 1px solid var(--border, #e5e7eb); background: var(--card, #ffffff); }
-    [data-theme="dark"] .pred-card { background: var(--card, #1e293b); border-color: var(--border, #334155); }
-    .pred-opts { display: grid; gap: 0.55rem; margin-top: 0.75rem; }
-    .pred-opt { width: 100%; text-align: right; display: flex; align-items: center; gap: 0.6rem; padding: 0.7rem 0.85rem; border-radius: 10px; border: 1px solid var(--border, #cbd5e1); background: transparent; color: inherit; font: inherit; cursor: pointer; }
-    .pred-opt:hover { border-color: var(--primary, #0f5132); }
-    .pred-opt.is-correct { background: #d1e7dd; border-color: #198754; color: #0a3622; font-weight: 800; }
-    .pred-opt.is-wrong { background: #f8d7da; border-color: #dc3545; color: #58151c; }
-    [data-theme="dark"] .pred-opt.is-correct { background: rgba(25,135,84,0.28); color: #bbf7d0; border-color: #22c55e; }
-    [data-theme="dark"] .pred-opt.is-wrong { background: rgba(220,53,69,0.28); color: #fecaca; border-color: #ef4444; }
-    .pred-badge { display: inline-block; padding: 0.2rem 0.55rem; border-radius: 999px; font-size: 0.78rem; font-weight: 800; background: var(--primary-soft, #e6f4ea); color: var(--primary, #0f5132); margin-inline-end: 0.35rem; }
-    [data-theme="dark"] .pred-badge { background: rgba(16,185,129,0.2); color: #a7f3d0; }
-    .pred-hint { margin-top: 0.6rem; padding: 0.65rem 0.8rem; border-radius: 10px; background: rgba(15,81,50,0.08); font-size: 0.92rem; }
-    [data-theme="dark"] .pred-hint { background: rgba(16,185,129,0.14); }
-    @media print { .no-print { display: none !important; } .pred-card, .pred-meta { break-inside: avoid; } }
+    .pred-main { padding-block: 1.25rem 2.5rem; }
+    .pred-hero {
+      background: linear-gradient(155deg, #0b3d25 0%, #0f5132 62%, #19744a 100%);
+      color: #fff;
+      border-radius: 18px;
+      border-bottom: 4px solid var(--accent, #c59b27);
+      padding: 1.25rem 1.35rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-md);
+    }
+    .pred-hero__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
+    .pred-hero h1 { font-size: clamp(1.25rem, 2.8vw, 1.85rem); font-weight: 900; margin: 0 0 0.35rem; }
+    .pred-hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 0.94rem; max-width: 680px; }
+    .pred-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.6rem; margin-top: 1rem; }
+    .pred-kpi {
+      background: rgba(255,255,255,0.12);
+      border: 1px solid rgba(255,255,255,0.22);
+      border-radius: 12px;
+      padding: 0.65rem 0.85rem;
+    }
+    .pred-kpi strong { display: block; font-size: 1.15rem; font-weight: 900; line-height: 1.3; }
+    .pred-kpi span { font-size: 0.8rem; color: rgba(255,255,255,0.88); }
+
+    .pred-alert {
+      border: 1px solid #d97706;
+      border-right: 5px solid #d97706;
+      background: #fffbeb;
+      color: #78350f;
+      border-radius: 14px;
+      padding: 0.85rem 1rem;
+      margin-bottom: 1rem;
+      line-height: 1.7;
+      font-size: 0.92rem;
+    }
+    [data-theme="dark"] .pred-alert {
+      background: rgba(217,119,6,0.16);
+      color: #fde68a;
+      border-color: rgba(245,158,11,0.5);
+    }
+
+    .pred-grade-note {
+      border: 1px solid rgba(15,81,50,0.25);
+      background: var(--primary-light, #e8f5ee);
+      color: var(--text-main, #162620);
+      border-radius: 12px;
+      padding: 0.7rem 0.95rem;
+      margin-bottom: 0.9rem;
+      font-size: 0.9rem;
+      font-weight: 600;
+    }
+    .pred-grade-note.is-eval {
+      border-color: #d97706;
+      background: #fffbeb;
+      color: #78350f;
+    }
+    [data-theme="dark"] .pred-grade-note {
+      background: rgba(43,182,115,0.14);
+      border-color: rgba(43,182,115,0.35);
+      color: var(--text-main, #eef5f1);
+    }
+    [data-theme="dark"] .pred-grade-note.is-eval {
+      background: rgba(217,119,6,0.16);
+      color: #fde68a;
+      border-color: rgba(245,158,11,0.5);
+    }
+
+    .pred-toolbar {
+      background: var(--bg-card, #fff);
+      border: 1px solid var(--border, #d7e2dc);
+      border-radius: 16px;
+      padding: 0.95rem;
+      margin-bottom: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      gap: 0.8rem;
+    }
+    .pred-pills-row {
+      display: flex;
+      gap: 0.45rem;
+      overflow-x: auto;
+      padding-bottom: 0.25rem;
+      -webkit-overflow-scrolling: touch;
+      scrollbar-width: thin;
+    }
+    .pred-pill {
+      flex: 0 0 auto;
+      border: 1px solid var(--border, #d7e2dc);
+      background: var(--bg-soft, #eef3f0);
+      color: var(--text-main, #162620);
+      border-radius: 999px;
+      padding: 0.42rem 0.88rem;
+      font-family: inherit;
+      font-size: 0.85rem;
+      font-weight: 700;
+      cursor: pointer;
+      white-space: nowrap;
+      transition: background 0.15s ease, color 0.15s ease, border-color 0.15s ease;
+    }
+    .pred-pill.active {
+      background: var(--primary, #0f5132);
+      border-color: var(--primary, #0f5132);
+      color: #fff;
+    }
+    .pred-controls-grid {
+      display: grid;
+      grid-template-columns: minmax(180px, 1fr) minmax(200px, 1.4fr) auto;
+      gap: 0.65rem;
+      align-items: center;
+    }
+    @media (max-width: 720px) {
+      .pred-controls-grid { grid-template-columns: 1fr; }
+    }
+    .pred-controls-grid select,
+    .pred-controls-grid input[type="search"] {
+      width: 100%;
+      min-height: 44px;
+      border: 1px solid var(--border, #d7e2dc);
+      border-radius: 11px;
+      background: var(--bg-soft, #eef3f0);
+      color: var(--text-main, #162620);
+      padding: 0.5rem 0.85rem;
+      font-family: inherit;
+      font-size: 0.94rem;
+      font-weight: 600;
+    }
+
+    .pred-stage-bar {
+      display: flex;
+      gap: 0.45rem;
+      flex-wrap: wrap;
+      align-items: center;
+      margin-bottom: 0.85rem;
+    }
+    .pred-grid {
+      display: grid;
+      grid-template-columns: repeat(auto-fill, minmax(270px, 1fr));
+      gap: 0.95rem;
+    }
+    .pred-card {
+      background: var(--bg-card, #fff);
+      border: 1px solid var(--border, #d7e2dc);
+      border-top: 4px solid var(--primary, #0f5132);
+      border-radius: 16px;
+      padding: 1rem;
+      box-shadow: var(--shadow-sm);
+      display: flex;
+      flex-direction: column;
+      justify-content: space-between;
+      gap: 0.85rem;
+      transition: transform 0.15s ease, box-shadow 0.15s ease;
+    }
+    .pred-card:hover { transform: translateY(-2px); box-shadow: var(--shadow-md); }
+    .pred-card__badges { display: flex; flex-wrap: wrap; gap: 0.35rem; margin-bottom: 0.45rem; }
+    .pred-badge {
+      display: inline-flex;
+      align-items: center;
+      border-radius: 999px;
+      padding: 0.18rem 0.6rem;
+      font-size: 0.76rem;
+      font-weight: 800;
+      background: var(--bg-soft, #eef3f0);
+      color: var(--text-main, #162620);
+      border: 1px solid var(--border, #d7e2dc);
+    }
+    .pred-badge--exp {
+      background: #fef3c7;
+      color: #92400e;
+      border-color: #f59e0b;
+    }
+    [data-theme="dark"] .pred-badge--exp {
+      background: rgba(245,158,11,0.18);
+      color: #fde68a;
+      border-color: rgba(245,158,11,0.45);
+    }
+    .pred-card__title { font-size: 1.08rem; font-weight: 900; margin: 0 0 0.2rem; color: var(--text-main, #162620); }
+    .pred-card__sub { font-size: 0.84rem; color: var(--text-muted, #52665e); margin: 0 0 0.55rem; font-weight: 600; }
+    .pred-type-chips { display: flex; flex-wrap: wrap; gap: 0.35rem; }
+    .pred-type-chip {
+      font-size: 0.75rem;
+      font-weight: 700;
+      color: var(--text-muted, #52665e);
+      background: var(--bg-soft, #eef3f0);
+      padding: 0.16rem 0.5rem;
+      border-radius: 8px;
+    }
+    .pred-card__actions { display: flex; gap: 0.45rem; flex-wrap: wrap; }
+    .pred-card__actions .btn { flex: 1; min-width: 120px; font-size: 0.84rem; text-align: center; }
+
+    .pred-empty {
+      grid-column: 1 / -1;
+      background: var(--bg-card, #fff);
+      border: 1px dashed var(--border, #d7e2dc);
+      border-radius: 16px;
+      padding: 1.75rem 1.25rem;
+      text-align: center;
+      color: var(--text-muted, #52665e);
+    }
+    .pred-footnote {
+      margin-top: 1.25rem;
+      text-align: center;
+      font-size: 0.86rem;
+      color: var(--text-muted, #52665e);
+    }
+    .pred-footnote a { color: var(--primary, #0f5132); font-weight: 800; text-decoration: underline; }
+    @media print { .pred-toolbar, .mobile-bottom-nav, .no-print { display: none !important; } }
   </style>
 </head>
-<body>
-  <main class="pred-wrap">
-    <div class="pred-top no-print">
-      <div style="display:flex;gap:0.5rem;flex-wrap:wrap;align-items:center;">
-        <a class="btn btn-outline btn-sm" href="./index.html">← الرئيسية</a>
-        <a class="btn btn-outline btn-sm" href="./exams.html">بنك الاختبارات</a>
-        <a class="btn btn-outline btn-sm" href="./schedule.html">الجداول</a>
+<body data-page="predicted" class="has-mobile-bottom-nav">
+  <header id="siteHeader" class="site-header"></header>
+
+  <main id="mainContent" class="container pred-main">
+    <section class="pred-hero" aria-label="ترويسة الامتحانات المتوقعة">
+      <div class="pred-hero__top">
+        <div>
+          <h1>الامتحانات المتوقعة 2026/2027 — لكل مادة منفصلة</h1>
+          <p>نماذج تفاعلية مبنية على بنك المنصة الفعلي وفق مواصفات قطاع المعاهد الأزهرية، وتعمل مباشرةً داخل نفس مشغّل الاختبارات الرسمي (وضع الامتحان بمؤقت ووضع التدريب بالتعليل).</p>
+        </div>
+        <a class="btn btn-gold btn-sm" id="predBankLink" href="./exams.html">بنك الاختبارات العادية</a>
       </div>
-      <div style="display:flex;gap:0.5rem;">
-        <button type="button" class="btn btn-outline btn-sm" id="predThemeBtn">الوضع الليلي</button>
-        <button type="button" class="btn btn-outline btn-sm" id="predPrintBtn">طباعة النموذج</button>
+      <div class="pred-kpis" aria-label="مؤشرات الصف المختار">
+        <div class="pred-kpi"><strong id="kpiGradeName">—</strong><span>الصف الدراسي الحالي</span></div>
+        <div class="pred-kpi"><strong id="kpiSubjectCount">0</strong><span>مادة مستقلة جاهزة</span></div>
+        <div class="pred-kpi"><strong id="kpiQuestionCount">0</strong><span>سؤال فعلي بالصف</span></div>
+        <div class="pred-kpi"><strong id="kpiStatus">جارٍ التحميل</strong><span>حالة الامتحان</span></div>
       </div>
+    </section>
+
+    <div id="predAlert" class="pred-alert" role="alert">
+      <strong>تنبيه الامتحانات المتوقعة (2026/2027):</strong> جارٍ تحميل حالة الصفوف والمواصفات...
     </div>
 
-    <h1 style="margin:0 0 0.75rem;font-size:1.55rem;">الامتحانات المتوقعة للأزهر الشريف 2026/2027</h1>
-    <div id="predAlert" class="pred-alert" role="alert">جارٍ تحميل التنبيه والنماذج...</div>
+    <section class="pred-toolbar" aria-label="تصفية الصف والمادة">
+      <div class="pred-stage-bar" id="predStageBar" role="tablist" aria-label="تصفية المرحلة">
+        <button type="button" class="pred-pill active" data-stage="all">كل المراحل</button>
+        <button type="button" class="pred-pill" data-stage="primary">ابتدائي</button>
+        <button type="button" class="pred-pill" data-stage="prep">إعدادي</button>
+        <button type="button" class="pred-pill" data-stage="sec">ثانوي</button>
+      </div>
+      <div class="pred-pills-row" id="predGradePills" aria-label="اختيار الصف الدراسي"></div>
+      <div class="pred-controls-grid">
+        <select id="predGradeSelect" aria-label="اختر الصف الدراسي"></select>
+        <input type="search" id="predSearchInput" placeholder="ابحث باسم المادة (مثال: القرآن، النحو، الفيزياء، التاريخ)...">
+        <span id="predResultBadge" class="pred-badge" style="justify-content:center;min-height:38px;">—</span>
+      </div>
+    </section>
 
-    <div class="pred-controls no-print">
-      <label for="predGradeSelect" style="font-weight:800;">اختر الصف:</label>
-      <select id="predGradeSelect" aria-label="اختر الصف الدراسي"></select>
-      <button type="button" class="btn btn-outline btn-sm" id="predResetBtn">إعادة المحاولة</button>
-      <span class="pred-score" id="predScore"></span>
-    </div>
+    <div id="predGradeNote" class="pred-grade-note" hidden></div>
 
-    <section id="predMeta" class="pred-meta"></section>
-    <section id="predQuestions"></section>
+    <section id="predSubjectsGrid" class="pred-grid" aria-live="polite" aria-label="بطاقات الامتحانات المتوقعة لكل مادة">
+      <div class="pred-empty">⏳ جارٍ تحميل مواد الصف الدراسي...</div>
+    </section>
+
+    <p class="pred-footnote no-print">
+      هل تريد تصفح بنك الاختبارات العادية والمراجعة الشاملة لهذا الصف؟
+      <a id="predFootRegularLink" href="./exams.html">فتح بنك الاختبارات العادية</a>
+      •
+      <a id="predFootReviewLink" href="./review.html">المراجعة الشاملة</a>
+    </p>
   </main>
 
+  <footer id="siteFooter" class="site-footer"></footer>
+  <nav class="mobile-bottom-nav" aria-label="التنقل السريع للهاتف">
+    <a class="mbn-item " href="./index.html" aria-current="page">
+      <span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M3 10.5 12 3l9 7.5"/><path d="M5 9.5V20a1 1 0 0 0 1 1h4v-6h4v6h4a1 1 0 0 0 1-1V9.5"/></svg></span>
+      <span>الرئيسية</span>
+    </a>
+    <a class="mbn-item" href="./exams.html">
+      <span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 2H6a2 2 0 0 0-2 2v16a2 2 0 0 0 2 2h12a2 2 0 0 0 2-2V8z"/><polyline points="14 2 14 8 20 8"/><line x1="8" y1="13" x2="16" y2="13"/><line x1="8" y1="17" x2="13" y2="17"/></svg></span>
+      <span>الاختبارات</span>
+    </a>
+    <a class="mbn-item" href="./review.html">
+      <span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M2 4h6a4 4 0 0 1 4 4v12a3 3 0 0 0-3-3H2z"/><path d="M22 4h-6a4 4 0 0 0-4 4v12a3 3 0 0 1 3-3h7z"/></svg></span>
+      <span>المراجعة</span>
+    </a>
+    <a class="mbn-item" href="./schedule.html">
+      <span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><rect x="3" y="4" width="18" height="17" rx="2"/><line x1="16" y1="2" x2="16" y2="6"/><line x1="8" y1="2" x2="8" y2="6"/><line x1="3" y1="10" x2="21" y2="10"/></svg></span>
+      <span>الجدول</span>
+    </a>
+    <a class="mbn-item" href="#suggestionsSection">
+      <span class="mbn-ico" aria-hidden="true"><svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M9 18h6"/><path d="M10 22h4"/><path d="M12 2a7 7 0 0 0-4 12.7c.7.5 1 1.2 1 2h6c0-.8.3-1.5 1-2A7 7 0 0 0 12 2z"/></svg></span>
+      <span>المقترحات</span>
+    </a>
+  </nav>
+
+  <script src="./assets/loading-screen.js"></script>
+  <script src="./assets/lazy-db-loader.js"></script>
+  <script defer src="./assets/exams-data.js"></script>
+  <script defer src="./assets/extra-data.js"></script>
+  <script defer src="./assets/app.js"></script>
+  <script defer src="./assets/modern-core.js"></script>
+  <script defer src="./assets/stats.js"></script>
   <script>
     (function () {
+      "use strict";
+
+      var GRADES = [
+        { key: "prim1", stage: "primary", short: "1 ابتدائي", label: "الصف الأول الابتدائي" },
+        { key: "prim2", stage: "primary", short: "2 ابتدائي", label: "الصف الثاني الابتدائي" },
+        { key: "prim3", stage: "primary", short: "3 ابتدائي", label: "الصف الثالث الابتدائي" },
+        { key: "prim4", stage: "primary", short: "4 ابتدائي", label: "الصف الرابع الابتدائي" },
+        { key: "prim5", stage: "primary", short: "5 ابتدائي", label: "الصف الخامس الابتدائي" },
+        { key: "prim6", stage: "primary", short: "6 ابتدائي", label: "الصف السادس الابتدائي" },
+        { key: "prep1", stage: "prep", short: "1 إعدادي", label: "الصف الأول الإعدادي" },
+        { key: "prep2", stage: "prep", short: "2 إعدادي", label: "الصف الثاني الإعدادي" },
+        { key: "prep3", stage: "prep", short: "3 إعدادي", label: "الصف الثالث الإعدادي" },
+        { key: "sec1", stage: "sec", short: "1 ثانوي", label: "الصف الأول الثانوي" },
+        { key: "sec2_sci", stage: "sec", short: "2 ثانوي علمي", label: "الثاني الثانوي علمي" },
+        { key: "sec2_art", stage: "sec", short: "2 ثانوي أدبي", label: "الثاني الثانوي أدبي" },
+        { key: "sec3_sci", stage: "sec", short: "3 ثانوي علمي", label: "الثالث الثانوي علمي" },
+        { key: "sec3_art", stage: "sec", short: "3 ثانوي أدبي", label: "الثالث الثانوي أدبي" }
+      ];
+      var VALID_KEYS = {};
+      GRADES.forEach(function (g) { VALID_KEYS[g.key] = g; });
+
+      var STORAGE_KEY = "azhar_selected_grade_v2";
+      var gradeCache = {};
+      var metaMap = {};
+      var activeStage = "all";
+      var activeGrade = "prim3";
+
+      var elAlert = document.getElementById("predAlert");
+      var elStageBar = document.getElementById("predStageBar");
+      var elPills = document.getElementById("predGradePills");
+      var elSelect = document.getElementById("predGradeSelect");
+      var elSearch = document.getElementById("predSearchInput");
+      var elGrid = document.getElementById("predSubjectsGrid");
+      var elNote = document.getElementById("predGradeNote");
+      var elResBadge = document.getElementById("predResultBadge");
+      var elKpiGrade = document.getElementById("kpiGradeName");
+      var elKpiSubs = document.getElementById("kpiSubjectCount");
+      var elKpiQs = document.getElementById("kpiQuestionCount");
+      var elKpiStatus = document.getElementById("kpiStatus");
+      var elBankLink = document.getElementById("predBankLink");
+      var elFootReg = document.getElementById("predFootRegularLink");
+      var elFootRev = document.getElementById("predFootReviewLink");
+
       function esc(v) {
         return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
           return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
         });
       }
-      function num(n) { return Number(n).toLocaleString("en-US"); }
 
-      var htmlEl = document.documentElement;
-      try {
-        var savedTheme = localStorage.getItem("theme") || localStorage.getItem("azhar_theme");
-        if (savedTheme === "dark") htmlEl.setAttribute("data-theme", "dark");
-      } catch (e) {}
-
-      var themeBtn = document.getElementById("predThemeBtn");
-      function syncThemeLabel() {
-        themeBtn.textContent = htmlEl.getAttribute("data-theme") === "dark" ? "الوضع النهاري" : "الوضع الليلي";
+      function num(n) {
+        return Number(n || 0).toLocaleString("en-US");
       }
-      syncThemeLabel();
-      themeBtn.addEventListener("click", function () {
-        var next = htmlEl.getAttribute("data-theme") === "dark" ? "light" : "dark";
-        if (next === "dark") htmlEl.setAttribute("data-theme", "dark");
-        else htmlEl.removeAttribute("data-theme");
-        try { localStorage.setItem("theme", next); } catch (e) {}
-        syncThemeLabel();
-      });
-      document.getElementById("predPrintBtn").addEventListener("click", function () { window.print(); });
 
-      var alertEl = document.getElementById("predAlert");
-      var selEl = document.getElementById("predGradeSelect");
-      var metaEl = document.getElementById("predMeta");
-      var listEl = document.getElementById("predQuestions");
-      var scoreEl = document.getElementById("predScore");
-      var resetBtn = document.getElementById("predResetBtn");
+      function normAr(s) {
+        return String(s || "")
+          .replace(/[\u064B-\u065F\u0670\u0640]/g, "")
+          .replace(/[أإآٱ]/g, "ا")
+          .replace(/ى/g, "ي")
+          .replace(/ة/g, "ه")
+          .replace(/ؤ/g, "و")
+          .replace(/ئ/g, "ي")
+          .toLowerCase()
+          .trim();
+      }
 
-      var grades = [];
-      var answers = {};
-      var letters = ["أ", "ب", "ج", "د"];
-
-      function renderGrade(key) {
-        var g = grades.find(function (x) { return x.key === key; }) || grades[0];
-        if (!g) return;
-        answers = {};
+      function getInitialGrade() {
         try {
-          var u = new URL(location.href);
-          u.searchParams.set("grade", g.key);
-          history.replaceState(null, "", u.pathname + u.search);
+          var qp = new URLSearchParams(window.location.search).get("grade");
+          if (qp && VALID_KEYS[qp]) return qp;
         } catch (e) {}
+        try {
+          var sv = localStorage.getItem(STORAGE_KEY);
+          if (sv && VALID_KEYS[sv]) return sv;
+        } catch (e) {}
+        return "prim3";
+      }
 
-        var bankLink = "./exams.html?grade=" + encodeURIComponent(g.key);
-        metaEl.innerHTML =
-          '<div style="display:flex;flex-wrap:wrap;gap:0.5rem;align-items:center;justify-content:space-between;">' +
-            '<div><span class="pred-badge">' + esc(g.stageTitle) + '</span>' +
-            '<span class="pred-badge">' + esc(g.statusBadge) + '</span>' +
-            '<h2 style="margin:0.45rem 0 0.25rem;font-size:1.25rem;">' + esc(g.label) + '</h2></div>' +
-            '<a class="btn btn-primary btn-sm no-print" href="' + esc(bankLink) + '">فتح بنك الصف الكامل</a>' +
-          '</div>' +
-          '<p style="margin:0.45rem 0 0.25rem;"><strong>المواعيد:</strong> ' + esc(g.schedule) + '</p>' +
-          '<p style="margin:0;color:var(--text-muted,#475569);">' + esc(g.note) + '</p>';
+      function syncGradeControls() {
+        var filtered = activeStage === "all"
+          ? GRADES
+          : GRADES.filter(function (g) { return g.stage === activeStage; });
 
-        if (!g.mcqs.length) {
-          scoreEl.textContent = "";
-          listEl.innerHTML = '<div class="pred-card"><p style="margin:0;font-weight:700;">لا تُعرض امتحانات تحريرية متوقعة لهذا الصف وفق ضوابط قطاع المعاهد الأزهرية 2026/2027.</p></div>';
+        if (elSelect) {
+          elSelect.innerHTML = GRADES.map(function (g) {
+            return '<option value="' + esc(g.key) + '"' + (g.key === activeGrade ? ' selected' : '') + '>' + esc(g.label) + '</option>';
+          }).join("");
+        }
+
+        if (elPills) {
+          elPills.innerHTML = filtered.map(function (g) {
+            var cls = "pred-pill" + (g.key === activeGrade ? " active" : "");
+            return '<button type="button" class="' + cls + '" data-grade="' + esc(g.key) + '">' + esc(g.short) + '</button>';
+          }).join("");
+        }
+
+        if (elStageBar) {
+          elStageBar.querySelectorAll("[data-stage]").forEach(function (b) {
+            b.classList.toggle("active", b.getAttribute("data-stage") === activeStage);
+          });
+        }
+
+        var gParam = "?grade=" + encodeURIComponent(activeGrade);
+        if (elBankLink) elBankLink.href = "./exams.html" + gParam;
+        if (elFootReg) elFootReg.href = "./exams.html" + gParam;
+        if (elFootRev) elFootRev.href = "./review.html" + gParam;
+      }
+
+      function updateUrlAndStorage(gk) {
+        try { localStorage.setItem(STORAGE_KEY, gk); } catch (e) {}
+        try {
+          var u = new URL(window.location.href);
+          u.searchParams.set("grade", gk);
+          window.history.replaceState({}, "", u.pathname + u.search + u.hash);
+        } catch (e) {}
+      }
+
+      function loadMeta() {
+        return fetch("./database/expected-exams-2027.json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d) return;
+            if (elAlert && d.alertBanner) {
+              elAlert.innerHTML = "<strong>" + esc(d.alertBanner.title) + ":</strong> " + esc(d.alertBanner.message);
+            }
+            if (Array.isArray(d.grades)) {
+              d.grades.forEach(function (g) {
+                if (g && g.key) metaMap[g.key] = g;
+              });
+            }
+            renderCurrentGrade(false);
+          })
+          .catch(function () {
+            if (elAlert) {
+              elAlert.textContent = "تنبيه: النماذج المعروضة تدريبية مبنية على مواصفات قطاع المعاهد الأزهرية 2026/2027 وليست اختبارات رسمية.";
+            }
+          });
+      }
+
+      function fetchGradeData(gk) {
+        if (gradeCache[gk]) return Promise.resolve(gradeCache[gk]);
+        return fetch("./database/grades/" + encodeURIComponent(gk) + ".json")
+          .then(function (r) {
+            if (!r.ok) throw new Error("HTTP " + r.status);
+            return r.json();
+          })
+          .then(function (d) {
+            gradeCache[gk] = d;
+            return d;
+          });
+      }
+
+      function renderCards(gk, data) {
+        var gInfo = VALID_KEYS[gk] || { label: gk, short: gk };
+        var gMeta = metaMap[gk] || null;
+        var isLowerPrim = gk === "prim1" || gk === "prim2";
+        var subs = Array.isArray(data && data.subjects) ? data.subjects.slice() : [];
+        var qs = Array.isArray(data && data.questions) ? data.questions : [];
+
+        // منع مادة الأحياء في الثاني الثانوي العلمي مع الحفاظ على التاريخ
+        if (gk === "sec2_sci") {
+          subs = subs.filter(function (s) {
+            var nm = normAr(s["اسم_المادة"] || s.name || "");
+            return !(nm.indexOf("احياء") !== -1 && nm.indexOf("تاريخ") === -1);
+          });
+        }
+
+        var countBySub = {};
+        var typesBySub = {};
+        qs.forEach(function (q) {
+          var sid = q["المادة_id"] || q.subjectId || "";
+          if (!sid) return;
+          countBySub[sid] = (countBySub[sid] || 0) + 1;
+          var tp = q["نوع_السؤال"] || q.type || "";
+          if (tp) {
+            if (!typesBySub[sid]) typesBySub[sid] = {};
+            typesBySub[sid][tp] = (typesBySub[sid][tp] || 0) + 1;
+          }
+        });
+
+        var totalGradeQs = subs.reduce(function (acc, s) { return acc + (countBySub[s.id] || 0); }, 0);
+        if (elKpiGrade) elKpiGrade.textContent = gInfo.short;
+        if (elKpiSubs) elKpiSubs.textContent = num(subs.length);
+        if (elKpiQs) elKpiQs.textContent = num(totalGradeQs);
+        if (elKpiStatus) elKpiStatus.textContent = (gMeta && gMeta.statusBadge) ? gMeta.statusBadge : (isLowerPrim ? "تقييم داخل المعهد" : "متاح للتدريب");
+
+        if (elNote) {
+          if (isLowerPrim) {
+            elNote.hidden = false;
+            elNote.className = "pred-grade-note is-eval";
+            elNote.textContent = "ملاحظة رسمية 2026/2027: الصفان الأول والثاني الابتدائي تقييم داخل المعهد فقط ولا تُعقد لهما امتحانات تحريرية؛ البطاقات أدناه مخصّصة للتدريب التفاعلي الاختياري لكل مادة.";
+          } else if (gk === "sec2_sci") {
+            elNote.hidden = false;
+            elNote.className = "pred-grade-note";
+            elNote.textContent = "تحديث 2026/2027: تم إدراج مادة التاريخ للقسم العلمي (دون مادة الأحياء). اختر أي مادة لبدء امتحان متوقع منفصل داخل المشغّل الموحّد.";
+          } else if (gMeta && gMeta.examNote) {
+            elNote.hidden = false;
+            elNote.className = "pred-grade-note";
+            elNote.textContent = gMeta.examNote;
+          } else {
+            elNote.hidden = true;
+          }
+        }
+
+        var query = normAr(elSearch ? elSearch.value : "");
+        var shown = subs.filter(function (s) {
+          if (!query) return true;
+          var blob = normAr((s["اسم_المادة"] || s.name || "") + " " + (s["النوع"] || "") + " " + (s.id || ""));
+          return blob.indexOf(query) !== -1;
+        });
+
+        if (elResBadge) {
+          elResBadge.textContent = num(shown.length) + " مادة من " + num(subs.length);
+        }
+
+        if (!shown.length) {
+          elGrid.innerHTML = '<div class="pred-empty">لا توجد مواد مطابقة لعبارة البحث الحالية. جرّب مسح حقل البحث.</div>';
           return;
         }
 
-        function updateScore() {
-          var done = Object.keys(answers).length;
-          var ok = Object.keys(answers).filter(function (k) { return answers[k] === g.mcqs[Number(k)].answerIndex; }).length;
-          scoreEl.textContent = "النتيجة: " + num(ok) + " / " + num(done) + " (الإجمالي " + num(g.mcqs.length) + ")";
-        }
-
-        var html = '<h3 style="margin:0.75rem 0;">أولاً: الاختيار من متعدد (' + num(g.mcqs.length) + ' سؤالاً — تصحيح فوري)</h3>';
-        html += g.mcqs.map(function (q, qi) {
-          var opts = q.options.map(function (opt, oi) {
-            return '<button type="button" class="pred-opt" data-q="' + qi + '" data-o="' + oi + '">' +
-              '<span class="pred-badge" style="margin:0;">' + esc(letters[oi] || num(oi + 1)) + '</span>' +
-              '<span>' + esc(opt) + '</span></button>';
+        elGrid.innerHTML = shown.map(function (s) {
+          var sid = s.id || "";
+          var sName = s["اسم_المادة"] || s.name || sid;
+          var sType = s["النوع"] || s.track || "مقررة";
+          var sStage = s["المرحلة"] || "";
+          var qCount = countBySub[sid] || 0;
+          var tMap = typesBySub[sid] || {};
+          var typeChips = Object.keys(tMap).slice(0, 4).map(function (tp) {
+            return '<span class="pred-type-chip">' + esc(tp) + ": " + num(tMap[tp]) + '</span>';
           }).join("");
-          return '<article class="pred-card" data-card="' + qi + '">' +
-            '<div style="margin-bottom:0.4rem;"><span class="pred-badge">' + esc(q.subject) + '</span></div>' +
-            '<div style="font-weight:800;line-height:1.7;">' + num(qi + 1) + '. ' + esc(q.q) + '</div>' +
-            '<div class="pred-opts">' + opts + '</div>' +
-            '</article>';
+
+          var examUrl = "./exams/runner.html?exam=" + encodeURIComponent(sid) + "&grade=" + encodeURIComponent(gk) + "&mode=exam&expected=1";
+          var trainUrl = "./exams/runner.html?exam=" + encodeURIComponent(sid) + "&grade=" + encodeURIComponent(gk) + "&mode=training&expected=1";
+          var examLabel = isLowerPrim ? "محاكاة اختيارية" : "امتحان متوقع بمؤقت";
+          var trainLabel = isLowerPrim ? "تدريب تفاعلي" : "تدريب بالتعليل";
+
+          return (
+            '<article class="pred-card">' +
+              '<div>' +
+                '<div class="pred-card__badges">' +
+                  '<span class="pred-badge pred-badge--exp">متوقع 2026/2027</span>' +
+                  '<span class="pred-badge">' + esc(sType) + '</span>' +
+                  (sStage ? '<span class="pred-badge">' + esc(sStage) + '</span>' : '') +
+                '</div>' +
+                '<h2 class="pred-card__title">' + esc(sName) + '</h2>' +
+                '<p class="pred-card__sub">' + esc(gInfo.label) + ' • ' + num(qCount) + ' سؤال متاح</p>' +
+                (typeChips ? '<div class="pred-type-chips">' + typeChips + '</div>' : '') +
+              '</div>' +
+              '<div class="pred-card__actions">' +
+                '<a class="btn btn-primary btn-sm" href="' + esc(examUrl) + '">' + esc(examLabel) + '</a>' +
+                '<a class="btn btn-outline btn-sm" href="' + esc(trainUrl) + '">' + esc(trainLabel) + '</a>' +
+              '</div>' +
+            '</article>'
+          );
         }).join("");
-
-        if (g.shortQuestions && g.shortQuestions.length) {
-          html += '<h3 style="margin:1.1rem 0 0.6rem;">ثانياً: أسئلة قصيرة ومسائل متوقعة</h3>';
-          html += g.shortQuestions.map(function (sq, si) {
-            return '<article class="pred-card">' +
-              '<div style="margin-bottom:0.4rem;"><span class="pred-badge">' + esc(sq.subject) + '</span></div>' +
-              '<div style="font-weight:800;line-height:1.7;">' + num(si + 1) + '. ' + esc(sq.q) + '</div>' +
-              '<button type="button" class="btn btn-outline btn-sm no-print" data-hint="' + si + '" style="margin-top:0.65rem;">إظهار مفتاح الحل</button>' +
-              '<div class="pred-hint" id="predHint-' + si + '" hidden><strong>مفتاح الحل:</strong> ' + esc(sq.hint) + '</div>' +
-              '</article>';
-          }).join("");
-        }
-
-        listEl.innerHTML = html;
-        updateScore();
-
-        listEl.onclick = function (ev) {
-          var optBtn = ev.target.closest(".pred-opt");
-          if (optBtn) {
-            var qi = Number(optBtn.getAttribute("data-q"));
-            var oi = Number(optBtn.getAttribute("data-o"));
-            answers[qi] = oi;
-            var card = listEl.querySelector('[data-card="' + qi + '"]');
-            if (!card) return;
-            var correctIdx = g.mcqs[qi].answerIndex;
-            Array.prototype.forEach.call(card.querySelectorAll(".pred-opt"), function (b, bi) {
-              b.classList.remove("is-correct", "is-wrong");
-              if (bi === correctIdx) b.classList.add("is-correct");
-              else if (bi === oi) b.classList.add("is-wrong");
-            });
-            updateScore();
-            return;
-          }
-          var hintBtn = ev.target.closest("[data-hint]");
-          if (hintBtn) {
-            var si = hintBtn.getAttribute("data-hint");
-            var box = document.getElementById("predHint-" + si);
-            if (box) {
-              box.hidden = !box.hidden;
-              hintBtn.textContent = box.hidden ? "إظهار مفتاح الحل" : "إخفاء مفتاح الحل";
-            }
-          }
-        };
       }
 
-      fetch("./database/expected-exams-2027.json")
-        .then(function (r) { if (!r.ok) throw new Error("HTTP " + r.status); return r.json(); })
-        .then(function (d) {
-          grades = d.grades || [];
-          alertEl.innerHTML = '<strong>' + esc(d.alertBanner.title) + ':</strong> ' + esc(d.alertBanner.message);
-          selEl.innerHTML = grades.map(function (g) {
-            return '<option value="' + esc(g.key) + '">' + esc(g.label) + ' — ' + esc(g.statusBadge) + '</option>';
-          }).join("");
+      function renderCurrentGrade(shouldFetch) {
+        if (gradeCache[activeGrade]) {
+          renderCards(activeGrade, gradeCache[activeGrade]);
+          return;
+        }
+        if (shouldFetch === false) return;
+        elGrid.innerHTML = '<div class="pred-empty">⏳ جارٍ تحميل مواد ' + esc((VALID_KEYS[activeGrade] || {}).label || activeGrade) + '...</div>';
+        fetchGradeData(activeGrade)
+          .then(function (data) { renderCards(activeGrade, data); })
+          .catch(function () {
+            elGrid.innerHTML =
+              '<div class="pred-empty">' +
+                '<p style="margin:0 0 0.7rem;">تعذر تحميل ملف بيانات هذا الصف حالياً. تأكد من الاتصال ثم أعد المحاولة.</p>' +
+                '<button type="button" class="btn btn-primary btn-sm" id="predRetryBtn">إعادة المحاولة</button>' +
+              '</div>';
+            var rb = document.getElementById("predRetryBtn");
+            if (rb) rb.addEventListener("click", function () { renderCurrentGrade(true); });
+          });
+      }
 
-          var req = null;
-          try { req = new URLSearchParams(location.search).get("grade") || localStorage.getItem("azhar_selected_grade_v2"); } catch (e) {}
-          var startKey = grades.some(function (g) { return g.key === req; }) ? req : "prim3";
-          selEl.value = startKey;
-          renderGrade(startKey);
-          selEl.addEventListener("change", function () { renderGrade(selEl.value); });
-          resetBtn.addEventListener("click", function () { renderGrade(selEl.value); });
-        })
-        .catch(function () {
-          alertEl.textContent = "تعذر تحميل ملف الامتحانات المتوقعة. تأكد من الاتصال بالإنترنت أو حدّث الصفحة.";
+      function selectGrade(gk) {
+        if (!VALID_KEYS[gk]) return;
+        activeGrade = gk;
+        if (activeStage !== "all" && VALID_KEYS[gk].stage !== activeStage) {
+          activeStage = "all";
+        }
+        updateUrlAndStorage(gk);
+        syncGradeControls();
+        renderCurrentGrade(true);
+      }
+
+      if (elStageBar) {
+        elStageBar.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-stage]");
+          if (!btn) return;
+          activeStage = btn.getAttribute("data-stage") || "all";
+          if (activeStage !== "all" && VALID_KEYS[activeGrade].stage !== activeStage) {
+            var first = GRADES.find(function (g) { return g.stage === activeStage; });
+            if (first) activeGrade = first.key;
+            updateUrlAndStorage(activeGrade);
+          }
+          syncGradeControls();
+          renderCurrentGrade(true);
         });
+      }
+
+      if (elPills) {
+        elPills.addEventListener("click", function (ev) {
+          var btn = ev.target.closest("[data-grade]");
+          if (!btn) return;
+          selectGrade(btn.getAttribute("data-grade"));
+        });
+      }
+
+      if (elSelect) {
+        elSelect.addEventListener("change", function () { selectGrade(elSelect.value); });
+      }
+
+      if (elSearch) {
+        elSearch.addEventListener("input", function () {
+          if (gradeCache[activeGrade]) renderCards(activeGrade, gradeCache[activeGrade]);
+        });
+      }
+
+      activeGrade = getInitialGrade();
+      syncGradeControls();
+      renderCurrentGrade(true);
+      loadMeta();
     })();
   </script>
 </body>

@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-db-fd5b1be4f969-pred-1798441092";
+const CACHE_NAME = "azhar-exams-pwa-2027-db-fd5b1be4f969-pred-1798441937";
 const CORE_ASSETS = [
   "./database/expected-exams-2027.json",
   "./predicted-exams.html",
@@ -47,7 +47,8 @@ const CORE_ASSETS = [
   "./assets/stats.js",
   "./assets/suggestions.js",
   "./assets/icon-192.png",
-  "./assets/icon-512.png"
+  "./assets/icon-512.png",
+  "./assets/expected-runner.js",
 ];
 
 async function toCleanCacheResponse(res) {
