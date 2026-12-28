@@ -116964,19 +116964,19 @@
       "id": "QST-S2S-PHY-EN-003",
       "المادة_id": "SUB-S2S-PHY-EN",
       "الدرس_id": "LES-S2S-PHY-EN-01",
-      "نص_السؤال": "Total internal reflection occurs when light travels from an optically denser medium to a less dense medium at an angle greater than the critical angle.",
+      "نص_السؤال": "Total internal reflection occurs when light travels from an optically less dense medium to a denser medium.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Physics (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Two conditions for TIR."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Total internal reflection occurs when light travels from an optically denser medium to a less dense medium at an angle greater than the critical angle."
     },
     {
       "id": "QST-S2S-PHY-EN-004",
@@ -117002,19 +117002,19 @@
       "id": "QST-S2S-PHY-EN-005",
       "المادة_id": "SUB-S2S-PHY-EN",
       "الدرس_id": "LES-S2S-PHY-EN-01",
-      "نص_السؤال": "If the critical angle of glass with respect to air is 42°, then sin 42° = 1 / n_glass.",
+      "نص_السؤال": "If the critical angle of glass with respect to air is 42°, then sin 42° = n_glass.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Physics (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "sin φ_c = 1/n."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ If the critical angle of glass with respect to air is 42°, then sin 42° = 1 / n_glass."
     },
     {
       "id": "QST-S2S-PHY-EN-006",
@@ -117080,19 +117080,19 @@
       "id": "QST-S2S-PHY-EN-009",
       "المادة_id": "SUB-S2S-PHY-EN",
       "الدرس_id": "LES-S2S-PHY-EN-02",
-      "نص_السؤال": "In a thin prism, the angle of deviation α₀ = A(n - 1).",
+      "نص_السؤال": "In a thin prism, the angle of deviation α₀ is independent of the refractive index of the prism.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Physics (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Thin prism formula."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ In a thin prism, the angle of deviation α₀ = A(n - 1), so it depends on the refractive index."
     },
     {
       "id": "QST-S2S-PHY-EN-010",
@@ -118026,37 +118026,37 @@
       "id": "QST-S2S-CHM-EN-004",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "Hund's rule states that electrons pair up in orbitals of the same sublevel only after each orbital is singly occupied.",
+      "نص_السؤال": "Hund's rule states that electrons pair up in orbitals of the same sublevel before each orbital is singly occupied.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Hund's rule of maximum multiplicity."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Hund's rule states that electrons singly occupy orbitals of the same sublevel first, then pair up."
     },
     {
       "id": "QST-S2S-CHM-EN-005",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "Pauli's Exclusion Principle states that no two electrons in the same atom can have the same four quantum numbers.",
+      "نص_السؤال": "Pauli's Exclusion Principle states that two electrons in the same atom can have the same four quantum numbers.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Pauli exclusion principle."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Pauli's Exclusion Principle states that no two electrons in the same atom can have the same four quantum numbers."
     },
     {
       "id": "QST-S2S-CHM-EN-006",
@@ -118082,19 +118082,19 @@
       "id": "QST-S2S-CHM-EN-007",
       "المادة_id": "SUB-S2S-CHM-EN",
       "الدرس_id": "LES-S2S-CHM-EN-01",
-      "نص_السؤال": "The ground-state configuration of Copper (₂₉Cu) is [Ar] 4s¹ 3d¹⁰.",
+      "نص_السؤال": "The ground-state configuration of Copper (₂₉Cu) is [Ar] 4s² 3d⁹.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Fully-filled 3d¹⁰ stability."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ The ground-state configuration of Copper (₂₉Cu) is [Ar] 4s¹ 3d¹⁰ due to stability."
     },
     {
       "id": "QST-S2S-CHM-EN-008",
@@ -120255,37 +120255,37 @@
       "id": "QST-S3S-CHM-EN-004",
       "المادة_id": "SUB-S3S-CHM-EN",
       "الدرس_id": "LES-S3S-CHM-EN-01",
-      "نص_السؤال": "Zinc (₃₀Zn) is NOT considered a true transition element because its 3d sublevel is completely filled in both atomic and +2 oxidation states.",
+      "نص_السؤال": "Zinc (₃₀Zn) is considered a true transition element because its 3d sublevel is completely filled.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "d¹⁰ in Zn and Zn²⁺."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Zinc (₃₀Zn) is NOT considered a true transition element because its 3d sublevel is completely filled in both atomic and +2 oxidation states."
     },
     {
       "id": "QST-S3S-CHM-EN-005",
       "المادة_id": "SUB-S3S-CHM-EN",
       "الدرس_id": "LES-S3S-CHM-EN-01",
-      "نص_السؤال": "Magnetic moment of a transition ion increases with the number of unpaired electrons in the d-orbitals.",
+      "نص_السؤال": "Magnetic moment of a transition ion decreases with the number of unpaired electrons in the d-orbitals.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Paramagnetism."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Magnetic moment of a transition ion increases with the number of unpaired electrons in the d-orbitals."
     },
     {
       "id": "QST-S3S-CHM-EN-006",
@@ -120331,19 +120331,19 @@
       "id": "QST-S3S-CHM-EN-008",
       "المادة_id": "SUB-S3S-CHM-EN",
       "الدرس_id": "LES-S3S-CHM-EN-02",
-      "نص_السؤال": "A catalyst speeds up both forward and backward reactions equally without changing K_c.",
+      "نص_السؤال": "A catalyst changes the equilibrium constant Kc of a reversible reaction.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Chemistry (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Catalyst lowers activation energy."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ A catalyst speeds up both forward and backward reactions equally without changing Kc."
     },
     {
       "id": "QST-S3S-CHM-EN-009",
@@ -125428,55 +125428,55 @@
       "id": "QST-M1-ICT-015",
       "المادة_id": "SUB-M1-ICT",
       "الدرس_id": "LES-M1-ICT-01",
-      "نص_السؤال": "تتكون البيانات في الحاسوب من بتات (0 و 1) حيث البايت يساوي 8 بت.",
+      "نص_السؤال": "تتكون البيانات في الحاسوب من أرقام عشرية (0-9) فقط.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "مقرر تكنولوجيا المعلومات – الأول الإعدادي 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "وحدة البيانات"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ تتكون البيانات في الحاسوب من بتات ثنائية (0 و 1) حيث البايت يساوي 8 بت."
     },
     {
       "id": "QST-M1-ICT-016",
       "المادة_id": "SUB-M1-ICT",
       "الدرس_id": "LES-M1-ICT-01",
-      "نص_السؤال": "يستطيع إنترنت الأشياء ربط الأجهزة المنزلية للتحكم بها عن بُعد.",
+      "نص_السؤال": "لا يستطيع إنترنت الأشياء (IoT) ربط الأجهزة المنزلية للتحكم بها عن بُعد.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "مقرر تكنولوجيا المعلومات – الأول الإعدادي 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "صواب؛ العبارة مطابقة للمقرر المعتمد في SUB-M1-ICT."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ يستطيع إنترنت الأشياء ربط الأجهزة المنزلية للتحكم بها عن بُعد."
     },
     {
       "id": "QST-M1-ICT-017",
       "المادة_id": "SUB-M1-ICT",
       "الدرس_id": "LES-M1-ICT-01",
-      "نص_السؤال": "الذكاء الاصطناعي التوليدي يستطيع إنتاج نصوص وصور بناءً على تدريب مسبق.",
+      "نص_السؤال": "الذكاء الاصطناعي التوليدي لا يستطيع إنتاج نصوص أو صور بناءً على تدريب مسبق.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "مقرر تكنولوجيا المعلومات – الأول الإعدادي 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "AI التوليدي"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ الذكاء الاصطناعي التوليدي يستطيع إنتاج نصوص وصور بناءً على تدريب مسبق."
     },
     {
       "id": "QST-M1-ICT-018",
