@@ -2235,8 +2235,18 @@ article:has(#statVisitorsHome) { display: none !important; }
   main > .card:first-child, main > section:first-child { margin-top: 0 !important; }
 }
 
-/* ux-fix-1: تصحيحات بقياس حقيقي عند 360px */
+/* ux-spec: حشو المحتوى وهامش البطاقة الأولى بخصوصية أعلى من القواعد المتعارضة */
 @media (max-width: 900px) {
+  html body main.container,
+  html body main {
+    padding-top: 0.5rem !important;
+  }
+  html body main.container > .card:first-child,
+  html body main.container > section:first-child,
+  html body main > .card:first-child,
+  html body main > section:first-child {
+    margin-top: 0 !important;
+  }
   html body #siteHeader .header-tools,
   html body #siteHeader .mobile-nav-toggle {
     width: 96px !important;
@@ -2249,21 +2259,4 @@ article:has(#statVisitorsHome) { display: none !important; }
     justify-content: center !important;
     gap: 0.3rem !important;
   }
-  html body #siteHeader .brand-box,
-  html body #siteHeader .brand-box > span:last-child {
-    font-size: 0.9rem !important;
-  }
-  html body main,
-  html body main.container {
-    padding-top: 0.5rem !important;
-  }
-  html body main > *:first-child {
-    margin-top: 0 !important;
-  }
-}
-
-/* ux-fix-2: المسافة أسفل الشريط مباشرة */
-@media (max-width: 900px) {
-  html body #siteHeader + * { margin-top: 0 !important; padding-top: 0.5rem !important; }
-  html body #siteHeader + * > :first-child { margin-top: 0 !important; }
 }
