@@ -82107,36 +82107,36 @@
       "id": "QST-P4-ENG-004",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-01",
-      "نص_السؤال": "The digestive system helps us digest the food we eat.",
+      "نص_السؤال": "The digestive system pumps blood around the body.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Body systems",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; pumping blood is the work of the circulatory system (heart), not the digestive system.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
       "id": "QST-P4-ENG-005",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-01",
-      "نص_السؤال": "We breathe in oxygen through our lungs in the respiratory system.",
+      "نص_السؤال": "We breathe in carbon dioxide through our lungs in the respiratory system.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Respiratory system",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; we breathe in oxygen, and exhale carbon dioxide.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
@@ -82203,18 +82203,18 @@
       "id": "QST-P4-ENG-009",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-01",
-      "نص_السؤال": "Camels can live without water for a long time.",
+      "نص_السؤال": "Camels need to drink water every hour to survive.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Desert adaptation",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; camels can survive without water for long periods.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
@@ -82341,18 +82341,18 @@
       "id": "QST-P4-ENG-016",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-02",
-      "نص_السؤال": "Plants need sunlight, water, and air to grow.",
+      "نص_السؤال": "Plants can grow in total darkness without any water.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Plant needs",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; plants need sunlight, water, and air to grow.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
@@ -82479,36 +82479,36 @@
       "id": "QST-P4-ENG-023",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-01",
-      "نص_السؤال": "The prefix 're-' means 'again', so 'repaint' means to paint again.",
+      "نص_السؤال": "The prefix 're-' means 'before', so 'repaint' means to paint before.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Prefix re-",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; 're-' means 'again'; 'repaint' = paint again.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
       "id": "QST-P4-ENG-024",
       "المادة_id": "SUB-P4-ENG",
       "الدرس_id": "LES-P4-ENG-01",
-      "نص_السؤال": "The word 'remake' means to make something again.",
+      "نص_السؤال": "The word 'remake' means to destroy something completely.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Prefix re-",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; 'remake' means to make something again.",
       "المصدر": "English for Al-Azhar – Primary Four 2026/2027"
     },
     {
@@ -91400,17 +91400,17 @@
       "id": "QST-P5-SCI-011",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-01",
-      "نص_السؤال": "يؤدي ابيضاض الشعاب المرجانية إلى هلاك الكائنات البحرية التي تعتمد عليها.",
+      "نص_السؤال": "الماء يتكون من ذرتي هيدروجين وذرة أكسجين (H₂O).",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "تغيرات النظام البيئي",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -91510,17 +91510,17 @@
       "id": "QST-P5-SCI-017",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-02",
-      "نص_السؤال": "المادة السائلة تأخذ شكل الإناء الموضوعة فيه ولها حجم ثابت.",
+      "نص_السؤال": "الاحتكاك قوة تنشأ بين سطحين متلامسين وتعاكس اتجاه الحركة.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "خصائص السائل",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -91673,17 +91673,17 @@
       "id": "QST-P5-SCI-026",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-02",
-      "نص_السؤال": "سلطة الخضراوات والهواء الجوي من أمثلة المخاليط.",
+      "نص_السؤال": "الصوت لا ينتقل في الفراغ، بل يحتاج إلى وسط مادي مثل الهواء أو الماء أو المواد الصلبة.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "المخاليط",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -91727,17 +91727,17 @@
       "id": "QST-P5-SCI-029",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-02",
-      "نص_السؤال": "يُستخدم المغناطيس لفصل برادة الحديد المخلوطة بالرمل.",
+      "نص_السؤال": "الكواكب لا تشع ضوءها الخاص، بل تعكس ضوء النجوم.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "الجذب المغناطيسي",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -91781,17 +91781,17 @@
       "id": "QST-P5-SCI-032",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-02",
-      "نص_السؤال": "تُعرف خاصية انجذاب المادة للمغناطيس أو عدمه بـ «المغناطيسية».",
+      "نص_السؤال": "الشمس هي أقرب نجم إلى الأرض وتبعد عنها حوالي 150 مليون كيلومتر.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "خصائص المادة",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -91835,17 +91835,17 @@
       "id": "QST-P5-SCI-035",
       "المادة_id": "SUB-P5-SCI",
       "الدرس_id": "LES-P5-SCI-01",
-      "نص_السؤال": "تغزو الجسيمات البلاستيكية الدقيقة المحيطات وتهدد الأسماك والطيور البحرية.",
+      "نص_السؤال": "القمر يدور حول الأرض في مدار شبه دائري.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "التلوث البلاستيكي",
       "المصدر": "مقرر العلوم – الخامس الابتدائي الأزهري 2026/2027"
     },
@@ -105432,19 +105432,19 @@
       "id": "QST-P4-SCI-EN-003",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-01",
-      "نص_السؤال": "Penguin feet stay warm on ice because warm blood vessels wrap around cold blood vessels.",
+      "نص_السؤال": "Penguin feet freeze instantly on ice because they have no blood circulation.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Counter-current heat exchange."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; counter-current heat exchange (warm vessels wrapping cold ones) prevents freezing."
     },
     {
       "id": "QST-P4-SCI-EN-004",
@@ -105470,37 +105470,37 @@
       "id": "QST-P4-SCI-EN-005",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-01",
-      "نص_السؤال": "A structural adaptation involves a change in an organism's body part.",
+      "نص_السؤال": "A structural adaptation is when an animal changes its behavior to survive.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Structural = physical body feature."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; that is a behavioral adaptation; structural is about body parts."
     },
     {
       "id": "QST-P4-SCI-EN-006",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-01",
-      "نص_السؤال": "Bird migration in winter is a behavioral adaptation.",
+      "نص_السؤال": "Bird migration is a structural adaptation because birds have wings.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Migration is an action/behavior."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; migration is a behavioral adaptation."
     },
     {
       "id": "QST-P4-SCI-EN-007",
@@ -105606,19 +105606,19 @@
       "id": "QST-P4-SCI-EN-012",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-01",
-      "نص_السؤال": "Amphibians like frogs can breathe through both their lungs and moist skin.",
+      "نص_السؤال": "Frogs can only breathe underwater using gills throughout their lives.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Dual breathing adaptation."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; amphibians breathe with lungs and moist skin on land too."
     },
     {
       "id": "QST-P4-SCI-EN-013",
@@ -105722,19 +105722,19 @@
       "id": "QST-P4-SCI-EN-018",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-02",
-      "نص_السؤال": "Transparent materials like clear glass allow light to pass through.",
+      "نص_السؤال": "Transparent materials like clear glass completely block all light.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Light passes clearly through transparent objects."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; transparent materials allow light to pass through."
     },
     {
       "id": "QST-P4-SCI-EN-019",
@@ -105760,19 +105760,19 @@
       "id": "QST-P4-SCI-EN-020",
       "المادة_id": "SUB-P4-SCI-EN",
       "الدرس_id": "LES-P4-SCI-EN-02",
-      "نص_السؤال": "Gravity is a pulling force that pulls objects toward Earth's center.",
+      "نص_السؤال": "Gravity is a pushing force that moves objects away from Earth.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Gravity pulls downward."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; gravity is a pulling force toward Earth's center."
     },
     {
       "id": "QST-P4-SCI-EN-021",
@@ -112441,19 +112441,19 @@
       "id": "QST-M3-SCI-EN-003",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-01",
-      "نص_السؤال": "Displacement is a vector quantity defined by both magnitude and direction.",
+      "نص_السؤال": "Displacement is a scalar quantity defined by magnitude only.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Definition of vector."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; displacement is a vector (magnitude AND direction)."
     },
     {
       "id": "QST-M3-SCI-EN-004",
@@ -112539,19 +112539,19 @@
       "id": "QST-M3-SCI-EN-008",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-02",
-      "نص_السؤال": "The image formed by a plane mirror is always virtual, upright, and equal in size.",
+      "نص_السؤال": "Plane mirrors always produce real, inverted, magnified images.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Plane mirror properties."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; plane mirrors produce virtual, upright, equal-sized images."
     },
     {
       "id": "QST-M3-SCI-EN-009",
@@ -112577,19 +112577,19 @@
       "id": "QST-M3-SCI-EN-010",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-02",
-      "نص_السؤال": "A concave mirror is used in car headlights and solar furnaces to collect/reflect light.",
+      "نص_السؤال": "Concave mirrors are used only for makeup mirrors and nothing else.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Converging mirror."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; they are used in car headlights and solar furnaces."
     },
     {
       "id": "QST-M3-SCI-EN-011",
@@ -112635,37 +112635,37 @@
       "id": "QST-M3-SCI-EN-013",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-02",
-      "نص_السؤال": "Long-sightedness (hyperopia) is corrected using a convex lens.",
+      "نص_السؤال": "Long-sightedness (hyperopia) is corrected using a concave lens.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Convex lens converges rays onto the retina."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it is corrected using a convex lens."
     },
     {
       "id": "QST-M3-SCI-EN-014",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-02",
-      "نص_السؤال": "The Big Bang theory explains the origin of the universe from a massive explosion ~15 billion years ago.",
+      "نص_السؤال": "The Big Bang theory says the universe was created in 6 days only.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Cosmological model."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it explains origin from a massive explosion ~15 billion years ago."
     },
     {
       "id": "QST-M3-SCI-EN-028",
@@ -112766,19 +112766,19 @@
       "id": "QST-M3-SCI-EN-035",
       "المادة_id": "SUB-M3-SCI-EN",
       "الدرس_id": "LES-M3-SCI-EN-01",
-      "نص_السؤال": "If two cars move in the same direction at 70 km/h and 50 km/h, their relative speed is 20 km/h.",
+      "نص_السؤال": "If two cars move in the same direction at 70 km/h and 50 km/h, their relative speed is 120 km/h.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "General Science & Health (Language Institutes) – Prep 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Same direction: subtract speeds."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; relative speed = 70 − 50 = 20 km/h (same direction)."
     },
     {
       "id": "QST-M3-SCI-EN-036",
@@ -113921,19 +113921,19 @@
       "id": "QST-S1-ISC-EN-003",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-01",
-      "نص_السؤال": "Water has a high specific heat capacity, which helps moderate Earth's climate.",
+      "نص_السؤال": "Water has zero specific heat capacity so it heats up and cools down instantly.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Oceans absorb/release huge heat with small temperature change."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; water has a high specific heat capacity that moderates climate."
     },
     {
       "id": "QST-S1-ISC-EN-004",
@@ -114017,37 +114017,37 @@
       "id": "QST-S1-ISC-EN-008",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-01",
-      "نص_السؤال": "Osmoregulation in saltwater fish prevents excessive water loss by osmosis.",
+      "نص_السؤال": "Saltwater fish absorb unlimited water and explode without regulation.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Saltwater fish drink seawater and excrete concentrated salt."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; they lose water by osmosis and need osmoregulation."
     },
     {
       "id": "QST-S1-ISC-EN-009",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-01",
-      "نص_السؤال": "Freshwater fish have hypertonic body fluids relative to surrounding water, so water enters by osmosis.",
+      "نص_السؤال": "Freshwater fish lose water constantly by osmosis and need to drink seawater.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تحليل",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "They excrete large amounts of dilute urine."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; water enters their bodies by osmosis (hypertonic fluids)."
     },
     {
       "id": "QST-S1-ISC-EN-010",
@@ -114093,19 +114093,19 @@
       "id": "QST-S1-ISC-EN-012",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-02",
-      "نص_السؤال": "The troposphere is the layer where almost all weather phenomena occur.",
+      "نص_السؤال": "The troposphere has no weather phenomena at all.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Contains ~75% of atmospheric mass."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; almost all weather phenomena occur in the troposphere."
     },
     {
       "id": "QST-S1-ISC-EN-013",
@@ -114151,19 +114151,19 @@
       "id": "QST-S1-ISC-EN-015",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-02",
-      "نص_السؤال": "Acid rain forms when sulfur dioxide (SO₂) and nitrogen oxides react with atmospheric water vapor.",
+      "نص_السؤال": "Acid rain is caused by pure water falling from clouds.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Forms H₂SO₄ and HNO₃."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it forms when SO₂ and nitrogen oxides react with water vapor."
     },
     {
       "id": "QST-S1-ISC-EN-016",
@@ -114189,19 +114189,19 @@
       "id": "QST-S1-ISC-EN-017",
       "المادة_id": "SUB-S1-ISC-EN",
       "الدرس_id": "LES-S1-ISC-EN-02",
-      "نص_السؤال": "Loamy soil is ideal for agriculture because it balances water retention and aeration.",
+      "نص_السؤال": "Loamy soil is the worst soil for farming because it holds no water.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Balanced mixture of sand, silt, clay, and humus."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; loamy soil is ideal because it balances water retention and aeration."
     },
     {
       "id": "QST-S1-ISC-EN-018",
@@ -119068,19 +119068,19 @@
       "id": "QST-S3S-MTH-EN-003",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-01",
-      "نص_السؤال": "The binomial expansion (1 + x)ⁿ has (n + 1) terms.",
+      "نص_السؤال": "The binomial expansion (1 + x)ⁿ has exactly 2 terms.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "n+1 terms."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it has (n + 1) terms."
     },
     {
       "id": "QST-S3S-MTH-EN-004",
@@ -119106,19 +119106,19 @@
       "id": "QST-S3S-MTH-EN-005",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-01",
-      "نص_السؤال": "By De Moivre's theorem, [r(cos θ + i sin θ)]ⁿ = rⁿ(cos nθ + i sin nθ).",
+      "نص_السؤال": "De Moivre's theorem states that [r(cos θ + i sin θ)]ⁿ = r(cos nθ + i sin nθ).",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "De Moivre's theorem."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; the correct form is rⁿ(cos nθ + i sin nθ); r is also raised to n."
     },
     {
       "id": "QST-S3S-MTH-EN-006",
@@ -119184,19 +119184,19 @@
       "id": "QST-S3S-MTH-EN-009",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-01",
-      "نص_السؤال": "The cross product a × b of two parallel vectors is the zero vector.",
+      "نص_السؤال": "The cross product of two parallel vectors has maximum magnitude.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "sin 0° = 0."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; the cross product of parallel vectors equals the zero vector."
     },
     {
       "id": "QST-S3S-MTH-EN-010",
@@ -119242,37 +119242,37 @@
       "id": "QST-S3S-MTH-EN-012",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-02",
-      "نص_السؤال": "At a local maximum or minimum of a differentiable function, f'(x) = 0.",
+      "نص_السؤال": "At a local maximum, f'(x) always equals 1.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Critical point condition."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; at a local max or min of a differentiable function, f'(x) = 0."
     },
     {
       "id": "QST-S3S-MTH-EN-013",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-02",
-      "نص_السؤال": "An inflection point occurs where the second derivative f''(x) changes sign.",
+      "نص_السؤال": "An inflection point is where f(x) = 0.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Concavity change."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it is where f''(x) changes sign."
     },
     {
       "id": "QST-S3S-MTH-EN-014",
@@ -119298,19 +119298,19 @@
       "id": "QST-S3S-MTH-EN-015",
       "المادة_id": "SUB-S3S-MTH-EN",
       "الدرس_id": "LES-S3S-MTH-EN-02",
-      "نص_السؤال": "The volume of revolution of y = f(x) around the x-axis from a to b is π ∫ₐᵇ y² dx.",
+      "نص_السؤال": "The volume of revolution is simply ∫ₐᵇ y dx without π.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Sec 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Disk method."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; the correct formula is π ∫ₐᵇ y² dx."
     },
     {
       "id": "QST-S3S-MTH-EN-016",
@@ -146503,91 +146503,91 @@
       "id": "QST-P4-ENG-AL-019",
       "المادة_id": "SUB-P4-ENG-AL",
       "الدرس_id": "LES-P4-ENG-AL-01",
-      "نص_السؤال": "We use 'who' to refer to people in relative clauses.",
+      "نص_السؤال": "We use 'who' to refer to objects and things in relative clauses.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "English AL (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Relative pronoun"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; 'who' is used for people; 'which/that' for things."
     },
     {
       "id": "QST-P4-ENG-AL-020",
       "المادة_id": "SUB-P4-ENG-AL",
       "الدرس_id": "LES-P4-ENG-AL-01",
-      "نص_السؤال": "In the First Conditional, we use 'will + infinitive' in the result clause.",
+      "نص_السؤال": "In the First Conditional, we use 'would + infinitive' in the result clause.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "English AL (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "First conditional rule"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; we use 'will + infinitive' (would is for 2nd/3rd conditionals)."
     },
     {
       "id": "QST-P4-ENG-AL-021",
       "المادة_id": "SUB-P4-ENG-AL",
       "الدرس_id": "LES-P4-ENG-AL-01",
-      "نص_السؤال": "'Never' is used in affirmative sentences to give a negative meaning.",
+      "نص_السؤال": "'Never' is used only in questions, never in statements.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "English AL (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Present perfect usage"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; 'never' is used in affirmative sentences to give a negative meaning."
     },
     {
       "id": "QST-P4-ENG-AL-022",
       "المادة_id": "SUB-P4-ENG-AL",
       "الدرس_id": "LES-P4-ENG-AL-01",
-      "نص_السؤال": "'While' is usually followed by Past Continuous.",
+      "نص_السؤال": "'While' is always followed by Past Simple.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "English AL (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Time clause"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; 'while' is usually followed by Past Continuous."
     },
     {
       "id": "QST-P4-ENG-AL-023",
       "المادة_id": "SUB-P4-ENG-AL",
       "الدرس_id": "LES-P4-ENG-AL-02",
-      "نص_السؤال": "The idiom 'under the weather' means feeling slightly ill.",
+      "نص_السؤال": "The idiom 'under the weather' means feeling extremely happy.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "English AL (Language Institutes) – Primary 4 – 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Idiom meaning"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it means feeling slightly ill."
     },
     {
       "id": "QST-P4-ENG-AL-024",
@@ -149084,17 +149084,17 @@
       "id": "QST-S1-ENG-AL-018",
       "المادة_id": "SUB-S1-ENG-AL",
       "الدرس_id": "LES-S1-ENG-AL-02",
-      "نص_السؤال": "«Mandative Subjunctive» is a key structure tested in Sec 1 Advanced Level English exams.",
+      "نص_السؤال": "Relative clauses can begin with 'who', 'which', 'that', 'whose', or 'whom', depending on the context.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "Curriculum alignment",
       "المصدر": "Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027"
     },
@@ -149156,17 +149156,17 @@
       "id": "QST-S1-ENG-AL-025",
       "المادة_id": "SUB-S1-ENG-AL",
       "الدرس_id": "LES-S1-ENG-AL-02",
-      "نص_السؤال": "«Oxymoron & Idioms» requires careful attention to verb tense and context.",
+      "نص_السؤال": "Second conditional (If + past simple, would + infinitive) is used for hypothetical or unreal situations in the present or future.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "سبب_الإجابة": "Grammar accuracy",
       "المصدر": "Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027"
     },
