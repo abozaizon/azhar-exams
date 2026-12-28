@@ -27,10 +27,10 @@
   var mode = "card";      // card | soft | error | softerr
   var slowShown = false;
 
-  var TITLE_LOADING = "جارٍ تحميل بنك الأسئلة";
-  var MSG_LOADING = "نُحضّر بيانات المادة، لحظات قليلة…";
+  var TITLE_LOADING = "جارٍ تحميل الأسئلة";
+  var MSG_LOADING = "نُجهّز الأسئلة، لحظات قليلة…";
   var TITLE_SOFT = "ما زال التحميل مستمرًا";
-  var TITLE_ERROR = "تعذّر تحميل البيانات";
+  var TITLE_ERROR = "تعذّر تحميل الأسئلة";
   var MSG_ERROR = "تحقّق من اتصالك بالإنترنت، ثم أعد المحاولة.";
 
   var STYLE = [

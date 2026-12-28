@@ -743,7 +743,7 @@
         render(mount);
       })
       .catch(function () {
-        mount.innerHTML = '<div class="ads-card"><div class="ads-alert ads-alert-err">تعذّر تحميل ملف الجداول التفصيلية الآن. تأكد من الاتصال بالإنترنت أو تحديث الصفحة.</div></div>';
+        mount.innerHTML = '<div class="ads-card"><div class="ads-alert ads-alert-err">تعذّر تحميل الجداول الآن. تأكد من الاتصال بالإنترنت أو تحديث الصفحة.</div></div>';
         var legacyFallback = document.getElementById("scheduleMount");
         if (legacyFallback) legacyFallback.classList.remove("ads-hidden");
       });

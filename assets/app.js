@@ -628,8 +628,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         </div>
         <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
           <a style="color:#f5d061;" href="${BASE}exams.html">الاختبارات</a>
-          <a style="color:#f5d061;" href="${BASE}schedule.html">الخريطة الزمنية</a>
+          <a style="color:#f5d061;" href="${BASE}schedule.html">الجدول</a>
           <a style="color:#f5d061;" href="${BASE}index.html#suggestionsSection">المقترحات</a>
+          <a style="color:#f5d061;" href="${BASE}privacy.html">الخصوصية</a>
         </div>
       </div>
     `;
