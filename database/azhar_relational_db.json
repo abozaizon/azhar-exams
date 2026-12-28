@@ -78304,36 +78304,36 @@
       "id": "QST-P3-ENG-006",
       "المادة_id": "SUB-P3-ENG",
       "الدرس_id": "LES-P3-ENG-01",
-      "نص_السؤال": "The opposite of 'tall' is 'short'.",
+      "نص_السؤال": "The opposite of 'tall' is 'long'.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Adjectives & opposites",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; the opposite of 'tall' is 'short'.",
       "المصدر": "English for Al-Azhar – Primary Three 2026/2027"
     },
     {
       "id": "QST-P3-ENG-007",
       "المادة_id": "SUB-P3-ENG",
       "الدرس_id": "LES-P3-ENG-01",
-      "نص_السؤال": "The opposite of 'hot' is 'cold'.",
+      "نص_السؤال": "The opposite of 'hot' is 'warm'.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Opposites",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; the opposite of 'hot' is 'cold'.",
       "المصدر": "English for Al-Azhar – Primary Three 2026/2027"
     },
     {
@@ -78732,36 +78732,36 @@
       "id": "QST-P3-ENG-028",
       "المادة_id": "SUB-P3-ENG",
       "الدرس_id": "LES-P3-ENG-01",
-      "نص_السؤال": "The plural of 'child' is 'children'.",
+      "نص_السؤال": "The plural of 'child' is 'childs'.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Irregular plural",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; the plural of 'child' is 'children'.",
       "المصدر": "English for Al-Azhar – Primary Three 2026/2027"
     },
     {
       "id": "QST-P3-ENG-029",
       "المادة_id": "SUB-P3-ENG",
       "الدرس_id": "LES-P3-ENG-01",
-      "نص_السؤال": "The plural of 'man' is 'men'.",
+      "نص_السؤال": "The plural of 'man' is 'mans'.",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "Irregular plural",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "False; the plural of 'man' is 'men'.",
       "المصدر": "English for Al-Azhar – Primary Three 2026/2027"
     },
     {
@@ -106380,19 +106380,19 @@
       "id": "QST-P5-SCI-EN-009",
       "المادة_id": "SUB-P5-SCI-EN",
       "الدرس_id": "LES-P5-SCI-EN-01",
-      "نص_السؤال": "The primary source of energy for almost all ecosystems on Earth is the Sun.",
+      "نص_السؤال": "The primary source of energy for almost all ecosystems on Earth is the Moon.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 5 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Sunlight drives photosynthesis."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it is the Sun."
     },
     {
       "id": "QST-P5-SCI-EN-010",
@@ -106476,37 +106476,37 @@
       "id": "QST-P5-SCI-EN-014",
       "المادة_id": "SUB-P5-SCI-EN",
       "الدرس_id": "LES-P5-SCI-EN-02",
-      "نص_السؤال": "Liquids have a definite volume but take the shape of their container.",
+      "نص_السؤال": "Liquids have a definite shape and a definite volume like solids.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 5 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Liquid particles slide past one another."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; liquids have a definite volume but take the shape of their container."
     },
     {
       "id": "QST-P5-SCI-EN-015",
       "المادة_id": "SUB-P5-SCI-EN",
       "الدرس_id": "LES-P5-SCI-EN-02",
-      "نص_السؤال": "Gases have neither a definite shape nor a definite volume.",
+      "نص_السؤال": "Gases have a definite shape and a definite volume.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 5 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Gas particles move freely to fill any container."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; gases have neither a definite shape nor a definite volume."
     },
     {
       "id": "QST-P5-SCI-EN-016",
@@ -107117,19 +107117,19 @@
       "id": "QST-P6-SCI-EN-005",
       "المادة_id": "SUB-P6-SCI-EN",
       "الدرس_id": "LES-P6-SCI-EN-01",
-      "نص_السؤال": "A microscope is used to observe tiny cells that cannot be seen with the naked eye.",
+      "نص_السؤال": "A telescope is used to observe tiny cells that cannot be seen with the naked eye.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Microscopes magnify cells."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; a microscope is used for tiny cells; a telescope is for distant objects."
     },
     {
       "id": "QST-P6-SCI-EN-006",
@@ -107193,19 +107193,19 @@
       "id": "QST-P6-SCI-EN-009",
       "المادة_id": "SUB-P6-SCI-EN",
       "الدرس_id": "LES-P6-SCI-EN-01",
-      "نص_السؤال": "The kidneys filter waste products like urea from the blood to form urine.",
+      "نص_السؤال": "The lungs filter waste products like urea from the blood to form urine.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Excretory system function."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; the kidneys do that."
     },
     {
       "id": "QST-P6-SCI-EN-010",
@@ -107291,19 +107291,19 @@
       "id": "QST-P6-SCI-EN-014",
       "المادة_id": "SUB-P6-SCI-EN",
       "الدرس_id": "LES-P6-SCI-EN-02",
-      "نص_السؤال": "In a parallel circuit, each branch has its own path, so other bulbs stay lit if one fails.",
+      "نص_السؤال": "In a parallel circuit, if one bulb fails, all the other bulbs go out.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Homes are wired in parallel."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; that happens in a series circuit; in parallel the others stay lit."
     },
     {
       "id": "QST-P6-SCI-EN-015",
@@ -107711,19 +107711,19 @@
       "id": "QST-P6-SCI-EN-044",
       "المادة_id": "SUB-P6-SCI-EN",
       "الدرس_id": "LES-P6-SCI-EN-02",
-      "نص_السؤال": "Gaps are left between railway tracks to allow for thermal expansion in summer.",
+      "نص_السؤال": "Gaps are left between railway tracks to allow for thermal contraction in winter.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تطبيق",
       "الصعوبة": "جيد",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Primary 6 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Prevents track buckling."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; they allow thermal expansion in summer."
     },
     {
       "id": "QST-P6-SCI-EN-045",
@@ -108882,19 +108882,19 @@
       "id": "QST-M1-SCI-EN-006",
       "المادة_id": "SUB-M1-SCI-EN",
       "الدرس_id": "LES-M1-SCI-EN-01",
-      "نص_السؤال": "In a neutral atom, the number of protons equals the number of electrons.",
+      "نص_السؤال": "In a neutral atom, the number of protons equals the number of neutrons.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Prep 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Net charge = 0."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it equals the number of electrons."
     },
     {
       "id": "QST-M1-SCI-EN-007",
@@ -109038,19 +109038,19 @@
       "id": "QST-M1-SCI-EN-014",
       "المادة_id": "SUB-M1-SCI-EN",
       "الدرس_id": "LES-M1-SCI-EN-02",
-      "نص_السؤال": "Ice floats on liquid water because ice is less dense than liquid water.",
+      "نص_السؤال": "Ice floats on liquid water because ice is more dense than liquid water.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Prep 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Density of ice ~0.92 < 1.0 g/cm³."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; ice is less dense than liquid water."
     },
     {
       "id": "QST-M1-SCI-EN-015",
@@ -109297,19 +109297,19 @@
       "id": "QST-M1-SCI-EN-035",
       "المادة_id": "SUB-M1-SCI-EN",
       "الدرس_id": "LES-M1-SCI-EN-01",
-      "نص_السؤال": "The chemical symbol of Iron is Fe.",
+      "نص_السؤال": "The chemical symbol of Iron is Ir.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Science (Language Institutes) – Prep 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Ferrum = Fe."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it is Fe (Ir is Iridium)."
     },
     {
       "id": "QST-M1-SCI-EN-036",
@@ -189623,19 +189623,19 @@
       "id": "QST-P5-SCI-EN-062",
       "المادة_id": "SUB-P5-SCI-EN",
       "الدرس_id": "LES-P5-SCI-EN-01",
-      "نص_السؤال": "Producers make their own food.",
+      "نص_السؤال": "Producers cannot make their own food and depend on consumers.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Producers make food through photosynthesis."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; producers make their own food (photosynthesis)."
     },
     {
       "id": "QST-P5-SCI-EN-063",
@@ -193663,19 +193663,19 @@
       "id": "QST-M1-SCI-EN-062",
       "المادة_id": "SUB-M1-SCI-EN",
       "الدرس_id": "LES-M1-SCI-EN-01",
-      "نص_السؤال": "Density equals mass divided by volume.",
+      "نص_السؤال": "Density equals mass multiplied by volume.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Density = mass ÷ volume."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; density = mass ÷ volume."
     },
     {
       "id": "QST-M1-SCI-EN-063",

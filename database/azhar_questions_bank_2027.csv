@@ -3998,8 +3998,8 @@ QST-P3-ENG-002,LES-P3-ENG-01,SUB-P3-ENG,Choose: They ________ football every Fri
 QST-P3-ENG-003,LES-P3-ENG-01,SUB-P3-ENG,Choose: He ________ to school by bus every morning.,اختيار من متعدد,تطبيق,متوسط,1,goes,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-004,LES-P3-ENG-01,SUB-P3-ENG,"Choose: Do you like apples? - Yes, I ________.",اختيار من متعدد,تطبيق,متوسط,1,do,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-005,LES-P3-ENG-01,SUB-P3-ENG,"Choose: Does Ali drink milk? - Yes, he ________.",اختيار من متعدد,تطبيق,متوسط,1,does,English for Al-Azhar – Primary Three 2026/2027
-QST-P3-ENG-006,LES-P3-ENG-01,SUB-P3-ENG,The opposite of 'tall' is 'short'.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary Three 2026/2027
-QST-P3-ENG-007,LES-P3-ENG-01,SUB-P3-ENG,The opposite of 'hot' is 'cold'.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary Three 2026/2027
+QST-P3-ENG-006,LES-P3-ENG-01,SUB-P3-ENG,The opposite of 'tall' is 'long'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary Three 2026/2027
+QST-P3-ENG-007,LES-P3-ENG-01,SUB-P3-ENG,The opposite of 'hot' is 'warm'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-008,LES-P3-ENG-01,SUB-P3-ENG,The opposite of 'fast' is 'happy'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-009,LES-P3-ENG-01,SUB-P3-ENG,Choose: An elephant is very ________.,اختيار من متعدد,فهم,متوسط,1,big,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-010,LES-P3-ENG-01,SUB-P3-ENG,Choose: A turtle is very ________.,اختيار من متعدد,فهم,متوسط,1,slow,English for Al-Azhar – Primary Three 2026/2027
@@ -4020,8 +4020,8 @@ QST-P3-ENG-024,LES-P3-ENG-01,SUB-P3-ENG,Choose: ________ does she live? - She li
 QST-P3-ENG-025,LES-P3-ENG-01,SUB-P3-ENG,Choose: ________ is your birthday? - In May.,اختيار من متعدد,فهم,متوسط,1,When,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-026,LES-P3-ENG-02,SUB-P3-ENG,Choose: How ________ water do you drink? - Two liters.,اختيار من متعدد,تطبيق,متوسط,1,much,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-027,LES-P3-ENG-02,SUB-P3-ENG,Choose: How ________ books are on the desk? - Five.,اختيار من متعدد,تطبيق,متوسط,1,many,English for Al-Azhar – Primary Three 2026/2027
-QST-P3-ENG-028,LES-P3-ENG-01,SUB-P3-ENG,The plural of 'child' is 'children'.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary Three 2026/2027
-QST-P3-ENG-029,LES-P3-ENG-01,SUB-P3-ENG,The plural of 'man' is 'men'.,صواب وخطأ,تذكر,متوسط,1,صواب,English for Al-Azhar – Primary Three 2026/2027
+QST-P3-ENG-028,LES-P3-ENG-01,SUB-P3-ENG,The plural of 'child' is 'childs'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary Three 2026/2027
+QST-P3-ENG-029,LES-P3-ENG-01,SUB-P3-ENG,The plural of 'man' is 'mans'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-030,LES-P3-ENG-02,SUB-P3-ENG,Choose: Look! The lion is ________ (ينام الآن).,اختيار من متعدد,تطبيق,متوسط,1,sleeping,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-031,LES-P3-ENG-02,SUB-P3-ENG,Choose: She is ________ a picture now.,اختيار من متعدد,تطبيق,متوسط,1,drawing,English for Al-Azhar – Primary Three 2026/2027
 QST-P3-ENG-032,LES-P3-ENG-01,SUB-P3-ENG,Complete: What is the matter? - I have a ________ (صداع).,أكمل,تذكر,متوسط,1,headache,English for Al-Azhar – Primary Three 2026/2027
@@ -5550,13 +5550,13 @@ QST-P5-SCI-EN-005,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Food (sugar) made in the leaves
 QST-P5-SCI-EN-006,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Tiny openings on the underside of leaves that let gases enter and exit are called ........,أكمل,تذكر,متوسط,1,stomata,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-007,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Green plants are called ........ because they make their own food.,أكمل,تذكر,متوسط,1,producers,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-008,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Fungi and bacteria that break down dead organisms are called ........,أكمل,تذكر,متوسط,1,decomposers,Science (Language Institutes) – Primary 5 – 2026/2027
-QST-P5-SCI-EN-009,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,The primary source of energy for almost all ecosystems on Earth is the Sun.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 5 – 2026/2027
+QST-P5-SCI-EN-009,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,The primary source of energy for almost all ecosystems on Earth is the Moon.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-010,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,A food web consists of interconnected food chains.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-011,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Arrange the food chain: Grass -> Grasshopper -> Frog -> Hawk.,ترتيب,تطبيق,متوسط,1,Grass -> Grasshopper -> Frog -> Hawk,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-012,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Matter is anything that has mass and takes up ........,أكمل,تذكر,متوسط,1,space (volume),Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-013,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Which state of matter has a definite shape and a definite volume?,اختيار من متعدد,تذكر,متوسط,1,Solid,Science (Language Institutes) – Primary 5 – 2026/2027
-QST-P5-SCI-EN-014,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Liquids have a definite volume but take the shape of their container.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 5 – 2026/2027
-QST-P5-SCI-EN-015,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Gases have neither a definite shape nor a definite volume.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 5 – 2026/2027
+QST-P5-SCI-EN-014,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Liquids have a definite shape and a definite volume like solids.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 5 – 2026/2027
+QST-P5-SCI-EN-015,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Gases have a definite shape and a definite volume.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-016,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,The change of state from liquid to gas is called ........,أكمل,تذكر,متوسط,1,evaporation,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-017,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,The change of state from gas to liquid is called ........,أكمل,تذكر,متوسط,1,condensation,Science (Language Institutes) – Primary 5 – 2026/2027
 QST-P5-SCI-EN-018,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Melting ice is a ........ change because no new substance is formed.,أكمل,فهم,متوسط,1,physical,Science (Language Institutes) – Primary 5 – 2026/2027
@@ -5589,16 +5589,16 @@ QST-P6-SCI-EN-001,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,The basic structural and functi
 QST-P6-SCI-EN-002,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,Which organelle is known as the 'powerhouse of the cell' because it releases energy?,اختيار من متعدد,تذكر,متوسط,1,Mitochondria,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-003,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,"Plant cells have a rigid ........ and chloroplasts, which animal cells lack.",أكمل,فهم,متوسط,1,cell wall,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-004,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,The ........ controls all cell activities and contains genetic material (DNA).,أكمل,تذكر,متوسط,1,nucleus,Science (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-SCI-EN-005,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,A microscope is used to observe tiny cells that cannot be seen with the naked eye.,صواب وخطأ,تذكر,متوسط,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-SCI-EN-005,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,A telescope is used to observe tiny cells that cannot be seen with the naked eye.,صواب وخطأ,تذكر,متوسط,1,False,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-006,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,Animal cells have chloroplasts to perform photosynthesis.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-007,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,Arrange the levels of biological organization from simplest to most complex: Cell -> Tissue -> Organ -> System -> Organism.,ترتيب,فهم,متوسط,1,Cell -> Tissue -> Organ -> System -> Organism,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-008,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,The ........ system secretes hormones that regulate body functions.,أكمل,تذكر,متوسط,1,endocrine,Science (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-SCI-EN-009,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,The kidneys filter waste products like urea from the blood to form urine.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-SCI-EN-009,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,The lungs filter waste products like urea from the blood to form urine.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-010,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,Insulin hormone regulates the level of ........ in the blood.,اختيار من متعدد,فهم,متوسط,1,glucose (sugar),Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-011,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Materials that allow electric current to flow easily through them are called ........,أكمل,تذكر,متوسط,1,conductors,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-012,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Rubber and plastic are examples of electrical ........,أكمل,تذكر,متوسط,1,insulators,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-013,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"In a ........ circuit, all components are connected in a single loop so if one bulb burns out, all go out.",اختيار من متعدد,فهم,متوسط,1,series,Science (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-SCI-EN-014,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"In a parallel circuit, each branch has its own path, so other bulbs stay lit if one fails.",صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-SCI-EN-014,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"In a parallel circuit, if one bulb fails, all the other bulbs go out.",صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-015,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,An electromagnet is a temporary magnet created by passing electric current through a coil around an iron core.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-016,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,A generator converts mechanical (kinetic) energy into ........ energy.,أكمل,فهم,متوسط,1,electrical,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-017,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Heat always flows from a ........ object to a ........ object.,اختيار من متعدد,فهم,متوسط,1,warmer; cooler,Science (Language Institutes) – Primary 6 – 2026/2027
@@ -5620,7 +5620,7 @@ QST-P6-SCI-EN-040,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Copper wires are coated with pl
 QST-P6-SCI-EN-041,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Increasing the number of coils in an electromagnet ........ its magnetic strength.,اختيار من متعدد,تحليل,جيد,1,increases,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-042,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"At the ........ point, a solid turns into a liquid.",أكمل,تذكر,جيد,1,melting,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-043,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Thermal expansion causes most materials to ........ when heated.,اختيار من متعدد,فهم,جيد,1,expand (increase in volume),Science (Language Institutes) – Primary 6 – 2026/2027
-QST-P6-SCI-EN-044,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Gaps are left between railway tracks to allow for thermal expansion in summer.,صواب وخطأ,تطبيق,جيد,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
+QST-P6-SCI-EN-044,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Gaps are left between railway tracks to allow for thermal contraction in winter.,صواب وخطأ,تطبيق,جيد,1,False,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-045,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,A thermostat uses a bimetallic strip to regulate temperature in devices like irons.,صواب وخطأ,فهم,جيد,1,True,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-052,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,What happens to the brightness of bulbs in a series circuit if you add another bulb?,اختيار من متعدد,تحليل,متميز,1,They become dimmer,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-P6-SCI-EN-053,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,Compare conductors and insulators of heat with one example of each.,مقالي,تحليل,متميز,2,"Thermal conductors (e.g., copper) allow rapid heat flow; insulators (e.g., wood) slow heat transfer.",Science (Language Institutes) – Primary 6 – 2026/2027
@@ -5681,7 +5681,7 @@ QST-M1-SCI-EN-002,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Protons inside the nucleus carr
 QST-M1-SCI-EN-003,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Neutrons are electrically neutral particles located inside the nucleus.,صواب وخطأ,تذكر,متوسط,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-004,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,The atomic number equals the number of ........ in the nucleus.,اختيار من متعدد,تذكر,متوسط,1,protons,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-005,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,The mass number equals the sum of protons and ........ in the nucleus.,أكمل,تذكر,متوسط,1,neutrons,Science (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-SCI-EN-006,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,"In a neutral atom, the number of protons equals the number of electrons.",صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-SCI-EN-006,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,"In a neutral atom, the number of protons equals the number of neutrons.",صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-007,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,How many electrons can the first energy level (K) hold at maximum?,اختيار من متعدد,تذكر,متوسط,1,2,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-008,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,"Which element has atomic number 11 (2, 8, 1) and is an alkali metal?",اختيار من متعدد,تطبيق,متوسط,1,Sodium (Na),Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-009,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Metals tend to lose electrons and form positive ions (cations).,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
@@ -5689,7 +5689,7 @@ QST-M1-SCI-EN-010,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Noble gases (Group 0 / 18) are 
 QST-M1-SCI-EN-011,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Arrange the subatomic particles by location: Nucleus -> Protons & Neutrons; Energy levels -> Electrons.,توصيل,فهم,متوسط,2,"Nucleus: p & n, Shells: e",Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-012,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Density equals mass divided by ........,أكمل,تذكر,متوسط,1,volume,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-013,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,An object with mass 50 g and volume 25 cm³ has a density of ........ g/cm³.,أكمل,تطبيق,متوسط,1,2,Science (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-SCI-EN-014,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Ice floats on liquid water because ice is less dense than liquid water.,صواب وخطأ,فهم,متوسط,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-SCI-EN-014,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Ice floats on liquid water because ice is more dense than liquid water.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-015,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Weight is the gravitational pull on an object and is measured in ........,اختيار من متعدد,تذكر,متوسط,1,Newtons (N),Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-016,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,"If an object has mass 10 kg on Earth (g = 10 m/s²), its weight is ........ N.",أكمل,تطبيق,متوسط,1,100,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-017,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Mass changes when an object is taken to the Moon.,صواب وخطأ,فهم,متوسط,1,False,Science (Language Institutes) – Prep 1 – 2026/2027
@@ -5703,7 +5703,7 @@ QST-M1-SCI-EN-030,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Calculate the kinetic energy of
 QST-M1-SCI-EN-031,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Why does an iron nail sink in water while a huge steel ship floats?,مقالي,تقويم,متوسط,2,Average density of the hollow ship (steel + air) is less than water's density (1 g/cm³).,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-033,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,An atom that gains one or more electrons becomes a ........ ion.,أكمل,فهم,متوسط,1,negative (anion),Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-034,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,The chemical symbol of Potassium is ........,اختيار من متعدد,تذكر,متوسط,1,K,Science (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-SCI-EN-035,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,The chemical symbol of Iron is Fe.,صواب وخطأ,تذكر,متوسط,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-SCI-EN-035,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,The chemical symbol of Iron is Ir.,صواب وخطأ,تذكر,متوسط,1,False,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-036,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Elements in the same vertical group of the periodic table have the same number of ........,اختيار من متعدد,فهم,متوسط,1,valence (outermost) electrons,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-037,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Water (H₂O) is a compound formed by combining hydrogen and oxygen.,صواب وخطأ,تذكر,جيد,1,True,Science (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-SCI-EN-038,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Friction converts mechanical energy into ........ energy.,أكمل,فهم,جيد,1,thermal (heat),Science (Language Institutes) – Prep 1 – 2026/2027
@@ -10078,7 +10078,7 @@ QST-P5-MTH-EN-065,LES-P5-MTH-EN-02,SUB-P5-MTH-EN,What is the LCM of 3 and 4?,ا�
 QST-P5-MTH-EN-066,LES-P5-MTH-EN-02,SUB-P5-MTH-EN,Simplify: 3x + 2x,اختيار من متعدد,تطبيق,جيد,1,5x,Mathematics (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
 QST-P5-MTH-EN-067,LES-P5-MTH-EN-02,SUB-P5-MTH-EN,The volume of a cube with side 2 cm is 8 cm³.,صواب وخطأ,فهم,متوسط,1,صواب,Mathematics (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
 QST-P5-SCI-EN-061,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,What do plants need for photosynthesis?,اختيار من متعدد,تذكر,متوسط,1,"sunlight, water and carbon dioxide",Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
-QST-P5-SCI-EN-062,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Producers make their own food.,صواب وخطأ,فهم,متوسط,1,صواب,Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
+QST-P5-SCI-EN-062,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Producers cannot make their own food and depend on consumers.,صواب وخطأ,فهم,متوسط,1,خطأ,Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
 QST-P5-SCI-EN-063,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Which is the solid state of water?,اختيار من متعدد,تذكر,متوسط,1,ice,Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
 QST-P5-SCI-EN-064,LES-P5-SCI-EN-01,SUB-P5-SCI-EN,Melting ice is a ........ change.,أكمل,فهم,جيد,1,physical,Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
 QST-P5-SCI-EN-065,LES-P5-SCI-EN-02,SUB-P5-SCI-EN,Burning wood is a physical change that produces no new substances.,صواب وخطأ,فهم,متوسط,1,خطأ,Science (معاهد اللغات) – الصف الخامس الابتدائي الأزهري 2026/2027
@@ -10287,7 +10287,7 @@ QST-M1-MTH-EN-065,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Perpendicular lines are paralle
 QST-M1-MTH-EN-066,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Solve: x − 7 = 5,اختيار من متعدد,تطبيق,جيد,1,x = 12,Mathematics (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
 QST-M1-MTH-EN-067,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,How many sides does a hexagon have?,اختيار من متعدد,تذكر,متوسط,1,6,Mathematics (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
 QST-M1-SCI-EN-061,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,What is the atomic number of an element?,اختيار من متعدد,تذكر,متوسط,1,number of protons,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
-QST-M1-SCI-EN-062,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Density equals mass divided by volume.,صواب وخطأ,فهم,متوسط,1,صواب,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
+QST-M1-SCI-EN-062,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Density equals mass multiplied by volume.,صواب وخطأ,فهم,متوسط,1,خطأ,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
 QST-M1-SCI-EN-063,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,Which element is a noble gas?,اختيار من متعدد,تذكر,متوسط,1,Neon,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
 QST-M1-SCI-EN-064,LES-M1-SCI-EN-01,SUB-M1-SCI-EN,"Energy cannot be created or destroyed, only ........",أكمل,فهم,جيد,1,transformed,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
 QST-M1-SCI-EN-065,LES-M1-SCI-EN-02,SUB-M1-SCI-EN,Mitosis produces four gametes.,صواب وخطأ,فهم,متوسط,1,خطأ,Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027
