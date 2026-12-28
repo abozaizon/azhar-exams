@@ -6328,7 +6328,7 @@ QST-S3S-CHM-EN-060,LES-S3S-CHM-EN-03,SUB-S3S-CHM-EN,[Hydrocarbon #36] How many h
 QST-S3S-BIO-EN-001,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,Turgor pressure inside plant cell vacuoles provides ........ support.,أكمل,تذكر,متوسط,1,physiological,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-002,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,"The human axial skeleton consists of the skull, vertebral column, and ........",أكمل,تذكر,متوسط,1,rib cage (thoracic cage),Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-003,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,The functional unit of contraction in a skeletal muscle fiber is the ........,اختيار من متعدد,تذكر,متوسط,1,sarcomere,Biology (Language Institutes) – Sec 3 – 2026/2027
-QST-S3S-BIO-EN-004,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,"According to Huxley's sliding filament theory, actin filaments slide over myosin filaments using ATP and Ca²⁺ ions.",صواب وخطأ,فهم,متوسط,1,True,Biology (Language Institutes) – Sec 3 – 2026/2027
+QST-S3S-BIO-EN-004,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,"According to Huxley's sliding filament theory, myosin filaments slide over actin filaments using ATP and Ca²⁺ ions.",صواب وخطأ,فهم,متوسط,1,False,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-005,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,The ........ gland is known as the 'master gland' because it regulates other endocrine glands.,أكمل,تذكر,متوسط,1,pituitary,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-006,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,Thyroxine hormone requires the element ........ for its synthesis in the thyroid gland.,أكمل,تذكر,متوسط,1,iodine,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-007,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,Double fertilization in flowering plants forms a haploid zygote (N) and a diploid endosperm (2N).,صواب وخطأ,فهم,متوسط,1,False,Biology (Language Institutes) – Sec 3 – 2026/2027
@@ -6336,7 +6336,7 @@ QST-S3S-BIO-EN-008,LES-S3S-BIO-EN-01,SUB-S3S-BIO-EN,"In human females, fertiliza
 QST-S3S-BIO-EN-009,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,"Cellulose, lignin, and cutin in plant cell walls represent ........ immunity.",أكمل,فهم,متوسط,1,pre-existing structural,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-010,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,B-lymphocytes mature in the bone marrow and differentiate into plasma cells that secrete ........,أكمل,تذكر,متوسط,1,antibodies,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-011,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,T-lymphocytes mature in the ........ gland.,اختيار من متعدد,تذكر,متوسط,1,thymus,Biology (Language Institutes) – Sec 3 – 2026/2027
-QST-S3S-BIO-EN-012,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,Interferons are proteins secreted by virus-infected cells to warn adjacent healthy cells.,صواب وخطأ,فهم,متوسط,1,True,Biology (Language Institutes) – Sec 3 – 2026/2027
+QST-S3S-BIO-EN-012,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,Interferons are proteins secreted by healthy cells to attack viruses directly.,صواب وخطأ,فهم,متوسط,1,False,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-013,LES-S3S-BIO-EN-02,SUB-S3S-BIO-EN,Helper T-cells (T_H) play a central role in activating both humoral and cell-mediated immunity.,صواب وخطأ,فهم,متوسط,1,True,Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-014,LES-S3S-BIO-EN-03,SUB-S3S-BIO-EN,"In DNA, Adenine (A) always pairs with ........ via two hydrogen bonds.",أكمل,تذكر,متوسط,1,Thymine (T),Biology (Language Institutes) – Sec 3 – 2026/2027
 QST-S3S-BIO-EN-015,LES-S3S-BIO-EN-03,SUB-S3S-BIO-EN,"In DNA, Guanine (G) pairs with Cytosine (C) via two hydrogen bonds.",صواب وخطأ,تذكر,متوسط,1,False,Biology (Language Institutes) – Sec 3 – 2026/2027
@@ -6587,7 +6587,7 @@ QST-M2-ICT-011,LES-M2-ICT-02,SUB-M2-ICT,لغة الاستعلام القياسي
 QST-M2-ICT-012,LES-M2-ICT-02,SUB-M2-ICT,في Excel الدالة التي تتحقق من شرط وتُرجع قيمة للصواب وأخرى للخطأ هي:,اختيار من متعدد,فهم,متوسط,1,IF,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
 QST-M2-ICT-015,LES-M2-ICT-01,SUB-M2-ICT,تُكتب نصوص سلاسل النصوص (Strings) في JavaScript بدون علامتي تنصيص.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
 QST-M2-ICT-016,LES-M2-ICT-01,SUB-M2-ICT,المتغير المعرّف بـ const يمكن إعادة تعيين قيمة جديدة له في أي وقت.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
-QST-M2-ICT-017,LES-M2-ICT-01,SUB-M2-ICT,تعمل لغة JavaScript داخل المتصفح دون الحاجة لترجمة مسبقة معقدة.,صواب وخطأ,فهم,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
+QST-M2-ICT-017,LES-M2-ICT-01,SUB-M2-ICT,تعمل لغة JavaScript داخل المتصفح فقط ولا يمكن تشغيلها خارج المتصفح.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
 QST-M2-ICT-018,LES-M2-ICT-01,SUB-M2-ICT,الحدث onclick يُستخدم للتحقق من بيانات النموذج قبل الإرسال.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
 QST-M2-ICT-019,LES-M2-ICT-02,SUB-M2-ICT,يُسمح للمفتاح الأساسي في الجدول أن يحتوي على قيمة فارغة (NULL).,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
 QST-M2-ICT-020,LES-M2-ICT-02,SUB-M2-ICT,العلاقة واحد إلى واحد (1:1) هي الأكثر شيوعًا في قواعد البيانات العلائقية.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثاني الإعدادي 2026/2027
@@ -6629,11 +6629,11 @@ QST-M3-ICT-009,LES-M3-ICT-02,SUB-M3-ICT,الخاصية التي تحدد الن�
 QST-M3-ICT-010,LES-M3-ICT-02,SUB-M3-ICT,المتغير (Variable) في البرمجة هو:,اختيار من متعدد,فهم,متوسط,1,مكان محجوز في الذاكرة لتخزين قيمة قابلة للتغيير,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-011,LES-M3-ICT-02,SUB-M3-ICT,لتخزين اسم الطالب نختار نوع البيانات:,اختيار من متعدد,تذكر,متوسط,1,String,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-012,LES-M3-ICT-02,SUB-M3-ICT,لتخزين عدد صحيح كعمر الطالب نستخدم النوع:,اختيار من متعدد,فهم,متوسط,1,Integer,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
-QST-M3-ICT-015,LES-M3-ICT-01,SUB-M3-ICT,خرائط التدفق تساعد على توضيح تسلسل خطوات الحل وسهولة شرح البرنامج للآخرين.,صواب وخطأ,فهم,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
+QST-M3-ICT-015,LES-M3-ICT-01,SUB-M3-ICT,خرائط التدفق تعقّد فهم خطوات البرنامج ولا تساعد في شرحه للآخرين.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-016,LES-M3-ICT-01,SUB-M3-ICT,الرمز المعين في خريطة التدفق يدخل إليه خطان ويخرج منه خط واحد فقط.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-017,LES-M3-ICT-01,SUB-M3-ICT,خطوط الاتجاه في خريطة التدفق تسير غالبًا من الأسفل إلى الأعلى ومن اليمين لليسار.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-018,LES-M3-ICT-01,SUB-M3-ICT,تنتهي مراحل حل المشكلة بمرحلة تحديد المخرجات.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
-QST-M3-ICT-019,LES-M3-ICT-02,SUB-M3-ICT,تسمية المتغيرات بأسماء واضحة تعبر عن محتواها يُعد من عادات البرمجة الجيدة.,صواب وخطأ,فهم,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
+QST-M3-ICT-019,LES-M3-ICT-02,SUB-M3-ICT,تسمية المتغيرات بأسماء قصيرة غير واضحة يُعد من عادات البرمجة الجيدة.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-020,LES-M3-ICT-02,SUB-M3-ICT,الخطأ المنطقي (Logic Error) يؤدي دائمًا إلى توقف المترجم عن تشغيل البرنامج.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-021,LES-M3-ICT-02,SUB-M3-ICT,الأداة TextBox تُستخدم لعرض نصوص ثابتة أو عناوين لا يغيرها المستخدم.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
 QST-M3-ICT-022,LES-M3-ICT-02,SUB-M3-ICT,يمكن تخزين الأعداد العشرية مثل 3.14 في النوع Decimal أو Double.,صواب وخطأ,تذكر,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – الثالث الإعدادي 2026/2027
@@ -6734,8 +6734,8 @@ QST-M1-FQH-SHF-007,LES-M1-FQH-SHF-02,SUB-M1-FQH-SHF,من موجبات الغسل
 QST-M1-FQH-SHF-008,LES-M1-FQH-SHF-02,SUB-M1-FQH-SHF,فروض الغسل عند الشافعية اثنان، هما النية و:,اختيار من متعدد,فهم,متوسط,1,تعميم جميع البدن بالماء,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
 QST-M1-FQH-SHF-009,LES-M1-FQH-SHF-02,SUB-M1-FQH-SHF,التيمم في الفقه الشافعي يكون بـ:,اختيار من متعدد,تذكر,متوسط,1,التراب الطهور ذي الغبار,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
 QST-M1-FQH-SHF-010,LES-M1-FQH-SHF-02,SUB-M1-FQH-SHF,عدد فروض التيمم عند الشافعية:,اختيار من متعدد,فهم,متوسط,1,أربعة فروض,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
-QST-M1-FQH-SHF-015,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,الماء الطاهر في نفسه غير المطهّر لغيره يُسمى بالماء المستعمل أو المتغير بطاهر.,صواب وخطأ,فهم,متوسط,1,صواب,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
-QST-M1-FQH-SHF-016,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,يكفي في مسح الرأس عند الشافعية مسح ما يطلق عليه اسم المسح ولو شعرة واحدة في حد الرأس.,صواب وخطأ,تذكر,متوسط,1,صواب,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
+QST-M1-FQH-SHF-015,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,الماء الطاهر في نفسه غير المطهّر لغيره يُسمى بالماء المطلق.,صواب وخطأ,فهم,متوسط,1,خطأ,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
+QST-M1-FQH-SHF-016,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,يكفي في مسح الرأس عند الشافعية مسح جزء يسير من الشعر.,صواب وخطأ,تذكر,متوسط,1,خطأ,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
 QST-M1-FQH-SHF-017,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,من نواقض الوضوء عند الشافعية لمس المرأة الأجنبية بشرة لبشرة بغير حائل.,صواب وخطأ,فهم,متوسط,1,صواب,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
 QST-M1-FQH-SHF-018,LES-M1-FQH-SHF-01,SUB-M1-FQH-SHF,السواك سُنة مؤكدة عند كل وضوء وصلاة وعند تغير رائحة الفم.,صواب وخطأ,تذكر,متوسط,1,صواب,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
 QST-M1-FQH-SHF-019,LES-M1-FQH-SHF-02,SUB-M1-FQH-SHF,يُشترط لصحة التيمم عند الشافعية دخول وقت الصلاة وطلب الماء أولًا.,صواب وخطأ,فهم,متوسط,1,صواب,كتاب الفقه الشافعي – الأول الإعدادي الأزهري 2026/2027
@@ -7297,7 +7297,7 @@ QST-S3A-MNT-058,LES-S3A-MNT-03,SUB-S3A-MNT,كيف تتقاطع «الرياضي�
 QST-S3A-MNT-059,LES-S3A-MNT-02,SUB-S3A-MNT,حلّل مغالطة «التعميم المتسرع» واذكر مثالًا لها من الحياة اليومية وكيف يعالجها المنهج العلمي.,مقالي,تقويم,متميز,2,إصدار حكم عام من عينة صغيرة غير ممثلة (كالحكم على شعب من موقف فردي)، ويعالجها المنهج العلمي بتوسيع العينة والتحقق الإحصائي.,المنطق القديم – الثالث الثانوي أدبي الأزهري 2026/2027
 QST-S3A-MNT-060,LES-S3A-MNT-01,SUB-S3A-MNT,علل: استحالة التعريف المنطقي لـ «الألفاظ البسيطة الأولية» كاللون والوجود أو المفاهيم البديهية.,مقالي,تقويم,متميز,2,لأنه لا يوجد جنس أعلى منها أو فصل أوضح منها، والتعريف يقتضي الإيضاح بما هو أعرف وأجلى من المعرَّف.,المنطق القديم – الثالث الثانوي أدبي الأزهري 2026/2027
 QST-M1-SOC-001,LES-M1-SOC-01,SUB-M1-SOC,تأتي قارة إفريقيا في المرتبة .......... بين قارات العالم من حيث المساحة بعد قارة آسيا:,اختيار من متعدد,تذكر,متوسط,1,الثانية,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
-QST-M1-SOC-002,LES-M1-SOC-01,SUB-M1-SOC,يمر بقارة إفريقيا ثلاث دوائر عرض رئيسية هي: خط الاستواء ومدار السرطان ومدار الجدي.,صواب وخطأ,تذكر,متوسط,1,صواب,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
+QST-M1-SOC-002,LES-M1-SOC-01,SUB-M1-SOC,يمر بقارة إفريقيا خط الاستواء فقط دون غيره من الدوائر العرضية.,صواب وخطأ,تذكر,متوسط,1,خطأ,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-003,LES-M1-SOC-01,SUB-M1-SOC,يفصل قارة إفريقيا عن قارة أوروبا شمالًا البحر .......... ومضيق جبل طارق.,أكمل,تذكر,متوسط,1,المتوسط,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-004,LES-M1-SOC-01,SUB-M1-SOC,المضيق الذي يربط بين البحر الأحمر وخليج عدن والمحيط الهندي شرق إفريقيا هو مضيق:,اختيار من متعدد,تذكر,متوسط,1,باب المندب,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-005,LES-M1-SOC-01,SUB-M1-SOC,تتميز سواحل قارة إفريقيا بكثرة التعاريج والخلجان الطبيعية مما ساعد على كثرة الموانئ.,صواب وخطأ,فهم,متوسط,1,خطأ,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
@@ -7312,7 +7312,7 @@ QST-M1-SOC-013,LES-M1-SOC-01,SUB-M1-SOC,ما النتائج المترتبة ع�
 QST-M1-SOC-014,LES-M1-SOC-01,SUB-M1-SOC,حلل دور نهر النيل في نشأة الحضارات القديمة في إفريقيا وربط شمال القارة بوسطها.,مقالي,تحليل,متميز,2,وفّر نهر النيل المياه العذبة والتربة الخصبة لقيام الزراعة والاستقرار، وكان شريانًا للملاحة والتبادل التجاري والثقافي بين مصر وبلاد النوبة وكوش وأعالي النيل.,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-015,LES-M1-SOC-01,SUB-M1-SOC,استنتج السبب الرئيسي لتكوّن الأخدود الإفريقي العظيم في شرق القارة:,اختيار من متعدد,تحليل,متميز,1,حركات انكسارية في القشرة الأرضية,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-016,LES-M1-SOC-02,SUB-M1-SOC,يُعرف عصر الدولة القديمة في مصر الفرعونية بعصر .......... نظرًا لضخامة ما شيده ملوكها من أهرامات.,أكمل,تذكر,متوسط,1,بناة الأهرام,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
-QST-M1-SOC-017,LES-M1-SOC-02,SUB-M1-SOC,شيد الملك زوسر الهرم المدرج بسقارة، ويُعد أول بناء حجري ضخم في التاريخ المصري.,صواب وخطأ,تذكر,متوسط,1,صواب,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
+QST-M1-SOC-017,LES-M1-SOC-02,SUB-M1-SOC,شيد الملك خوفو الهرم المدرج بسقارة.,صواب وخطأ,تذكر,متوسط,1,خطأ,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-018,LES-M1-SOC-02,SUB-M1-SOC,أرسل الملك سنفرو مؤسس الأسرة الرابعة أسطولًا بحريًا إلى بلاد فينيقيا لجلب:,اختيار من متعدد,تذكر,متوسط,1,خشب الأرز,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-019,LES-M1-SOC-02,SUB-M1-SOC,يُطلق على عصر الدولة الوسطى عصر .......... لاهتمام ملوكها بمشروعات الري والزراعة والتجارة.,أكمل,تذكر,متوسط,1,الرخاء الاقتصادي,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
 QST-M1-SOC-020,LES-M1-SOC-02,SUB-M1-SOC,حفر الملك سنوسرت الثالث قناة سيزوستريس لربط البحر الأحمر بنهر النيل مما نشّط التجارة مع بلاد بونت.,صواب وخطأ,فهم,متوسط,1,صواب,الدراسات الاجتماعية الموحدة – الشهادة الإعدادية 2026/2027
@@ -7634,10 +7634,10 @@ QST-P3-ENG-AL-014,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,Choose: They ________ at the pa
 QST-P3-ENG-AL-015,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,Choose: ________ you finish your homework last night?,اختيار من متعدد,تطبيق,متوسط,1,Did,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-016,LES-P3-ENG-AL-01,SUB-P3-ENG-AL,A 'biography' is a book written about:,اختيار من متعدد,فهم,متوسط,1,a real person's life,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-017,LES-P3-ENG-AL-01,SUB-P3-ENG-AL,The prefix 'un-' in 'unhappy' means:,اختيار من متعدد,فهم,متوسط,1,not,English AL (Language Institutes) – Primary 3 – 2026/2027
-QST-P3-ENG-AL-019,LES-P3-ENG-AL-01,SUB-P3-ENG-AL,The past tense of 'eat' is 'ate'.,صواب وخطأ,تذكر,متوسط,1,صواب,English AL (Language Institutes) – Primary 3 – 2026/2027
+QST-P3-ENG-AL-019,LES-P3-ENG-AL-01,SUB-P3-ENG-AL,The past tense of 'eat' is 'eated'.,صواب وخطأ,تذكر,متوسط,1,خطأ,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-020,LES-P3-ENG-AL-01,SUB-P3-ENG-AL,'Tiny' and 'huge' are synonyms.,صواب وخطأ,فهم,متوسط,1,خطأ,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-021,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,We say 'more taller' to compare two things.,صواب وخطأ,تطبيق,متوسط,1,خطأ,English AL (Language Institutes) – Primary 3 – 2026/2027
-QST-P3-ENG-AL-022,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,'Information' and 'bread' are uncountable nouns in English.,صواب وخطأ,فهم,متوسط,1,صواب,English AL (Language Institutes) – Primary 3 – 2026/2027
+QST-P3-ENG-AL-022,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,'Information' and 'bread' are countable nouns in English.,صواب وخطأ,فهم,متوسط,1,خطأ,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-023,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,"After 'did' and 'didn't', we use the base form of the verb.",صواب وخطأ,تطبيق,متوسط,1,صواب,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-024,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,'Going to' is used to talk about future plans.,صواب وخطأ,فهم,متوسط,1,صواب,English AL (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-ENG-AL-025,LES-P3-ENG-AL-02,SUB-P3-ENG-AL,The superlative of 'good' is 'best'.,صواب وخطأ,تذكر,متوسط,1,صواب,English AL (Language Institutes) – Primary 3 – 2026/2027
@@ -7815,9 +7815,9 @@ QST-S1-ENG-AL-013,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,Seldom ________ such dedication
 QST-S1-ENG-AL-014,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,The antonym of «benevolent» is:,اختيار من متعدد,تذكر,متوسط,1,malevolent,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-015,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,"In Advanced Literature & Syntax, mastering «Negative Inversion» improves sentence precision and clarity.",صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-016,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,«Although» can be followed directly by a noun phrase without a verb.,صواب وخطأ,فهم,متوسط,1,خطأ,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
-QST-S1-ENG-AL-017,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,"In formal Sec 1 Advanced Level essays, contractions like «don't» and «can't» should generally be avoided.",صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
+QST-S1-ENG-AL-017,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,"In formal Sec 1 Advanced Level essays, contractions like «don't» and «can't» should always be used.",صواب وخطأ,فهم,متوسط,1,خطأ,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-018,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,«Mandative Subjunctive» is a key structure tested in Sec 1 Advanced Level English exams.,صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
-QST-S1-ENG-AL-019,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,A comma splice occurs when two independent clauses are joined with only a comma and no conjunction.,صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
+QST-S1-ENG-AL-019,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,A comma splice occurs when two independent clauses are correctly joined with a semicolon.,صواب وخطأ,فهم,متوسط,1,خطأ,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-020,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,"In English, «advice» and «information» are uncountable nouns and never take '-s'.",صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-024,LES-S1-ENG-AL-01,SUB-S1-ENG-AL,«Each» and «Every» take a singular verb when they precede a singular noun.,صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
 QST-S1-ENG-AL-025,LES-S1-ENG-AL-02,SUB-S1-ENG-AL,«Oxymoron & Idioms» requires careful attention to verb tense and context.,صواب وخطأ,فهم,متوسط,1,صواب,Advanced Literature & Syntax – Sec 1 Advanced Level 2026/2027
