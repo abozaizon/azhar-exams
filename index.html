@@ -107,12 +107,8 @@
           </p>
 
           <div class="hero-modern-cta">
-            <a class="btn btn-gold btn-touch" href="./exams.html">
-              <span>🚀 ابدأ التدريب الآن</span>
-            </a>
-            <a class="btn btn-hero-outline btn-touch" href="#gradeHubSection">
-              <span>📚 تصفح صفوف ومواد البوابة</span>
-            </a>
+            <a class="btn btn-gold btn-touch" href="./predicted-exams.html"><span>🚀 الامتحانات المتوقعة 2027</span></a>
+            <a class="btn btn-hero-outline btn-touch" href="#expectedExamsSection"><span>📋 تصفح الامتحانات المتوقعة</span></a>
           </div>
 
           <div class="hero-quick-chips" aria-label="وصول سريع لأبرز التحديثات">
@@ -161,7 +157,7 @@
             </div>
 
             <div class="jump-card-actions">
-              <button type="button" class="btn btn-primary btn-touch" id="heroGoExamsBtn">فتح الاختبارات</button>
+              <button type="button" class="btn btn-primary btn-touch" id="heroGoExamsBtn">الامتحانات المتوقعة</button>
               <button type="button" class="btn btn-outline btn-touch" id="heroGoReviewBtn">المراجعة والتعليل</button>
             </div>
           </div>
@@ -213,14 +209,63 @@
     </section>
 
     <!-- 4. مستكشف الصفوف والمراحل الدراسية -->
-    <section class="section-block" id="gradeHubSection" aria-label="مستكشف الصفوف والمراحل الدراسية">
-      <div id="gradeHubMount" class="gh-compact-mode"></div>
-      <div id="ghExpandBar" class="gh-expand-bar" hidden>
-        <button type="button" id="ghExpandToggleBtn" class="btn btn-outline btn-touch">
-          عرض جميع الصفوف الدراسية (14 صفاً) ▾
-        </button>
+    <!-- EXPECTED-EXAMS-START -->
+    <section class="section-block" id="expectedExamsSection" aria-label="الامتحانات المتوقعة">
+      <style>
+        body[data-page="home"] #gradeHubMount,
+        body[data-page="home"] #expectedExamsSection,
+        body[data-page="home"] #gh-portal-root { display: none !important; }
+        #expectedExamsSection .exp-alert { border: 1px solid #d97706; background: #fffbeb; color: #78350f; border-radius: 14px; padding: 0.85rem 1rem; margin-bottom: 0.9rem; line-height: 1.7; }
+        [data-theme="dark"] #expectedExamsSection .exp-alert { background: rgba(217,119,6,0.16); color: #fde68a; border-color: rgba(245,158,11,0.5); }
+        #expectedExamsSection .exp-grid { display: grid; grid-template-columns: repeat(auto-fit, minmax(210px, 1fr)); gap: 0.75rem; }
+        #expectedExamsSection .exp-card { border: 1px solid var(--border, #e5e7eb); background: var(--card, #fff); border-radius: 14px; padding: 0.9rem; display: flex; flex-direction: column; gap: 0.4rem; text-decoration: none; color: inherit; transition: border-color 0.15s ease, transform 0.15s ease; }
+        #expectedExamsSection .exp-card:hover { border-color: var(--primary, #0f5132); transform: translateY(-2px); }
+        [data-theme="dark"] #expectedExamsSection .exp-card { background: var(--card, #1e293b); border-color: var(--border, #334155); }
+      </style>
+      <div class="exp-alert" role="alert" id="homeExpAlert">
+        <strong>تنبيه الامتحانات المتوقعة (2026/2027):</strong> جارٍ تحميل حالة الصفوف والنماذج...
       </div>
+      <div class="section-head-row" style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.85rem;">
+        <div>
+          <h2 class="section-title" style="margin:0;">الامتحانات المتوقعة 2026/2027 لكل مرحلة</h2>
+          <p class="section-sub" style="margin:0.2rem 0 0;color:var(--text-muted,#475569);">نماذج تدريبية تفاعلية مخلطة البدائل بتصحيح فوري وتعمل دون إنترنت — أما بنك الاختبارات العادية فمتاح في الصفحات الداخلية</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./predicted-exams.html">فتح صفحة الامتحانات المتوقعة</a>
+      </div>
+      <div id="homeExpGrid" class="exp-grid"></div>
     </section>
+    <div id="gradeHubMount" hidden aria-hidden="true" style="display:none !important;"></div>
+    <script>
+      (function () {
+        function esc(v) {
+          return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+        var grid = document.getElementById("homeExpGrid");
+        var al = document.getElementById("homeExpAlert");
+        if (!grid || !al) return;
+        fetch("./database/expected-exams-2027.json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !Array.isArray(d.grades)) return;
+            al.innerHTML = "<strong>" + esc(d.alertBanner.title) + ":</strong> " + esc(d.alertBanner.message);
+            grid.innerHTML = d.grades.map(function (g) {
+              var url = "./predicted-exams.html?grade=" + encodeURIComponent(g.key);
+              var qInfo = g.mcqs.length ? (Number(g.mcqs.length).toLocaleString("en-US") + " سؤالاً متوقعاً") : "تقييم داخل المعهد";
+              return '<a class="exp-card" href="' + esc(url) + '">' +
+                '<span class="badge badge-grade" style="align-self:flex-start;">' + esc(g.statusBadge) + '</span>' +
+                '<strong style="font-size:1rem;">' + esc(g.label) + '</strong>' +
+                '<span style="font-size:0.84rem;color:var(--text-muted,#64748b);">' + esc(qInfo) + '</span>' +
+                '</a>';
+            }).join("");
+          })
+          .catch(function () {
+            al.textContent = "افتح صفحة الامتحانات المتوقعة للاطلاع على النماذج والتنبيهات.";
+          });
+      })();
+    </script>
+<!-- EXPECTED-EXAMS-END -->
 
     <!-- 5. شبكة الأدوات التعليمية -->
     <section class="section-block" aria-label="أدوات المراجعة والتفوق الدراسي">
@@ -323,58 +368,6 @@
     <section class="section-block" id="suggestionsSection" aria-label="مقترحات تطوير البوابة">
       <div id="homeSuggestionsMount"></div>
     </section>
-  <!-- EXPECTED-EXAMS-START -->
-    <section id="expectedExamsSection" aria-label="الامتحانات المتوقعة" style="max-width:1100px;margin:1.25rem auto;padding:0 1rem;">
-      <style>
-        #expectedExamsSection .exp-alert{border:1px solid #d97706;background:#fffbeb;color:#78350f;border-radius:14px;padding:0.85rem 1rem;margin-bottom:0.9rem;line-height:1.7;}
-        [data-theme="dark"] #expectedExamsSection .exp-alert{background:rgba(217,119,6,0.16);color:#fde68a;border-color:rgba(245,158,11,0.5);}
-        #expectedExamsSection .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;}
-        #expectedExamsSection .exp-card{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);border-radius:14px;padding:0.85rem;display:flex;flex-direction:column;gap:0.4rem;}
-        [data-theme="dark"] #expectedExamsSection .exp-card{background:var(--card,#1e293b);border-color:var(--border,#334155);}
-      </style>
-      <div class="exp-alert" role="alert" id="homeExpAlert">
-        <strong>تنبيه الامتحانات المتوقعة (2026/2027):</strong> جارٍ تحميل حالة الصفوف والنماذج...
-      </div>
-      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
-        <div>
-          <h2 style="margin:0;font-size:1.25rem;">الامتحانات المتوقعة لكل مرحلة (تدريب تفاعلي)</h2>
-          <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted,#475569);">نماذج تدريبية مخلطة البدائل بتصحيح فوري، متاحة دون إنترنت</p>
-        </div>
-        <a class="btn btn-primary btn-sm" href="./predicted-exams.html">فتح صفحة الامتحانات المتوقعة</a>
-      </div>
-      <div id="homeExpGrid" class="exp-grid"></div>
-    </section>
-    <script>
-      (function () {
-        function esc(v) {
-          return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
-            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
-          });
-        }
-        var grid = document.getElementById("homeExpGrid");
-        var al = document.getElementById("homeExpAlert");
-        if (!grid || !al) return;
-        fetch("./database/expected-exams-2027.json")
-          .then(function (r) { return r.ok ? r.json() : null; })
-          .then(function (d) {
-            if (!d || !Array.isArray(d.grades)) return;
-            al.innerHTML = "<strong>" + esc(d.alertBanner.title) + ":</strong> " + esc(d.alertBanner.message);
-            grid.innerHTML = d.grades.map(function (g) {
-              var url = "./predicted-exams.html?grade=" + encodeURIComponent(g.key);
-              var qInfo = g.mcqs.length ? (Number(g.mcqs.length).toLocaleString("en-US") + " سؤالاً متوقعاً") : "تقييم داخل المعهد";
-              return '<a class="exp-card" href="' + esc(url) + '" style="text-decoration:none;color:inherit;">' +
-                '<span class="badge badge-grade" style="align-self:flex-start;">' + esc(g.statusBadge) + '</span>' +
-                '<strong style="font-size:1rem;">' + esc(g.label) + '</strong>' +
-                '<span style="font-size:0.84rem;color:var(--text-muted,#64748b);">' + esc(qInfo) + '</span>' +
-                '</a>';
-            }).join("");
-          })
-          .catch(function () {
-            al.textContent = "افتح صفحة الامتحانات المتوقعة للاطلاع على النماذج والتنبيهات.";
-          });
-      })();
-    </script>
-<!-- EXPECTED-EXAMS-END -->
   </main>
 
   <!-- شريط تنقل سفلي للموبايل في منطقة الإبهام -->
@@ -466,7 +459,7 @@
 
       var goExams = document.getElementById("heroGoExamsBtn");
       var goReview = document.getElementById("heroGoReviewBtn");
-      if (goExams) goExams.addEventListener("click", function () { saveAndGo("./exams.html"); });
+      if (goExams) goExams.addEventListener("click", function () { saveAndGo("./predicted-exams.html"); });
       if (goReview) goReview.addEventListener("click", function () { saveAndGo("./review.html"); });
 
       var resumeEl = document.getElementById("resumeStudyBanner");
@@ -532,5 +525,23 @@
 <script>if("serviceWorker"in navigator){navigator.serviceWorker.getRegistrations().then(function(regs){regs.forEach(function(r){r.update();});});var refreshing=false;navigator.serviceWorker.addEventListener("controllerchange",function(){if(!refreshing){refreshing=true;window.location.reload();}});}</script>
   <script defer src="./assets/grade-lock.js?v=42"></script>
   <script defer src="./assets/grade-axis-nav.js?v=36"></script>
+<!-- PREDICTED-HOME-ROUTING -->
+  <script>
+    (function () {
+      var btn = document.getElementById("heroGoExamsBtn");
+      if (!btn || btn.dataset.predBound === "1") return;
+      btn.dataset.predBound = "1";
+      btn.textContent = "الامتحانات المتوقعة";
+      btn.addEventListener("click", function (ev) {
+        ev.preventDefault();
+        ev.stopImmediatePropagation();
+        var sel = document.getElementById("heroQuickGradeSelect");
+        var g = sel ? sel.value : "prim3";
+        try { localStorage.setItem("azhar_selected_grade_v2", g); } catch (e) {}
+        window.location.href = "./predicted-exams.html?grade=" + encodeURIComponent(g);
+      }, true);
+    })();
+  </script>
+  <!-- /PREDICTED-HOME-ROUTING -->
 </body>
 </html>
