@@ -1,5 +1,5 @@
 {
-  "version": "236ee519ce0c",
+  "version": "bc67922348af",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -24,7 +24,7 @@
       "id": "prim3",
       "subjectsCount": 7,
       "questionsCount": 538,
-      "sizeKB": 347.1,
+      "sizeKB": 347.2,
       "chunkUrl": "database/grades/prim3.json"
     },
     {
@@ -32,7 +32,7 @@
       "id": "prim4",
       "subjectsCount": 11,
       "questionsCount": 760,
-      "sizeKB": 506.8,
+      "sizeKB": 507.1,
       "chunkUrl": "database/grades/prim4.json"
     },
     {
@@ -40,7 +40,7 @@
       "id": "prim5",
       "subjectsCount": 11,
       "questionsCount": 736,
-      "sizeKB": 505.9,
+      "sizeKB": 506.0,
       "chunkUrl": "database/grades/prim5.json"
     },
     {
@@ -48,7 +48,7 @@
       "id": "prim6",
       "subjectsCount": 11,
       "questionsCount": 761,
-      "sizeKB": 529.9,
+      "sizeKB": 530.2,
       "chunkUrl": "database/grades/prim6.json"
     },
     {
@@ -96,7 +96,7 @@
       "id": "sec2_art",
       "subjectsCount": 15,
       "questionsCount": 821,
-      "sizeKB": 639.2,
+      "sizeKB": 639.6,
       "chunkUrl": "database/grades/sec2_art.json"
     },
     {
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "236ee519ce0c",
-  "updatedAt": "2026-12-28T17:20:00Z",
+  "sha256": "bc67922348af",
+  "updatedAt": "2026-12-28T17:23:08Z",
   "subjectsCount": 192,
   "questionsCount": 12415
 }
