@@ -2486,12 +2486,12 @@ QST-S2A-FQH-012,LES-S2A-FQH-04,SUB-S2A-FQH,حكم الأضحية في عيد ا�
 QST-S2A-FQH-013,LES-S2A-FQH-01,SUB-S2A-FQH,أفضل ما يُضحى به من بهيمة الأنعام وتُجزئ الشاة عن:,اختيار من متعدد,تذكر,متوسط,1,شخص واحد وعن أهل بيته، والبدنة والبقرة عن سبعة,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-014,LES-S2A-FQH-02,SUB-S2A-FQH,العقيقة هي الذبيحة التي تُذبح عن المولود شكرًا لله تعالى وتُستحب في اليوم:,اختيار من متعدد,تذكر,متوسط,1,السابع من ولادته,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-015,LES-S2A-FQH-03,SUB-S2A-FQH,وقت ذبح الأضحية يبدأ من:,اختيار من متعدد,تذكر,متوسط,1,بعد صلاة عيد الأضحى يوم النحر إلى غروب شمس آخر أيام التشريق (13 ذي الحجة),الفقه – الثاني الثانوي الأدبي – 2026/2027
-QST-S2A-FQH-016,LES-S2A-FQH-04,SUB-S2A-FQH,لا تجب الكفارة في اليمين اللغو الذي يجري على اللسان بلا قصد اليمين (مثل: لا والله، بلى والله).,صواب وخطأ,تذكر,متوسط,1,صواب,الفقه – الثاني الثانوي الأدبي – 2026/2027
+QST-S2A-FQH-016,LES-S2A-FQH-04,SUB-S2A-FQH,تجب الكفارة في اليمين اللغو الذي يجري على اللسان بلا قصد اليمين (مثل: لا والله، بلى والله).,صواب وخطأ,تذكر,متوسط,1,خطأ,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-017,LES-S2A-FQH-01,SUB-S2A-FQH,من نذر معصيةً (كمن نذر أن يقطع رحمه) يجب عليه الوفاء بنذره.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-018,LES-S2A-FQH-02,SUB-S2A-FQH,يصح الوقف المؤبد على وجوه البر مثل المساجد ودور العلم الأزهرية.,صواب وخطأ,تذكر,متوسط,1,صواب,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-019,LES-S2A-FQH-03,SUB-S2A-FQH,إذا صيد الحيوان بالكلب المعلم المرسل مع التسمية فأمسكه وقتله حل أكله.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-020,LES-S2A-FQH-04,SUB-S2A-FQH,تُجزئ في الأضحية المريضة البين مرضها والعوراء البين عورها والعرجاء البين ظلعها.,صواب وخطأ,تذكر,متوسط,1,خطأ,الفقه – الثاني الثانوي الأدبي – 2026/2027
-QST-S2A-FQH-021,LES-S2A-FQH-01,SUB-S2A-FQH,يجوز للمضحي أن يأكل من أضحيته ويهدي ويتصدق، ويُستحب تقسيمها أثلاثًا.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه – الثاني الثانوي الأدبي – 2026/2027
+QST-S2A-FQH-021,LES-S2A-FQH-01,SUB-S2A-FQH,لا يجوز للمضحي أن يأكل من أضحيته ولا أن يهدي منها.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-022,LES-S2A-FQH-02,SUB-S2A-FQH,يجوز الحلف بغير الله كالنبي والكعبة والأمانة على سبيل التعظيم.,صواب وخطأ,تذكر,متوسط,1,خطأ,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-023,LES-S2A-FQH-03,SUB-S2A-FQH,تصح اللقطة والوديعة في الوقف، وإذا شرط الواقف شرطًا لا يخالف الشرع وجب العمل بشرطه.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-FQH-024,LES-S2A-FQH-04,SUB-S2A-FQH,إذا حلف شخص على أمر ثم رأى غيره خيرًا منه، فالمشروع أن يأتي بالذي هو خير و.......... عن يمينه.,أكمل,تذكر,متوسط,1,يكفّر,الفقه – الثاني الثانوي الأدبي – 2026/2027
@@ -2609,7 +2609,7 @@ QST-S2A-GEO-015,LES-S2A-GEO-03,SUB-S2A-GEO,من أمثلة المشروعات ا
 QST-S2A-GEO-016,LES-S2A-GEO-04,SUB-S2A-GEO,تطور مفهوم التنمية من مجرد «نمو اقتصادي» في الكم إلى «تنمية بشرية ومستدامة» تضع الإنسان وجودة حياته في الصدارة.,صواب وخطأ,تذكر,متوسط,1,صواب,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-GEO-017,LES-S2A-GEO-01,SUB-S2A-GEO,تقتصر مكونات نظام المعلومات الجغرافية (GIS) على الأجهزة فقط دون الحاجة لبرامج أو بيانات أو كوادر بشرية.,صواب وخطأ,فهم,متوسط,1,خطأ,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-GEO-018,LES-S2A-GEO-02,SUB-S2A-GEO,تحلية مياه البحر وإعادة استخدام مياه الصرف الزراعي المعالجة من الأساليب غير التقليدية لإدارة المياه.,صواب وخطأ,تذكر,متوسط,1,صواب,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
-QST-S2A-GEO-019,LES-S2A-GEO-03,SUB-S2A-GEO,يُعد الأمن المائي جزءًا لا يتجزأ من الأمن القومي العربي.,صواب وخطأ,فهم,متوسط,1,صواب,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
+QST-S2A-GEO-019,LES-S2A-GEO-03,SUB-S2A-GEO,الأمن المائي لا علاقة له بالأمن القومي العربي.,صواب وخطأ,فهم,متوسط,1,خطأ,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-GEO-020,LES-S2A-GEO-04,SUB-S2A-GEO,معدن الفوسفات يحتل الوطن العربي فيه مرتبة متقدمة عالميًا (في المغرب والأردن وتونس ومصر).,صواب وخطأ,تذكر,متوسط,1,صواب,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-GEO-021,LES-S2A-GEO-01,SUB-S2A-GEO,التنمية الاقتصادية والاجتماعية لا تتأثر بالاستقرار السياسي والأمني في الدولة.,صواب وخطأ,فهم,متوسط,1,خطأ,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
 QST-S2A-GEO-022,LES-S2A-GEO-02,SUB-S2A-GEO,استطاعت مصر عبر مشروع «الدلتا الجديدة» وتبطين الترع التوسع في الرقعة الزراعية وترشيد المياه.,صواب وخطأ,تذكر,متوسط,1,صواب,الجغرافيا – الثاني الثانوي الأدبي – 2026/2027
@@ -2856,9 +2856,9 @@ QST-S3S-CHM-016,LES-S3S-CHM-01,SUB-S3S-CHM,تُعتبر عناصر الخارص�
 QST-S3S-CHM-017,LES-S3S-CHM-01,SUB-S3S-CHM,الأيونات والمركبات ذات الإلكترونات المفردة في المستوى الفرعي d تكون ملونة وبارامغناطيسية غالبًا.,صواب وخطأ,فهم,متوسط,1,صواب,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-018,LES-S3S-CHM-01,SUB-S3S-CHM,السبائك البينية تتكون بإدخال ذرات عنصر حجمها أصغر في المسافات البينية للشبكة البلورية للفلز الأصلي مثل الحديد والكربون (الصلب).,صواب وخطأ,تذكر,متوسط,1,صواب,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-019,LES-S3S-CHM-01,SUB-S3S-CHM,حمض الكبريتيك المخفف أشد ثباتًا من حمض الهيدروكلوريك لذلك يطرده من أملاحه.,صواب وخطأ,فهم,متوسط,1,خطأ,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
-QST-S3S-CHM-020,LES-S3S-CHM-01,SUB-S3S-CHM,العامل الحفاز في التفاعلات الانعكاسية يزيد من سرعة التفاعل الطردي والعكسي بنفس المقدار ولا يغير من قيمة ثابت الاتزان Kc.,صواب وخطأ,تذكر,متوسط,1,صواب,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
+QST-S3S-CHM-020,LES-S3S-CHM-01,SUB-S3S-CHM,العامل الحفاز في التفاعلات الانعكاسية يغير من قيمة ثابت الاتزان Kc.,صواب وخطأ,تذكر,متوسط,1,خطأ,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-021,LES-S3S-CHM-01,SUB-S3S-CHM,في خلية التحليل الكهربي (الإلكتروليتية)، يكون الأنود هو القطب الموجب المتصل بالقطب الموجب للبطارية.,صواب وخطأ,فهم,متوسط,1,صواب,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
-QST-S3S-CHM-022,LES-S3S-CHM-01,SUB-S3S-CHM,ظاهرة التشكل (الأيزوميرزم) هي اتفاق عدة مركبات عضوية في الصيغة الجزيئية واختلافها في الصيغة البنائية والخواص.,صواب وخطأ,تذكر,متوسط,1,صواب,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
+QST-S3S-CHM-022,LES-S3S-CHM-01,SUB-S3S-CHM,ظاهرة التشكل (الأيزوميرزم) هي اتفاق عدة مركبات عضوية في الصيغة الجزيئية والبنائية معًا واختلافها في الخواص.,صواب وخطأ,تذكر,متوسط,1,خطأ,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-023,LES-S3S-CHM-01,SUB-S3S-CHM,تتفاعل الألكينات (مثل الإيثين) تفاعلات استبدال فقط ولا تتفاعل بالإضافة.,صواب وخطأ,فهم,متوسط,1,خطأ,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-024,LES-S3S-CHM-01,SUB-S3S-CHM,تُسمى عملية تغطية الحديد بطبقة من الخارصين لحمايته من الصدأ بـ ..........,أكمل,تذكر,متوسط,1,الجلفنة,الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
 QST-S3S-CHM-025,LES-S3S-CHM-01,SUB-S3S-CHM,المركب العضوي الذي حطّم به العالم فوهلر نظرية القوى الحيوية بتحضيره في المعمل من مركب غير عضوي هو ..........,أكمل,تذكر,متوسط,1,اليوريا (البولينا),الكيمياء – الشهادة الثانوية الأزهرية – 2026/2027
@@ -5025,9 +5025,9 @@ QST-P6-ENG-023,LES-P6-ENG-02,SUB-P6-ENG,"Choose: Can I have a ________ of water,
 QST-P6-ENG-024,LES-P6-ENG-02,SUB-P6-ENG,Choose: Blowing up ________ is fun at birthday parties.,اختيار من متعدد,فهم,متوسط,1,balloons,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-025,LES-P6-ENG-02,SUB-P6-ENG,Choose: Marco Polo was a famous Italian ________ who traveled to China.,اختيار من متعدد,تذكر,متوسط,1,explorer,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-026,LES-P6-ENG-02,SUB-P6-ENG,Choose: Ancient Egyptians used ________ to make perfumes.,اختيار من متعدد,تذكر,متوسط,1,flowers and oils,English for Al-Azhar – Primary Six 2026/2027
-QST-P6-ENG-027,LES-P6-ENG-01,SUB-P6-ENG,Rooftop gardens help clean the air in cities.,صواب وخطأ,فهم,متوسط,1,صواب,English for Al-Azhar – Primary Six 2026/2027
+QST-P6-ENG-027,LES-P6-ENG-01,SUB-P6-ENG,Rooftop gardens increase air pollution in cities.,صواب وخطأ,فهم,متوسط,1,خطأ,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-028,LES-P6-ENG-01,SUB-P6-ENG,Cats are independent animals and usually keep themselves clean.,صواب وخطأ,فهم,متوسط,1,صواب,English for Al-Azhar – Primary Six 2026/2027
-QST-P6-ENG-029,LES-P6-ENG-02,SUB-P6-ENG,A camel caravan is a group of camels and people traveling together across the desert.,صواب وخطأ,فهم,متوسط,1,صواب,English for Al-Azhar – Primary Six 2026/2027
+QST-P6-ENG-029,LES-P6-ENG-02,SUB-P6-ENG,A camel caravan is a single camel traveling alone.,صواب وخطأ,فهم,متوسط,1,خطأ,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-030,LES-P6-ENG-02,SUB-P6-ENG,Choose: I ________ doing my homework right now.,اختيار من متعدد,تطبيق,متوسط,1,am,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-031,LES-P6-ENG-02,SUB-P6-ENG,Choose: Look! The children ________ decorating the cake.,اختيار من متعدد,تطبيق,متوسط,1,are,English for Al-Azhar – Primary Six 2026/2027
 QST-P6-ENG-032,LES-P6-ENG-01,SUB-P6-ENG,Choose: Don't be ________; keep your room tidy.,اختيار من متعدد,فهم,متوسط,1,messy,English for Al-Azhar – Primary Six 2026/2027
@@ -5304,7 +5304,7 @@ QST-P2-MTH-EN-025,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"In the number 479, the value o
 QST-P2-MTH-EN-026,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"In the number 831, the value of the digit 8 is ........",أكمل,فهم,متوسط,1,800,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-027,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,The smallest 3-digit number is ........,أكمل,تذكر,متوسط,1,100,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-028,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,The greatest 3-digit number is ........,أكمل,تذكر,متوسط,1,999,Mathematics (Language Institutes) – Primary 2 – 2026/2027
-QST-P2-MTH-EN-029,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,400 + 50 + 6 = 456.,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Primary 2 – 2026/2027
+QST-P2-MTH-EN-029,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,400 + 50 + 6 = 465.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-030,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,708 is greater than 780.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-031,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Even numbers end in 0, 2, 4, 6, or 8.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-032,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Which of the following is an odd number: (14, 28, 37, 50)?",اختيار من متعدد,فهم,متوسط,1,37,Mathematics (Language Institutes) – Primary 2 – 2026/2027
@@ -5346,7 +5346,7 @@ QST-P3-MTH-EN-022,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,Divide: 35 ÷ 5 = ........,أك
 QST-P3-MTH-EN-029,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"What is the place value of 7 in 47,250?",اختيار من متعدد,فهم,متوسط,1,Thousands,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-030,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"What is the value of 5 in 523,410?",اختيار من متعدد,فهم,متوسط,1,"500,000",Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-031,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Write in standard form: 30,000 + 4,000 + 200 + 50 + 9 =",اختيار من متعدد,تطبيق,متوسط,1,"34,259",Mathematics (Language Institutes) – Primary 3 – 2026/2027
-QST-P3-MTH-EN-032,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"The smallest 5-digit number is 10,000.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 3 – 2026/2027
+QST-P3-MTH-EN-032,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"The smallest 5-digit number is 99,999.",صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-033,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"99,999 + 1 = 100,000.",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-034,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Compare: 65,432 ........ 65,342",اختيار من متعدد,تحليل,متوسط,1,>,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-035,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Arrange in ascending order: (12,400; 9,850; 21,000; 12,040).",ترتيب,تحليل,متوسط,1,"9,850; 12,040; 12,400; 21,000",Mathematics (Language Institutes) – Primary 3 – 2026/2027
@@ -9840,7 +9840,7 @@ QST-P2-ENG-079,LES-P2-ENG-02,SUB-P2-ENG,Grandmother is the sister of my father o
 QST-P2-ENG-080,LES-P2-ENG-02,SUB-P2-ENG,What do we do at night before sleeping?,اختيار من متعدد,فهم,متوسط,1,We go to bed,اللغة الإنجليزية – الصف الثاني الابتدائي الأزهري 2026/2027
 QST-P2-MTH-EN-070,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,What is the value of 7 in 472?,اختيار من متعدد,تذكر,متوسط,1,7 tens,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
 QST-P2-MTH-EN-071,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,What is 45 + 28?,اختيار من متعدد,تطبيق,جيد,1,73,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
-QST-P2-MTH-EN-072,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,Five hundred twelve is written as 512.,صواب وخطأ,تذكر,متوسط,1,صواب,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
+QST-P2-MTH-EN-072,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,Five hundred twelve is written as 521.,صواب وخطأ,تذكر,متوسط,1,خطأ,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
 QST-P2-MTH-EN-073,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,62 − 17 = .........,أكمل,تطبيق,جيد,1,45,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
 QST-P2-MTH-EN-074,LES-P2-MTH-EN-02,SUB-P2-MTH-EN,An array of 3 rows and 4 columns has how many dots?,اختيار من متعدد,تطبيق,جيد,1,12,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
 QST-P2-MTH-EN-075,LES-P2-MTH-EN-02,SUB-P2-MTH-EN,What fraction is one half?,اختيار من متعدد,تذكر,متوسط,1,1/2,Mathematics (معاهد اللغات) – الصف الثاني الابتدائي الأزهري 2026/2027
@@ -9900,7 +9900,7 @@ QST-P3-ENG-079,LES-P3-ENG-02,SUB-P3-ENG,Which is a healthy habit?,اختيار �
 QST-P3-ENG-080,LES-P3-ENG-02,SUB-P3-ENG,A doctor works in a hospital.,صواب وخطأ,تذكر,متوسط,1,صواب,اللغة الإنجليزية – الصف الثالث الابتدائي الأزهري 2026/2027
 QST-P3-MTH-EN-071,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,What is 4 × 6?,اختيار من متعدد,تطبيق,جيد,1,24,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
 QST-P3-MTH-EN-072,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,What is 36 ÷ 9?,اختيار من متعدد,تطبيق,جيد,1,4,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
-QST-P3-MTH-EN-073,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,The area of a square with side 3 cm is 9 cm².,صواب وخطأ,فهم,متوسط,1,صواب,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
+QST-P3-MTH-EN-073,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,The area of a square with side 3 cm is 6 cm².,صواب وخطأ,فهم,متوسط,1,خطأ,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
 QST-P3-MTH-EN-074,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,The perimeter of a square with side 5 cm = ........ cm,أكمل,تطبيق,جيد,1,20,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
 QST-P3-MTH-EN-075,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,What is 3/4 + 1/4?,اختيار من متعدد,تطبيق,جيد,1,1,Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
 QST-P3-MTH-EN-076,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,"Which number is 100,000 more than 250,000?",اختيار من متعدد,تطبيق,جيد,1,"350,000",Mathematics (معاهد اللغات) – الصف الثالث الابتدائي الأزهري 2026/2027
@@ -10888,7 +10888,7 @@ QST-S2A-BLG-068,LES-S2A-BLG-04,SUB-S2A-BLG,من أمثلة الكناية:,اخ�
 QST-S2A-BLG-069,LES-S2A-BLG-01,SUB-S2A-BLG,الاستعارة التصريحية: ما حُذف فيه ........,أكمل,فهم,جيد,1,المشبه,البلاغة – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
 QST-S2A-BLG-070,LES-S2A-BLG-02,SUB-S2A-BLG,الاستعارة المكنية يُذكر فيها المشبه ويُحذف المشبه به.,صواب وخطأ,فهم,متوسط,1,صواب,البلاغة – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
 QST-S2A-GEO-061,LES-S2A-GEO-01,SUB-S2A-GEO,ما المقصود بالتنمية المستدامة؟,اختيار من متعدد,تذكر,متوسط,1,تلبية الاحتياجات الحالية دون الإضرار بالأجيال القادمة,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
-QST-S2A-GEO-062,LES-S2A-GEO-02,SUB-S2A-GEO,نظم المعلومات الجغرافية تجمع البيانات المكانية وتحللها.,صواب وخطأ,تذكر,متوسط,1,صواب,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
+QST-S2A-GEO-062,LES-S2A-GEO-02,SUB-S2A-GEO,نظم المعلومات الجغرافية GIS تجمع البيانات المكانية فقط ولا تستطيع تحليلها.,صواب وخطأ,تذكر,متوسط,1,خطأ,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
 QST-S2A-GEO-063,LES-S2A-GEO-03,SUB-S2A-GEO,ما اختصار GIS؟,اختيار من متعدد,تذكر,متوسط,1,نظم المعلومات الجغرافية,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
 QST-S2A-GEO-064,LES-S2A-GEO-04,SUB-S2A-GEO,من أهم مؤشرات التنمية المستدامة: حماية ........ الطبيعية,أكمل,فهم,جيد,1,الموارد,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
 QST-S2A-GEO-065,LES-S2A-GEO-01,SUB-S2A-GEO,التنمية المستدامة تعني استنزاف الموارد لتحقيق النمو السريع.,صواب وخطأ,فهم,متوسط,1,خطأ,الجغرافيا – الصف الثاني الثانوي الأدبي الأزهري 2026/2027
