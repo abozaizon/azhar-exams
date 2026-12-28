@@ -18297,18 +18297,18 @@
       "id": "QST-M2-ENG-004",
       "المادة_id": "SUB-M2-ENG",
       "الدرس_id": "LES-M2-ENG-04",
-      "نص_السؤال": "In Al-Azhar, students learn both religious and scientific subjects.",
+      "نص_السؤال": "The sun rises in the east. (This sentence is in the Past Simple tense.)",
       "نوع_السؤال": "صواب وخطأ",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
+      "فهرس_الصحيح": 1,
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
-      "سبب_الإجابة": "True statement about Al-Azhar curriculum",
+      "الإجابة_النموذجية": "خطأ",
+      "سبب_الإجابة": "خطأ؛ The sun rises in the east. This sentence is in the **Present Simple** tense.",
       "المصدر": "اللغة الإنجليزية – الثاني الإعدادي الأزهري 2026/2027"
     },
     {
