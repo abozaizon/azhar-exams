@@ -5630,7 +5630,7 @@ QST-P6-SCI-EN-058,LES-P6-SCI-EN-01,SUB-P6-SCI-EN,What is the difference between 
 QST-P6-SCI-EN-060,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"If a circuit has a broken wire, why does the bulb not light up?",مقالي,فهم,متميز,2,An open circuit breaks the continuous path required for electric current.,Science (Language Institutes) – Primary 6 – 2026/2027
 QST-M1-MTH-EN-001,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Which of the following is a rational number?,اختيار من متعدد,فهم,متوسط,1,3/4,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-002,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,The additive identity in the set of rational numbers Q is ........,أكمل,تذكر,متوسط,1,0,Mathematics (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-MTH-EN-003,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,The multiplicative identity in Q is 1.,صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-MTH-EN-003,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,The multiplicative identity in Q is 0.,صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-004,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Zero has no multiplicative inverse (reciprocal).,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-005,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,"If x / 6 = 4 / 12, then x = ........",أكمل,تطبيق,متوسط,1,2,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-006,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,"A map has a scale of 1 : 100,000. If the map distance is 4 cm, the real distance is:",اختيار من متعدد,تطبيق,متوسط,1,4 km,Mathematics (Language Institutes) – Prep 1 – 2026/2027
@@ -5645,7 +5645,7 @@ QST-M1-MTH-EN-014,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Multiply: 2x(3x - 5) =,اختي
 QST-M1-MTH-EN-015,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Solve for x: 5x - 7 = 18.,اختيار من متعدد,تطبيق,متوسط,1,5,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-016,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,"If A = {1, 2, 3} and B = {2, 3, 4}, then A ∩ B =",اختيار من متعدد,فهم,متوسط,1,"{2, 3}",Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-017,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,"If A = {1, 2} and B = {3, 4}, then A ∪ B = {1, 2, 3, 4}.",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-MTH-EN-018,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,The empty set Ø is a subset of every set.,صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-MTH-EN-018,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,The empty set Ø is not a subset of any set.,صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-029,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,What is the rational number halfway between 1/4 and 3/4?,اختيار من متعدد,تحليل,متوسط,1,1/2,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-030,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Expand: (x + 3)(x - 3) =,اختيار من متعدد,تطبيق,متوسط,1,x² - 9,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-031,LES-M1-MTH-EN-02,SUB-M1-MTH-EN,Expand: (x + 4)² =,اختيار من متعدد,تطبيق,متوسط,1,x² + 8x + 16,Mathematics (Language Institutes) – Prep 1 – 2026/2027
@@ -5995,7 +5995,7 @@ QST-S1-ISC-EN-058,LES-S1-ISC-EN-01,SUB-S1-ISC-EN,Classify an aqueous sample with
 QST-S1-ISC-EN-059,LES-S1-ISC-EN-01,SUB-S1-ISC-EN,Classify an aqueous sample with pH = 2 (Sample #15):,اختيار من متعدد,تحليل,متميز,1,acidic,Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027
 QST-S1-ISC-EN-060,LES-S1-ISC-EN-01,SUB-S1-ISC-EN,Classify an aqueous sample with pH = 3 (Sample #16):,اختيار من متعدد,تحليل,متميز,1,acidic,Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027
 QST-S2S-PMH-EN-001,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The domain of the real function f(x) = √(x - 4) is:,اختيار من متعدد,تطبيق,متوسط,1,"[4, ∞[",Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
-QST-S2S-PMH-EN-002,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The domain of f(x) = 1 / (x - 3) is R - {3}.,صواب وخطأ,فهم,متوسط,1,True,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
+QST-S2S-PMH-EN-002,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The domain of f(x) = 1 / (x - 3) is all real numbers R.,صواب وخطأ,فهم,متوسط,1,False,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-003,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The function f(x) = x³ + sin x is ........,اختيار من متعدد,تحليل,متوسط,1,odd,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-004,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,An even function's graph is symmetric about the ........,أكمل,تذكر,متوسط,1,y-axis,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-005,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,"If log₂(x) = 5, then x = ........",أكمل,تطبيق,متوسط,1,32,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
@@ -6047,7 +6047,7 @@ QST-S2S-PMH-EN-059,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,Evaluate: lim(x->0) sin(34x)
 QST-S2S-PMH-EN-060,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,Evaluate: lim(x->0) sin(35x) / x =,اختيار من متعدد,تحليل,متميز,1,35,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-001,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,Two forces of 6 N and 8 N act at a point with an angle of 90° between them. Their resultant is ........ N.,أكمل,تطبيق,متوسط,1,10,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-002,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The minimum resultant of two forces 9 N and 4 N is ........ N.,أكمل,فهم,متوسط,1,5,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
-QST-S2S-AMH-EN-003,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The maximum resultant of two forces 9 N and 4 N is 13 N.,صواب وخطأ,تذكر,متوسط,1,True,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
+QST-S2S-AMH-EN-003,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The maximum resultant of two forces 9 N and 4 N is 5 N.,صواب وخطأ,تذكر,متوسط,1,False,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-004,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,"By Lami's rule, if a body is in equilibrium under three coplanar concurrent forces, each force is proportional to the ........ of the angle between the other two.",اختيار من متعدد,تذكر,متوسط,1,sine,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-005,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,"If a force F is resolved into two perpendicular components, the horizontal component is F cos θ and vertical is F sin θ.",صواب وخطأ,فهم,متوسط,1,True,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-006,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,The volume of a regular pyramid is given by V = ........ × Base Area × Height.,أكمل,تذكر,متوسط,1,1/3,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
@@ -7453,7 +7453,7 @@ QST-M2-ENG-AL-013,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,"If he trained regularly, he __
 QST-M2-ENG-AL-015,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,"In Present Perfect, 'yet' is normally used at the end of negative sentences and questions.",صواب وخطأ,فهم,متوسط,1,صواب,English AL – Prep 2 (Language Institutes) – 2026/2027
 QST-M2-ENG-AL-016,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,"In passive sentences, the focus is on the action itself rather than who performed it.",صواب وخطأ,فهم,متوسط,1,صواب,English AL – Prep 2 (Language Institutes) – 2026/2027
 QST-M2-ENG-AL-017,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,The Second Conditional describes real situations that are very likely to happen.,صواب وخطأ,فهم,متوسط,1,خطأ,English AL – Prep 2 (Language Institutes) – 2026/2027
-QST-M2-ENG-AL-018,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,"When reporting a statement, 'yesterday' usually changes to 'the day before'.",صواب وخطأ,فهم,متوسط,1,صواب,English AL – Prep 2 (Language Institutes) – 2026/2027
+QST-M2-ENG-AL-018,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,"When reporting a statement, 'yesterday' stays unchanged as 'yesterday'.",صواب وخطأ,فهم,متوسط,1,خطأ,English AL – Prep 2 (Language Institutes) – 2026/2027
 QST-M2-ENG-AL-019,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,'Must be' is used when we are 100% sure that something is NOT true.,صواب وخطأ,فهم,متوسط,1,خطأ,English AL – Prep 2 (Language Institutes) – 2026/2027
 QST-M2-ENG-AL-022,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,We use 'for' before a duration of time such as 'for three weeks'.,صواب وخطأ,فهم,متوسط,1,صواب,English AL – Prep 2 (Language Institutes) – 2026/2027
 QST-M2-ENG-AL-023,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,A new hospital ________ (build) in our city last year.,أكمل,تذكر,متوسط,1,was built,English AL – Prep 2 (Language Institutes) – 2026/2027
@@ -8421,7 +8421,7 @@ QST-S2S-FQH-SHF-011,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,عقد الإجارة ي�
 QST-S2S-FQH-SHF-013,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,الوديعة في يد المودَع عند السادة الشافعية:,اختيار من متعدد,تذكر,متوسط,1,أمانة لا تُضمن إلا بالتعدي أو التقصير,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
 QST-S2S-FQH-SHF-014,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,اللقطة إذا كانت يسيرة (لا تتبعها همة أوساط الناس) عند الشافعية:,اختيار من متعدد,تذكر,متوسط,1,لا يجب تعريفها سنة بل يُعرّفها زمنًا يظن إعراض صاحبها,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
 QST-S2S-FQH-SHF-016,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,بيع الغرر (كبيع السمك في الماء والطير في الهواء) باطل عند الشافعية.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
-QST-S2S-FQH-SHF-017,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,يجوز عند الشافعية بيع المعاطاة (أخذ المبيع ودفع الثمن بلا لفظ) عند النووي في المختار.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
+QST-S2S-FQH-SHF-017,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,بيع المعاطاة باطل عند الشافعية مطلقًا حتى في مختار النووي.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
 QST-S2S-FQH-SHF-019,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,تبطل شركة المفاوضة عند الشافعية لكثرة الغرر فيها بخلاف شركة العنان.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
 QST-S2S-FQH-SHF-020,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,يصح في الفقه الشافعي رهن المشاع الذي يقبل البيع.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
 QST-S2S-FQH-SHF-022,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,يجوز للشفيع عند الشافعية التراخي في المطالبة بالشفعة شهورًا دون عذر.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه الشافعي – الثاني الثانوي علمي (2ث علمي) – 2026/2027
@@ -10406,7 +10406,7 @@ QST-M2-ENG-AL-061,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,Which sentence uses the present
 QST-M2-ENG-AL-062,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,Past continuous describes an action in progress in the past.,صواب وخطأ,فهم,متوسط,1,صواب,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
 QST-M2-ENG-AL-063,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,"While I ........ (read), the phone rang.",أكمل,تطبيق,جيد,1,was reading,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
 QST-M2-ENG-AL-064,LES-M2-ENG-AL-01,SUB-M2-ENG-AL,Which is a second conditional?,اختيار من متعدد,فهم,جيد,1,"If I were rich, I would travel.",English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
-QST-M2-ENG-AL-065,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,Might have is used to express possibility about the past.,صواب وخطأ,فهم,متوسط,1,صواب,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
+QST-M2-ENG-AL-065,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,'Might have + p.p.' is used to express certainty about the past.,صواب وخطأ,فهم,متوسط,1,خطأ,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
 QST-M2-ENG-AL-066,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,"Which is a reported statement? He said, 'I am ill.'",اختيار من متعدد,تطبيق,جيد,1,He said he was ill.,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
 QST-M2-ENG-AL-067,LES-M2-ENG-AL-02,SUB-M2-ENG-AL,Infinitives can never be used as subjects.,صواب وخطأ,فهم,متوسط,1,خطأ,English Advanced Level (المستوى الرفيع – معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027
 QST-M3-QUR-061,LES-M3-QUR-01,SUB-M3-QUR,ما السورة التي تبدأ بقوله تعالى: ﴿الْحَمْدُ لِلَّهِ الَّذِي أَنزَلَ عَلَىٰ عَبْدِهِ الْكِتَابَ﴾؟,اختيار من متعدد,تذكر,متوسط,1,الكهف,القرآن الكريم وتجويده – الصف الثالث الإعدادي الأزهري 2026/2027
@@ -10792,7 +10792,7 @@ QST-S2S-ENG-068,LES-S2S-ENG-04,SUB-S2S-ENG,"If you heat water to 100°C, it ....
 QST-S2S-ENG-069,LES-S2S-ENG-01,SUB-S2S-ENG,Which word means 'to make something bigger'?,اختيار من متعدد,تذكر,متوسط,1,enlarge,اللغة الأجنبية الأولى – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-ENG-070,LES-S2S-ENG-02,SUB-S2S-ENG,The word 'quick' is an adverb.,صواب وخطأ,فهم,متوسط,1,خطأ,اللغة الأجنبية الأولى – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PMH-EN-061,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,What is the domain of f(x) = √(x − 1)?,اختيار من متعدد,تطبيق,جيد,1,x ≥ 1,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
-QST-S2S-PMH-EN-062,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The limit of sin x / x as x approaches 0 is 1.,صواب وخطأ,تذكر,متوسط,1,صواب,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
+QST-S2S-PMH-EN-062,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The limit of sin x / x as x approaches 0 is 0.,صواب وخطأ,تذكر,متوسط,1,خطأ,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PMH-EN-063,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,Law of sines: a / sin A = ........,اختيار من متعدد,تذكر,متوسط,1,b/sin B,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PMH-EN-064,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,The derivative of sin x is ........,أكمل,تطبيق,جيد,1,cos x,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PMH-EN-065,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,The integral of 1/x is ln|x| + C.,صواب وخطأ,تطبيق,جيد,1,صواب,Pure Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
@@ -10804,7 +10804,7 @@ QST-S2S-AMH-EN-063,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,What is the volume of a cone
 QST-S2S-AMH-EN-064,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The volume of a pyramid is one ........ of base area × height.,أكمل,تذكر,متوسط,1,third,Applied Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-AMH-EN-065,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,Free fall acceleration is zero near Earth.,صواب وخطأ,فهم,متوسط,1,خطأ,Applied Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-AMH-EN-066,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,A body falls freely from rest. Its velocity after 2 s (g = 10 m/s²) is:,اختيار من متعدد,تطبيق,جيد,1,20 m/s,Applied Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
-QST-S2S-AMH-EN-067,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,The probability of an impossible event is 0.,صواب وخطأ,تذكر,متوسط,1,صواب,Applied Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
+QST-S2S-AMH-EN-067,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,The probability of an impossible event is 1.,صواب وخطأ,تذكر,متوسط,1,خطأ,Applied Mathematics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PHY-EN-061,LES-S2S-PHY-EN-01,SUB-S2S-PHY-EN,What is the approximate speed of sound in air?,اختيار من متعدد,تذكر,متوسط,1,340 m/s,Physics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PHY-EN-062,LES-S2S-PHY-EN-01,SUB-S2S-PHY-EN,Total internal reflection occurs when light moves from a denser to a less dense medium beyond the critical angle.,صواب وخطأ,فهم,متوسط,1,صواب,Physics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-PHY-EN-063,LES-S2S-PHY-EN-01,SUB-S2S-PHY-EN,Young's double slit experiment demonstrates:,اختيار من متعدد,فهم,جيد,1,interference of light,Physics (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
@@ -10819,7 +10819,7 @@ QST-S2S-CHM-EN-065,LES-S2S-CHM-EN-02,SUB-S2S-CHM-EN,Ionization energy generally 
 QST-S2S-CHM-EN-066,LES-S2S-CHM-EN-02,SUB-S2S-CHM-EN,The oxidation number of oxygen in H₂O₂ is:,اختيار من متعدد,تطبيق,جيد,1,−1,Chemistry (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-CHM-EN-067,LES-S2S-CHM-EN-02,SUB-S2S-CHM-EN,Ionic bonds involve sharing of electrons.,صواب وخطأ,فهم,متوسط,1,خطأ,Chemistry (معاهد اللغات) – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-FQH-SHF-061,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,ما شرط صحة البيع عند الشافعية من حيث العاقدين؟,اختيار من متعدد,تذكر,متوسط,1,الرضا والتمييز,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
-QST-S2S-FQH-SHF-062,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,خيار المجلس ثابت للمتبايعين ما داما في المجلس عند الشافعية.,صواب وخطأ,فهم,متوسط,1,صواب,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
+QST-S2S-FQH-SHF-062,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,خيار المجلس غير موجود في الفقه الشافعي ويلزم البيع فور العقد.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-FQH-SHF-063,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,ما حكم ربا الفضل عند الشافعية؟,اختيار من متعدد,تذكر,متوسط,1,محرم,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-FQH-SHF-064,LES-S2S-FQH-SHF-01,SUB-S2S-FQH-SHF,الشركة عقد بين اثنين فأكثر على ........,أكمل,تذكر,متوسط,1,الاشتراك في المال والربح,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
 QST-S2S-FQH-SHF-065,LES-S2S-FQH-SHF-02,SUB-S2S-FQH-SHF,الوكيل يجوز له التصرف دون إذن موكله مطلقاً.,صواب وخطأ,فهم,متوسط,1,خطأ,الفقه شافعي – الصف الثاني الثانوي الأزهري 2026/2027
