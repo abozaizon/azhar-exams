@@ -5306,7 +5306,7 @@ QST-P2-MTH-EN-027,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,The smallest 3-digit number is 
 QST-P2-MTH-EN-028,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,The greatest 3-digit number is ........,أكمل,تذكر,متوسط,1,999,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-029,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,400 + 50 + 6 = 465.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-030,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,708 is greater than 780.,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 2 – 2026/2027
-QST-P2-MTH-EN-031,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Even numbers end in 0, 2, 4, 6, or 8.",صواب وخطأ,تذكر,متوسط,1,True,Mathematics (Language Institutes) – Primary 2 – 2026/2027
+QST-P2-MTH-EN-031,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Even numbers end in 1, 3, 5, 7, or 9.",صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-032,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Which of the following is an odd number: (14, 28, 37, 50)?",اختيار من متعدد,فهم,متوسط,1,37,Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-033,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Arrange from greatest to smallest: (312, 540, 198, 425).",ترتيب,تحليل,متوسط,1,"540, 425, 312, 198",Mathematics (Language Institutes) – Primary 2 – 2026/2027
 QST-P2-MTH-EN-034,LES-P2-MTH-EN-01,SUB-P2-MTH-EN,"Skip count by 5s: 15, 20, 25, ........",أكمل,تطبيق,متوسط,1,30,Mathematics (Language Institutes) – Primary 2 – 2026/2027
@@ -5347,7 +5347,7 @@ QST-P3-MTH-EN-029,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"What is the place value of 7 i
 QST-P3-MTH-EN-030,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"What is the value of 5 in 523,410?",اختيار من متعدد,فهم,متوسط,1,"500,000",Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-031,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Write in standard form: 30,000 + 4,000 + 200 + 50 + 9 =",اختيار من متعدد,تطبيق,متوسط,1,"34,259",Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-032,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"The smallest 5-digit number is 99,999.",صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Primary 3 – 2026/2027
-QST-P3-MTH-EN-033,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"99,999 + 1 = 100,000.",صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Primary 3 – 2026/2027
+QST-P3-MTH-EN-033,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"99,999 + 1 = 100,001.",صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-034,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Compare: 65,432 ........ 65,342",اختيار من متعدد,تحليل,متوسط,1,>,Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-035,LES-P3-MTH-EN-01,SUB-P3-MTH-EN,"Arrange in ascending order: (12,400; 9,850; 21,000; 12,040).",ترتيب,تحليل,متوسط,1,"9,850; 12,040; 12,400; 21,000",Mathematics (Language Institutes) – Primary 3 – 2026/2027
 QST-P3-MTH-EN-036,LES-P3-MTH-EN-02,SUB-P3-MTH-EN,Any number multiplied by zero equals ........,أكمل,تذكر,متوسط,1,0,Mathematics (Language Institutes) – Primary 3 – 2026/2027
@@ -5631,7 +5631,7 @@ QST-P6-SCI-EN-060,LES-P6-SCI-EN-02,SUB-P6-SCI-EN,"If a circuit has a broken wire
 QST-M1-MTH-EN-001,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Which of the following is a rational number?,اختيار من متعدد,فهم,متوسط,1,3/4,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-002,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,The additive identity in the set of rational numbers Q is ........,أكمل,تذكر,متوسط,1,0,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-003,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,The multiplicative identity in Q is 0.,صواب وخطأ,تذكر,متوسط,1,False,Mathematics (Language Institutes) – Prep 1 – 2026/2027
-QST-M1-MTH-EN-004,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Zero has no multiplicative inverse (reciprocal).,صواب وخطأ,فهم,متوسط,1,True,Mathematics (Language Institutes) – Prep 1 – 2026/2027
+QST-M1-MTH-EN-004,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Zero has a multiplicative inverse (reciprocal).,صواب وخطأ,فهم,متوسط,1,False,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-005,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,"If x / 6 = 4 / 12, then x = ........",أكمل,تطبيق,متوسط,1,2,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-006,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,"A map has a scale of 1 : 100,000. If the map distance is 4 cm, the real distance is:",اختيار من متعدد,تطبيق,متوسط,1,4 km,Mathematics (Language Institutes) – Prep 1 – 2026/2027
 QST-M1-MTH-EN-007,LES-M1-MTH-EN-01,SUB-M1-MTH-EN,Evaluate: (-2/3) + (5/3) =,اختيار من متعدد,تطبيق,متوسط,1,1,Mathematics (Language Institutes) – Prep 1 – 2026/2027
@@ -6007,7 +6007,7 @@ QST-S2S-PMH-EN-010,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,Evaluate: lim(x->∞) (3x² 
 QST-S2S-PMH-EN-011,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,"In triangle ABC, a / sin A = b / sin B = c / sin C = 2R, where 2R is the ........ of the circumcircle.",أكمل,تذكر,متوسط,1,diameter,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-012,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,"In triangle ABC, if a = 10 cm and m(∠A) = 30°, then 2R = ........ cm.",أكمل,تطبيق,متوسط,1,20,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-013,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,"By the Cosine Rule, (b² + c² - a²) / (2bc) equals ........",أكمل,تذكر,متوسط,1,cos A,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
-QST-S2S-PMH-EN-014,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,A function f(x) is continuous at x = a if lim(x->a) f(x) = f(a).,صواب وخطأ,تذكر,متوسط,1,True,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
+QST-S2S-PMH-EN-014,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,A function f(x) is continuous at x = a if lim(x->a) f(x) exists but does not equal f(a).,صواب وخطأ,تذكر,متوسط,1,False,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-022,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,Arrange the steps to check continuity at x = a: Find f(a) -> Find left & right limits -> Verify lim f(x) = f(a).,ترتيب,فهم,متوسط,1,Find f(a) -> Find left/right limits -> Verify lim = f(a),Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-023,LES-S2S-PMH-EN-01,SUB-S2S-PMH-EN,Find the domain of f(x) = log₂(x - 5).,مقالي,تحليل,متوسط,2,"Argument of log must be strictly positive: x - 5 > 0 -> ]5, ∞[.",Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-PMH-EN-024,LES-S2S-PMH-EN-02,SUB-S2S-PMH-EN,Evaluate: lim(x->0) (1 - cos x) / x.,مقالي,تذكر,متوسط,2,Standard trigonometric limit = 0.,Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027
@@ -6049,7 +6049,7 @@ QST-S2S-AMH-EN-001,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,Two forces of 6 N and 8 N ac
 QST-S2S-AMH-EN-002,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The minimum resultant of two forces 9 N and 4 N is ........ N.,أكمل,فهم,متوسط,1,5,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-003,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,The maximum resultant of two forces 9 N and 4 N is 5 N.,صواب وخطأ,تذكر,متوسط,1,False,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-004,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,"By Lami's rule, if a body is in equilibrium under three coplanar concurrent forces, each force is proportional to the ........ of the angle between the other two.",اختيار من متعدد,تذكر,متوسط,1,sine,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
-QST-S2S-AMH-EN-005,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,"If a force F is resolved into two perpendicular components, the horizontal component is F cos θ and vertical is F sin θ.",صواب وخطأ,فهم,متوسط,1,True,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
+QST-S2S-AMH-EN-005,LES-S2S-AMH-EN-01,SUB-S2S-AMH-EN,"If a force F is resolved into two perpendicular components, the horizontal component is F sin θ and vertical is F cos θ.",صواب وخطأ,فهم,متوسط,1,False,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-006,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,The volume of a regular pyramid is given by V = ........ × Base Area × Height.,أكمل,تذكر,متوسط,1,1/3,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-007,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,A regular square pyramid has base side 6 cm and height 10 cm. Its volume is:,اختيار من متعدد,تطبيق,متوسط,1,120 cm³,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
 QST-S2S-AMH-EN-008,LES-S2S-AMH-EN-02,SUB-S2S-AMH-EN,A right circular cone has base radius 3 cm and height 4 cm. Its slant height (l) is ........ cm.,أكمل,تطبيق,متوسط,1,5,Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027
@@ -6500,7 +6500,7 @@ QST-P6-ICT-010,LES-P6-ICT-02,SUB-P6-ICT,الحوسبة السحابية (Cloud C
 QST-P6-ICT-011,LES-P6-ICT-02,SUB-P6-ICT,من أشهر منصات التخزين السحابي:,اختيار من متعدد,تذكر,متوسط,1,Google Drive و OneDrive,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
 QST-P6-ICT-012,LES-P6-ICT-02,SUB-P6-ICT,لتشفير البيانات وحمايتها أثناء النقل يُستخدم:,اختيار من متعدد,فهم,متوسط,1,بروتوكول HTTPS,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
 QST-P6-ICT-015,LES-P6-ICT-01,SUB-P6-ICT,يربط المحوّل (Switch) الشبكات المختلفة معًا ويوجّه البيانات بينها.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
-QST-P6-ICT-016,LES-P6-ICT-01,SUB-P6-ICT,تقنية البلوتوث تُستخدم في ربط الأجهزة اللاسلكية على مسافات قصيرة.,صواب وخطأ,تذكر,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
+QST-P6-ICT-016,LES-P6-ICT-01,SUB-P6-ICT,تقنية البلوتوث تُستخدم في ربط الأجهزة اللاسلكية على مسافات طويلة جداً.,صواب وخطأ,تذكر,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
 QST-P6-ICT-017,LES-P6-ICT-01,SUB-P6-ICT,الذكاء الاصطناعي لا يمكنه المساعدة في تشخيص الأمراض أو التعليم.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
 QST-P6-ICT-018,LES-P6-ICT-01,SUB-P6-ICT,الواقع الافتراضي VR يحتاج غالبًا إلى سماعة رأس مخصصة.,صواب وخطأ,تذكر,متوسط,1,صواب,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027
 QST-P6-ICT-019,LES-P6-ICT-02,SUB-P6-ICT,لغة HTML لغة برمجة معقدة لا تعمل في المتصفحات.,صواب وخطأ,فهم,متوسط,1,خطأ,مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027

@@ -101611,19 +101611,19 @@
       "id": "QST-P2-MTH-EN-031",
       "المادة_id": "SUB-P2-MTH-EN",
       "الدرس_id": "LES-P2-MTH-EN-01",
-      "نص_السؤال": "Even numbers end in 0, 2, 4, 6, or 8.",
+      "نص_السؤال": "Even numbers end in 1, 3, 5, 7, or 9.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Primary 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Definition of even numbers."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Even numbers end in **0, 2, 4, 6, or 8**."
     },
     {
       "id": "QST-P2-MTH-EN-032",
@@ -102417,19 +102417,19 @@
       "id": "QST-P3-MTH-EN-033",
       "المادة_id": "SUB-P3-MTH-EN",
       "الدرس_id": "LES-P3-MTH-EN-01",
-      "نص_السؤال": "99,999 + 1 = 100,000.",
+      "نص_السؤال": "99,999 + 1 = 100,001.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Primary 3 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Adding 1 to 99,999 gives 100,000."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ 99,999 + 1 = **100,000**."
     },
     {
       "id": "QST-P3-MTH-EN-034",
@@ -107900,19 +107900,19 @@
       "id": "QST-M1-MTH-EN-004",
       "المادة_id": "SUB-M1-MTH-EN",
       "الدرس_id": "LES-M1-MTH-EN-01",
-      "نص_السؤال": "Zero has no multiplicative inverse (reciprocal).",
+      "نص_السؤال": "Zero has a multiplicative inverse (reciprocal).",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Mathematics (Language Institutes) – Prep 1 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "1/0 is undefined."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ Zero has **no** multiplicative inverse (reciprocal)."
     },
     {
       "id": "QST-M1-MTH-EN-005",
@@ -115130,19 +115130,19 @@
       "id": "QST-S2S-PMH-EN-014",
       "المادة_id": "SUB-S2S-PMH-EN",
       "الدرس_id": "LES-S2S-PMH-EN-02",
-      "نص_السؤال": "A function f(x) is continuous at x = a if lim(x->a) f(x) = f(a).",
+      "نص_السؤال": "A function f(x) is continuous at x = a if lim(x->a) f(x) exists but does not equal f(a).",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Pure Mathematics (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Continuity definition."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ A function f(x) is continuous at x = a if **lim(x->a) f(x) = f(a)**."
     },
     {
       "id": "QST-S2S-PMH-EN-022",
@@ -115956,19 +115956,19 @@
       "id": "QST-S2S-AMH-EN-005",
       "المادة_id": "SUB-S2S-AMH-EN",
       "الدرس_id": "LES-S2S-AMH-EN-01",
-      "نص_السؤال": "If a force F is resolved into two perpendicular components, the horizontal component is F cos θ and vertical is F sin θ.",
+      "نص_السؤال": "If a force F is resolved into two perpendicular components, the horizontal component is F sin θ and vertical is F cos θ.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "فهم",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "True",
+      "الإجابة_النموذجية": "False",
       "المصدر": "Applied Mathematics (Language Institutes) – Sec 2 – 2026/2027",
       "الاختيارات": [
         "True",
         "False"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "Rectangular resolution."
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ If a force F is resolved into two perpendicular components, the horizontal component is **F cos θ** and vertical is **F sin θ**."
     },
     {
       "id": "QST-S2S-AMH-EN-006",
@@ -124666,19 +124666,19 @@
       "id": "QST-P6-ICT-016",
       "المادة_id": "SUB-P6-ICT",
       "الدرس_id": "LES-P6-ICT-01",
-      "نص_السؤال": "تقنية البلوتوث تُستخدم في ربط الأجهزة اللاسلكية على مسافات قصيرة.",
+      "نص_السؤال": "تقنية البلوتوث تُستخدم في ربط الأجهزة اللاسلكية على مسافات طويلة جداً.",
       "نوع_السؤال": "صواب وخطأ",
       "مستوى_بلوم": "تذكر",
       "الصعوبة": "متوسط",
       "الدرجة": 1,
-      "الإجابة_النموذجية": "صواب",
+      "الإجابة_النموذجية": "خطأ",
       "المصدر": "مقرر تكنولوجيا المعلومات – السادس الابتدائي 2026/2027",
       "الاختيارات": [
         "صواب",
         "خطأ"
       ],
-      "فهرس_الصحيح": 0,
-      "سبب_الإجابة": "البلوتوث"
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "خطأ؛ تقنية البلوتوث تُستخدم في ربط الأجهزة اللاسلكية على **مسافات قصيرة**."
     },
     {
       "id": "QST-P6-ICT-017",
