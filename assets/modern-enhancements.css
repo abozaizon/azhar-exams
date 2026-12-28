@@ -2228,3 +2228,9 @@ article:has(#statVisitorsHome) { display: none !important; }
     gap: 0.4rem;
   }
 }
+
+/* ux-gap: مسافة مدروسة أسفل الشريط العلوي على الهاتف */
+@media (max-width: 900px) {
+  main.container, main { padding-top: 0.5rem !important; }
+  main > .card:first-child, main > section:first-child { margin-top: 0 !important; }
+}
