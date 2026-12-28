@@ -76,6 +76,14 @@
           stEl.textContent = g.statusBadge;
           stEl.style.display = "inline-flex";
         }
+        var noteEl = document.getElementById("expRunnerNote");
+        if (noteEl && g.blueprint) {
+          var bp = g.blueprint;
+          noteEl.textContent =
+            "مواصفة الأزهر 2026/2027: " + bp.itemsCount + " مفردة | " +
+            bp.durationMin + " دقيقة | " + bp.totalMarks + " درجة | " +
+            bp.difficultyBalance + " (" + bp.pattern + ").";
+        }
       })
       .catch(function () {});
   }
