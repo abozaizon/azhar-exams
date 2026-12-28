@@ -2177,3 +2177,18 @@ body[data-page="runner"] .azhar-grade-context-pill button {
 /* ux-pro: أهداف لمس مريحة وإخفاء عداد الزيارات من الرئيسية */
 a.btn, button.btn, .btn-touch, .mbn-item, .chip, .pill-link, .quick-link { min-height: 44px; }
 article:has(#statVisitorsHome) { display: none !important; }
+
+/* ux-align: رأس متوازن وشبكة إحصاءات مرتبة على الهاتف */
+@media (max-width: 900px) {
+  #siteHeader .header-inner {
+    display: grid !important;
+    grid-template-columns: 1fr auto 1fr;
+    align-items: center;
+    gap: 0.4rem !important;
+  }
+  #siteHeader .mobile-nav-toggle { grid-column: 1; justify-self: end; }
+  #siteHeader .brand-box { grid-column: 2; justify-self: center; min-width: 0; }
+  #siteHeader .header-tools { grid-column: 3; justify-self: start; }
+  #siteHeader .nav-links { grid-column: 1 / -1; }
+  .kpi-bento-grid > article:last-child { grid-column: 1 / -1; }
+}
