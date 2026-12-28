@@ -1,5 +1,5 @@
 {
-  "version": "a542f1f22a97",
+  "version": "763410255e8e",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -48,7 +48,7 @@
       "id": "prim6",
       "subjectsCount": 11,
       "questionsCount": 761,
-      "sizeKB": 530.8,
+      "sizeKB": 531.8,
       "chunkUrl": "database/grades/prim6.json"
     },
     {
@@ -707,8 +707,8 @@
     "exm-s3s-twh-cert": "sec3_sci",
     "exm-s3a-hst-cert": "sec3_art"
   },
-  "sha256": "a542f1f22a97",
-  "updatedAt": "2026-12-28T17:43:48Z",
+  "sha256": "763410255e8e",
+  "updatedAt": "2026-12-28T17:46:36Z",
   "subjectsCount": 192,
   "questionsCount": 12415
 }
