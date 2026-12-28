@@ -163,7 +163,7 @@
           </div>
 
           <div class="jump-card-foot">
-            <span>أسئلة مستحقة للمراجعة الذكية اليوم:</span>
+            <span>أسئلة اليوم للمراجعة:</span>
             <strong id="statDueReview" class="due-pill">0</strong>
           </div>
         </aside>
@@ -537,7 +537,7 @@
         var sel = document.getElementById("heroQuickGradeSelect");
         var g = sel ? sel.value : "prim3";
         try { localStorage.setItem("azhar_selected_grade_v2", g); } catch (e) {}
-        window.location.href = "./predicted-exams.html?grade=" + encodeURIComponent(g);
+        window.location.href = "./exams.html?grade=" + encodeURIComponent(g);
       }, true);
     })();
   </script>

@@ -2170,3 +2170,6 @@ body[data-page="runner"] .azhar-grade-context-pill button {
   font-weight: 600 !important;
   line-height: 1.8 !important;
 }
+
+/* إخفاء التنبيهات والأرقام التفصيلية عن الطالب */
+#homeExpAlert, #predAlert, #predAlertBanner, .pred-kpis { display: none !important; }
