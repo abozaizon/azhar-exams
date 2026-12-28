@@ -21,7 +21,7 @@
 - **آخر مزامنة (UTC):** `2026-12-25T21:33:07Z`
 - **بصمة الكاش / النسخة:** `azhar-exams-pwa-db-7a3ca5c09147`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
-- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12450 سؤال
+- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12416 سؤال
 - **المرجع التفصيلي:** [docs/PLATFORM_DOCUMENTATION.md](docs/PLATFORM_DOCUMENTATION.md)
 <!-- AUTO_DOCS_END -->
 
