@@ -2261,3 +2261,9 @@ article:has(#statVisitorsHome) { display: none !important; }
     margin-top: 0 !important;
   }
 }
+
+/* ux-fix-2: المسافة أسفل الشريط مباشرة */
+@media (max-width: 900px) {
+  html body #siteHeader + * { margin-top: 0 !important; padding-top: 0.5rem !important; }
+  html body #siteHeader + * > :first-child { margin-top: 0 !important; }
+}
