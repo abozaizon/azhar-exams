@@ -2204,3 +2204,27 @@ article:has(#statVisitorsHome) { display: none !important; }
   }
   .kpi-bento-grid > article:last-child { grid-column: 1 / -1; }
 }
+
+/* ux-header-h: أزرار الرأس على الهاتف بارتفاع واحد متطابق */
+@media (max-width: 900px) {
+  #siteHeader .mobile-nav-toggle,
+  #siteHeader .header-tools .btn {
+    height: 40px !important;
+    min-height: 40px !important;
+    max-height: 40px !important;
+    padding-top: 0 !important;
+    padding-bottom: 0 !important;
+    box-sizing: border-box !important;
+    line-height: 1 !important;
+  }
+  #siteHeader .mobile-nav-toggle {
+    display: inline-flex !important;
+    align-items: center !important;
+    justify-content: center !important;
+  }
+  #siteHeader .header-tools {
+    display: flex;
+    align-items: center;
+    gap: 0.4rem;
+  }
+}
