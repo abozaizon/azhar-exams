@@ -323,6 +323,58 @@
     <section class="section-block" id="suggestionsSection" aria-label="مقترحات تطوير البوابة">
       <div id="homeSuggestionsMount"></div>
     </section>
+  <!-- EXPECTED-EXAMS-START -->
+    <section id="expectedExamsSection" aria-label="الامتحانات المتوقعة" style="max-width:1100px;margin:1.25rem auto;padding:0 1rem;">
+      <style>
+        #expectedExamsSection .exp-alert{border:1px solid #d97706;background:#fffbeb;color:#78350f;border-radius:14px;padding:0.85rem 1rem;margin-bottom:0.9rem;line-height:1.7;}
+        [data-theme="dark"] #expectedExamsSection .exp-alert{background:rgba(217,119,6,0.16);color:#fde68a;border-color:rgba(245,158,11,0.5);}
+        #expectedExamsSection .exp-grid{display:grid;grid-template-columns:repeat(auto-fit,minmax(220px,1fr));gap:0.75rem;}
+        #expectedExamsSection .exp-card{border:1px solid var(--border,#e5e7eb);background:var(--card,#fff);border-radius:14px;padding:0.85rem;display:flex;flex-direction:column;gap:0.4rem;}
+        [data-theme="dark"] #expectedExamsSection .exp-card{background:var(--card,#1e293b);border-color:var(--border,#334155);}
+      </style>
+      <div class="exp-alert" role="alert" id="homeExpAlert">
+        <strong>تنبيه الامتحانات المتوقعة (2026/2027):</strong> جارٍ تحميل حالة الصفوف والنماذج...
+      </div>
+      <div style="display:flex;flex-wrap:wrap;align-items:center;justify-content:space-between;gap:0.5rem;margin-bottom:0.75rem;">
+        <div>
+          <h2 style="margin:0;font-size:1.25rem;">الامتحانات المتوقعة لكل مرحلة (تدريب تفاعلي)</h2>
+          <p style="margin:0.2rem 0 0;font-size:0.9rem;color:var(--text-muted,#475569);">نماذج تدريبية مخلطة البدائل بتصحيح فوري، متاحة دون إنترنت</p>
+        </div>
+        <a class="btn btn-primary btn-sm" href="./predicted-exams.html">فتح صفحة الامتحانات المتوقعة</a>
+      </div>
+      <div id="homeExpGrid" class="exp-grid"></div>
+    </section>
+    <script>
+      (function () {
+        function esc(v) {
+          return String(v == null ? "" : v).replace(/[&<>"']/g, function (c) {
+            return ({ "&": "&amp;", "<": "&lt;", ">": "&gt;", '"': "&quot;", "'": "&#39;" })[c];
+          });
+        }
+        var grid = document.getElementById("homeExpGrid");
+        var al = document.getElementById("homeExpAlert");
+        if (!grid || !al) return;
+        fetch("./database/expected-exams-2027.json")
+          .then(function (r) { return r.ok ? r.json() : null; })
+          .then(function (d) {
+            if (!d || !Array.isArray(d.grades)) return;
+            al.innerHTML = "<strong>" + esc(d.alertBanner.title) + ":</strong> " + esc(d.alertBanner.message);
+            grid.innerHTML = d.grades.map(function (g) {
+              var url = "./predicted-exams.html?grade=" + encodeURIComponent(g.key);
+              var qInfo = g.mcqs.length ? (Number(g.mcqs.length).toLocaleString("en-US") + " سؤالاً متوقعاً") : "تقييم داخل المعهد";
+              return '<a class="exp-card" href="' + esc(url) + '" style="text-decoration:none;color:inherit;">' +
+                '<span class="badge badge-grade" style="align-self:flex-start;">' + esc(g.statusBadge) + '</span>' +
+                '<strong style="font-size:1rem;">' + esc(g.label) + '</strong>' +
+                '<span style="font-size:0.84rem;color:var(--text-muted,#64748b);">' + esc(qInfo) + '</span>' +
+                '</a>';
+            }).join("");
+          })
+          .catch(function () {
+            al.textContent = "افتح صفحة الامتحانات المتوقعة للاطلاع على النماذج والتنبيهات.";
+          });
+      })();
+    </script>
+<!-- EXPECTED-EXAMS-END -->
   </main>
 
   <!-- شريط تنقل سفلي للموبايل في منطقة الإبهام -->
