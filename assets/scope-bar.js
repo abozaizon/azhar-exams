@@ -205,7 +205,12 @@
       '</div>' +
       '<div id="scopeActiveChips" class="scope-active-chips" aria-label="الفلاتر النشطة"></div>';
 
-    main.insertBefore(bar, main.firstChild);
+    var heading = main.querySelector(".section-header");
+    if (heading && heading.parentNode === main) {
+      main.insertBefore(bar, heading.nextSibling);
+    } else {
+      main.insertBefore(bar, main.firstChild);
+    }
 
     els.bar = bar;
     els.stage = bar.querySelector("#scopeStage");

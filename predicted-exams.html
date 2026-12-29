@@ -36,7 +36,8 @@
       box-shadow: var(--shadow-md);
     }
     .pred-hero__top { display: flex; flex-wrap: wrap; align-items: flex-start; justify-content: space-between; gap: 0.75rem; }
-    .pred-hero h1 { font-size: clamp(1.25rem, 2.8vw, 1.85rem); font-weight: 900; margin: 0 0 0.35rem; }
+    .pred-hero h1 { font-size: clamp(1.15rem, 4.2vw, 1.85rem); font-weight: 900; margin: 0 0 0.35rem; line-height: 1.45; overflow-wrap: anywhere; }
+    .pred-hero, .pred-hero__top, .pred-hero__top > div { min-width: 0; max-width: 100%; }
     .pred-hero p { margin: 0; color: rgba(255,255,255,0.92); font-size: 0.94rem; max-width: 680px; }
     .pred-kpis { display: grid; grid-template-columns: repeat(auto-fit, minmax(145px, 1fr)); gap: 0.6rem; margin-top: 1rem; }
     .pred-kpi {
@@ -104,11 +105,10 @@
     }
     .pred-pills-row {
       display: flex;
+      flex-wrap: wrap;
       gap: 0.45rem;
-      overflow-x: auto;
+      overflow-x: visible;
       padding-bottom: 0.25rem;
-      -webkit-overflow-scrolling: touch;
-      scrollbar-width: thin;
     }
     .pred-pill {
       flex: 0 0 auto;
@@ -248,7 +248,7 @@
     <section class="pred-hero" aria-label="ترويسة الامتحانات المتوقعة">
       <div class="pred-hero__top">
         <div>
-          <h1>الامتحانات المتوقعة 2026/2027 — لكل مادة منفصلة</h1>
+          <h1>الامتحانات المتوقعة <bdi dir="ltr">2026/2027</bdi> — لكل مادة منفصلة</h1>
           <p>امتحانات تدريب لكل مادة قبل امتحانك الرسمي.</p>
         </div>
         <a class="btn btn-gold btn-sm" id="predBankLink" href="./exams.html">الاختبارات</a>

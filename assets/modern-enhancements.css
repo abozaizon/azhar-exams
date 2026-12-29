@@ -2229,3 +2229,30 @@ article:has(#statVisitorsHome) { display: none !important; }
 
 /* ux-header-border: خط ذهبي موحد أسفل الرأس في كل الصفحات */
 html body #siteHeader { border-bottom: 3px solid var(--gold) !important; }
+
+.privacy-email {
+  direction: ltr;
+  unicode-bidi: isolate;
+  white-space: nowrap;
+}
+
+/* ux7: لعبة المطابقة تعرض العمودين معاً على الهاتف، وعنوان المراجعة يلتف بدون كلمة يتيمة */
+@media (max-width: 700px) {
+  #gameMount .grid-2 {
+    grid-template-columns: minmax(0, 1fr) minmax(0, 1fr);
+    gap: 0.55rem;
+  }
+  #gameMount .option-btn {
+    font-size: 0.82rem;
+    padding: 0.55rem 0.45rem;
+    line-height: 1.45;
+    overflow-wrap: anywhere;
+    white-space: normal;
+  }
+  body[data-page="review"] .section-title,
+  body[data-page="exams"] .section-title {
+    font-size: 1.08rem;
+    line-height: 1.45;
+    text-wrap: balance;
+  }
+}
