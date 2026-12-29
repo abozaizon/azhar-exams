@@ -20,9 +20,9 @@
   <link rel="preconnect" href="https://fonts.googleapis.com">
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800;900&display=swap" rel="stylesheet">
-  <link rel="stylesheet" href="./assets/style.css">
-  <link rel="stylesheet" href="./assets/grade-hub.css">
-  <link rel="stylesheet" href="./assets/modern-enhancements.css">
+  <link rel="stylesheet" href="./assets/style.css?v=2027pro14">
+  <link rel="stylesheet" href="./assets/grade-hub.css?v=2027pro14">
+  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027pro14">
   <style>
     .pred-main { padding-block: 1.25rem 2.5rem; }
     .pred-hero {
@@ -237,6 +237,8 @@
   .pred-hero-meta, .pred-stats-grid, #predBlueprintBox { display: none !important; }
 </style>
 
+  <link rel="icon" type="image/png" href="./assets/icon-192.png" />
+  <link rel="apple-touch-icon" href="./assets/icon-192.png" />
 </head>
 <body data-page="predicted" class="has-mobile-bottom-nav">
   <header id="siteHeader" class="site-header"></header>
@@ -316,12 +318,12 @@
   </nav>
 
   <script src="./assets/loading-screen.js"></script>
-  <script src="./assets/lazy-db-loader.js"></script>
-  <script defer src="./assets/exams-data.js"></script>
+  <script src="./assets/lazy-db-loader.js?v=45"></script>
+  <script defer src="./assets/exams-data.js?v=45"></script>
   <script defer src="./assets/extra-data.js"></script>
-  <script defer src="./assets/app.js"></script>
-  <script defer src="./assets/modern-core.js"></script>
-  <script defer src="./assets/stats.js"></script>
+  <script defer src="./assets/app.js?v=45"></script>
+  <script defer src="./assets/modern-core.js?v=45"></script>
+  <script defer src="./assets/stats.js?v=45"></script>
   <script>
     (function () {
       "use strict";
@@ -521,7 +523,9 @@
           } else if (gMeta && gMeta.examNote) {
             elNote.hidden = false;
             elNote.className = "pred-grade-note";
-            elNote.textContent = gMeta.examNote;
+            elNote.textContent = /زمن الإجابة/.test(gMeta.examNote)
+              ? "مرجع الورقة التحريرية — " + gMeta.examNote + " أما زمن النموذج التدريبي هنا فمذكور على بطاقة كل مادة."
+              : gMeta.examNote;
           } else {
             elNote.hidden = true;
           }
@@ -554,6 +558,13 @@
             return '<span class="pred-type-chip">' + esc(tp) + ": " + num(tMap[tp]) + '</span>';
           }).join("");
 
+          var spec = typeof window.getAzharOfficialSpec === "function"
+            ? window.getAzharOfficialSpec({ gradeKey: gk, subject: sName })
+            : null;
+          var specLine = spec && qCount
+            ? '<p class="pred-card__sub pred-card__spec">نموذج الامتحان: ' + num(Math.min(spec.officialCount, qCount)) + ' سؤالاً • ' + num(spec.durationMin) + ' دقيقة</p>'
+            : '';
+
           var examUrl = "./exams/runner.html?exam=" + encodeURIComponent(sid) + "&grade=" + encodeURIComponent(gk) + "&mode=exam&expected=1";
           var trainUrl = "./exams/runner.html?exam=" + encodeURIComponent(sid) + "&grade=" + encodeURIComponent(gk) + "&mode=training&expected=1";
           var examLabel = isLowerPrim ? "محاكاة اختيارية" : "امتحان متوقع بمؤقت";
@@ -569,6 +580,7 @@
                 '</div>' +
                 '<h2 class="pred-card__title">' + esc(sName) + '</h2>' +
                 '<p class="pred-card__sub">' + esc(gInfo.label) + ' • ' + num(qCount) + ' سؤال متاح</p>' +
+                specLine +
                 (typeChips ? '<div class="pred-type-chips">' + typeChips + '</div>' : '') +
               '</div>' +
               '<div class="pred-card__actions">' +
@@ -648,6 +660,9 @@
       syncGradeControls();
       renderCurrentGrade(true);
       loadMeta();
+      if (typeof window.getAzharOfficialSpec !== "function") {
+        document.addEventListener("DOMContentLoaded", function () { renderCurrentGrade(false); });
+      }
     })();
   </script>
 </body>

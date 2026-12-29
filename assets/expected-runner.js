@@ -29,6 +29,24 @@
     document.head.appendChild(st);
   }
 
+  function runtimeSpecText(bp) {
+    var examId = params.get("exam") || params.get("id") || "";
+    var ex = typeof window.AZHAR_FIND_EXAM === "function" ? window.AZHAR_FIND_EXAM(examId) : null;
+    var spec = typeof window.getAzharOfficialSpec === "function"
+      ? window.getAzharOfficialSpec(ex || { gradeKey: gradeKey })
+      : null;
+    if (!spec) return "";
+    var bank = ex ? (ex.fullQuestions || ex.questions || []).length : 0;
+    var count = bank ? Math.min(spec.officialCount, bank) : spec.officialCount;
+    var duration = parseInt(params.get("duration") || "", 10) || (ex && ex.durationMin) || spec.durationMin;
+    var balance = bp && bp.difficultyBalance ? " | " + bp.difficultyBalance : "";
+    if (mode === "exam") {
+      return "مواصفة هذا النموذج التدريبي: " + count + " سؤالاً | " + duration + " دقيقة | درجة لكل سؤال" + balance + ".";
+    }
+    return "وضع التدريب يعرض بنك المادة كاملاً" + (bank ? " (" + bank + " سؤالاً)" : "") +
+      ". نموذج الامتحان بمؤقت: " + count + " سؤالاً | " + duration + " دقيقة" + balance + ".";
+  }
+
   function mountBanner() {
     injectStyles();
     if (document.getElementById("expectedRunnerBanner")) return;
@@ -78,11 +96,10 @@
         }
         var noteEl = document.getElementById("expRunnerNote");
         if (noteEl && g.blueprint) {
-          var bp = g.blueprint;
-          noteEl.textContent =
-            "مواصفة الأزهر 2026/2027: " + bp.itemsCount + " مفردة | " +
-            bp.durationMin + " دقيقة | " + bp.totalMarks + " درجة | " +
-            bp.difficultyBalance + " (" + bp.pattern + ").";
+          return Promise.resolve(window.AZHAR_DB_READY).then(function () {
+            var text = runtimeSpecText(g.blueprint);
+            if (text) noteEl.textContent = text;
+          });
         }
       })
       .catch(function () {});
