@@ -18,12 +18,22 @@
 
 ## حالة البيانات والتوثيق
 <!-- AUTO_DOCS_START -->
-- **آخر مزامنة (UTC):** `2026-12-25T21:33:07Z`
-- **بصمة الكاش / النسخة:** `azhar-exams-pwa-db-7a3ca5c09147`
+- **آخر مزامنة (UTC):** `2026-12-29T19:56:01Z`
+- **بصمة قاعدة البيانات:** `29f73c954031`
+- **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
-- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12415 سؤال
+- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12432 سؤال | 291 سؤالاً معلّقاً
 - **المرجع التفصيلي:** [docs/PLATFORM_DOCUMENTATION.md](docs/PLATFORM_DOCUMENTATION.md)
 <!-- AUTO_DOCS_END -->
 
 ## أدلة إضافية
 - [تشغيل المشروع على Termux](docs/TERMUX.md)
+
+## تحديث قاعدة الأسئلة
+```bash
+python3 scripts/add-questions.py batch.json --dry-run   # معاينة إضافة أسئلة
+python3 scripts/add-questions.py batch.json             # تطبيق مع نسخة احتياطية
+python3 scripts/sync-db.py --dry-run                    # معاينة مزامنة الملفات المشتقة
+python3 scripts/sync-db.py --bump-sw                    # مزامنة JS وCSV وشرائح الصفوف والبيان
+python3 scripts/sync-db.py --check                      # التحقق من تطابق كل الملفات
+```
