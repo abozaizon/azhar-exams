@@ -39,6 +39,20 @@ def norm_ar_core(text):
 def norm_ar(text):
     return re.sub(r"\s+", " ", AR_PUNCT.sub(" ", norm_ar_core(text))).strip()
 
+def option_key(text):
+    return re.sub(r"\s+", " ", str(text if text is not None else "")).strip().casefold()
+
+def is_english_subject(sub):
+    sid = str(sub.get("id") or "")
+    name = str(sub.get("اسم_المادة") or "")
+    return bool(re.search(r"-EN$|-ENG(?:-AL)?$", sid)) or "معاهد اللغات" in name or "english" in name.lower()
+
+def find_option(opts, value):
+    exact = next((i for i, o in enumerate(opts) if option_key(o) == option_key(value)), None)
+    if exact is not None:
+        return exact
+    return next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(value)), None)
+
 def to_ascii_digits(text):
     return str(text or "").translate(AR_DIGITS).strip()
 
@@ -301,7 +315,7 @@ def make_template(out_path: Path):
         ("المادة_id", "إلزامي — انسخه من تبويب المواد_المتاحة (الأحياء محذوفة من الثاني الثانوي العلمي)."),
         ("الدرس_id", "انسخه من تبويب الدروس_المتاحة (يتحقق add-questions.py من مطابقته)."),
         ("نوع_السؤال", "القيم المعتمدة: " + " | ".join(rules["types"])),
-        ("الاختيارات", "4 خيارات غير فارغة وغير مكررة مفصولة بـ | لجميع الأنواع، و«صواب|خطأ» تحديداً لأسئلة صواب وخطأ."),
+        ("الاختيارات", "4 خيارات غير فارغة وغير مكررة مفصولة بـ | لجميع الأنواع، و«صواب|خطأ» (أو True|False لمواد الإنجليزية) لأسئلة صواب وخطأ. تُترك فارغة للمقالي ولأسئلة التقييم الذاتي."),
         ("فهرس_الصحيح", "عدد صحيح يبدأ من 0 (0 = أول خيار) أو نص مطابق تماماً لأحد الخيارات."),
         ("الإجابة_النموذجية", "يجب أن تطابق الاختيارات[فهرس_الصحيح] تماماً بعد التطبيع (أو تُترك فارغة لتُنسخ تلقائياً)."),
         ("سبب_الإجابة", "إلزامي في add-questions.py؛ يُنسخ نص الإجابة تلقائياً إذا تُرك فارغاً."),
@@ -431,7 +445,10 @@ def main():
             continue
 
         opts = parse_options(row)
-        if "مقالي" in qtype:
+        if qtype in ("أكمل", "توصيل", "ترتيب") and not any(str(o).strip() for o in opts) and model_ans:
+            opts = []
+            ans_idx = 0
+        elif "مقالي" in qtype:
             if any(str(o).strip() for o in opts):
                 errors.append(f"صف {idx}: الأسئلة المقالية يجب أن تكون بدون اختيارات")
                 continue
@@ -448,11 +465,12 @@ def main():
                 errors.append(f"صف {idx}: الاختيارات يجب أن تحتوي {expected_len} عناصر غير فارغة مفصولة بـ |")
                 continue
             opts = [str(o).strip() for o in opts]
-            if len({norm_ar(o) for o in opts}) != len(opts):
+            if len({option_key(o) for o in opts}) != len(opts):
                 errors.append(f"صف {idx}: توجد خيارات مكررة في الاختيارات")
                 continue
-            if qtype == "صواب وخطأ" and opts != ["صواب", "خطأ"]:
-                errors.append(f"صف {idx}: اختيارات «صواب وخطأ» يجب أن تكون حرفياً: صواب|خطأ")
+            allowed_tf = [["صواب", "خطأ"]] + ([["True", "False"]] if is_english_subject(subject_map[sid]) else [])
+            if qtype == "صواب وخطأ" and opts not in allowed_tf:
+                errors.append(f"صف {idx}: اختيارات «صواب وخطأ» يجب أن تكون حرفياً: " + " أو ".join("|".join(a) for a in allowed_tf))
                 continue
 
             raw_ans = get_val(row, "فهرس_الصحيح", "answer", "correct")
@@ -462,9 +480,9 @@ def main():
                     f_ans = float(to_ascii_digits(raw_ans))
                     ans_idx = int(f_ans) if f_ans.is_integer() else None
                 except ValueError:
-                    ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(raw_ans)), None)
+                    ans_idx = find_option(opts, raw_ans)
             elif model_ans:
-                ans_idx = next((i for i, o in enumerate(opts) if norm_ar(o) == norm_ar(model_ans)), None)
+                ans_idx = find_option(opts, model_ans)
             if not isinstance(ans_idx, int) or isinstance(ans_idx, bool) or not (0 <= ans_idx < len(opts)):
                 errors.append(f"صف {idx}: فهرس_الصحيح غير صالح ({raw_ans}) لعدد خيارات {len(opts)}")
                 continue
@@ -473,8 +491,7 @@ def main():
                 if norm_ar_core(model_ans) != norm_ar_core(opts[ans_idx]):
                     errors.append(f"صف {idx}: الإجابة_النموذجية لا تطابق الاختيارات[{ans_idx}] ({model_ans} != {opts[ans_idx]})")
                     continue
-            else:
-                model_ans = opts[ans_idx]
+            model_ans = opts[ans_idx]
         if not rationale:
             warnings.append(f"صف {idx}: سبب_الإجابة فارغ — سيُستخدم نص الإجابة النموذجية تلقائياً")
         if not get_val(row, "المصدر", "source", "المرجع"):
