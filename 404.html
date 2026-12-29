@@ -9,16 +9,32 @@
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Cairo:wght@400;600;700;800&display=swap" rel="stylesheet" />
-  <link rel="stylesheet" href="./assets/style.css" />
-  <link rel="stylesheet" href="./assets/grade-hub.css" />
-  <link rel="stylesheet" href="./assets/modern-enhancements.css" />
-  <link rel="manifest" href="./manifest.webmanifest" />
+  <script>
+    (function () {
+      var path = window.location.pathname || "/";
+      var root = "/";
+      var seg = path.split("/")[1] || "";
+      if (seg === "azhar-exams" || (seg && /\.github\.io$/i.test(window.location.hostname) && path.indexOf("/", 1) > 0)) {
+        root = "/" + seg + "/";
+      }
+      root = root.replace(/[^\w\-\/.%]/g, "");
+      window.__AZHAR_BASE = root;
+      var head = '<base href="' + root + '">';
+      ["style.css", "grade-hub.css", "modern-enhancements.css"].forEach(function (f) {
+        head += '<link rel="stylesheet" href="' + root + 'assets/' + f + '?v=2027pro14" />';
+      });
+      head += '<link rel="manifest" href="' + root + 'manifest.webmanifest" />';
+      head += '<link rel="icon" type="image/png" href="' + root + 'assets/icon-192.png" />';
+      head += '<link rel="apple-touch-icon" href="' + root + 'assets/icon-192.png" />';
+      document.write(head);
+    })();
+  </script>
   <meta name="theme-color" content="#0f5132" />
 
   <meta name="description" content="الصفحة المطلوبة غير موجودة في الاختبارات التفاعلية — الأزهر الشريف." />
 <meta name="robots" content="noindex, follow" />
 </head>
-<body data-page="home">
+<body data-page="notfound">
   <header id="siteHeader" class="site-header"></header>
   <main class="container">
     <div class="card" style="text-align:center; padding:2.5rem 1.5rem;">
@@ -32,15 +48,17 @@
     </div>
   </main>
   <footer id="siteFooter" class="site-footer"></footer>
-  <script src="./assets/exams-data.js?v=44"></script>
-  <script src="./assets/extra-data.js"></script>
-<script src="./assets/loading-screen.js"></script>
-  <script src="./assets/lazy-db-loader.js?v=44"></script>
-  <script src="./assets/app.js?v=44"></script>
-  <script src="./assets/modern-core.js"></script>
-  <script src="./assets/stats.js"></script>
-
-  <script defer src="./assets/grade-lock.js?v=42"></script>
-  <script defer src="./assets/grade-axis-nav.js?v=36"></script>
+  <script>
+    (function () {
+      var root = window.__AZHAR_BASE;
+      [
+        ["exams-data.js?v=45"], ["extra-data.js"], ["loading-screen.js"], ["lazy-db-loader.js?v=45"],
+        ["app.js?v=45"], ["modern-core.js?v=45"], ["stats.js?v=45"],
+        ["grade-lock.js?v=45", 1], ["grade-axis-nav.js?v=45", 1]
+      ].forEach(function (s) {
+        document.write('<script' + (s[1] ? ' defer' : '') + ' src="' + root + 'assets/' + s[0] + '"><\/script>');
+      });
+    })();
+  </script>
 </body>
 </html>
