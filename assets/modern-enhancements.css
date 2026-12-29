@@ -2226,3 +2226,6 @@ article:has(#statVisitorsHome) { display: none !important; }
     gap: 0.3rem !important;
   }
 }
+
+/* ux-header-border: خط ذهبي موحد أسفل الرأس في كل الصفحات */
+html body #siteHeader { border-bottom: 3px solid var(--gold) !important; }
