@@ -4,7 +4,8 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0" />
   <title>سياسة الخصوصية - الاختبارات التفاعلية</title>
-  <link rel="stylesheet" href="./assets/style.css" />
+  <link rel="stylesheet" href="./assets/style.css?v=2027pro14" />
+  <link rel="stylesheet" href="./assets/modern-enhancements.css?v=2027pro14" />
 
   <meta name="description" content="سياسة الخصوصية لالاختبارات التفاعلية — الأزهر الشريف 2026/2027: توضيح شامل للبيانات التي نجمعها وكيفية استخدامها وحفظها وحماية خصوصية جميع المستخدمين.">
   <link rel="canonical" href="https://abozaizon.github.io/azhar-exams/privacy.html" />
@@ -18,7 +19,27 @@
   <meta name="twitter:description" content="سياسة الخصوصية لالاختبارات التفاعلية — الأزهر الشريف 2026/2027: توضيح شامل للبيانات التي نجمعها وكيفية استخدامها وحفظها وحماية خصوصية جميع المستخدمين.">
   <meta name="twitter:image" content="https://abozaizon.github.io/azhar-exams/assets/og-banner.jpg">
 </head>
-<body>
+<body data-page="privacy">
+  <header id="siteHeader" class="site-header"></header>
+  <!-- AZHAR_INLINE_HEADER_BOOT -->
+  <script>
+  (function(){
+    function mountHeader(){
+      var el = document.getElementById('siteHeader');
+      if(!el || el.dataset.azharReady === '1') return;
+      if(typeof window.renderHeader === 'function'){
+        try{ window.renderHeader(); }catch(e){}
+      }
+      if(!el.querySelector('.header-inner, header, nav')){
+        el.innerHTML = '<div class="header-inner"><a class="brand-box" href="./index.html"><span class="brand-emblem">🕌</span><span>الاختبارات التفاعلية</span></a><nav class="nav-links" id="mainNavLinks" aria-label="التنقل الرئيسي"><a class="nav-link" href="./index.html">الرئيسية</a><a class="nav-link" href="./exams.html">الاختبارات</a><a class="nav-link" href="./review.html">المراجعة</a><a class="nav-link" href="./schedule.html">الجدول</a><a class="nav-link" href="./index.html#suggestionsSection">المقترحات</a></nav><div class="header-tools"><button type="button" class="btn btn-ghost-light btn-sm" onclick="window.toggleAzharTheme && window.toggleAzharTheme()" title="تبديل الوضع الليلي">🌓</button></div></div>';
+      }
+      el.dataset.azharReady = '1';
+    }
+    if(document.readyState === 'loading') document.addEventListener('DOMContentLoaded', mountHeader);
+    else mountHeader();
+    window.addEventListener('load', mountHeader, { once: true });
+  })();
+  </script>
   <main class="container" style="padding:2rem 1rem; max-width:800px;">
     <article class="card">
       <h1 style="color:var(--primary); font-weight:800; margin-bottom:1rem;">سياسة الخصوصية</h1>
@@ -30,6 +51,8 @@
       </ul>
     </article>
   </main>
+  <script src="./assets/app.js?v=44"></script>
+  <script src="./assets/modern-core.js"></script>
   <script defer src="./assets/grade-axis-nav.js?v=36"></script>
 </body>
 </html>
