@@ -1,0 +1,408 @@
+[
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-01",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "Which property of water allows water striders to walk on its surface?",
+    "الاختيارات": [
+      "Low density",
+      "High surface tension",
+      "High viscosity",
+      "Low specific heat"
+    ],
+    "فهرس_الصحيح": 1,
+    "الإجابة_النموذجية": "High surface tension",
+    "سبب_الإجابة": "Hydrogen bonding creates strong surface tension at the water-air interface."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-02",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "The gas used by plants in photosynthesis, making up about 0.04% of air, is ........",
+    "الاختيارات": [
+      "oxygen",
+      "nitrogen",
+      "carbon dioxide",
+      "argon"
+    ],
+    "فهرس_الصحيح": 2,
+    "الإجابة_النموذجية": "carbon dioxide",
+    "سبب_الإجابة": "CO2 is the carbon source for photosynthesis and forms about 0.04% of the atmosphere."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-02",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "Which soil horizon is richest in humus and biological activity?",
+    "الاختيارات": [
+      "Subsoil (B horizon)",
+      "Parent material (C horizon)",
+      "Bedrock (R layer)",
+      "Topsoil (A horizon)"
+    ],
+    "فهرس_الصحيح": 3,
+    "الإجابة_النموذجية": "Topsoil (A horizon)",
+    "سبب_الإجابة": "The A horizon accumulates decomposed organic matter (humus) and most soil organisms."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-01",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "Water is called a universal ........ because it dissolves more substances than any other liquid.",
+    "الاختيارات": [
+      "solvent",
+      "solute",
+      "acid",
+      "base"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "solvent",
+    "سبب_الإجابة": "Water's polarity lets it dissolve ionic and many polar substances, hence 'universal solvent'."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-02",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "Most meteoroids burn up on entering the atmosphere in the ........ layer.",
+    "الاختيارات": [
+      "mesosphere",
+      "troposphere",
+      "stratosphere",
+      "exosphere"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "mesosphere",
+    "سبب_الإجابة": "Friction with air in the mesosphere burns up most incoming meteoroids."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-01",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "Hydrogen bonds between water molecules are weaker than the covalent O-H bonds inside the molecule.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "صواب",
+    "سبب_الإجابة": "Intermolecular hydrogen bonds are much weaker than intramolecular covalent bonds."
+  },
+  {
+    "المادة_id": "SUB-S1-ISC-EN",
+    "الدرس_id": "LES-S1-ISC-EN-02",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "جيد",
+    "الدرجة": 1,
+    "المصدر": "Integrated Sciences (Language Institutes) – Sec 1 – 2026/2027",
+    "نص_السؤال": "The natural greenhouse effect makes Earth colder than it would be without greenhouse gases.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 1,
+    "الإجابة_النموذجية": "خطأ",
+    "سبب_الإجابة": "The natural greenhouse effect warms Earth by about 33°C, making it habitable."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-01",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Which hormone triggers uterine contractions during childbirth?",
+    "الاختيارات": [
+      "oxytocin",
+      "progesterone",
+      "insulin",
+      "thyroxine"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "oxytocin",
+    "سبب_الإجابة": "Oxytocin from the posterior pituitary stimulates uterine smooth muscle contraction."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-01",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The neurotransmitter released at the neuromuscular junction is ........",
+    "الاختيارات": [
+      "acetylcholine",
+      "adrenaline",
+      "dopamine",
+      "serotonin"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "acetylcholine",
+    "سبب_الإجابة": "Motor neurons release acetylcholine onto the muscle end plate to trigger contraction."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-01",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The appendicular skeleton consists of the limbs and the pectoral and ........ girdles.",
+    "الاختيارات": [
+      "pelvic",
+      "cranial",
+      "vertebral",
+      "thoracic"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "pelvic",
+    "سبب_الإجابة": "The appendicular skeleton = limbs + pectoral and pelvic girdles."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-01",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Lignin deposited in xylem vessel walls provides structural support in plants.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "صواب",
+    "سبب_الإجابة": "Lignin hardens xylem walls, giving mechanical (structural) support."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-01",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Glucagon raises blood glucose by stimulating glycogen breakdown in the liver.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "صواب",
+    "سبب_الإجابة": "Glucagon from alpha cells promotes hepatic glycogenolysis, antagonizing insulin."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-02",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "جيد",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Which immunoglobulin is most abundant in blood and can cross the placenta?",
+    "الاختيارات": [
+      "IgG",
+      "IgM",
+      "IgA",
+      "IgE"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "IgG",
+    "سبب_الإجابة": "IgG is the main serum antibody and the only class that crosses the placenta."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-02",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "جيد",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Vaccines protect mainly by stimulating ........ immunity.",
+    "الاختيارات": [
+      "natural passive",
+      "artificial passive",
+      "innate nonspecific",
+      "artificial active"
+    ],
+    "فهرس_الصحيح": 3,
+    "الإجابة_النموذجية": "artificial active",
+    "سبب_الإجابة": "Vaccination is artificial active immunity: the body makes its own antibodies and memory cells."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-02",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The first line of defense includes physical barriers such as skin and ........ membranes.",
+    "الاختيارات": [
+      "mucous",
+      "serous",
+      "synovial",
+      "peritoneal"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "mucous",
+    "سبب_الإجابة": "Skin and mucous membranes form the pre-formed first line of defense."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-02",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Antibiotics target bacterial structures such as cell walls and are ineffective against viruses.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "صواب",
+    "سبب_الإجابة": "Viruses lack the bacterial targets of antibiotics, so antivirals are needed instead."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-02",
+    "نوع_السؤال": "صواب وخطأ",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "Pre-formed defenses in plants are produced only after a pathogen attacks.",
+    "الاختيارات": [
+      "صواب",
+      "خطأ"
+    ],
+    "فهرس_الصحيح": 1,
+    "الإجابة_النموذجية": "خطأ",
+    "سبب_الإجابة": "Pre-formed defenses (cuticle, lignified walls) exist before infection; induced ones appear after attack."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-03",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The enzyme that unwinds the DNA double helix during replication is ........",
+    "الاختيارات": [
+      "helicase",
+      "ligase",
+      "DNA polymerase",
+      "RNA polymerase"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "helicase",
+    "سبب_الإجابة": "Helicase breaks hydrogen bonds to separate the two strands at the replication fork."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-03",
+    "نوع_السؤال": "اختيار من متعدد",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The enzyme that synthesizes mRNA during transcription is ........",
+    "الاختيارات": [
+      "DNA polymerase",
+      "RNA polymerase",
+      "helicase",
+      "reverse transcriptase"
+    ],
+    "فهرس_الصحيح": 1,
+    "الإجابة_النموذجية": "RNA polymerase",
+    "سبب_الإجابة": "RNA polymerase reads the DNA template and builds the complementary mRNA strand."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-03",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تطبيق",
+    "الصعوبة": "جيد",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "The enzyme that joins Okazaki fragments on the lagging strand is DNA ........",
+    "الاختيارات": [
+      "ligase",
+      "helicase",
+      "primase",
+      "polymerase"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "ligase",
+    "سبب_الإجابة": "DNA ligase seals the sugar-phosphate backbone between Okazaki fragments."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-03",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "فهم",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "tRNA pairs with the mRNA codon using its ........ to deliver the correct amino acid.",
+    "الاختيارات": [
+      "anticodon",
+      "promoter",
+      "exon",
+      "intron"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "anticodon",
+    "سبب_الإجابة": "The tRNA anticodon is complementary to the mRNA codon, ensuring correct amino acid order."
+  },
+  {
+    "المادة_id": "SUB-S3S-BIO-EN",
+    "الدرس_id": "LES-S3S-BIO-EN-03",
+    "نوع_السؤال": "أكمل",
+    "مستوى_بلوم": "تذكر",
+    "الصعوبة": "متوسط",
+    "الدرجة": 1,
+    "المصدر": "Biology (Language Institutes) – Sec 3 – 2026/2027",
+    "نص_السؤال": "In protein synthesis, amino acids are linked together by ........ bonds.",
+    "الاختيارات": [
+      "peptide",
+      "glycosidic",
+      "ester",
+      "hydrogen"
+    ],
+    "فهرس_الصحيح": 0,
+    "الإجابة_النموذجية": "peptide",
+    "سبب_الإجابة": "Peptide bonds form between the carboxyl and amino groups of adjacent amino acids."
+  }
+]
