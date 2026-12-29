@@ -1528,7 +1528,7 @@ window.addEventListener("azhar:dbloaded", function () {
 
   function scoreQuestion(q, userValue) {
     const qType = normalizeQuestionType(q);
-    if (qType === "essay" || qType === "matching" || qType === "ordering") {
+    if (qType === "essay" || qType === "matching" || qType === "ordering" || (qType === "complete" && !((Array.isArray(q && q.options) && q.options.length > 0) || (Array.isArray(q && q["الاختيارات"]) && q["الاختيارات"].length > 0)))) {
       return { graded: false, correct: null, needsSelfCheck: true };
     }
     const ans = q && (q.answer != null ? q.answer : q["فهرس_الصحيح"] != null ? q["فهرس_الصحيح"] : q["فهرس_الإجابة"]);
