@@ -924,7 +924,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             // عرض تفاعلي للأسئلة غير المصحَّحة آلياً (مقالي / توصيل / ترتيب)
             const normalizeTypeFn = (typeof normalizeQuestionType === 'function') ? normalizeQuestionType : ((typeof window.normalizeQuestionType === 'function') ? window.normalizeQuestionType : ((q) => String((q && (q.type || q['نوع_السؤال'])) || '').toLowerCase()));
           const qType = normalizeTypeFn(q);
-            const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : "سؤال مقالي");
+            const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : (qType === "complete" ? "أكمل (تحقق ذاتي)" : "سؤال مقالي"));
             const essayState = picked || { text: "", revealed: false, selfCorrect: null };
             const showModel = (mode === "training" && essayState.revealed) || submitted;
             return `

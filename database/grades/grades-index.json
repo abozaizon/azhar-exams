@@ -1,5 +1,5 @@
 {
-  "version": "f3dd04e7c1f5",
+  "version": "94f93ba47ad0",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -80,7 +80,7 @@
       "id": "sec1",
       "subjectsCount": 22,
       "questionsCount": 1476,
-      "sizeKB": 1102.7,
+      "sizeKB": 1102.6,
       "chunkUrl": "database/grades/sec1.json"
     },
     {
@@ -88,7 +88,7 @@
       "id": "sec2_sci",
       "subjectsCount": 21,
       "questionsCount": 1261,
-      "sizeKB": 932.3,
+      "sizeKB": 932.2,
       "chunkUrl": "database/grades/sec2_sci.json"
     },
     {
