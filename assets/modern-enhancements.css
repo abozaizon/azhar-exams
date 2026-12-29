@@ -736,7 +736,6 @@ html, body {
   color: #6ee7b7 !important;
 }
 
-
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
 #gradeHubMount [class*="tabs"],
@@ -818,7 +817,6 @@ html, body {
   color: #6ee7b7 !important;
 }
 
-
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
 #gradeHubMount [class*="tabs"],
@@ -899,7 +897,6 @@ html, body {
 [data-theme="dark"] #siteFooter a {
   color: #6ee7b7 !important;
 }
-
 
 /* === 2. فصل بطاقات الصفوف في مستكشف المراحل وتوسيع أزرار الفلترة === */
 #gradeHubMount [class*="filter"],
@@ -976,7 +973,6 @@ footer.site-footer a {
   text-decoration: underline !important;
   text-underline-offset: 4px;
 }
-
 
 /* فصل كل بطاقة صف دراسي بإطار مستقل وتباعد واضح */
 #gradeHubMount div:has(> button),
@@ -1195,7 +1191,6 @@ html {
   border-color: #198754 !important;
 }
 
-
 /* === AZHAR_MOBILE_HEADER_POLISH_2027 === */
 .mobile-nav-toggle {
   display: none;
@@ -1230,9 +1225,6 @@ html {
     mask-image: none;
   }
 }
-
-
-
 
 /* === AZHAR_MODERN_UX_LAYER_2027 === */
 @layer modern-ux {
@@ -1334,7 +1326,6 @@ html {
 
 }
 
-
 /* === AZHAR_HEADER_OVERLAP_FIX_V26 === */
 @layer modern-ux {
   html {
@@ -1375,21 +1366,6 @@ html {
     }
   }
 }
-
-
-/* === AZHAR_TOP_CLEARANCE_V28 === */
-@layer modern-ux {
-  main.container,
-  main {
-    padding-top: 1.15rem !important;
-  }
-
-  main > .card:first-child,
-  main > section:first-child {
-    margin-top: 0.35rem !important;
-  }
-}
-
 
 /* === AZHAR_MOBILE_MENU_FIX_V32 === */
 @layer modern-ux {
@@ -1600,7 +1576,6 @@ html {
   .azhar-cert-metrics { grid-template-columns: 1fr; max-width: 240px; }
 }
 
-
 /* === AZHAR_PRINT_UNLAYERED_V37 === */
 @media print {
     header, nav, footer, .mobile-bottom-nav, .quiz-nav-row,
@@ -1672,7 +1647,6 @@ html {
 #siteHeader { display: block !important; visibility: visible !important; opacity: 1 !important; position: relative; z-index: 40; }
 #siteHeader > header, .site-header { display: block !important; visibility: visible !important; opacity: 1 !important; }
 #siteHeader .nav-inner, #siteHeader .header-inner { display: flex !important; align-items: center; justify-content: space-between; gap: 0.5rem; }
-
 
 /* === AZHAR_UI_V54 === */
 .pwa-lbl-short { display: none; }
@@ -1958,7 +1932,6 @@ body[data-page="runner"] .azhar-grade-context-pill button {
   color: #6ee7b7;
 }
 
-
 /* === AZHAR_HEADER_SINGLE_ROW_V55 === */
 @media (max-width: 860px) {
   #siteHeader .header-inner {
@@ -1973,7 +1946,6 @@ body[data-page="runner"] .azhar-grade-context-pill button {
     padding: 0.2rem 0.42rem !important;
   }
 }
-
 
 /* إصلاح القطع في القائمة والرأس على الهاتف: النص يلتف بدل أن يُقتطع */
 .nav-link,
@@ -2227,12 +2199,6 @@ article:has(#statVisitorsHome) { display: none !important; }
     align-items: center;
     gap: 0.4rem;
   }
-}
-
-/* ux-gap: مسافة مدروسة أسفل الشريط العلوي على الهاتف */
-@media (max-width: 900px) {
-  main.container, main { padding-top: 0.5rem !important; }
-  main > .card:first-child, main > section:first-child { margin-top: 0 !important; }
 }
 
 /* ux-spec: حشو المحتوى وهامش البطاقة الأولى بخصوصية أعلى من القواعد المتعارضة */
