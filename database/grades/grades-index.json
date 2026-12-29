@@ -1,5 +1,5 @@
 {
-  "version": "492a7da8e357",
+  "version": "f3dd04e7c1f5",
   "totalSubjects": 192,
   "totalQuestions": 12415,
   "grades": [
@@ -48,7 +48,7 @@
       "id": "prim6",
       "subjectsCount": 11,
       "questionsCount": 761,
-      "sizeKB": 535.6,
+      "sizeKB": 535.7,
       "chunkUrl": "database/grades/prim6.json"
     },
     {
@@ -80,7 +80,7 @@
       "id": "sec1",
       "subjectsCount": 22,
       "questionsCount": 1476,
-      "sizeKB": 1102.6,
+      "sizeKB": 1102.7,
       "chunkUrl": "database/grades/sec1.json"
     },
     {
