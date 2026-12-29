@@ -87,7 +87,13 @@ window.formatAzharMath = function (raw) {
     }
     if (lastL > 0) return outL + escFn(s.slice(lastL));
   }
-  if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return escFn(s);
+  if (s.indexOf("`") !== -1) {
+      return s.replace(/`([^`]+)`/g, function (_, code) {
+        var hasAr = /[\u0600-\u06FF]/.test(code);
+        return '<code class="inline-code" dir="' + (hasAr ? "auto" : "ltr") + '">' + escFn(code) + "</code>";
+      });
+    }
+    if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return escFn(s);
   const re = /(\{\s*\([^({}\u0600-\u06FF]+\)(?:\s*,\s*\([^(){}\u0600-\u06FF]+\))*\s*\}|[\(\[][^\(\)\[\]{}\u0600-\u06FF]+,[^\(\)\[\]{}\u0600-\u06FF]+[\)\]]|\b(?:sin|cos|tan|cot|sec|csc|log|ln|lim)[²³]?\s*(?:\([^)\u0600-\u06FF]+\)|[A-Za-z0-9°θ]+)|[A-Za-z0-9²³√π\(\)\[\]{}]+(?:\s*[+\-×÷*/^=<>≤≥≠∈∉⊂⊄∪∩]\s*[A-Za-z0-9²³√π\(\)\[\]{}]+)+|\b[A-Za-z]{1,2}\d*[+\-*]?)/gi;
   let out = "", last = 0, m;
   while ((m = re.exec(s)) !== null) {
