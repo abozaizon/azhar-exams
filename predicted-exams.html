@@ -321,9 +321,10 @@
 
   <script src="./assets/loading-screen.js"></script>
   <script src="./assets/lazy-db-loader.js?v=45"></script>
-  <script defer src="./assets/exams-data.js?v=45"></script>
+  <script defer src="./assets/azhar-official-duration.js?v=46"></script>
+  <script defer src="./assets/exams-data.js?v=46"></script>
   <script defer src="./assets/extra-data.js"></script>
-  <script defer src="./assets/app.js?v=45"></script>
+  <script defer src="./assets/app.js?v=46"></script>
   <script defer src="./assets/modern-core.js?v=45"></script>
   <script defer src="./assets/stats.js?v=45"></script>
   <script>
@@ -526,7 +527,7 @@
             elNote.hidden = false;
             elNote.className = "pred-grade-note";
             elNote.textContent = /زمن الإجابة/.test(gMeta.examNote)
-              ? "مرجع الورقة التحريرية — " + gMeta.examNote + " أما زمن النموذج التدريبي هنا فمذكور على بطاقة كل مادة."
+              ? "مرجع الورقة التحريرية — " + gMeta.examNote + " زمن النموذج بمؤقت مذكور على بطاقة كل مادة ويطابق زمن الإجابة المنشور لتلك المادة."
               : gMeta.examNote;
           } else {
             elNote.hidden = true;

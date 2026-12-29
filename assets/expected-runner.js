@@ -41,7 +41,7 @@
     var duration = parseInt(params.get("duration") || "", 10) || (ex && ex.durationMin) || spec.durationMin;
     var balance = bp && bp.difficultyBalance ? " | " + bp.difficultyBalance : "";
     if (mode === "exam") {
-      return "مواصفة هذا النموذج التدريبي: " + count + " سؤالاً | " + duration + " دقيقة | درجة لكل سؤال" + balance + ".";
+      return "مواصفة هذا النموذج التدريبي: " + count + " سؤالاً | " + duration + " دقيقة" + balance + ".";
     }
     return "وضع التدريب يعرض بنك المادة كاملاً" + (bank ? " (" + bank + " سؤالاً)" : "") +
       ". نموذج الامتحان بمؤقت: " + count + " سؤالاً | " + duration + " دقيقة" + balance + ".";

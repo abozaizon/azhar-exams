@@ -134,27 +134,27 @@ window.formatAzharMath = function (raw) {
     const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
 
     if (/^prim[1-3]$/.test(g) || /الأول الابتدائي|الثاني الابتدائي|الثالث الابتدائي/.test(title)) {
-      return { officialCount: 15, durationMin: 60 };
+      return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
     }
     if (/^prim[4-5]$/.test(g) || /الرابع الابتدائي|الخامس الابتدائي/.test(title)) {
-      return { officialCount: 16, durationMin: 60 };
+      return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
     }
     if (g === "prim6" || /السادس الابتدائي|الشهادة الابتدائية/.test(title)) {
-      return { officialCount: 16, durationMin: 90 };
+      return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
     }
     if (/^prep[1-2]$/.test(g) || /الأول الإعدادي|الثاني الإعدادي/.test(title)) {
-      return { officialCount: 18, durationMin: 90 };
+      return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
     }
     if (g === "prep3" || /الثالث الإعدادي|الشهادة الإعدادية/.test(title)) {
-      return { officialCount: 20, durationMin: 120 };
+      return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
     }
     if (/^sec[1-2]/.test(g) || /الأول الثانوي|الثاني الثانوي/.test(title)) {
-      return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
+      return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
     }
     if (/^sec3/.test(g) || /الثالث الثانوي|الشهادة الثانوية/.test(title)) {
-      return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
+      return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
     }
-    return { officialCount: 18, durationMin: 90 };
+    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
   };
 
   window.buildBalancedAzharQuestions = function (questions, targetCount) {
@@ -268,14 +268,14 @@ if (typeof EXAMS_DATA !== "undefined" && Array.isArray(EXAMS_DATA)) { window.AZH
     const subj = String((ex && ex.subject) || "");
     const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
 
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
-    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
-    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
-    return { officialCount: 18, durationMin: 90 };
+    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (g === "prim6") return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (g === "prep3") return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
+    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
+    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
+    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
   };
 
   window.buildBalancedAzharQuestions = function (questions, targetCount) {
@@ -375,14 +375,14 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     const subj = String((ex && ex.subject) || "");
     const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
 
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
-    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
-    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
-    return { officialCount: 18, durationMin: 90 };
+    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (g === "prim6") return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (g === "prep3") return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
+    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
+    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
+    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
   };
 
   window.buildBalancedAzharQuestions = function (questions, targetCount) {
@@ -478,14 +478,14 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     const subj = String((ex && ex.subject) || "");
     const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
 
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: 60 };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: 60 };
-    if (g === "prim6") return { officialCount: 16, durationMin: 90 };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: 90 };
-    if (g === "prep3") return { officialCount: 20, durationMin: 120 };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 120 : 90 };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: isHeavy ? 180 : 120 };
-    return { officialCount: 18, durationMin: 90 };
+    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
+    if (g === "prim6") return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
+    if (g === "prep3") return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
+    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
+    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
+    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
   }
 
   function pickBalancedQuestions(questions, targetCount) {
