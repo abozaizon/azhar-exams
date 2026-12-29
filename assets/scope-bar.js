@@ -98,7 +98,9 @@
       el.value = el.querySelector('option[value="all"]') ? "all" : "";
     } else {
       var match = Array.prototype.find.call(el.options, function (o) {
-        return o.value === value || norm(o.value) === norm(value) || norm(o.textContent).indexOf(norm(value)) !== -1;
+        return o.value === value || norm(o.value) === norm(value);
+      }) || Array.prototype.find.call(el.options, function (o) {
+        return norm(o.textContent).indexOf(norm(value)) !== -1;
       });
       if (match) el.value = match.value;
       else el.value = value;
@@ -121,7 +123,7 @@
     list.forEach(function (item) {
       var gKey = item.gradeKey || item.grade_key || item["الصف_id"] || "";
       var st = item.stage || item["المرحلة"] || "";
-      var tr = item.track || item["النوع"] || "";
+      var tr = item.subjectType || item["النوع"] || item.track || "";
       var sub = item.subject || item["اسم_المادة"] || item.title || "";
       if (!sub) return;
       if (grade && grade !== "all" && gKey && gKey !== grade) return;
@@ -129,7 +131,7 @@
         var gm = getGradeMeta(gKey);
         if (!gm || gm.stage !== stage) return;
       }
-      if (nTrack && tr && norm(tr).indexOf(nTrack) === -1) return;
+      if (nTrack && tr && norm(tr).indexOf(nTrack) === -1 && norm(item.track || "").indexOf(nTrack) === -1) return;
       var clean = String(sub).split("—")[0].trim();
       if (clean && !seen[clean]) {
         seen[clean] = true;
@@ -324,6 +326,11 @@
     renderCrumbsAndChips();
 
     // مزامنة القوائم المخفية في exams.html / review.html
+    var gEl = document.getElementById(mode === "exams" ? "filterGrade" : "reviewGradeFilter");
+    if (gEl && changedLevel !== "boot") {
+      if (state.grade === "all") gEl.dataset.scopeAll = "1";
+      else delete gEl.dataset.scopeAll;
+    }
     if (mode === "exams") {
       syncUnderlyingSelect("filterStage", state.stage);
       syncUnderlyingSelect("filterGrade", state.grade);
@@ -334,6 +341,11 @@
         fire(sIn, "input");
       }
     } else if (mode === "review") {
+      var rMount = document.getElementById("reviewMount");
+      if (rMount) {
+        rMount.dataset.scopeStage = state.stage || "all";
+        rMount.dataset.scopeTrack = state.track || "all";
+      }
       syncUnderlyingSelect("reviewGradeFilter", state.grade);
       var rIn = document.getElementById("reviewSearchInput");
       if (rIn) {
@@ -407,6 +419,23 @@
   } else {
     setTimeout(boot, 50);
   }
+
+  window.addEventListener("azhar:gradechange", function (e) {
+    var key = e && e.detail && e.detail.gradeKey;
+    var gm = key && getGradeMeta(key);
+    if (!els.grade || !gm || key === state.grade) return;
+    state.grade = key;
+    state.stage = gm.stage;
+    state.subject = "";
+    els.stage.value = state.stage;
+    els.grade.value = key;
+    populateSubjects();
+    renderCrumbsAndChips();
+    var rMount = document.getElementById("reviewMount");
+    if (rMount) rMount.dataset.scopeStage = state.stage;
+    var sEl = document.getElementById("filterStage");
+    if (sEl) syncUnderlyingSelect("filterStage", state.stage);
+  });
 
   window.addEventListener("azhar:dbloaded", function () {
     if (!els.subject) return;

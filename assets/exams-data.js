@@ -716,7 +716,7 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
     if (!ex || !Array.isArray(ex.questions)) return ex;
     var loc = g.location || { pathname: "", search: "" };
     var params = new URLSearchParams(loc.search || "");
-    var isRunner = /runner\.html/i.test(loc.pathname || "");
+    var isRunner = /runner(?:\.html)?\/?$/i.test(loc.pathname || "");
     var mode = params.get("mode") || "training";
     var runId = String(g.__AZHAR_PAGE_RUN_ID || "0");
     var targetId = cleanId(params.get("exam") || params.get("id") || "");

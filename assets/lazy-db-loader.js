@@ -6,7 +6,7 @@
   window.__AZHAR_LAZY_DB_V30__ = true;
 
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-  const BASE = isSub ? "../" : "./";
+  const BASE = window.__AZHAR_BASE || (isSub ? "../" : "./");
 
   const ALL_KEYS = [
     "prim1", "prim2", "prim3", "prim4", "prim5", "prim6",
@@ -122,6 +122,7 @@
           track: (sub["النوع"] || "") === "لغات"
             ? "لغات / مستوى رفيع"
             : (gKey.includes("sci") ? "علمي" : gKey.includes("art") ? "أدبي" : "عربي أزهري"),
+          subjectType: sub["النوع"] || "",
           subject: sub["اسم_المادة"] || sub.name || "",
           term: les["الترم"] || "الترم الأول",
           durationMin: 20,
@@ -131,7 +132,7 @@
       }
       grouped[key].questions.push({
         lessonId: q["الدرس_id"] || q.lessonId || q.lesson_id || "",
-        lesson: les["اسم_الدرس"] || les["العنوان"] || les.title || q["الدرس"] || q.lesson || "",
+        lesson: les["عنوان_الدرس"] || les["اسم_الدرس"] || les["العنوان"] || les.title || q["الدرس"] || q.lesson || "",
         id: q.id,
         type: q["نوع_السؤال"] || q.type || "mcq",
         q: q["نص_السؤال"] || q.q || "",
@@ -256,7 +257,7 @@
 
   window.AZHAR_DB_READY.then(() => {
     const p = window.location.pathname;
-    if (/exams\.html|review\.html/i.test(p)) {
+    if (/(?:^|\/)(?:exams|review)(?:\.html)?\/?$/i.test(p)) {
       setTimeout(loadAllGrades, 250);
     }
   });
@@ -304,7 +305,7 @@
   }
 
   function applyOfficialBlueprintIfExamMode() {
-    var isRunner = /runner\.html/i.test(window.location.pathname || "");
+    var isRunner = /runner(?:\.html)?\/?$/i.test(window.location.pathname || "");
     if (!isRunner) return;
     if (typeof window.AZHAR_V41_NORMALIZE === "function" && Array.isArray(window.EXAMS_DATA)) {
       window.AZHAR_V41_NORMALIZE(window.EXAMS_DATA);

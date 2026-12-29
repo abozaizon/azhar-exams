@@ -44,13 +44,10 @@
   }
 
   function findTrackSelect() {
-    const byId = document.getElementById("filterTrack") || document.getElementById("trackSelect") || document.getElementById("branchSelect");
-    if (byId) return byId;
-    const selects = Array.from(document.querySelectorAll("select")).filter((s) => !/^scope/.test(s.id) && !s.classList.contains("scope-gold"));
-    return selects.find((s) => {
-      const txt = norm(s.textContent);
-      return txt.includes("بكالوريا") || txt.includes("شعبه") || txt.includes("مسار") || txt.includes("لغات");
-    }) || null;
+    // #filterTrack is owned by scope-bar.js; only explicitly marked track selects are rewritten.
+    const sel = document.getElementById("trackSelect") || document.getElementById("branchSelect") ||
+      document.querySelector("select[data-grade-axis-track]");
+    return sel && sel.tagName === "SELECT" ? sel : null;
   }
 
   function syncTrackOptions(gradeKey) {
@@ -104,7 +101,7 @@
     const gradeNorm = norm(meta.label).replace(/الازهري/g, "").trim();
 
     const matchedSubs = dbSubjects
-      .filter((s) => norm(s.الصف || s.grade || "").includes(gradeNorm) || norm(s.الصف_id || "").includes(gradeKey.replace("prim", "p").replace("prep", "m").replace("sec", "s")))
+      .filter((s) => (s.gradeKey ? s.gradeKey === gradeKey : norm(s.الصف || s.grade || "").includes(gradeNorm)) || norm(s.الصف_id || "").includes(gradeKey.replace("prim", "p").replace("prep", "m").replace("sec", "s")))
       .map((s) => s.اسم_المادة || s.subject || s.name)
       .filter(Boolean);
 
@@ -134,7 +131,7 @@
         bar.querySelectorAll("[data-quick-sub]").forEach((btn) => {
       btn.addEventListener("click", () => {
         const val = btn.getAttribute("data-quick-sub") || "";
-        const isExamsPage = /exams\.html$/i.test(window.location.pathname) || !!document.getElementById("examsCatalogList") || !!document.getElementById("filterSearch");
+        const isExamsPage = /\/exams(?:\.html)?\/?$/i.test(window.location.pathname) || !!document.getElementById("examsCatalogList") || !!document.getElementById("filterSearch");
         const live = isExamsPage ? document.getElementById("filterSearch") : null;
         if (live && live.getClientRects().length > 0) {
           live.value = live.value === val ? "" : val;
@@ -143,7 +140,7 @@
           renderGradeQuickSubjects(gradeKey);
           try { live.scrollIntoView({ behavior: "smooth", block: "center" }); } catch (e) {}
         } else {
-          const base = window.location.pathname.indexOf("/exams/") !== -1 ? "../" : "./";
+          const base = window.__AZHAR_BASE || (window.location.pathname.indexOf("/exams/") !== -1 ? "../" : "./");
           window.location.href = base + "exams.html?grade=" + encodeURIComponent(gradeKey) + "&subject=" + encodeURIComponent(val);
         }
       });

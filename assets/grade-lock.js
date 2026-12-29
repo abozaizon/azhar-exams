@@ -5,7 +5,7 @@
 
   const STORAGE_KEY = "azhar_selected_grade_v2";
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-  const BASE = isSub ? "../" : "./";
+  const BASE = window.__AZHAR_BASE || (isSub ? "../" : "./");
 
   const GRADES = [
     { key: "prim1", stage: "ابتدائي", labKey: "prim-3-6", title: "الأول الابتدائي الأزهري", aliases: ["الأول الابتدائي", "اول ابتدائي", "أول ابتدائي", "prim1"], note: "القرآن الكريم والتربية الإسلامية واللغة العربية والرياضيات (بدون اكتشف)" },
@@ -235,7 +235,7 @@
 
   function renderGlobalActiveGradeBanner(gradeKey) {
     const page = document.body.getAttribute("data-page") || "";
-    const isHome = page === "home" || window.location.pathname.endsWith("/") || window.location.pathname.endsWith("index.html");
+    const isHome = page === "home" || page === "notfound" || window.location.pathname.endsWith("/") || window.location.pathname.endsWith("index.html");
     if (isHome) return;
 
     const mainContainer = document.querySelector("main.container, main, .container");
@@ -300,7 +300,7 @@
     const filterStage = document.getElementById("filterStage");
     if (filterGrade) {
       hideRedundantField(filterGrade);
-      syncSelectValue(filterGrade, gradeKey);
+      if (!filterGrade.dataset.scopeAll) syncSelectValue(filterGrade, gradeKey);
       if (filterGrade.dataset.azharResetGuard !== "1") {
         filterGrade.dataset.azharResetGuard = "1";
         filterGrade.addEventListener("change", () => {
@@ -321,7 +321,7 @@
     const reviewFilter = document.getElementById("reviewGradeFilter");
     if (reviewFilter) {
       restoreSelectOptions(reviewFilter);
-      syncSelectValue(reviewFilter, gradeKey);
+      if (!reviewFilter.dataset.scopeAll) syncSelectValue(reviewFilter, gradeKey);
       if (reviewFilter.dataset.azharAxisBound !== "1") {
         reviewFilter.dataset.azharAxisBound = "1";
         reviewFilter.addEventListener("change", () => {
@@ -366,6 +366,10 @@
       const resolved = resolveKey(newKey);
       if (!resolved) return;
       isChangingGrade = false;
+      ["filterGrade", "reviewGradeFilter"].forEach((id) => {
+        const el = document.getElementById(id);
+        if (el) delete el.dataset.scopeAll;
+      });
       try {
         localStorage.removeItem("azhar_locked_grade");
         localStorage.removeItem("azhar_selected_grade");
@@ -410,6 +414,7 @@
       const btn = e.target && e.target.closest ? e.target.closest("button") : null;
       if (!btn) return;
       const txt = (btn.textContent || "").trim();
+      if (btn.id === "scopeReset") return;
       if (txt.includes("إعادة ضبط") || btn.type === "reset") {
         setTimeout(() => {
           const fg = document.getElementById("filterGrade");
@@ -429,9 +434,9 @@
 (function () {
   if (typeof window === "undefined") return;
   var pathNorm = (window.location.pathname || "").replace(/\\/g, "/");
-  if (!/runner\.html/i.test(pathNorm)) return;
+  if (!/runner(?:\.html)?\/?$/i.test(pathNorm)) return;
 
-  var BASE = pathNorm.indexOf("/exams/") !== -1 ? "../" : "./";
+  var BASE = window.__AZHAR_BASE || (pathNorm.indexOf("/exams/") !== -1 ? "../" : "./");
 
   function findCurrentExam() {
     var sp = new URLSearchParams(window.location.search || "");

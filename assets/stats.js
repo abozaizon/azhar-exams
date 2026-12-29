@@ -95,7 +95,8 @@
 (function () {
   document.addEventListener("DOMContentLoaded", async () => {
     try {
-      const res = await fetch("./database/db-manifest.json", { cache: "no-store" });
+      const base = window.__AZHAR_BASE || (window.location.pathname.replace(/\\/g, "/").includes("/exams/") ? "../" : "./");
+      const res = await fetch(base + "database/db-manifest.json", { cache: "no-store" });
       if (!res.ok) return;
       const mf = await res.json();
       const sCount = Number(mf.subjectsCount || 0);

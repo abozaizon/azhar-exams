@@ -100,7 +100,7 @@
   document.addEventListener("DOMContentLoaded", () => {
     if ("serviceWorker" in navigator) {
       const isSubPage = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-      const swPath = isSubPage ? "../sw.js" : "./sw.js";
+      const swPath = (window.__AZHAR_BASE || (isSubPage ? "../" : "./")) + "sw.js";
       navigator.serviceWorker.register(swPath).catch(() => {});
     }
   });
@@ -130,7 +130,8 @@
     if (db && Array.isArray(db.questions) && db.questions.length) {
       applyCounts((db.subjects || []).length, db.questions.length);
     }
-    fetch("./database/db-manifest.json", { cache: "no-store" })
+    const base = window.__AZHAR_BASE || (window.location.pathname.replace(/\\/g, "/").includes("/exams/") ? "../" : "./");
+    fetch(base + "database/db-manifest.json", { cache: "no-store" })
       .then((r) => (r.ok ? r.json() : null))
       .then((m) => m && applyCounts(m.subjectsCount, m.questionsCount))
       .catch(() => {});

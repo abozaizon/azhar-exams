@@ -8,7 +8,7 @@
   const STORE_LAST = "azhar_last_certificate_v1";
   const STORE_NAME = "azhar_cert_student_name";
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-  const BASE = isSub ? "../" : "./";
+  const BASE = window.__AZHAR_BASE || (isSub ? "../" : "./");
 
   function toWestern(s) {
     return String(s || "").replace(/[٠-٩]/g, (d) => "٠١٢٣٤٥٦٧٨٩".indexOf(d));
@@ -77,8 +77,11 @@
   function parseCertData(box) {
     const rawTxt = toWestern(box.innerText || box.textContent || "");
     const scoreMatch = rawTxt.match(/(\d+)\s*\/\s*(\d+)/);
-    const score = scoreMatch ? parseInt(scoreMatch[1], 10) : 0;
-    const total = scoreMatch ? parseInt(scoreMatch[2], 10) : 0;
+    const attrScore = parseInt(box.getAttribute("data-score"), 10);
+    const attrTotal = parseInt(box.getAttribute("data-total"), 10);
+    const hasAttrs = Number.isFinite(attrScore) && Number.isFinite(attrTotal);
+    const score = hasAttrs ? attrScore : (scoreMatch ? parseInt(scoreMatch[1], 10) : 0);
+    const total = hasAttrs ? attrTotal : (scoreMatch ? parseInt(scoreMatch[2], 10) : 0);
 
     const dateMatch = rawTxt.match(/(\d{1,2}\/\d{1,2}\/\d{4})/);
     const date = dateMatch ? dateMatch[1] : new Date().toLocaleDateString("en-GB");

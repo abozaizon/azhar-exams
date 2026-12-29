@@ -542,7 +542,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
   window.AZHAR_NORMALIZE_EXAM_LIST = function (list) {
     if (!Array.isArray(list)) return list;
     const params = new URLSearchParams(window.location.search);
-    const isRunner = /runner\.html/i.test(window.location.pathname);
+    const isRunner = /runner(?:\.html)?\/?$/i.test(window.location.pathname);
     const isExamMode = isRunner && params.get("mode") === "exam";
 
     // استبعاد أي نماذج تجريبية ناقصة أقل من 10 أسئلة
@@ -573,7 +573,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 // Badge numbers (en-US) and certificate dates (en-GB) standardized to Western digits.
 (function () {
   const isSub = window.location.pathname.replace(/\\/g, "/").includes("/exams/");
-  const BASE = isSub ? "../" : "./";
+  const BASE = window.__AZHAR_BASE || (isSub ? "../" : "./");
 
   function getQueryParam(key) {
     try {
@@ -642,6 +642,13 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     `;
   }
 
+  const isSubjectType = (nt) => ["شرعية", "عربية", "علمية", "لغات"].some((t) => norm(t) === nt);
+
+  function matchesQuery(ex, queryNorm) {
+    if (!queryNorm) return true;
+    return norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" ")).includes(queryNorm);
+  }
+
   async function initExamsPage() {
     const grid = document.getElementById("examsGrid");
     if (!grid) return;
@@ -668,11 +675,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       searchInput.value = qQuery || qLesson || qSubject;
     }
 
-    if (typeof window.loadAllAzharBanks === "function") {
-      await window.loadAllAzharBanks(BASE);
-    }
-
     function applyFilters() {
+      grid.dataset.catalogReady = "1";
       const stageVal = stageSel ? stageSel.value : "all";
       const gradeVal = gradeSel ? gradeSel.value : "all";
       const trackVal = trackSel ? trackSel.value : "all";
@@ -706,6 +710,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         }
         if (trackVal && trackVal !== "all") {
           const nt = norm(trackVal);
+          if (ex.subjectType && isSubjectType(nt)) return norm(ex.subjectType) === nt && matchesQuery(ex, queryNorm);
           const hayT = norm([ex.track, ex.subject, ex.grade, ex.title, ex.stage].join(" "));
           const trackOk =
             hayT.includes(nt) ||
@@ -714,11 +719,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             (nt.includes("بكالوريا") && (hayT.includes("بكالوريا") || String(ex.gradeKey || "").startsWith("sec1")));
           if (!trackOk) return false;
         }
-        if (queryNorm) {
-          const hay = norm([ex.title, ex.subject, ex.grade, ex.track, ex.description].join(" "));
-          if (!hay.includes(queryNorm)) return false;
-        }
-        return true;
+        return matchesQuery(ex, queryNorm);
       });
 
       const totalQuestions = filtered.reduce((acc, item) => acc + (Array.isArray(item.questions) ? item.questions.length : 0), 0);
@@ -815,6 +816,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     // حالة الإجابة: للموضوعي رقم الفهرس المختار، وللمقالي كائن { text, revealed, selfCorrect }
     const userAnswers = new Array(exam.questions.length).fill(null);
     let submitted = false;
+    // مرحلة التقييم الذاتي بعد انتهاء الامتحان وقبل اعتماد النتيجة
+    let selfGrading = false;
     let timerInterval = null;
 
     if (mode === "exam") {
@@ -842,7 +845,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       };
       updateTimerUI();
       timerInterval = setInterval(() => {
-        if (submitted) {
+        if (submitted || selfGrading) {
           clearInterval(timerInterval);
           return;
         }
@@ -850,16 +853,81 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         updateTimerUI();
         if (totalSec <= 0) {
           clearInterval(timerInterval);
-          submitted = true;
-          renderQuiz();
+          endExam(true);
         }
       }, 1000);
     }
 
+    function hasChoices(q) {
+      return Array.isArray(q.options) && q.options.length > 0;
+    }
+
+    function hasTypedAnswer(ans) {
+      return Boolean(ans && typeof ans.text === "string" && ans.text.trim());
+    }
+
     function isQuestionAnswered(q, ans) {
-      const hasOptions = Array.isArray(q.options) && q.options.length > 0;
-      if (hasOptions) return typeof ans === "number";
-      return Boolean(ans && (ans.revealed || ans.selfCorrect !== null));
+      if (hasChoices(q)) return typeof ans === "number";
+      return Boolean(ans && (hasTypedAnswer(ans) || ans.revealed || ans.selfCorrect !== null));
+    }
+
+    function selfCheckIndexes() {
+      return exam.questions.reduce((acc, q, i) => {
+        if (!hasChoices(q) && hasTypedAnswer(userAnswers[i])) acc.push(i);
+        return acc;
+      }, []);
+    }
+
+    function pendingSelfChecks() {
+      return selfCheckIndexes().filter((i) => userAnswers[i].selfCorrect === null || userAnswers[i].selfCorrect === undefined);
+    }
+
+    function scrollToEl(el) {
+      if (!el || !el.scrollIntoView) return;
+      el.style.scrollMarginTop = "130px";
+      el.scrollIntoView({ behavior: "smooth", block: "start" });
+    }
+
+    function finalizeResult() {
+      selfGrading = false;
+      submitted = true;
+      const label = document.querySelector("#examLiveTimer span");
+      if (label) label.textContent = "تم اعتماد نتيجة الامتحان";
+      renderQuiz();
+      scrollToEl(mount.querySelector(".certificate-box"));
+    }
+
+    function endExam(timedOut) {
+      if (submitted || selfGrading) return;
+      if (timerInterval) clearInterval(timerInterval);
+      if (mode === "exam" && selfCheckIndexes().length) {
+        selfGrading = true;
+        const label = document.querySelector("#examLiveTimer span");
+        if (label) label.textContent = timedOut ? "انتهى الوقت — مرحلة التقييم الذاتي" : "مرحلة التقييم الذاتي";
+        renderQuiz();
+        scrollToEl(document.getElementById("selfGradePanel"));
+        return;
+      }
+      if (mode === "exam") {
+        finalizeResult();
+        return;
+      }
+      submitted = true;
+      renderQuiz();
+    }
+
+    function updateProgress() {
+      const total = exam.questions.length;
+      const answered = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
+      const pct = Math.round((answered / Math.max(1, total)) * 100);
+      const label = mount.querySelector(".runner-progress-label strong");
+      const track = mount.querySelector(".runner-progress-track");
+      const fill = mount.querySelector(".runner-progress-fill");
+      const timerFill = document.getElementById("azharTimerProg");
+      if (label) label.textContent = answered.toLocaleString("en-US");
+      if (track) track.setAttribute("aria-valuenow", String(pct));
+      if (fill) fill.style.width = pct + "%";
+      if (timerFill) timerFill.style.width = pct + "%";
     }
 
     function isQuestionCorrect(q, ans) {
@@ -873,6 +941,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         const answeredCount = exam.questions.filter((q, i) => isQuestionAnswered(q, userAnswers[i])).length;
         const score = exam.questions.reduce((acc, q, i) => acc + (isQuestionCorrect(q, userAnswers[i]) ? 1 : 0), 0);
         const certDate = new Date().toLocaleDateString("en-GB");
+        const locked = submitted || selfGrading;
+        const selfChecks = selfGrading ? selfCheckIndexes() : [];
+        const pending = selfGrading ? pendingSelfChecks() : [];
+        mount.dataset.runnerPhase = submitted ? "done" : (selfGrading ? "self-grade" : "answering");
 
         mount.innerHTML = `
           <div class="card runner-head-card">
@@ -893,9 +965,18 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             </div>
           </div>
 
+          ${selfGrading ? `
+            <div class="card no-print" id="selfGradePanel" role="status" style="margin-bottom:1rem; border-inline-start:4px solid #d4af37;">
+              <h2 style="font-size:1.1rem; font-weight:800; margin:0 0 0.4rem;">انتهى الامتحان — قيّم إجاباتك المكتوبة</h2>
+              <p style="margin:0 0 0.5rem;">قارن إجابتك في كل سؤال بالإجابة النموذجية ثم اختر التقييم المناسب. ستصدر النتيجة والشهادة بعد إتمام التقييم.</p>
+              <strong>تم تقييم ${(selfChecks.length - pending.length).toLocaleString("en-US")} من ${selfChecks.length.toLocaleString("en-US")}</strong>
+            </div>
+          ` : ""}
+
           ${exam.questions.map((q, qi) => {
             const hasOptions = Array.isArray(q.options) && q.options.length > 0;
             const picked = userAnswers[qi];
+            if (selfGrading && !selfChecks.includes(qi)) return "";
 
             if (hasOptions) {
               const showResult = (mode === "training" && picked !== null) || submitted;
@@ -932,7 +1013,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           const qType = normalizeTypeFn(q);
             const typeLabel = qType === "matching" ? "توصيل (تحقق ذاتي)" : (qType === "ordering" ? "ترتيب (تحقق ذاتي)" : (qType === "complete" ? "أكمل (تحقق ذاتي)" : "سؤال مقالي"));
             const essayState = picked || { text: "", revealed: false, selfCorrect: null };
-            const showModel = (mode === "training" && essayState.revealed) || submitted;
+            const showModel = (mode === "training" && essayState.revealed) || locked;
+            const canSelfGrade = selfGrading || !submitted;
             return `
               <div class="card" style="margin-bottom:1rem;">
                 <div style="display:flex; justify-content:space-between; gap:0.5rem; align-items:flex-start; margin-bottom:0.75rem;">
@@ -943,7 +1025,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                   </h3>
                   <button type="button" class="btn btn-outline btn-sm no-print" data-speak="${qi}" title="قراءة صوتية">🔊</button>
                 </div>
-                <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك هنا، ثم قارنها بالإجابة النموذجية." ${submitted ? "readonly" : ""}>${esc(essayState.text)}</textarea>
+                <textarea class="form-control essay-answer-box" data-essay-input="${qi}" rows="3" placeholder="اكتب إجابتك هنا، ثم قارنها بالإجابة النموذجية." ${locked ? "readonly" : ""}>${esc(essayState.text)}</textarea>
                 ${!submitted && mode === "training" && !essayState.revealed ? `
                   <div style="margin-top:0.6rem;">
                     <button type="button" class="btn btn-outline btn-sm" data-reveal-essay="${qi}">👁️ عرض الإجابة النموذجية للتقييم</button>
@@ -953,7 +1035,10 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
                   <div class="rationale-box">
                     <div style="color:#0f5132; font-weight:800; margin-bottom:0.35rem;">✅ الإجابة النموذجية: ${esc(q.modelAnswer || q.rationale || "")}</div>
                     ${q.rationale && q.rationale !== q.modelAnswer ? `<div><strong>التعليل العلمي:</strong> ${window.formatAzharMath ? window.formatAzharMath(q.rationale) : esc(q.rationale)}</div>` : ""}
-                    ${!submitted ? `
+                    ${submitted && mode === "exam" ? `
+                      <div style="margin-top:0.5rem; font-weight:800;">${!hasTypedAnswer(essayState) ? "لم تُكتب إجابة لهذا السؤال." : (essayState.selfCorrect === true ? "✅ تقييمك: إجابة صحيحة" : "❌ تقييمك: تحتاج إلى مراجعة")}</div>
+                    ` : ""}
+                    ${canSelfGrade ? `
                       <div style="display:flex; gap:0.5rem; flex-wrap:wrap; margin-top:0.65rem;" class="no-print">
                         <button type="button" class="btn btn-sm ${essayState.selfCorrect === true ? "btn-primary" : "btn-outline"}" data-self-grade="${qi}" data-val="1">✅ إجابتي مطابقة (صحيحة)</button>
                         <button type="button" class="btn btn-sm ${essayState.selfCorrect === false ? "btn-gold" : "btn-outline"}" data-self-grade="${qi}" data-val="0">❌ أحتاج لمراجعة الإجابة</button>
@@ -966,12 +1051,12 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           }).join("")}
 
           <div class="card no-print" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.75rem;">
-            <button type="button" id="finishQuizBtn" class="btn btn-primary">اعتماد النتيجة وإصدار الشهادة</button>
+            <button type="button" id="finishQuizBtn" class="btn btn-primary"${pending.length ? ' disabled style="opacity:0.6;cursor:not-allowed;"' : ""}>${selfGrading && pending.length ? `قيّم ${pending.length.toLocaleString("en-US")} إجابة متبقية لاعتماد النتيجة` : (mode === "exam" && !locked && exam.questions.some((q) => !hasChoices(q)) ? "إنهاء الامتحان وعرض النتيجة" : "اعتماد النتيجة وإصدار الشهادة")}</button>
             <button type="button" id="retryQuizBtn" class="btn btn-outline">إعادة المحاولة</button>
           </div>
 
           ${submitted ? `
-            <div class="certificate-box">
+            <div class="certificate-box" data-score="${score}" data-total="${exam.questions.length}">
               <div style="margin:0.65rem 0;" class="no-print">
                 <input id="certStudentNameInput" type="text" placeholder="اكتب اسمك الثلاثي كما تريده في الشهادة." style="padding:0.45rem 0.75rem;border-radius:8px;border:1px solid #ccc;width:100%;max-width:340px;text-align:center;font-family:inherit;" />
               </div>
@@ -991,7 +1076,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
         mount.querySelectorAll(".option-btn").forEach((btn) => {
           btn.addEventListener("click", () => {
-            if (submitted) return;
+            if (submitted || selfGrading) return;
             const qi = Number(btn.getAttribute("data-q"));
             const oi = Number(btn.getAttribute("data-o"));
             userAnswers[qi] = oi;
@@ -1007,7 +1092,9 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           ta.addEventListener("input", () => {
             const qi = Number(ta.getAttribute("data-essay-input"));
             const prev = userAnswers[qi] || { text: "", revealed: false, selfCorrect: null };
+            if (submitted || selfGrading) return;
             userAnswers[qi] = { ...prev, text: ta.value };
+            updateProgress();
           });
         });
 
@@ -1022,6 +1109,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
         mount.querySelectorAll("[data-self-grade]").forEach((btn) => {
           btn.addEventListener("click", () => {
+            if (submitted) return;
             const qi = Number(btn.getAttribute("data-self-grade"));
             const isCorrect = btn.getAttribute("data-val") === "1";
             const prev = userAnswers[qi] || { text: "", revealed: true, selfCorrect: null };
@@ -1051,8 +1139,11 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
         const finishBtn = document.getElementById("finishQuizBtn");
         if (finishBtn) {
           finishBtn.addEventListener("click", () => {
-            submitted = true;
-            renderQuiz();
+            if (selfGrading) {
+              if (!pendingSelfChecks().length) finalizeResult();
+              return;
+            }
+            endExam(false);
           });
         }
         const retryBtn = document.getElementById("retryQuizBtn");
@@ -1089,52 +1180,69 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     if (!mount) return;
     const gradeFilter = document.getElementById("reviewGradeFilter");
     const searchInput = document.getElementById("reviewSearchInput");
+    const PAGE_SIZE = 5;
 
     const qGrade = getQueryParam("grade");
-    if (qGrade && gradeFilter) gradeFilter.value = qGrade;
+    if (qGrade && gradeFilter && Array.from(gradeFilter.options).some((o) => o.value === qGrade)) gradeFilter.value = qGrade;
 
-    let loadingAll = false;
+    let page = 0;
+    let lastKey = "";
+    let renderTimer = null;
+    const searchCache = new WeakMap();
+
     function ensureReviewData(targetGrade) {
+      const lazy = window.AzharLazyDB;
+      if (!lazy) return;
       const target = targetGrade || "all";
-      const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
-      if (target === "all") {
-        if (!loadingAll && typeof window.loadAllAzharBanks === "function") {
-          loadingAll = true;
-          Promise.resolve(window.loadAllAzharBanks(BASE))
-            .then(() => { loadingAll = false; render(); })
-            .catch(() => { loadingAll = false; });
-        }
-        return;
-      }
-      const hasGrade = all.some((ex) => ex && ex.gradeKey === target);
-      if (!hasGrade) {
-        if (typeof window.loadAzharBankScript === "function") {
-          Promise.resolve(window.loadAzharBankScript(target, BASE))
-            .then(() => { render(); })
-            .catch(() => {});
-        } else if (!loadingAll && typeof window.loadAllAzharBanks === "function") {
-          loadingAll = true;
-          Promise.resolve(window.loadAllAzharBanks(BASE))
-            .then(() => { loadingAll = false; render(); })
-            .catch(() => { loadingAll = false; });
-        }
-      }
+      const job = target === "all" ? lazy.loadAllGrades() : lazy.loadGradeChunk(target);
+      Promise.resolve(job).then(scheduleRender).catch(() => {});
+    }
+
+    function searchText(ex) {
+      const qs = Array.isArray(ex.questions) ? ex.questions : [];
+      const hit = searchCache.get(ex);
+      if (hit && hit.n === qs.length) return hit.text;
+      const text = norm(ex.title + " " + qs.map((x) => x.q + " " + x.rationale + " " + (x.modelAnswer || "")).join(" "));
+      searchCache.set(ex, { n: qs.length, text });
+      return text;
+    }
+
+    function pager(pages, total) {
+      if (pages <= 1) return "";
+      return `
+        <nav class="card review-pager no-print" aria-label="صفحات المراجعة" style="display:flex; justify-content:space-between; align-items:center; flex-wrap:wrap; gap:0.6rem; margin-bottom:1.1rem;">
+          <button type="button" class="btn btn-outline btn-sm" data-review-page="${page - 1}"${page === 0 ? " disabled" : ""}>السابق</button>
+          <span>صفحة ${(page + 1).toLocaleString("en-US")} من ${pages.toLocaleString("en-US")} • ${total.toLocaleString("en-US")} مادة</span>
+          <button type="button" class="btn btn-outline btn-sm" data-review-page="${page + 1}"${page >= pages - 1 ? " disabled" : ""}>التالي</button>
+        </nav>`;
     }
 
     function render() {
+      clearTimeout(renderTimer);
       const gVal = (gradeFilter && gradeFilter.value) ? gradeFilter.value : "all";
       const qVal = norm(searchInput ? searchInput.value : "");
+      const stageVal = mount.dataset.scopeStage || "all";
+      const trackVal = mount.dataset.scopeTrack || "all";
+      const key = [gVal, qVal, stageVal, trackVal].join("|");
+      if (key !== lastKey) {
+        page = 0;
+        lastKey = key;
+      }
       const all = Array.isArray(window.EXAMS_DATA) ? window.EXAMS_DATA : [];
       const filtered = all.filter((ex) => {
         if (gVal !== "all" && ex.gradeKey !== gVal) return false;
-        if (qVal) {
-          const block = norm(ex.title + " " + (Array.isArray(ex.questions) ? ex.questions : []).map((x) => x.q + " " + x.rationale + " " + (x.modelAnswer || "")).join(" "));
-          if (!block.includes(qVal)) return false;
-        }
+        if (gVal === "all" && stageVal !== "all" && !norm(ex.stage).includes(norm(stageVal))) return false;
+        if (trackVal !== "all" && !norm(ex.subjectType || ex.track).includes(norm(trackVal))) return false;
+        if (qVal && !searchText(ex).includes(qVal)) return false;
         return true;
       });
 
-      mount.innerHTML = filtered.map((ex) => `
+      const pages = Math.max(1, Math.ceil(filtered.length / PAGE_SIZE));
+      page = Math.min(Math.max(0, page), pages - 1);
+      const visible = filtered.slice(page * PAGE_SIZE, (page + 1) * PAGE_SIZE);
+      const nav = pager(pages, filtered.length);
+
+      mount.innerHTML = visible.length ? nav + visible.map((ex) => `
         <div class="card" data-subject="${esc(ex.subject || "")}" data-grade="${esc(ex.gradeKey || "")}" style="margin-bottom:1.1rem;">
           <div style="display:flex; justify-content:space-between; flex-wrap:wrap; gap:0.5rem; margin-bottom:0.75rem;">
             <h2 style="font-size:1.12rem; font-weight:800; margin:0; color:var(--primary);">${esc(ex.title)}</h2>
@@ -1153,17 +1261,30 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
             `;
           }).join("")}
         </div>
-      `).join("") || `<div class="card">لا توجد نتائج مطابقة.</div>`;
+      `).join("") + nav : `<div class="card">لا توجد نتائج مطابقة.</div>`;
     }
+
+    function scheduleRender() {
+      clearTimeout(renderTimer);
+      renderTimer = setTimeout(render, 120);
+    }
+
+    mount.addEventListener("click", (e) => {
+      const btn = e.target.closest("[data-review-page]");
+      if (!btn || btn.disabled) return;
+      page = Number(btn.getAttribute("data-review-page")) || 0;
+      render();
+      mount.scrollIntoView({ behavior: "smooth", block: "start" });
+    });
 
     if (gradeFilter) {
       gradeFilter.addEventListener("change", () => {
-        render();
+        scheduleRender();
         ensureReviewData(gradeFilter.value);
       });
     }
-    if (searchInput) searchInput.addEventListener("input", render);
-    window.addEventListener("azhar:dbloaded", render);
+    if (searchInput) searchInput.addEventListener("input", scheduleRender);
+    window.addEventListener("azhar:dbloaded", scheduleRender);
     render();
     ensureReviewData(gradeFilter ? gradeFilter.value : "all");
   }
@@ -1385,7 +1506,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
   window.__AZHAR_UX_FOCUS_V27__ = true;
 
   function initExamFocusAndSafeGuard() {
-    const isRunner = /runner\.html/i.test(window.location.pathname) || document.body.dataset.page === "runner";
+    const isRunner = /runner(?:\.html)?\/?$/i.test(window.location.pathname) || document.body.dataset.page === "runner";
     if (!isRunner) return;
 
     const params = new URLSearchParams(window.location.search);
@@ -1397,7 +1518,12 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     // تفعيل التحذير عند الخروج فقط في الامتحان الرسمي وبعد أن يجيب الطالب على سؤال واحد على الأقل
     window.addEventListener("beforeunload", function (e) { if (window.__AZHAR_SKIP_BEFOREUNLOAD) return;
       if (!isOfficialExam || examSubmitted) return;
-      const hasAnswers = document.querySelector(".option-btn.selected, .option-btn[aria-pressed='true'], input[type='radio']:checked");
+      const mount = document.getElementById("quizMount");
+      const phase = mount && mount.dataset.runnerPhase;
+      if (phase === "done") return;
+      const hasAnswers = phase === "self-grade" ||
+        document.querySelector(".option-btn.selected, .option-btn[aria-pressed='true'], input[type='radio']:checked") ||
+        Array.from(document.querySelectorAll("[data-essay-input]")).some((ta) => ta.value.trim());
       if (!hasAnswers) return;
       e.preventDefault();
       e.returnValue = "";
@@ -1440,7 +1566,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
       localStorage.removeItem("azhar_locked_grade");
       localStorage.removeItem("azhar_selected_grade");
       localStorage.removeItem("azhar_selected_grade_v2");
-      window.location.href = "./index.html#gradeHubSection";
+      window.location.href = (window.__AZHAR_BASE || (window.location.pathname.includes("/exams/") ? "../" : "./")) + "index.html#gradeHubSection";
     });
   }
 
@@ -1819,11 +1945,11 @@ window.addEventListener("azhar:dbloaded", function () {
   window.addEventListener('load', function () {
     setTimeout(function () {
       var grid = document.getElementById('examsGrid');
-      if (!grid || grid.querySelector('.exam-card, .gh-card')) return;
+      if (!grid || grid.dataset.catalogReady || grid.querySelector('.exam-card, .gh-card')) return;
       var gKey = getGradeKey();
       fetch('./database/grades/' + encodeURIComponent(gKey) + '.json', { cache: 'no-store' })
         .then(function (r) { return r.ok ? r.json() : null; })
-        .then(function (data) { if (data) renderFromGradeJson(gKey, data); })
+        .then(function (data) { if (data && !grid.dataset.catalogReady) renderFromGradeJson(gKey, data); })
         .catch(function () {});
     }, 1400);
   });
