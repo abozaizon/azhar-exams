@@ -655,6 +655,7 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           <a style="color:#f5d061;" href="${BASE}schedule.html">الجدول</a>
           <a style="color:#f5d061;" href="${BASE}index.html#suggestionsSection">المقترحات</a>
           <a style="color:#f5d061;" href="${BASE}privacy.html">الخصوصية</a>
+          <a style="color:#f5d061;" href="https://www.facebook.com/profile.php?id=61598346896922" target="_blank" rel="noopener noreferrer">منصة الاختبارات التفاعلية للأزهر</a>
         </div>
       </div>
     `;

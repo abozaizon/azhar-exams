@@ -61,6 +61,9 @@
             <p style="color:var(--text-muted); font-size:0.9rem; margin-top:0.2rem;">
               متزامن مباشرة مع جدول «مقترحات بوابة الأزهر» (التاريخ • المرحلة الدراسية • نص المقترح • الحالة) — تُعرض المقترحات المعتمدة فقط.
             </p>
+            <p style="font-size:0.9rem; margin-top:0.35rem;">
+              صفحة المنصة على فيسبوك: <a href="https://www.facebook.com/profile.php?id=61598346896922" target="_blank" rel="noopener noreferrer">منصة الاختبارات التفاعلية للأزهر</a>
+            </p>
           </div>
           <span class="badge">المعتمد المعروض: <strong id="suggestionsCount">1</strong></span>
         </div>
