@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85-db-80d6f9-db-8b7bfd-map1";
+const CACHE_NAME = "azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85-db-80d6f9-db-8b7bfd-map1-db-27b460";
 const CORE_ASSETS = [
   "./database/expected-exams-2027.json",
   "./predicted-exams.html",
