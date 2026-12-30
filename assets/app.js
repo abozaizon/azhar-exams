@@ -641,8 +641,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     `;
   }
 
-  // رابط صفحة فيسبوك في مكان واحد حتى يسهل استبداله باسم مستخدم أقصر لاحقاً.
-  const AZHAR_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61598346896922";
+  // رابط صفحة فيسبوك في مكان واحد.
+  const AZHAR_FACEBOOK_URL = "https://www.facebook.com/interactive.exams";
   const AZHAR_FACEBOOK_NAME = "منصة الاختبارات التفاعلية للأزهر";
 
   function facebookIcon() {
