@@ -399,7 +399,8 @@ window.AZHAR_REGISTER_BANK = function (list) {
             source: q.source || q["المصدر"] || "",
             difficulty: q.difficulty || q["الصعوبة"] || "",
             marks: q.marks || q["الدرجة"] || 1,
-            rationale: rationaleStr
+            rationale: rationaleStr,
+            svg: q.svg || q["svg"] || ""
           };
         })
       : [];
