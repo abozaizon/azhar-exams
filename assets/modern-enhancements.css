@@ -2264,6 +2264,15 @@ html body #siteHeader { border-bottom: 3px solid var(--gold) !important; }
 .quran-quote {
   unicode-bidi: isolate;
   direction: rtl;
+  display: inline-block;
+  max-width: 100%;
+  vertical-align: baseline;
+  white-space: normal;
+}
+.quran-tail {
+  white-space: nowrap;
+  unicode-bidi: isolate;
+  direction: rtl;
 }
 .quran-bracket,
 .q-stem .quran-bracket,

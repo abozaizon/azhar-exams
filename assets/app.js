@@ -9,7 +9,15 @@ function decorateAzharHtml(html) {
   let out = String(html == null ? "" : html);
   out = out.replace(/\.{3,}/g, '<span class="q-blank" dir="rtl">$&</span>');
   out = out.replace(/﴿([^﴿﴾]*)﴾/g, function (_, inner) {
-    return '<bdi dir="rtl" class="quran-quote"><span class="quran-bracket">﴿</span>' + inner + '<span class="quran-bracket">﴾</span></bdi>';
+    // الفراغ وقوس الإغلاق يبقيان وحدة واحدة حتى لا ينعكس ترتيبهما عند التفاف سطر الهاتف.
+    var tail = '<span class="quran-bracket">﴾</span>';
+    var body = inner;
+    var endBlank = inner.match(/^(.*?)(<span class="q-blank" dir="rtl">\.{3,}<\/span>)\s*$/);
+    if (endBlank) {
+      body = endBlank[1];
+      tail = '<span class="quran-tail">' + endBlank[2] + tail + '</span>';
+    }
+    return '<bdi dir="rtl" class="quran-quote"><span class="quran-bracket">﴿</span>' + body + tail + '</bdi>';
   });
   return out;
 }
