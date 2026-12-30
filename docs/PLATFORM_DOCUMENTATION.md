@@ -5,7 +5,7 @@
 - **مصدر البيانات الوحيد:** `database/db-manifest.json` و `database/azhar_relational_db.json`
 - **عدد المواد:** 192
 - **عدد الدروس:** 497
-- **بصمة قاعدة البيانات:** `db56bafc6acf`
+- **بصمة قاعدة البيانات:** `47296fa8d8f2`
 - **عدد الأسئلة:** 12432
 - **الأسئلة المعلّقة:** 291 (`database/held-questions.json`)
 
