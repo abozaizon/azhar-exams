@@ -19,7 +19,7 @@
 ## حالة البيانات والتوثيق
 <!-- AUTO_DOCS_START -->
 - **آخر مزامنة (UTC):** `2026-12-30T05:29:32Z`
-- **بصمة قاعدة البيانات:** `bf4636eed48a`
+- **بصمة قاعدة البيانات:** `42e20b9bef9e`
 - **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
 - **الإحصاءات الحالية:** 192 مادة | 497 درس | 12432 سؤال | 291 سؤالاً معلّقاً
