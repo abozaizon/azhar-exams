@@ -488,3 +488,5 @@ main.container {
 }
 
 .inline-code { font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace; background: rgba(16, 185, 129, 0.12); padding: 0.08em 0.35em; border-radius: 4px; font-size: 0.92em; unicode-bidi: isolate; }
+.azhar-q-svg { width: 100%; max-width: 36rem; }
+.azhar-q-svg svg { display: block; width: 100%; height: auto; max-width: 100%; }

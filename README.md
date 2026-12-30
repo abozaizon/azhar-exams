@@ -18,11 +18,11 @@
 
 ## حالة البيانات والتوثيق
 <!-- AUTO_DOCS_START -->
-- **آخر مزامنة (UTC):** `2026-12-30T06:02:16Z`
-- **بصمة قاعدة البيانات:** `51ff85d79abd`
-- **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85`
+- **آخر مزامنة (UTC):** `2026-12-30T06:55:50Z`
+- **بصمة قاعدة البيانات:** `8b7bfd9865b3`
+- **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85-db-80d6f9-db-8b7bfd`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
-- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12431 سؤال | 292 سؤالاً معلّقاً
+- **الإحصاءات الحالية:** 192 مادة | 497 درس | 12432 سؤال | 291 سؤالاً معلّقاً
 - **المرجع التفصيلي:** [docs/PLATFORM_DOCUMENTATION.md](docs/PLATFORM_DOCUMENTATION.md)
 <!-- AUTO_DOCS_END -->
 

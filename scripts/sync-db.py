@@ -38,7 +38,7 @@ SW_JS = "sw.js"
 Q_FIELDS = [
     "id", "المادة_id", "الدرس_id", "نص_السؤال", "نوع_السؤال",
     "مستوى_بلوم", "الصعوبة", "الدرجة", "الإجابة_النموذجية",
-    "المصدر", "الاختيارات", "فهرس_الصحيح", "سبب_الإجابة",
+    "المصدر", "الاختيارات", "فهرس_الصحيح", "سبب_الإجابة", "svg",
 ]
 # Questions that stay held until the official syllabus document arrives.
 PROTECTED_HELD = {"QST-P3-QUR-114", "QST-M1-FQH-MLK-081", "QST-M1-FQH-MLK-078"}
