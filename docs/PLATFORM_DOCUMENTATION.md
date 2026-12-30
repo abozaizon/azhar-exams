@@ -1,11 +1,11 @@
 # توثيق منصة اختبارات الأزهر الشريف التفاعلية (2026/2027)
 
-- **آخر تحديث (UTC):** 2026-12-29T19:56:01Z
-- **بصمة النسخة / الكاش:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c`
+- **آخر تحديث (UTC):** 2026-12-30T05:29:32Z
+- **بصمة النسخة / الكاش:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba`
 - **مصدر البيانات الوحيد:** `database/db-manifest.json` و `database/azhar_relational_db.json`
 - **عدد المواد:** 192
 - **عدد الدروس:** 497
-- **بصمة قاعدة البيانات:** `29f73c954031`
+- **بصمة قاعدة البيانات:** `db56bafc6acf`
 - **عدد الأسئلة:** 12432
 - **الأسئلة المعلّقة:** 291 (`database/held-questions.json`)
 

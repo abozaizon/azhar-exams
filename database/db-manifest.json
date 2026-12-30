@@ -1,10 +1,10 @@
 {
-  "version": "29f73c954031",
-  "updatedAt": "2026-12-29T19:56:01Z",
-  "sha256": "29f73c954031",
+  "version": "db56bafc6acf",
+  "updatedAt": "2026-12-30T05:29:32Z",
+  "sha256": "db56bafc6acf",
   "subjectsCount": 192,
   "questionsCount": 12432,
   "sourceFile": "assets/azhar-relational-db.js",
-  "sizeBytes": 9242828,
+  "sizeBytes": 9242896,
   "lessonsCount": 497
 }
