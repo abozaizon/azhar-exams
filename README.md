@@ -18,9 +18,9 @@
 
 ## حالة البيانات والتوثيق
 <!-- AUTO_DOCS_START -->
-- **آخر مزامنة (UTC):** `2026-12-30T07:27:01Z`
-- **بصمة قاعدة البيانات:** `ae1517ac3542`
-- **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85-db-80d6f9-db-8b7bfd-map1-db-27b460-db-1b39b5-db-ae1517`
+- **آخر مزامنة (UTC):** `2026-12-30T09:18:48Z`
+- **بصمة قاعدة البيانات:** `ba1e21b7e904`
+- **بصمة الكاش / النسخة:** `azhar-exams-pwa-2027-qur-f43f44560dc5-db-4c4aa2-tidy-db-821c19-ux1-ux2-ux3-ux4-ux5-db-6193a6-ux6-db-29f73c-contact1-ux7-seo1-pred1-db-db56ba-db-82806d-db-6a46a1-db-47296f-db-bf4636-db-42e20b-db-c337cf-db-d9e5d2-db-51ff85-db-80d6f9-db-8b7bfd-map1-db-27b460-db-1b39b5-db-ae1517-db-c7381c-db-ba1e21`
 - **مصدر البيانات الموحّد:** `database/db-manifest.json` و `database/grades/grades-index.json`
 - **الإحصاءات الحالية:** 192 مادة | 497 درس | 12432 سؤال | 291 سؤالاً معلّقاً
 - **المرجع التفصيلي:** [docs/PLATFORM_DOCUMENTATION.md](docs/PLATFORM_DOCUMENTATION.md)
