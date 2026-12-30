@@ -641,6 +641,50 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
     `;
   }
 
+  // رابط صفحة فيسبوك في مكان واحد حتى يسهل استبداله باسم مستخدم أقصر لاحقاً.
+  const AZHAR_FACEBOOK_URL = "https://www.facebook.com/profile.php?id=61598346896922";
+  const AZHAR_FACEBOOK_NAME = "منصة الاختبارات التفاعلية للأزهر";
+
+  function facebookIcon() {
+    return '<svg class="social-fb-icon" viewBox="0 0 24 24" aria-hidden="true" focusable="false"><path fill="currentColor" d="M22 12.07C22 6.48 17.52 2 11.93 2S1.86 6.48 1.86 12.07c0 5.02 3.66 9.18 8.44 9.93v-7.02H7.9v-2.91h2.4V9.84c0-2.37 1.4-3.68 3.55-3.68 1.03 0 2.11.18 2.11.18v2.32h-1.19c-1.17 0-1.54.73-1.54 1.48v1.78h2.62l-.42 2.91h-2.2V22c4.78-.75 8.44-4.91 8.44-9.93z"/></svg>';
+  }
+
+  function facebookFollowLink(className, label) {
+    return `<a class="${className}" href="${AZHAR_FACEBOOK_URL}" target="_blank" rel="noopener noreferrer">${facebookIcon()}<span>${label}</span></a>`;
+  }
+
+  function renderSocialNews() {
+    const mount = document.getElementById("socialNewsMount");
+    if (!mount) return;
+    mount.innerHTML = `
+      <div class="social-news-card">
+        <div class="social-news-copy">
+          <p class="social-news-kicker">فيسبوك</p>
+          <h2 class="section-title">التواصل الاجتماعي وأخبار المنصة</h2>
+          <p class="social-news-lead">تابع صفحة المنصة على فيسبوك لمعرفة الجديد من الاختبارات والتحديثات أولاً بأول.</p>
+        </div>
+        <div class="social-news-action">
+          <div class="social-news-identity">
+            <span class="social-news-mark" aria-hidden="true">${facebookIcon()}</span>
+            <div class="social-news-page">
+              <strong>${AZHAR_FACEBOOK_NAME}</strong>
+              <span>الصفحة الرسمية لمتابعة أخبار المنصة</span>
+            </div>
+          </div>
+          ${facebookFollowLink("btn btn-gold social-follow-btn", "تابعنا على فيسبوك")}
+        </div>
+      </div>
+    `;
+  }
+
+  function bindFacebookLinks() {
+    document.querySelectorAll("a.azhar-facebook-link").forEach((link) => {
+      link.href = AZHAR_FACEBOOK_URL;
+      link.target = "_blank";
+      link.rel = "noopener noreferrer";
+    });
+  }
+
   function renderFooter() {
     const footer = document.getElementById("siteFooter");
     if (!footer) return;
@@ -650,12 +694,21 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
           <strong>الاختبارات التفاعلية — الأزهر الشريف — 2026 / 2027</strong>
           <div style="font-size:0.84rem; opacity:0.9;">مطابقة لمقررات قطاع المعاهد الأزهرية (ابتدائي • إعدادي • ثانوي • بكالوريا • لغات)</div>
         </div>
-        <div style="display:flex; gap:0.85rem; flex-wrap:wrap; align-items:center;">
-          <a style="color:#f5d061;" href="${BASE}exams.html">الاختبارات</a>
-          <a style="color:#f5d061;" href="${BASE}schedule.html">الجدول</a>
-          <a style="color:#f5d061;" href="${BASE}index.html#suggestionsSection">المقترحات</a>
-          <a style="color:#f5d061;" href="${BASE}privacy.html">الخصوصية</a>
-          <a style="color:#f5d061;" href="https://www.facebook.com/profile.php?id=61598346896922" target="_blank" rel="noopener noreferrer">منصة الاختبارات التفاعلية للأزهر</a>
+        <div class="footer-links">
+          <a href="${BASE}exams.html">الاختبارات</a>
+          <a href="${BASE}schedule.html">الجدول</a>
+          <a href="${BASE}index.html#suggestionsSection">المقترحات</a>
+          <a href="${BASE}privacy.html">الخصوصية</a>
+        </div>
+        <div class="footer-social">
+          <div class="footer-social-copy">
+            <span class="footer-social-mark" aria-hidden="true">${facebookIcon()}</span>
+            <div>
+              <strong>أخبار المنصة</strong>
+              <span>تابع الجديد على فيسبوك</span>
+            </div>
+          </div>
+          ${facebookFollowLink("social-follow-btn footer-follow-btn", "تابعنا على فيسبوك")}
         </div>
       </div>
     `;
@@ -1467,6 +1520,8 @@ if (Array.isArray(window.EXAMS_DATA)) { window.AZHAR_NORMALIZE_EXAM_LIST(window.
 
   document.addEventListener("DOMContentLoaded", () => {
     renderHeader();
+    renderSocialNews();
+    bindFacebookLinks();
     renderFooter();
     enhanceHeaderAndCountdown();
     const page = document.body.getAttribute("data-page");

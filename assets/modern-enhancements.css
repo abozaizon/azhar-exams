@@ -704,6 +704,7 @@ html, body {
 /* === لمسات تحسين بصرية دقيقة للهاتف === */
 
 #gradeHubSection,
+#socialNewsSection,
 #suggestionsSection {
   scroll-margin-top: 108px !important;
 }
@@ -781,6 +782,7 @@ html, body {
 }
 
 #gradeHubSection,
+#socialNewsSection,
 #suggestionsSection {
   scroll-margin-top: 112px !important;
 }
@@ -862,6 +864,7 @@ html, body {
 }
 
 #gradeHubSection,
+#socialNewsSection,
 #suggestionsSection {
   scroll-margin-top: 112px !important;
 }
@@ -943,6 +946,7 @@ html, body {
 }
 
 #gradeHubSection,
+#socialNewsSection,
 #suggestionsSection {
   scroll-margin-top: 112px !important;
 }
@@ -1012,6 +1016,7 @@ footer.site-footer a {
 }
 
 #gradeHubSection,
+#socialNewsSection,
 #suggestionsSection {
   scroll-margin-top: 112px !important;
 }
@@ -2287,4 +2292,159 @@ html body #siteHeader { border-bottom: 3px solid var(--gold) !important; }
   direction: rtl;
   unicode-bidi: isolate;
   letter-spacing: 0.03em;
+}
+
+/* قسم التواصل الاجتماعي وأخبار المنصة */
+.social-news-card {
+  display: grid;
+  grid-template-columns: minmax(0, 1.3fr) minmax(240px, 0.9fr);
+  gap: 1.1rem;
+  align-items: center;
+  background: var(--bg-card, #fff);
+  border: 1px solid var(--border, #d5e0da);
+  border-right: 4px solid var(--gold, #d4af37);
+  border-radius: 18px;
+  padding: 1.2rem 1.25rem;
+  box-shadow: var(--shadow, 0 8px 24px rgba(15, 81, 50, 0.08));
+}
+.social-news-kicker {
+  margin: 0 0 0.25rem;
+  color: var(--primary, #0f5132);
+  font-weight: 800;
+  font-size: 0.82rem;
+}
+.social-news-lead {
+  margin: 0.45rem 0 0;
+  color: var(--text-muted, #52645c);
+  line-height: 1.8;
+}
+.social-news-action {
+  display: flex;
+  flex-direction: column;
+  align-items: stretch;
+  gap: 0.85rem;
+  background: var(--bg-soft, #f4faf7);
+  border: 1px solid var(--border, #d5e0da);
+  border-radius: 16px;
+  padding: 0.9rem;
+}
+.social-news-identity {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+}
+.social-news-mark,
+.footer-social-mark {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  width: 2.6rem;
+  height: 2.6rem;
+  border-radius: 50%;
+  background: #1877f2;
+  color: #fff;
+  flex: 0 0 auto;
+}
+.social-fb-icon {
+  width: 1.15rem;
+  height: 1.15rem;
+  display: block;
+}
+.social-news-page {
+  display: flex;
+  flex-direction: column;
+  gap: 0.15rem;
+  min-width: 0;
+  flex: 1 1 10rem;
+}
+.social-news-page strong {
+  color: var(--text-main, #1b2420);
+  font-size: 0.98rem;
+}
+[data-theme="dark"] .social-news-card,
+[data-theme="dark"] .social-news-action {
+  background: var(--bg-card);
+  border-color: var(--border);
+}
+[data-theme="dark"] .social-news-action {
+  background: var(--bg-soft);
+}
+[data-theme="dark"] #siteFooter a.footer-follow-btn {
+  background: #f5d061 !important;
+  color: #1b2420 !important;
+  text-decoration: none !important;
+}
+.social-news-page span {
+  color: var(--text-muted, #52645c);
+  font-size: 0.82rem;
+}
+.social-follow-btn {
+  display: inline-flex;
+  align-items: center;
+  justify-content: center;
+  gap: 0.4rem;
+  text-decoration: none !important;
+  font-weight: 800;
+  border-radius: 999px;
+  padding: 0.62rem 1rem;
+  white-space: nowrap;
+}
+.social-news-action .social-follow-btn {
+  width: 100%;
+}
+.footer-inner {
+  align-items: center;
+}
+.footer-links {
+  display: flex;
+  gap: 0.85rem;
+  flex-wrap: wrap;
+  align-items: center;
+}
+.footer-social {
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 0.75rem;
+  flex: 1 1 100%;
+  margin-top: 0.35rem;
+  padding-top: 0.85rem;
+  border-top: 1px solid rgba(245, 208, 97, 0.35);
+}
+.footer-social-copy {
+  display: flex;
+  align-items: center;
+  gap: 0.65rem;
+}
+.footer-social-copy strong,
+.footer-social-copy span {
+  display: block;
+}
+.footer-social-copy span {
+  font-size: 0.82rem;
+  opacity: 0.9;
+}
+#siteFooter a.footer-follow-btn,
+footer.site-footer a.footer-follow-btn {
+  background: #f5d061 !important;
+  color: #1b2420 !important;
+  text-decoration: none !important;
+  padding: 0.55rem 0.95rem;
+}
+#siteFooter a.footer-follow-btn .social-fb-icon,
+footer.site-footer a.footer-follow-btn .social-fb-icon {
+  color: #1877f2;
+}
+@media (max-width: 760px) {
+  .social-news-card {
+    grid-template-columns: 1fr;
+    padding: 1rem;
+  }
+  .social-follow-btn {
+    width: 100%;
+  }
+  .footer-social {
+    flex-direction: column;
+    align-items: stretch;
+  }
 }
