@@ -2256,3 +2256,26 @@ html body #siteHeader { border-bottom: 3px solid var(--gold) !important; }
     text-wrap: balance;
   }
 }
+
+/* === AZHAR_QURAN_BRACKET_V1 ===
+   Cairo لا يرسم ﴿﴾، والخط البديل يعكس شكلهما في النص العربي:
+   قوس الفتح يظهر في آخر السطر وقوس الإغلاق في أوله، والنقط تخرج عن ترتيبها.
+   أميري يملك الرسم العثماني، والعزل يبقي الآية والفراغ داخل القوسين. */
+.quran-quote {
+  unicode-bidi: isolate;
+  direction: rtl;
+}
+.quran-bracket,
+.q-stem .quran-bracket,
+.question-text .quran-bracket,
+.opt-body .quran-bracket,
+.has-tashkeel .quran-bracket {
+  font-family: "Amiri", "Noto Naskh Arabic", "Scheherazade New", serif !important;
+  font-weight: 700 !important;
+  unicode-bidi: isolate;
+}
+.q-blank {
+  direction: rtl;
+  unicode-bidi: isolate;
+  letter-spacing: 0.03em;
+}

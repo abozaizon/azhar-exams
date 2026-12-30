@@ -3,6 +3,16 @@ window.__SVG54="<svg xmlns=\"http://www.w3.org/2000/svg\" viewBox=\"0 0 320 230\
 window.renderAzharQSvg=function(q){if(!q)return '';var w=function(s){return '<div class="azhar-q-svg" style="display:block;flex-basis:100%;margin:.65rem auto;text-align:center">'+s+'</div>';};if(typeof q.svg==='string'&&/^<svg/.test(q.svg.trim()))return w(q.svg);var t=String(q.q||q['نص_السؤال']||'');return(q.id==='QST-M1-MTH-054'||(t.indexOf('AB // CD')>-1&&t.indexOf('50°')>-1))?w(window.__SVG54):'';};
 /*==/SVG==*/
 /* === AZHAR_MATH_LTR_V33 === */
+function decorateAzharHtml(html) {
+  // أقواس المصحف ﴿﴾ تُعكس شكلها في خط Cairo، فتُعزل ويُرسم القوس بخط يملك الرسم العثماني.
+  // الفراغ النقطي يُعزل باتجاه عربي حتى يبقى داخل القوسين وبالترتيب المقصود.
+  let out = String(html == null ? "" : html);
+  out = out.replace(/\.{3,}/g, '<span class="q-blank" dir="rtl">$&</span>');
+  out = out.replace(/﴿([^﴿﴾]*)﴾/g, function (_, inner) {
+    return '<bdi dir="rtl" class="quran-quote"><span class="quran-bracket">﴿</span>' + inner + '<span class="quran-bracket">﴾</span></bdi>';
+  });
+  return out;
+}
 window.formatAzharMath = function (raw) {
   const s = String(raw == null ? "" : raw);
   const escFn = typeof window.escapeText === "function"
@@ -17,9 +27,9 @@ window.formatAzharMath = function (raw) {
   const hasMath = /[=+\-×÷*/^<>≤≥≠∈∉⊂⊄∪∩,()\[\]{}°²³√π]/.test(s);
   if (!hasAr) {
     const words = (s.match(/[A-Za-z]{3,}/g) || []).length;
-    return (hasMath && words <= 2)
+    return decorateAzharHtml((hasMath && words <= 2)
       ? '<bdi dir="ltr" class="math-ltr">' + escFn(s) + '</bdi>'
-      : escFn(s);
+      : escFn(s));
   }
   // LTR_RUN_V2: عزل المقاطع الرقمية/الرياضية مع موازنة الأقواس والفترات ومنع كسر الصيغ العربية
   {
@@ -85,15 +95,15 @@ window.formatAzharMath = function (raw) {
       outL += escFn(s.slice(lastL, a)) + '<bdi dir="ltr" class="math-ltr">' + escFn(run) + '</bdi>';
       lastL = b;
     }
-    if (lastL > 0) return outL + escFn(s.slice(lastL));
+    if (lastL > 0) return decorateAzharHtml(outL + escFn(s.slice(lastL)));
   }
   if (s.indexOf("`") !== -1) {
-      return s.replace(/`([^`]+)`/g, function (_, code) {
+      return decorateAzharHtml(s.replace(/`([^`]+)`/g, function (_, code) {
         var hasAr = /[\u0600-\u06FF]/.test(code);
         return '<code class="inline-code" dir="' + (hasAr ? "auto" : "ltr") + '">' + escFn(code) + "</code>";
-      });
+      }));
     }
-    if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return escFn(s);
+    if (!hasMath && !/\b[A-Za-z]{1,2}\d*\b/.test(s)) return decorateAzharHtml(escFn(s));
   const re = /(\{\s*\([^({}\u0600-\u06FF]+\)(?:\s*,\s*\([^(){}\u0600-\u06FF]+\))*\s*\}|[\(\[][^\(\)\[\]{}\u0600-\u06FF]+,[^\(\)\[\]{}\u0600-\u06FF]+[\)\]]|\b(?:sin|cos|tan|cot|sec|csc|log|ln|lim)[²³]?\s*(?:\([^)\u0600-\u06FF]+\)|[A-Za-z0-9°θ]+)|[A-Za-z0-9²³√π\(\)\[\]{}]+(?:\s*[+\-×÷*/^=<>≤≥≠∈∉⊂⊄∪∩]\s*[A-Za-z0-9²³√π\(\)\[\]{}]+)+|\b[A-Za-z]{1,2}\d*[+\-*]?)/gi;
   let out = "", last = 0, m;
   while ((m = re.exec(s)) !== null) {
@@ -106,7 +116,7 @@ window.formatAzharMath = function (raw) {
     out += '<bdi dir="ltr" class="math-ltr">' + escFn(tok) + '</bdi>' + escFn(trail);
     last = m.index + m[0].length;
   }
-  return out + escFn(s.slice(last));
+  return decorateAzharHtml(out + escFn(s.slice(last)));
 };
 
 /* === AZHAR_DB_SYNC_GATE_V31 === */
