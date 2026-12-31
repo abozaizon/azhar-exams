@@ -203,7 +203,8 @@ def bumped_sw(sha, root=ROOT):
     m = re.search(r'const\s+CACHE_NAME\s*=\s*"([^"]+)"\s*;', text)
     if not m or m.group(1).endswith(f"-db-{sha[:6]}"):
         return text.encode("utf-8")
-    new = f'const CACHE_NAME = "{m.group(1)}-db-{sha[:6]}";'
+    base = re.sub(r"(?:-db-[0-9a-f]{6})+$", "", m.group(1))
+    new = f'const CACHE_NAME = "{base}-db-{sha[:6]}";'
     return (text[:m.start()] + new + text[m.end():]).encode("utf-8")
 
 
