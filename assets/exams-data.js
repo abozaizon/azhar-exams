@@ -137,20 +137,6 @@
   if (window.__AZHAR_SPEC_ENGINE_V22__) return;
   window.__AZHAR_SPEC_ENGINE_V22__ = true;
 
-  window.getAzharOfficialSpec = function (ex) {
-    const g = String((ex && ex.gradeKey) || "");
-    const subj = String((ex && ex.subject) || "");
-    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
-
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
-    if (g === "prim6") return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-    if (g === "prep3") return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
-    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-  };
 
   window.buildBalancedAzharQuestions = function (questions, targetCount) {
     if (!Array.isArray(questions) || questions.length <= targetCount) {
@@ -242,20 +228,6 @@
   if (window.__AZHAR_SPEC_ENGINE_V21__) return;
   window.__AZHAR_SPEC_ENGINE_V21__ = true;
 
-  window.getAzharOfficialSpec = function (ex) {
-    const g = String((ex && ex.gradeKey) || "");
-    const subj = String((ex && ex.subject) || "");
-    const isHeavy = /رياضيات|فيزياء|كيمياء|أحياء|إنجليز|فرنس|تاريخ|جغرافيا|Math|Physics|Chemistry|Biology|English/i.test(subj);
-
-    if (/^prim[1-3]$/.test(g)) return { officialCount: 15, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
-    if (/^prim[4-5]$/.test(g)) return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 60) : 60) };
-    if (g === "prim6") return { officialCount: 16, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-    if (/^prep[1-2]$/.test(g)) return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-    if (g === "prep3") return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 120) : 120) };
-    if (/^sec[1-2]/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 120 : 90) : (isHeavy ? 120 : 90)) };
-    if (/^sec3/.test(g)) return { officialCount: 20, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, isHeavy ? 180 : 120) : (isHeavy ? 180 : 120)) };
-    return { officialCount: 18, durationMin: (typeof window.azharOfficialDurationMin === "function" ? window.azharOfficialDurationMin(g, subj, 90) : 90) };
-  };
 
   window.buildBalancedAzharQuestions = function (questions, targetCount) {
     if (!Array.isArray(questions) || questions.length <= targetCount) {
@@ -354,6 +326,7 @@ window.AZHAR_REGISTER_BANK = function (list) {
     const subjName = String(ex.subject || "").trim();
     // ضابط 2026/2027: استبعاد الأحياء للصف الثاني الثانوي العلمي
     if (gKey === "sec2_sci" && subjName.includes("أحياء")) return;
+    if (window.AZHAR_EXAM_SCOPE) { ex = window.AZHAR_EXAM_SCOPE.apply(ex, gKey, subjName) || ex; }
 
     const normalizedQs = Array.isArray(ex.questions)
       ? ex.questions.map((q, idx) => {
@@ -792,3 +765,140 @@ if (typeof EXAMS_DATA !== 'undefined') { window.EXAMS_DATA = EXAMS_DATA; }
   g.AZHAR_APPLY_SINGLE_SPEC = applySingle;
 })();
 /*==/AZHAR_ENGINE_V43==*/
+
+/* ux-exam-scope-v2 */
+(function () {
+  if (window.__AZHAR_EXAM_SCOPE_V2__) return;
+  window.__AZHAR_EXAM_SCOPE_V2__ = true;
+  var TAGS = {};
+  function put(prefix, paper, nums) {
+    nums.split(" ").forEach(function (n) { if (n) TAGS["QST-" + prefix + "-" + n] = paper; });
+  }
+  put("S2A-NHW", "صرف", "066 067");
+  put("S2A-NHW", "صرف نحو", "003 035 058");
+  put("S2A-NHW", "نحو", "001 002 004 005 006 007 008 009 010 015 016 017 018 019 020 021 022 027 028 029 030 031 037 038 039 042 044 045 046 047 048 052 053 055 056 057 061 062 063 064 065 068 069 070 071");
+  put("S2A-PSY", "منطق", "010 011 012 013 014 015 020 021 023 027 028 029 031 035 039 040 043 044 049 053 057 059 065 066");
+  put("S2A-PSY", "نفس", "001 002 003 004 005 006 007 008 009 016 017 018 019 022 024 025 026 030 032 033 034 036 037 038 041 042 045 046 047 048 050 052 054 055 056 058 060 061 062 063 064 067 068 069 070");
+  put("S2S-NHW", "صرف", "015 021 022 028 029 031 036 038 043 045 046 050 055 059 060 068 069 070");
+  put("S2S-NHW", "صرف نحو", "005 017 018 032 033");
+  put("S2S-NHW", "نحو", "001 002 003 004 006 007 008 009 010 011 012 013 016 019 023 024 025 026 030 035 037 040 041 042 044 047 048 051 052 053 056 057 058 061 062 063 064 065 066 067");
+  put("S2S-ADB", "أدب", "001 002 003 004 005 006 007 008 009 010 011 012 015 016 017 018 019 020 024 027 035 037 038 039 042 044 046 047 052 053 056 061 062 063 064 065 066 068 069 070 071 072 101 102 103 104 105 106 107 108 109 110 111 112 113 114 115 116 117 118 119 120 121 122 123 124 125 126 127 128 130 131 132 133 134 135 136 137 138 139 140 141 142 143 144 145");
+  var PLAN = {
+    "2027-01-02": [
+      { g: "sec2_sci", s: "النحو والصرف", p: "صرف" },
+      { g: "sec2_art", s: "علم النفس والمنطق القديم", p: "نفس" }
+    ],
+    "2027-01-03": [
+      { g: "sec2_art", s: "النحو والصرف", p: "صرف" }
+    ],
+    "2027-01-06": [
+      { g: "sec2_art", s: "النحو والصرف", p: "نحو" },
+      { g: "sec2_sci", s: "الأدب والنصوص والمطالعة", p: "أدب" }
+    ],
+    "2027-01-09": [
+      { g: "sec2_sci", s: "النحو والصرف", p: "نحو" }
+    ],
+    "2027-01-10": [
+      { g: "sec2_sci", s: "الأدب والنصوص والمطالعة", p: "مطالعة" }
+    ],
+    "2027-01-11": [
+      { g: "sec2_art", s: "علم النفس والمنطق القديم", p: "منطق" }
+    ]
+  };
+  var report = [];
+  function qsParam(name) {
+    try {
+      var m = String(location.search || "").match(new RegExp("[?&]" + name + "=([^&]+)"));
+      return m ? decodeURIComponent(m[1]) : null;
+    } catch (e) { return null; }
+  }
+  function off() {
+    if (qsParam("scope_off") === "1") return true;
+    try { return !!(window.localStorage && localStorage.getItem("azhar_scope_off") === "1"); } catch (e) { return false; }
+  }
+  function localDate() {
+    var ov = qsParam("scope_date");
+    try { if (!ov && window.localStorage) ov = localStorage.getItem("azhar_scope_date"); } catch (e) {}
+    if (ov && /^\d{4}-\d{2}-\d{2}$/.test(ov)) return ov;
+    var d = new Date(), m = String(d.getMonth() + 1), day = String(d.getDate());
+    if (m.length < 2) m = "0" + m;
+    if (day.length < 2) day = "0" + day;
+    return d.getFullYear() + "-" + m + "-" + day;
+  }
+  function has(qid, paper) {
+    var t = TAGS[String(qid || "")];
+    return !!t && (" " + t + " ").indexOf(" " + paper + " ") >= 0;
+  }
+  function hitFor(g, s) {
+    var entries = PLAN[localDate()] || [];
+    for (var i = 0; i < entries.length; i++) { if (entries[i].g === g && entries[i].s === s) return entries[i]; }
+    return null;
+  }
+  function needFor(g, s) {
+    try {
+      if (typeof window.getAzharOfficialSpec === "function") {
+        var sp = window.getAzharOfficialSpec({ gradeKey: g, subject: s });
+        if (sp && sp.officialCount) return sp.officialCount;
+      }
+    } catch (e) {}
+    return 20;
+  }
+  function label(p) {
+    return p === "صرف" ? "ورقة الصرف" : (p === "نحو" ? "ورقة النحو" : (p === "نفس" ? "ورقة علم النفس" : (p === "منطق" ? "ورقة المنطق" : p)));
+  }
+  function apply(ex, g, s) {
+    try {
+      if (!ex || !Array.isArray(ex.questions) || off()) return ex;
+      var hit = hitFor(g, s); if (!hit) return ex;
+      var keep = ex.questions.filter(function (q) { return has(q && q.id, hit.p); });
+      if (keep.length < needFor(g, s)) return ex;
+      var note = label(hit.p) + " · لجنة " + localDate();
+      var out = {};
+      for (var k in ex) { if (Object.prototype.hasOwnProperty.call(ex, k)) out[k] = ex[k]; }
+      out.questions = keep;
+      if (Array.isArray(ex.fullQuestions)) out.fullQuestions = ex.fullQuestions.filter(function (q) { return has(q && q.id, hit.p); });
+      var desc = String(ex.description || "");
+      out.description = desc.indexOf(note) === 0 ? desc : (note + " — " + desc);
+      return out;
+    } catch (e) { return ex; }
+  }
+  function prune() {
+    try {
+      var list = window.EXAMS_DATA;
+      if (!Array.isArray(list) || off()) return;
+      for (var i = list.length - 1; i >= 0; i--) {
+        var ex = list[i];
+        if (!ex || !Array.isArray(ex.questions) || ex.questions.length === 0) continue;
+        var g = String(ex.gradeKey || ""), s = String(ex.subject || "").trim();
+        var hit = hitFor(g, s); if (!hit) continue;
+        var keep = ex.questions.filter(function (q) { return has(q && q.id, hit.p); });
+        var need = needFor(g, s);
+        if (keep.length < need) {
+          report.push({ id: ex.id, grade: g, paper: hit.p, kept: keep.length, need: need, held: true, date: localDate() });
+          list.splice(i, 1);
+        }
+      }
+    } catch (e) {}
+  }
+  function sweep() {
+    var list = window.EXAMS_DATA; if (!Array.isArray(list)) return;
+    for (var i = 0; i < list.length; i++) {
+      var ex = list[i]; if (!ex) continue;
+      var r = apply(ex, String(ex.gradeKey || ""), String(ex.subject || "").trim());
+      if (r !== ex) list[i] = r;
+    }
+    prune();
+  }
+  function hookPush() {
+    var list = window.EXAMS_DATA;
+    if (!Array.isArray(list) || list.__azharScopePushHooked) return;
+    var op = list.push;
+    list.push = function () { var r = op.apply(this, arguments); setTimeout(prune, 0); return r; };
+    list.__azharScopePushHooked = true;
+  }
+  window.AZHAR_EXAM_SCOPE = { tags: TAGS, plan: PLAN, report: report, apply: apply, prune: prune, sweep: sweep };
+  function start() { hookPush(); sweep(); }
+  if (window.AZHAR_DB_READY && typeof window.AZHAR_DB_READY.then === "function") {
+    window.AZHAR_DB_READY.then(function () { setTimeout(start, 0); }).catch(function () {});
+  } else { setTimeout(start, 0); }
+})();
