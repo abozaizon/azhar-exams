@@ -11906,5 +11906,1232 @@
       "فهرس_الصحيح": 1,
       "سبب_الإجابة": "Mitosis produces two identical cells; meiosis produces gametes."
     }
+  },
+  {
+    "id": "QST-M2-SCI-EN-001",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-001",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Mendeleev arranged elements in his periodic table in ascending order of their ........",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "atomic weights",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "densities",
+        "boiling points",
+        "atomic numbers",
+        "atomic weights"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Mendeleev used atomic weights; Moseley used atomic numbers."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-002",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-002",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Moseley rearranged the elements according to their atomic masses only.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; he arranged them by atomic numbers."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-003",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-003",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "The modern periodic table consists of ........ horizontal periods and 18 vertical groups.",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "7",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "8",
+        "16",
+        "7",
+        "10"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "7 periods, 18 groups."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-004",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-004",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Elements of Group 1A are called ........ metals.",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "alkali",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "noble",
+        "alkaline earth",
+        "halogen",
+        "alkali"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Group 1A = Alkali metals."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-005",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-005",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Sodium and potassium are stored under water to prevent reaction with air.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; they are stored under kerosene (water reacts violently with them)."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-006",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-006",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Group 7A elements (F, Cl, Br, I) are called ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "halogens",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "noble gases",
+        "alkali metals",
+        "metalloids",
+        "halogens"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Halogens = salt formers."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-007",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-007",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Across a period from left to right, the metallic property ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "decreases",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "stays constant",
+        "increases",
+        "doubles",
+        "decreases"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Metallic character decreases left to right."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-008",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-008",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Water has an abnormally high boiling point (100°C) due to ........ bonds between its molecules.",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "hydrogen",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "ionic",
+        "nuclear",
+        "hydrogen",
+        "metallic"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Hydrogen bonding."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-009",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-009",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "During electrolysis of acidified water in Hofmann's voltameter, hydrogen gas collects at the cathode (negative) with ........ the volume of oxygen.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "double",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "double",
+        "equal",
+        "triple",
+        "half"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "H₂O -> 2H₂ + O₂."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-010",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-010",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "An element in Period 3, Group 2A has atomic number ........",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "12",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "8",
+        "14",
+        "10",
+        "12"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "2, 8, 2 -> 12 (Magnesium)."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-011",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-011",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "The lowest atmospheric layer where weather phenomena occur is the ........",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "troposphere",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "thermosphere",
+        "stratosphere",
+        "troposphere",
+        "mesosphere"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Troposphere contains ~75% of air mass and 99% of water vapor."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-012",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-012",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "The ozone layer is located in the ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "stratosphere",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "troposphere",
+        "exosphere",
+        "stratosphere",
+        "mesosphere"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Ozone sits at 20-40 km in the stratosphere."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-013",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-013",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "The coldest atmospheric layer is the ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "mesosphere (-90°C)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "mesosphere (-90°C)",
+        "troposphere",
+        "stratosphere",
+        "thermosphere"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Mesosphere reaches -90°C."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-014",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-014",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "The ionosphere in the upper thermosphere reflects radio waves used in communications.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "True",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Ionosphere reflects AM radio waves."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-015",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-015",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Normal atmospheric pressure at sea level equals 760 millibars.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it equals 1013.25 millibars (760 mmHg)."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-016",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-016",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Which gas is a major greenhouse gas causing global warming?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Carbon dioxide (CO₂)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Argon (Ar)",
+        "Carbon dioxide (CO₂)",
+        "Oxygen (O₂)",
+        "Nitrogen (N₂)"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "CO₂ traps infrared radiation."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-017",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-017",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "CFCs (chlorofluorocarbons) are major pollutants that cause ........",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "ozone layer depletion",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "tides",
+        "acid rain only",
+        "earthquakes",
+        "ozone layer depletion"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "CFCs break down O₃ molecules."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-018",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-018",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Arrange atmospheric layers from Earth's surface upward: Troposphere, Stratosphere, Mesosphere, Thermosphere.",
+      "نوع_السؤال": "ترتيب",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Troposphere, Stratosphere, Mesosphere, Thermosphere",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Troposphere, Mesosphere, Stratosphere, Thermosphere",
+        "Troposphere, Stratosphere, Mesosphere, Thermosphere",
+        "Thermosphere, Mesosphere, Stratosphere, Troposphere",
+        "Stratosphere, Troposphere, Mesosphere, Thermosphere"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "Order of layers."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-019",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-019",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Archaeopteryx is a fossil that links between ........ and ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "reptiles; birds",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "amphibians; reptiles",
+        "mammals; birds",
+        "reptiles; birds",
+        "fish; amphibians"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Transitional fossil."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-020",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-020",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Petrified wood is formed when silica replaces wood organic matter molecule by molecule.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "True",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Petrification process."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-031",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-031",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Why do alkali metals increase in chemical activity as we go down Group 1A?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متوسط",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Larger atomic radius weakens nuclear attraction on the valence electron.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Group 1A reactivity trend."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-032",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-032",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Why do pilots prefer flying in the lower part of the stratosphere?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متوسط",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Lower stratosphere is free of clouds/storms and has horizontal air currents.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Aviation advantage."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-035",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-035",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Which halogen is a liquid at room temperature?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Bromine (Br)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Fluorine (F)",
+        "Bromine (Br)",
+        "Iodine (I)",
+        "Chlorine (Cl)"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "F, Cl gases; Br liquid; I solid."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-036",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-036",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Liquefied nitrogen is used for preserving corneas of the eye due to its very low boiling point (-196°C).",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "True",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Application of nitrogen."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-037",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-037",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Sodium reacts with water to produce sodium hydroxide and ........ gas.",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "hydrogen",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "chlorine",
+        "carbon dioxide",
+        "hydrogen",
+        "oxygen"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "2Na + 2H₂O -> 2NaOH + H₂."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-038",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-038",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "A ........ oxide dissolves in water to form an alkali (base), such as Na₂O.",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "metal (basic)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "neutral",
+        "nonmetal (acidic)",
+        "inert",
+        "metal (basic)"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Basic oxides."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-039",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-039",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Carbon dioxide dissolves in water to form sulfuric acid.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; it forms carbonic acid."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-040",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-040",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "The unit used to measure the degree of ozone is the ........",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Dobson (DU)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Joule",
+        "Newton",
+        "Dobson (DU)",
+        "Pascal"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Normal ozone = 300 DU."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-041",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-041",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "An altimeter is an aneroid barometer used in airplanes to determine ........",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "altitude (elevation)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "altitude (elevation)",
+        "wind speed",
+        "temperature",
+        "humidity"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Pressure decreases with altitude."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-042",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-042",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "A mold fossil preserves the external shape of an organism, while a cast preserves its internal details.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False. A mold is the impression of a surface, and a cast is the replica formed when that mold is filled. A cast shows the external shape; an internal cast is called a steinkern."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-043",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-043",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Index fossils indicate the age of sedimentary rocks because they lived for a short time over a wide area.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "True",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Index fossil criteria."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-044",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-044",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Which of the following is an endangered species rather than extinct?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Panda / Bald eagle",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Dodo bird",
+        "Mammoth",
+        "Panda / Bald eagle",
+        "Dinosaur"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Extinct species no longer exist."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-051",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-051",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "What is the period of an element with atomic number 17 (2, 8, 7)?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Period 3",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Period 3",
+        "Period 7",
+        "Period 1",
+        "Period 2"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "3 occupied energy shells = Period 3."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-052",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-052",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Which element has the largest atomic size in Period 2 (Li, C, N, F)?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متميز",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Lithium (Li)",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [
+        "Fluorine (F)",
+        "Nitrogen (N)",
+        "Carbon (C)",
+        "Lithium (Li)"
+      ],
+      "فهرس_الصحيح": 3,
+      "سبب_الإجابة": "Atomic size decreases across a period."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-053",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-053",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Why are fossils of coral found in Mokattam Mountain in Cairo?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Nummulite and coral fossils prove Mokattam was once submerged under an ancient sea.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Paleoenvironment indicator."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-054",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-054",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "How do green plants help reduce global warming?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تطبيق",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Forests act as carbon sinks by absorbing CO₂.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Carbon cycle."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-057",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-057",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Why is Fluorine (F) the most active nonmetal in Group 7A?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تقويم",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Smaller radius gives stronger nuclear pull for gaining 1 electron.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Halogen reactivity."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-059",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-059",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Explain the role of the Van Allen belts around Earth.",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Earth's magnetic belts scatter harmful solar/cosmic charged particles.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Magnetosphere protection."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-060",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-060",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Compare covalent and ionic compounds regarding electrical conductivity in water.",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تقويم",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Ionic solutions contain free-moving ions that carry current.",
+      "المصدر": "Science (Language Institutes) – Prep 2 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Electrolytes."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-061",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-061",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Which group contains alkali metals?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "Group 1",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "Group 1",
+        "Group 7",
+        "Group 18",
+        "Group 2"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Alkali metals are in Group 1."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-062",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-062",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Halogens are found in Group 1 of the periodic table.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "False; they are in Group 17."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-063",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-063",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Which layer of the atmosphere contains the ozone layer?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "stratosphere",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "troposphere",
+        "mesosphere",
+        "stratosphere",
+        "thermosphere"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "The ozone layer is in the stratosphere."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-064",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-064",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "نص_السؤال": "Fossils provide evidence of ........ organisms.",
+      "نوع_السؤال": "أكمل",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "جيد",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "extinct",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "extinct",
+        "living",
+        "new",
+        "artificial"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Fossils show extinct organisms."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-065",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-065",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Light cannot travel through a vacuum.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "Light can travel through a vacuum."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-066",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-066",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "What is the unit of frequency?",
+      "نوع_السؤال": "اختيار من متعدد",
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "hertz",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "volt",
+        "ampere",
+        "hertz",
+        "watt"
+      ],
+      "فهرس_الصحيح": 2,
+      "سبب_الإجابة": "Frequency is measured in hertz."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-067",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-067",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "نص_السؤال": "Longitudinal waves vibrate parallel to the direction of travel.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "True",
+      "المصدر": "Science (معاهد اللغات) – الصف الثاني الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "In longitudinal waves, particles vibrate parallel to the wave direction."
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-068",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-068",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "نص_السؤال": "Elements of group (1A) in the modern periodic table are called:",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "Alkali metals",
+        "Halogens",
+        "Noble gases",
+        "Metalloids"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "Alkali metals",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Group 1A elements react vigorously with water forming alkaline solutions.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-069",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-069",
+      "الدرس_id": "LES-M2-SCI-EN-01",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "نص_السؤال": "In the modern periodic table, elements are arranged in ascending order of their atomic numbers.",
+      "نوع_السؤال": "صواب وخطأ",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "True",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Moseley discovered periodicity depends on atomic number.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-070",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-070",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "نص_السؤال": "The atmospheric layer in which most weather phenomena occur is the:",
+      "نوع_السؤال": "اختيار من متعدد",
+      "الاختيارات": [
+        "Troposphere",
+        "Stratosphere",
+        "Mesosphere",
+        "Thermosphere"
+      ],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "Troposphere",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Troposphere contains ~75% of the atmospheric mass.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    }
+  },
+  {
+    "id": "QST-M2-SCI-EN-071",
+    "reason": "Out of Prep 2 Science (Languages) Term 1 2026/2027 (old curriculum: periodic table/atmosphere/fossils/extinction/waves)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M2-SCI-EN-071",
+      "الدرس_id": "LES-M2-SCI-EN-02",
+      "المادة_id": "SUB-M2-SCI-EN",
+      "نص_السؤال": "Complete: The degree of the ozone layer is measured in .......... unit.",
+      "نوع_السؤال": "أكمل",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "الإجابة_النموذجية": "Dobson",
+      "الدرجة": 1,
+      "مستوى_بلوم": "تذكر",
+      "الصعوبة": "متوسط",
+      "سبب_الإجابة": "Normal ozone degree equals 300 Dobson units.",
+      "المصدر": "بنك أسئلة قطاع المعاهد الأزهرية 2026/2027 — الترم الأول"
+    }
+  },
+  {
+    "id": "QST-M1-SCI-EN-059",
+    "reason": "Out of Prep 1 Science Term 1 2026/2027 core scope (polar solvent topic from old Prep 2 / Sec 1)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M1-SCI-EN-059",
+      "المادة_id": "SUB-M1-SCI-EN",
+      "الدرس_id": "LES-M1-SCI-EN-01",
+      "نص_السؤال": "Why is water called a polar solvent?",
+      "نوع_السؤال": "مقالي",
+      "مستوى_بلوم": "تحليل",
+      "الصعوبة": "متميز",
+      "الدرجة": 2,
+      "الإجابة_النموذجية": "Unequal sharing of electrons in O-H bonds gives O a partial negative charge and H partial positive.",
+      "المصدر": "Science (Language Institutes) – Prep 1 – 2026/2027",
+      "الاختيارات": [],
+      "فهرس_الصحيح": 0,
+      "سبب_الإجابة": "Molecular polarity."
+    }
+  },
+  {
+    "id": "QST-M1-SCI-EN-067",
+    "reason": "Out of Prep 1 Science Term 1 2026/2027 Unit 2 field-force focus (generic friction statement)",
+    "held_at": "2027-01-01T12:41:41Z",
+    "question": {
+      "id": "QST-M1-SCI-EN-067",
+      "المادة_id": "SUB-M1-SCI-EN",
+      "الدرس_id": "LES-M1-SCI-EN-02",
+      "نص_السؤال": "Friction always helps moving objects.",
+      "نوع_السؤال": "صواب وخطأ",
+      "مستوى_بلوم": "فهم",
+      "الصعوبة": "متوسط",
+      "الدرجة": 1,
+      "الإجابة_النموذجية": "False",
+      "المصدر": "Science (معاهد اللغات) – الصف الأول الإعدادي الأزهري 2026/2027",
+      "الاختيارات": [
+        "True",
+        "False"
+      ],
+      "فهرس_الصحيح": 1,
+      "سبب_الإجابة": "Friction opposes motion."
+    }
   }
 ]
