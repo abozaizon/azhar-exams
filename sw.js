@@ -1,4 +1,4 @@
-const CACHE_NAME = "azhar-exams-pwa-2027-v23-1798828091-db-6c0ed6";
+const CACHE_NAME = "azhar-exams-pwa-2027-v23-1798828091-db-234296";
 const CORE_ASSETS = [
   "./database/expected-exams-2027.json",
   "./predicted-exams.html",
