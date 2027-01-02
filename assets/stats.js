@@ -26,7 +26,7 @@
     setStatText("lastVisitTime", stats.lastVisit || "الآن");
   }
 
-  function recordLocalStats() {
+  function recordLocalStats(isNewSession) {
     const todayKey = getTodayKey();
     let stats = {
       totalVisits: SHEET_BASELINE_VISITS,
@@ -45,8 +45,10 @@
       stats.todayVisits = 0;
     }
 
-    stats.totalVisits = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || 0)) + 1;
-    stats.todayVisits = Number(stats.todayVisits || 0) + 1;
+    if (isNewSession) {
+      stats.totalVisits = Math.max(SHEET_BASELINE_VISITS, Number(stats.totalVisits || 0)) + 1;
+      stats.todayVisits = Number(stats.todayVisits || 0) + 1;
+    }
     stats.lastVisit = new Date().toLocaleString("en-US", {
       dateStyle: "medium",
       timeStyle: "short"
@@ -60,7 +62,14 @@
   }
 
   document.addEventListener("DOMContentLoaded", async () => {
-    const stats = recordLocalStats();
+    const SESSION_VISIT_KEY = "azhar_platform_session_counted_v1";
+    let isNewSession = false;
+    try {
+      isNewSession = sessionStorage.getItem(SESSION_VISIT_KEY) !== "1";
+    } catch (e) {
+      isNewSession = false;
+    }
+    const stats = recordLocalStats(isNewSession);
     renderAllCounts(stats);
     setTimeout(() => renderAllCounts(stats), 200);
 
@@ -69,14 +78,18 @@
       setStatText("statDueReview", due.toLocaleString("en-US"));
     }
 
-    // طلب GET بسيط دون ترويسات تمنع CORS مع كسر الكاش عبر المعامل _t
-    const visitUrl = `${DEFAULT_APPS_SCRIPT_URL}?action=visit&_t=${Date.now()}`;
+    // احتساب زيارة واحدة لكل جلسة (action=visit) وقراءة فقط في بقية الصفحات (action=getAll)
+    const apiAction = isNewSession ? "visit" : "getAll";
+    const visitUrl = `${DEFAULT_APPS_SCRIPT_URL}?action=${apiAction}&_t=${Date.now()}`;
     try {
       const res = await fetch(visitUrl, { method: "GET", redirect: "follow" });
       if (res.ok) {
         const data = await res.json();
         const remoteVisits = Number(data.visitors || data.totalVisits || 0);
         if (Number.isFinite(remoteVisits) && remoteVisits > 0) {
+          if (isNewSession) {
+            try { sessionStorage.setItem(SESSION_VISIT_KEY, "1"); } catch (e) {}
+          }
           stats.totalVisits = remoteVisits;
           try {
             localStorage.setItem(VISITOR_STORAGE_KEY, JSON.stringify(stats));
